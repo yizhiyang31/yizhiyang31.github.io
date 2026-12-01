@@ -2,6 +2,8 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import toolsData from "../tools-data.json";
 
+const emptyIllustration = new URL("../assets/empty.svg", import.meta.url).href;
+
 interface ToolItem {
   name: string;
   badge: string;
@@ -37,6 +39,7 @@ const currentTab = computed(
 const currentCategories = computed(() => currentTab.value?.categories ?? []);
 
 const keyword = ref("");
+const searchInput = ref<HTMLInputElement | null>(null);
 const normalizedKeyword = computed(() => keyword.value.trim().toLowerCase());
 const isSearching = computed(() => normalizedKeyword.value.length > 0);
 
@@ -58,6 +61,7 @@ const tabsWithMatches = computed(() =>
 
 const clearSearch = (): void => {
   keyword.value = "";
+  searchInput.value?.focus({ preventScroll: true });
 };
 
 const onSearchKeydown = (event: KeyboardEvent): void => {
@@ -122,7 +126,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
     </header>
 
     <div class="tool-search">
-      <label class="tool-search__field">
+      <div class="tool-search__field">
         <svg class="tool-search__icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" />
           <path
@@ -134,6 +138,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
           />
         </svg>
         <input
+          ref="searchInput"
           v-model="keyword"
           class="tool-search__input"
           type="search"
@@ -141,16 +146,26 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
           aria-label="按名称搜索工具"
           @keydown="onSearchKeydown"
         />
-      </label>
-      <button
-        v-if="isSearching"
-        class="tool-search__clear"
-        type="button"
-        aria-label="清除搜索关键词"
-        @click="clearSearch"
-      >
-        清除
-      </button>
+        <button
+          v-if="keyword.length > 0"
+          class="tool-search__clear"
+          type="button"
+          aria-label="清空搜索关键词"
+          title="清空"
+          @pointerdown.prevent
+          @click="clearSearch"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 6L18 18M18 6L6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <p v-if="isSearching" class="tool-search__summary" role="status" aria-live="polite">
@@ -235,6 +250,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
         </div>
 
         <div v-else class="tool-empty">
+          <img class="tool-empty__illustration" :src="emptyIllustration" alt="" aria-hidden="true" />
           <template v-if="isSearching">
             <h2>没有找到匹配的工具</h2>
             <p>
@@ -343,24 +359,48 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
 }
 
 .tool-search__clear {
+  display: inline-flex;
   flex: none;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--vp-c-divider);
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.4rem -0.25rem 0;
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background: var(--vp-c-bg-elv);
-  color: var(--vp-c-text-2, var(--vp-c-text));
+  background: transparent;
+  color: var(--vp-c-text-3, var(--vp-c-text-2));
   cursor: pointer;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 
-.tool-search__clear:hover {
-  border-color: var(--vp-c-brand-1);
+.tool-search__clear svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.tool-search__clear:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .tool-search__clear:hover {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+  }
+}
+
+.tool-search__clear:active {
+  background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+  transform: scale(0.9);
 }
 
 .tool-search__summary {
@@ -573,6 +613,15 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
   border: 1px dashed var(--vp-c-divider);
   border-radius: var(--tool-radius);
   text-align: center;
+}
+
+.tool-empty__illustration {
+  display: block;
+  width: min(10.5rem, 70%);
+  height: auto;
+  margin: 0 auto 1.25rem;
+  pointer-events: none;
+  user-select: none;
 }
 
 .tool-empty h2 {

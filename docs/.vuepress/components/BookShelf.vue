@@ -342,6 +342,7 @@ const previewVisible = computed({
 });
 
 const keyword = ref("");
+const searchInput = ref<HTMLInputElement | null>(null);
 const normalizedKeyword = computed(() => keyword.value.trim().toLowerCase());
 const isSearching = computed(() => normalizedKeyword.value.length > 0);
 
@@ -370,6 +371,7 @@ const visibleBooks = computed(() =>
 
 const clearSearch = (): void => {
   keyword.value = "";
+  searchInput.value?.focus({ preventScroll: true });
 };
 
 const onSearchKeydown = (event: KeyboardEvent): void => {
@@ -436,19 +438,22 @@ onBeforeUnmount(() => {
     </header>
 
     <div class="book-shelf__search">
-      <label class="book-shelf__search-field">
+      <div class="book-shelf__search-field">
         <svg class="book-shelf__search-icon" viewBox="0 0 24 24" aria-hidden="true">
           <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8" />
           <path d="m16.5 16.5 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
         </svg>
-        <input v-model="keyword" class="book-shelf__search-input" type="search"
+        <input ref="searchInput" v-model="keyword" class="book-shelf__search-input" type="search"
           placeholder="搜索书名、简介或分类，如 CSS、HTTP、算法" aria-label="按关键词搜索书籍"
           @keydown="onSearchKeydown" />
-      </label>
-      <button v-if="isSearching" class="book-shelf__search-clear" type="button" aria-label="清除搜索关键词"
-        @click="clearSearch">
-        清除
-      </button>
+        <button v-if="keyword.length > 0" class="book-shelf__search-clear" type="button"
+          aria-label="清空搜索关键词" title="清空" @pointerdown.prevent @click="clearSearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 6L18 18M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
     </div>
 
     <p v-if="isSearching" class="book-shelf__search-summary" role="status" aria-live="polite">
@@ -706,24 +711,48 @@ onBeforeUnmount(() => {
 }
 
 .book-shelf__search-clear {
+  display: inline-flex;
   flex: none;
-  padding: 0.35rem 0.75rem;
-  border: 1px solid var(--vp-c-divider);
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  margin: -0.25rem -0.4rem -0.25rem 0;
+  padding: 0;
+  border: 0;
   border-radius: 999px;
-  background: var(--vp-c-bg-elv);
-  color: var(--vp-c-text-2, var(--vp-c-text));
+  background: transparent;
+  color: var(--vp-c-text-3, var(--vp-c-text-2));
   cursor: pointer;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 600;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.15s ease;
 }
 
-.book-shelf__search-clear:hover {
-  border-color: var(--vp-c-brand-1);
+.book-shelf__search-clear svg {
+  width: 0.9rem;
+  height: 0.9rem;
+}
+
+.book-shelf__search-clear:focus-visible {
+  outline: 2px solid var(--vp-c-brand-1);
+  outline-offset: 1px;
+}
+
+@media (hover: hover) {
+  .book-shelf__search-clear:hover {
+    background: var(--vp-c-brand-soft);
+    color: var(--vp-c-brand-1);
+  }
+}
+
+.book-shelf__search-clear:active {
+  background: var(--vp-c-brand-soft);
   color: var(--vp-c-brand-1);
+  transform: scale(0.9);
 }
 
 .book-shelf__search-summary {
