@@ -335,6 +335,8 @@ const frontendSidebar = [
   ...reactSidebar,
   ...reactRouter6Sidebar,
   ...miniprogramSidebar,
+  { text: "AJAX 课程", link: "/posts/frontend/ajax-course.html" },
+  { text: "Vue2 基础（课件与笔记）", link: "/posts/frontend/vue2-basic.html" },
   {
     text: "Axios 从入门到源码分析",
     link: "/posts/frontend/axios-from-intro-to-source.html",
