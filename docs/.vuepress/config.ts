@@ -101,15 +101,38 @@ const golangArticles = [
 ];
 
 const golangCoreArticles = [
-  { text: "第 1 章 Golang 开山篇", link: "/posts/backend/golang-core/01-golang-intro.html" },
-  { text: "第 2 章 Golang 的概述", link: "/posts/backend/golang-core/02-golang-overview.html" },
-  { text: "第 3 章 Golang 变量", link: "/posts/backend/golang-core/03-golang-variables.html" },
+  { text: "第 1 章 GOLANG 开山篇", link: "/posts/backend/golang-core/01-golang-intro.html" },
+  { text: "第 2 章 GOLANG 的概述", link: "/posts/backend/golang-core/02-golang-overview.html" },
+  { text: "第 3 章 GOLANG 变量", link: "/posts/backend/golang-core/03-golang-variables.html" },
   { text: "第 4 章 运算符", link: "/posts/backend/golang-core/04-operators.html" },
   { text: "第 5 章 程序流程控制", link: "/posts/backend/golang-core/05-control-flow.html" },
   {
     text: "第 6 章 函数、包和错误处理",
     link: "/posts/backend/golang-core/06-functions-packages-errors.html",
   },
+  { text: "第 7 章 数组与切片", link: "/posts/backend/golang-core/07-arrays-and-slices.html" },
+  { text: "第 8 章 排序和查找", link: "/posts/backend/golang-core/08-sorting-and-searching.html" },
+  { text: "第 9 章 MAP", link: "/posts/backend/golang-core/09-map.html" },
+  { text: "第 10 章 面向对象编程(上)", link: "/posts/backend/golang-core/10-oop-part1.html" },
+  { text: "第 11 章 面向对象编程(下)", link: "/posts/backend/golang-core/11-oop-part2.html" },
+  {
+    text: "第 12 章 项目1-家庭收支记账软件项目",
+    link: "/posts/backend/golang-core/12-project-household-accounting.html",
+  },
+  {
+    text: "第 13 章 项目2-客户信息关系系统",
+    link: "/posts/backend/golang-core/13-project-customer-management.html",
+  },
+  { text: "第 14 章 文件操作", link: "/posts/backend/golang-core/14-file-operations.html" },
+  { text: "第 15 章 单元测试", link: "/posts/backend/golang-core/15-unit-testing.html" },
+  {
+    text: "第 16 章 GOROUTINE 和 CHANNEL",
+    link: "/posts/backend/golang-core/16-goroutine-and-channel.html",
+  },
+  { text: "第 17 章 反射", link: "/posts/backend/golang-core/17-reflection.html" },
+  { text: "第 18 章 TCP 编程", link: "/posts/backend/golang-core/18-tcp-programming.html" },
+  { text: "第 19 章 REDIS 的使用", link: "/posts/backend/golang-core/19-redis.html" },
+  { text: "第 20 章 数据结构", link: "/posts/backend/golang-core/20-data-structures.html" },
 ];
 
 const ginArticles = [

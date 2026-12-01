@@ -1,0 +1,356 @@
+---
+title: 第 13 章 项目2-客户信息关系系统
+excerpt: 完整转换自《尚硅谷 Go 语言核心编程》第 13 章，保留原文章节、文字、代码与配图。
+author: yizhiyang
+date: 2026-12-01
+category:
+  - 后端
+tag:
+  - Go
+  - 学习笔记
+---
+
+## 13.1 项目需求分析
+
+1) 模拟实现基于文本界面的《客户信息管理软件》。  
+2) 该软件能够实现对客户对象的插入、修改和删除（用切片实现），并能够打印客户明细表
+
+## 13.2 项目的界面设计
+
+•主菜单界面
+
+![图 1](./images/ch13-001.jpg)
+
+•添加客户界面
+
+![图 2](./images/ch13-002.jpg)
+
+•修改客户界面
+
+![图 3](./images/ch13-003.jpg)
+
+•删除客户界面
+
+![图 4](./images/ch13-004.jpg)
+
+•客户列表界面
+
+![图 5](./images/ch13-005.jpg)
+
+## 13.3 客户关系管理系统的程序框架图
+
+![图 6](./images/ch13-006.jpg)
+
+## 13.4 项目功能实现-显示主菜单和完成退出软件功能
+
+•功能的说明  
+当用户运行程序时，可以看到主菜单，当输入5 时，可以退出该软件.  
+•思路分析  
+编写customerView.go ,另外可以把customer.go 和customerService.go 写上.  
+•代码实现  
+customerManage/model/customer.go
+
+```go
+package model
+//声明一个Customer 结构体，表示一个客户信息
+type Customer struct {
+```
+
+Id int  
+Name string  
+Gender string  
+Age int  
+Phone string  
+Email string
+
+```go
+}
+//使用工厂模式，返回一个Customer 的实例
+func NewCustomer(id int, name string, gender string,
+age int, phone string, email string ) Customer {
+return Customer{
+```
+
+Id : id,  
+Name : name,  
+Gender : gender,  
+Age : age,  
+Phone : phone,  
+Email : email,
+
+```go
+}
+}
+```
+
+customerManage/service/customerService.go
+
+```go
+package service
+import (
+"go_code/customerManage/model"
+)
+//该CustomerService，完成对Customer 的操作,包括
+//增删改查
+type CustomerService struct {
+```
+
+customers []model.Customer
+
+```go
+//声明一个字段，表示当前切片含有多少个客户
+//该字段后面，还可以作为新客户的id+1
+```
+
+customerNum int
+
+}  
+customerManage/view/customerView.go
+
+```go
+package main
+import (
+"fmt"
+)
+type customerView struct {
+//定义必要字段
+```
+
+key string //接收用户输入...  
+loop bool//表示是否循环的显示主菜单
+
+```go
+}
+//显示主菜单
+func (this *customerView) mainMenu() {
+for {
+fmt.Println("-----------------客户信息管理软件-----------------")
+fmt.Println("1 添加客户")
+fmt.Println("2 修改客户")
+fmt.Println("3 删除客户")
+fmt.Println("4 客户列表")
+fmt.Println("5 退出")
+fmt.Print("请选择(1-5)：")
+fmt.Scanln(&this.key)
+switch this.key {
+case "1" :
+fmt.Println("添加客户")
+case "2" :
+fmt.Println("修改客户")
+case "3" :
+fmt.Println("删除客户")
+case "4" :
+fmt.Println("客户列表")
+case "5" :
+this.loop = false
+default :
+fmt.Println("你的输入有误，请重新输入...")
+}
+if !this.loop {
+break
+}
+}
+fmt.Println("你退出了客户关系管理系统...")
+}
+func main() {
+//在main 函数中，创建一个customerView,并运行显示主菜单..
+customerView := customerView{
+```
+
+key : "",  
+loop : true,
+
+```go
+}
+//显示主菜单..
+customerView.mainMenu()
+}
+```
+
+## 13.5 项目功能实现-完成显示客户列表的功能
+
+•功能说明
+
+![图 7](./images/ch13-007.jpg)
+
+•思路分析
+
+![图 8](./images/ch13-008.jpg)
+
+•代码实现  
+customerManage/model/customer.go
+
+![图 9](./images/ch13-009.jpg)
+
+customerManage/service/customerService.go[增加了两个方法]
+
+![图 10](./images/ch13-010.jpg)
+
+customerManage/view/customerView.go
+
+```go
+package main
+import (
+"fmt"
+"go_code/customerManage/service"
+)
+type customerView struct {
+//定义必要字段
+```
+
+key string //接收用户输入...  
+loop bool//表示是否循环的显示主菜单
+
+//增加一个字段customerService  
+customerService *service.CustomerService
+
+```go
+}
+//显示所有的客户信息
+func (this *customerView) list() {
+//首先，获取到当前所有的客户信息(在切片中)
+customers := this.customerService.List()
+//显示
+fmt.Println("---------------------------客户列表---------------------------")
+fmt.Println("编号\t 姓名\t 性别\t 年龄\t 电话\t 邮箱")
+for i := 0; i < len(customers); i++ {
+//fmt.Println(customers[i].Id,"\t", customers[i].Name...)
+fmt.Println(customers[i].GetInfo())
+}
+fmt.Printf("\n-------------------------客户列表完成-------------------------\n\n")
+}
+//显示主菜单
+func (this *customerView) mainMenu() {
+for {
+fmt.Println("-----------------客户信息管理软件-----------------")
+fmt.Println("1 添加客户")
+fmt.Println("2 修改客户")
+fmt.Println("3 删除客户")
+fmt.Println("4 客户列表")
+fmt.Println("5 退出")
+fmt.Print("请选择(1-5)：")
+fmt.Scanln(&this.key)
+switch this.key {
+case "1" :
+fmt.Println("添加客户")
+case "2" :
+fmt.Println("修改客户")
+case "3" :
+fmt.Println("删除客户")
+case "4" :
+this.list()
+case "5" :
+this.loop = false
+default :
+fmt.Println("你的输入有误，请重新输入...")
+}
+if !this.loop {
+break
+}
+}
+fmt.Println("你退出了客户关系管理系统...")
+}
+func main() {
+//在main 函数中，创建一个customerView,并运行显示主菜单..
+customerView := customerView{
+```
+
+key : "",  
+loop : true,
+
+```go
+}
+//这里完成对customerView 结构体的customerService 字段的初始化
+customerView.customerService = service.NewCustomerService()
+//显示主菜单..
+customerView.mainMenu()
+}
+```
+
+## 13.6 项目功能实现-添加客户的功能
+
+•功能说明
+
+![图 11](./images/ch13-011.jpg)
+
+•思路分析
+
+![图 12](./images/ch13-012.jpg)
+
+•代码实现  
+customerManage/model/customer.go
+
+![图 13](./images/ch13-013.jpg)
+
+customerManage/service/customerService.go
+
+![图 14](./images/ch13-014.jpg)
+
+customerManage/service/customerView.go
+
+```go
+//得到用户的输入，信息构建新的客户，并完成添加
+func (this *customerView) add() {
+fmt.Println("---------------------添加客户---------------------")
+fmt.Println("姓名:")
+name := ""
+fmt.Scanln(&name)
+fmt.Println("性别:")
+gender := ""
+fmt.Scanln(&gender)
+fmt.Println("年龄:")
+age := 0
+fmt.Scanln(&age)
+fmt.Println("电话:")
+phone := ""
+fmt.Scanln(&phone)
+fmt.Println("电邮:")
+email := ""
+fmt.Scanln(&email)
+//构建一个新的Customer 实例
+//注意: id 号，没有让用户输入，id 是唯一的，需要系统分配
+customer := model.NewCustomer2(name, gender, age, phone, email)
+//调用
+if this.customerService.Add(customer) {
+fmt.Println("---------------------添加完成---------------------")
+} else {
+fmt.Println("---------------------添加失败---------------------")
+}
+}
+```
+
+![图 15](./images/ch13-015.jpg)
+
+## 13.7 项目功能实现-完成删除客户的功能
+
+•功能说明
+
+![图 16](./images/ch13-016.jpg)
+
+•思路分析
+
+![图 17](./images/ch13-017.jpg)
+
+•代码实现  
+customerManage/model/customer.go [没有变化]  
+customerManage/service/customerService.go
+
+![图 18](./images/ch13-018.jpg)
+
+customerManage/view/customerView.go
+
+![图 19](./images/ch13-019.jpg)
+
+## 13.8 项目功能实现-完善退出确认功能（课后作业）
+
+•功能说明：  
+要求用户在退出时提示" 确认是否退出(Y/N)："，用户必须输入y/n, 否则循环提示。  
+•思路分析：  
+需要编写customerView.go  
+•代码实现：
+
+![图 20](./images/ch13-020.jpg)
+
+## 13.9 客户关系管理系统-课后练习
+
+![图 21](./images/ch13-021.jpg)
