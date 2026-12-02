@@ -3,7 +3,7 @@
     {
       "key": "dev-tools",
       "label": "开发工具",
-      "hint": "收录 UI 组件库、图形引擎、视觉特效示例、前端工具库、图标素材、CDN 服务、接口 Mock 服务、Go 框架、项目模板文档、插件市场、VS Code 扩展、Chrome 插件、在线编译调试、在线工具箱与运行时下载等开发工具，便于快速查找与访问。",
+      "hint": "收录 UI 组件库、图形引擎、视觉特效示例、前端工具库、图标素材、CDN 服务、接口 Mock 服务、Go 框架、企业微信开发文档、项目模板文档、插件市场、VS Code 扩展、Chrome 插件、在线编译调试、在线工具箱与运行时下载等开发工具，便于快速查找与访问。",
       "categories": [
         {
           "key": "ui-libraries",
@@ -232,6 +232,19 @@
               "badge": "GF",
               "description": "模块化、高性能的 Go 应用开发框架，提供 Web 服务、ORM、中间件等能力。",
               "url": "https://goframe.org/"
+            }
+          ]
+        },
+        {
+          "key": "wechat-work-developer",
+          "label": "企业微信开发",
+          "summary": "企业微信官方开发文档与应用开发入口。",
+          "tools": [
+            {
+              "name": "企业微信开发者中心",
+              "badge": "WE",
+              "description": "企业微信官方开发者中心，提供自建应用、第三方应用、机器人、客户联系、审批与日程等 API 文档、开发指南和调试工具。",
+              "url": "https://developer.work.weixin.qq.com/"
             }
           ]
         },
