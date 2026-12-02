@@ -51,7 +51,7 @@ Go 语言保证了既能到达静态编译语言的安全和性能，又达到�
 ```go
 //go 语言的指针的使用特点(体验)
 func testPtr(num *int) {
-*num = 20
+	*num = 20
 }
 ```
 
@@ -70,11 +70,11 @@ func testPtr(num *int) {
 
 ```go
 //写一个函数，实现同时返回和，差
-//go 函数支持返回多个值
-func getSumAndSub(n1 int, n2 int) (int, int ) {
-sum := n1 + n2 //go 语句后面不要带分号.
-sub := n1 - n2
-return sum , sub
+// go 函数支持返回多个值
+func getSumAndSub(n1 int, n2 int) (int, int) {
+	sum := n1 + n2 //go 语句后面不要带分号.
+	sub := n1 - n2
+	return sum, sub
 }
 ```
 
@@ -483,10 +483,11 @@ Linux 下是一个可执行文件)，该文件是二进制码文件，也是可�
 
 ```go
 package main
+
 import "fmt" //fmt 包中提供格式化，输出，输入的函数.
 func main() {
-//要求：要求：请使用一句输出语句，达到输入如下图形的效果
-fmt.Println("姓名\t 年龄\t 籍贯\t 地址\njohn\t20\t 河北\t 北京")
+	// 要求：要求：请使用一句输出语句，达到输入如下图形的效果
+	fmt.Println("姓名\t 年龄\t 籍贯\t 地址\njohn\t20\t 河北\t 北京")
 }
 ```
 
@@ -560,9 +561,11 @@ fmt.Println("姓名\t 年龄\t 籍贯\t 地址\njohn\t20\t 河北\t 北京")
 
 ```go
 package main
+
 import "fmt"
+
 func main() {
-fmt.Println("hello,world!")
+	fmt.Println("hello,world!")
 }
 ```
 
@@ -747,7 +750,7 @@ GOPATH: 就是golang 工作目录：我们的所有项目的源码都这个目�
 
 ```go
 func main() {
-//语句
+	// 语句
 }
 ```
 

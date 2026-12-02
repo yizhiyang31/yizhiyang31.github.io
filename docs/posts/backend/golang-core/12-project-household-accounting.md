@@ -38,9 +38,48 @@ tag:
 更加给出的界面完成，主菜单的显示, 当用户输入4 时，就退出该程序  
 走代码:
 
-![图 5](./images/ch12-005.jpg)
+```go
+package main
+import (
+	"fmt"
+)
+func main() {
+	//声明一个变量，保存接收用户输入的选项
+	key := ""
+	//声明一个变量，控制是否退出for
+	loop := true
+	//显示这个主菜单
+	for {
+		fmt.Println("------------------家庭收支记账软件----------------")
+		fmt.Println("                  1 收支明细")
+		fmt.Println("                  2 登记收入")
+		fmt.Println("                  3 登记支出")
+		fmt.Println("                  4 退出软件")
+		fmt.Print("请选择(1-4): ")
+		fmt.Scanln(&key)
 
-![图 6](./images/ch12-006.jpg)
+		switch key {
+		case "1":
+			fmt.Println("-----------------当前收支明细记录-----------------")
+		case "2":
+```
+
+```go
+		case "3":
+			fmt.Println("登记支出..")
+		case "4":
+			loop = false
+		default :
+			fmt.Println("请输入正确的选项..")
+		}
+
+		if !loop {
+			break
+		}
+	}
+	fmt.Println("你退出家庭记账软件的使用...")
+}
+```
 
 •功能2:完成可以显示明细和登记收入的功能  
 思路分析：  
@@ -57,14 +96,44 @@ tag:
 登记支出的功能和登录收入的功能类似，做些修改即可  
 走代码：
 
-![图 9](./images/ch12-009.jpg)
+```go
+		case "3":
+			fmt.Println("本次支出金额:")
+			fmt.Scanln(&money)
+			//这里需要做一个必要的判断
+			if money > balance {
+				fmt.Println("余额的金额不足")
+				break
+			}
+			balance -= money
+			fmt.Println("本次支出说明:")
+			fmt.Scanln(&note)
+			details += fmt.Sprintf("\n支出\t%v\t%v\t%v", balance, money, note)
+		case "4":
+```
 
 ### 12.4.2 项目代码实现改进
 
 1) 用户输入4 退出时，给出提示"你确定要退出吗? y/n"，必须输入正确的y/n ，否则循环输入指  
 令，直到输入y 或者n
 
-![图 10](./images/ch12-010.jpg)
+```go
+		case "4":
+			fmt.Println("你确定要退出吗? y/n")
+			choice := ""
+			for {
+
+				fmt.Scanln(&choice)
+				if choice == "y" || choice == "n" {
+					break
+				}
+				fmt.Println("你的输入有误，请重新输入 y/n")
+			}
+
+			if choice == "y" {
+				loop = false
+			}
+```
 
 2) 当没有任何收支明细时，提示"当前没有收支明细... 来一笔吧!"
 

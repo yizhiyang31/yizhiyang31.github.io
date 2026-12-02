@@ -37,22 +37,40 @@ tag:
 自减：--  
 •演示/ 的使用的特点
 
-![图 2](./images/ch04-002.jpg)
+```go
+//重点讲解 /、%
+// 说明：如果运算的数都是整数，那么除后，去掉小数部分，保留整数部分
+fmt.Println(10 / 4)
+
+var n1 float32 = 10 / 4 //
+fmt.Println(n1)
+
+// 如果我们希望保留小数部分，则需要有浮点数参与运算
+var n2 float32 = 10.0 / 4
+fmt.Println(n2)
+```
 
 •演示% 的使用特点
 
 ```go
 // 演示% 的使用
 // 看一个公式a % b = a - a / b * b
-fmt.Println("10%3=", 10 % 3) // =1
-fmt.Println("-10%3=", -10 % 3) // = -10 - (-10) / 3 * 3 = -10 - (-9) = -1
-fmt.Println("10%-3=", 10 % -3) // =1
-fmt.Println("-10%-3=", -10 % -3) // =-1
+fmt.Println("10%3=", 10%3)     // =1
+fmt.Println("-10%3=", -10%3)   // = -10 - (-10) / 3 * 3 = -10 - (-9) = -1
+fmt.Println("10%-3=", 10%-3)   // =1
+fmt.Println("-10%-3=", -10%-3) // =-1
 ```
 
 •++ 和--的使用
 
-![图 3](./images/ch04-003.jpg)
+```go
+// ++ 和 --的使用
+var i int = 10
+i++                  // 等价 i = i + 1
+fmt.Println("i=", i) // 11
+i--                  // 等价 i = i - 1
+fmt.Println("i=", i) // 10
+```
 
 ### 4.2.3 算术运算符使用的注意事项
 
@@ -82,7 +100,28 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 2) 定义一个变量保存华氏温度，华氏温度转换摄氏温度的公式为：5/9*(华氏温度-100),请求出华氏  
 温度对应的摄氏温度。
 
-![图 7](./images/ch04-007.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+
+	//假如还有97天放假，问：xx个星期零xx天
+	var days int = 97
+	var week int = days / 7
+	var day int = days % 7
+	fmt.Printf("%d个星期零%d天\n", week, day)
+
+	//定义一个变量保存华氏温度，华氏温度转换摄氏温度的公式为：
+	//5/9*(华氏温度-100),请求出华氏温度对应的摄氏温度
+	var huashi float32 = 134.2
+	var sheshi float32 = 5.0 / 9 * (huashi - 100)
+	fmt.Printf("%v 对应的摄氏温度=%v \n", huashi, sheshi)
+}
+```
 
 ## 4.3 关系运算符(比较运算符)
 
@@ -97,7 +136,27 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 ### 4.3.3 案例演示
 
-![图 9](./images/ch04-009.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+	//演示关系运算符的使用
+	var n1 int = 9
+	var n2 int = 8
+	fmt.Println(n1 == n2) //false
+	fmt.Println(n1 != n2) //true
+	fmt.Println(n1 > n2)  //true
+	fmt.Println(n1 >= n2) //true
+	fmt.Println(n1 < n2)  //flase
+	fmt.Println(n1 <= n2) //flase
+	flag := n1 > n2
+	fmt.Println("flag=", flag)
+}
+```
 
 ### 4.3.4 关系运算符的细节说明
 
@@ -118,11 +177,39 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 ### 4.4.3 案例演示
 
-![图 11](./images/ch04-011.jpg)
+```go
+// 演示逻辑运算符的使用
+var age int = 40
+if age > 30 && age < 50 {
+	fmt.Println("ok1")
+}
 
-![图 12](./images/ch04-012.jpg)
+if age > 30 && age < 40 {
+	fmt.Println("ok2")
+}
+```
 
-![图 13](./images/ch04-013.jpg)
+```go
+//演示逻辑运算符的使用  ||
+if age > 30 || age < 50 {
+	fmt.Println("ok3")
+}
+
+if age > 30 || age < 40 {
+	fmt.Println("ok4")
+}
+```
+
+```go
+//演示逻辑运算符的使用  !
+if age > 30 {
+	fmt.Println("ok5")
+}
+
+if !(age > 30) {
+	fmt.Println("ok6")
+}
+```
 
 ### 4.4.4 注意事项和细节说明
 
@@ -130,7 +217,28 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 2) ||也叫短路或：如果第一个条件为true，则第二个条件不会判断，最终结果为true  
 3) 案例演示
 
-![图 14](./images/ch04-014.jpg)
+```go
+//声明一个函数(测试)
+func test() bool {
+	fmt.Println("test....")
+	return true
+}
+
+func main() {
+
+	var i int = 10
+	//短路与
+	//说明 因为 i < 9 为 false ,因此后面的 test() 就不执行
+	if i < 9 && test() {
+		fmt.Println("ok...")
+	}
+
+	//说明 因为 i > 9 为 true ,因此后面的 test() 就不执行
+	if i > 9 || test() {
+		fmt.Println("hello...")
+	}
+}
+```
 
 ## 4.5 赋值运算符
 
@@ -158,7 +266,10 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 1) 运算顺序从右往左
 
-![图 18](./images/ch04-018.jpg)
+```go
+var c int
+c = a + 3 // 赋值运算的执行顺序是从右向左
+```
 
 2) 赋值运算符的左边只能是变量,右边可以是变量、表达式、常量值
 
@@ -171,7 +282,26 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 有两个变量，a 和b，要求将其进行交换，但是不允许使用中间变量，最终打印结果
 
-![图 20](./images/ch04-020.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+
+	//有两个变量，a和b，要求将其进行交换，但是不允许使用中间变量，最终打印结果
+	var a int = 10
+	var b int = 20
+
+	a = a + b //
+	b = a - b // b = a + b - b ==> b = a
+	a = a - b // a = a + b - a ==> a = b
+
+	fmt.Printf("a=%v b=%v", a, b)
+}
+```
 
 ## 4.6 位运算符
 
@@ -183,17 +313,65 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 举例说明：
 
-![图 23](./images/ch04-023.jpg)
+```go
+import (
+	"fmt"
+)
+
+func main() {
+	//演示一把 & 和 *的使用
+
+	a := 100
+	fmt.Println("a 的地址=", &a)
+
+	var ptr *int = &a
+	fmt.Println("ptr 指向的值是=", *ptr)
+}
+```
 
 ### 4.7.1 课堂案例
 
 案例1：求两个数的最大值
 
-![图 24](./images/ch04-024.jpg)
+```go
+func main() {
+	//求两个数的最大值
+	var n1 int = 10
+	var n2 int = 40
+	var max int
+	if n1 > n2 {
+		max = n1
+	} else {
+		max = n2
+	}
+	fmt.Println("max=", max)
+}
+```
 
 案例2：求三个数的最大值
 
-![图 25](./images/ch04-025.jpg)
+```go
+func main() {
+	//求两个数的最大值
+	var n1 int = 10
+	var n2 int = 40
+	var max int
+	if n1 > n2 {
+		max = n1
+	} else {
+		max = n2
+	}
+	fmt.Println("max=", max)
+
+	//求出三个数的最大值思路: 先求出两个数的最大值,
+	//然后让这个最大值和第三数比较, 在取出最大值
+	var n3 = 45
+	if n3 > max {
+		max = n3
+	}
+	fmt.Println("三个数中最大值是=", max)
+}
+```
 
 ## 4.8 特别说明
 
@@ -245,11 +423,39 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 要求：可以从控制台接收用户信息，【姓名，年龄，薪水, 是否通过考试】。  
 1) 使用fmt.Scanln() 获取
 
-![图 31](./images/ch04-031.jpg)
+```go
+func main() {
+
+	//要求：可以从控制台接收用户信息，【姓名，年龄，薪水，是否通过考试】。
+	//方式1 fmt.Scanln
+	//先声明需要的变量
+	var name string
+	var age byte
+	var sal float32
+	var isPass bool
+	fmt.Println("请输入姓名 ")
+	//当程序执行到 fmt.Scanln(&name),程序会停止在这里，等待用户输入，并回车
+	fmt.Scanln(&name)
+	fmt.Println("请输入年龄 ")
+	fmt.Scanln(&age)
+	fmt.Println("请输入薪水 ")
+	fmt.Scanln(&sal)
+
+	fmt.Println("请输入是否通过考试 ")
+	fmt.Scanln(&isPass)
+
+	fmt.Printf("名字是 %v \n 年龄是 %v \n 薪水是 %v \n 是否通过考试 %v \n", name, age,
+}
+```
 
 2) 使用fmt.Scanf() 获取
 
-![图 32](./images/ch04-032.jpg)
+```go
+//方式2:fmt.Scanf,可以按指定的格式输入
+fmt.Println("请输入你的姓名，年龄，薪水，是否通过考试， 使用空格隔开")
+fmt.Scanf("%s %d %f %t", &name, &age, &sal, &isPass)
+fmt.Printf("名字是 %v \n年龄是 %v \n 薪水是 %v \n 是否通过考试 %v \n", name, age, sal,
+```
 
 ## 4.11 进制
 
@@ -356,15 +562,15 @@ fmt.Println("-10%-3=", -10 % -3) // =-1
 
 ```go
 func main() {
-var a int = 1 >> 2
-var b int = -1 >> 2
-var c int = 1 << 2
-var d int = -1 << 2
-//a,b,c,d 结果是多少
-fmt.Println("a=", a)
-fmt.Println("b=", b)
-fmt.Println("c=", c)
-fmt.Println("d=", d)
+	var a int = 1 >> 2
+	var b int = -1 >> 2
+	var c int = 1 << 2
+	var d int = -1 << 2
+	// a,b,c,d 结果是多少
+	fmt.Println("a=", a)
+	fmt.Println("b=", b)
+	fmt.Println("c=", c)
+	fmt.Println("d=", d)
 }
 ```
 
@@ -372,11 +578,11 @@ fmt.Println("d=", d)
 
 ```go
 func main() {
-fmt.Println(2&3)
-fmt.Println(2|3)
-fmt.Println(13&7)
-fmt.Println(5|4) //?
-fmt.Println(-3^3) //?
+	fmt.Println(2 & 3)
+	fmt.Println(2 | 3)
+	fmt.Println(13 & 7)
+	fmt.Println(5 | 4)  //?
+	fmt.Println(-3 ^ 3) //?
 }
 ```
 
@@ -403,7 +609,22 @@ fmt.Println(-3^3) //?
 •案例练习  
 比如：2&3=?2|3=?2^3=?
 
-![图 52](./images/ch04-052.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+
+	//位运算的演示
+	fmt.Println(2 & 3)  // 2
+	fmt.Println(2 | 3)  // 3
+	fmt.Println(2 ^ 3)  // 3
+	fmt.Println(-2 ^ 2) //-4
+}
+```
 
 ![图 53](./images/ch04-053.jpg)
 
@@ -414,6 +635,6 @@ fmt.Println(-3^3) //?
 •案例演示
 
 ```go
-a := 1 >> 2// 0000 0001 =>0000 0000 = 0
-c := 1 << 2// 0000 0001 ==> 0000 0100 => 4
+a := 1 >> 2 // 0000 0001 =>0000 0000 = 0
+c := 1 << 2 // 0000 0001 ==> 0000 0100 => 4
 ```

@@ -17,7 +17,28 @@ tag:
 多少?平均体重是多少? 请你编一个程序。=》数组  
 •使用传统的方法来解决
 
-![图 1](./images/ch07-001.jpg)
+```go
+func main() {
+	/*
+		一个养鸡场有6只鸡，它们的体重分别是3kg,5kg,1kg,
+		3.4kg,2kg,50kg 。请问这六只鸡的总体重是多少?平
+		均体重是多少? 请你编一个程序。=> 数组
+	*/
+
+	//思路分析：定义六个变量，分别表示六只鸡的，然后求出和，然后求出平均值。
+	hen1 := 3.0
+	hen2 := 5.0
+	hen3 := 1.0
+	hen4 := 3.4
+	hen5 := 2.0
+	hen6 := 50.0
+
+	totalWeight := hen1 + hen2 + hen3 + hen4 + hen5 + hen6
+	//fmt.Sprintf("%.2f", totalWeight / 6) 将 totalWeight / 6 四舍五入保留到小数点2位返回值
+	avgWeight := fmt.Sprintf("%.2f", totalWeight/6)
+	fmt.Printf("totalWeight=%v avgWeight=%v", totalWeight, avgWeight)
+}
+```
 
 对上面代码的说明  
 1) 使用传统的方法不利于数据的管理和维护.  
@@ -31,7 +52,30 @@ tag:
 
 我们使用数组的方法来解决养鸡场的问题.
 
-![图 2](./images/ch07-002.jpg)
+```go
+//使用数组的方式来解决范围
+
+// 1.定义一个数组
+// 思路
+var hens [7]float64
+// 2.给数组的每个元素赋值， 元素的下标是从0开始的  0-5
+hens[0] = 3.0 //hens数组的第一个元素 hens[0]
+hens[1] = 5.0 //hens数组的第2个元素  hens[1]
+hens[2] = 1.0
+hens[3] = 3.4
+hens[4] = 2.0
+hens[5] = 50.0
+hens[6] = 150.0 //增加一只鸡
+// 3.遍历数组求出总体重
+totalWeight2 := 0.0
+for i := 0; i < len(hens); i++ {
+	totalWeight2 += hens[i]
+}
+
+// 4.求出平均体重
+avgWeight2 := fmt.Sprintf("%.2f", totalWeight2/float64(len(hens)))
+fmt.Printf("totalWeight2=%v avgWeight2=%v", totalWeight2, avgWeight2)
+```
 
 对上面代码的总结  
 1) 使用数组来解决问题，程序的可维护性增加.  
@@ -62,11 +106,41 @@ var a [5]int
 •快速入门案例  
 从终端循环输入5 个成绩，保存到float64 数组,并输出.
 
-![图 5](./images/ch07-005.jpg)
+```go
+//从终端循环输入5个成绩，保存到float64数组,并输出.
+var score [5]float64
+
+for i := 0; i < len(score); i++ {
+	fmt.Printf("请输入第%d个元素的值\n", i+1)
+	fmt.Scanln(&score[i])
+}
+
+// 变量数组打印
+for i := 0; i < len(score); i++ {
+	fmt.Printf("score[%d]=%v\n", i, score[i])
+}
+```
 
 •四种初始化数组的方式
 
-![图 6](./images/ch07-006.jpg)
+```go
+//四种初始化数组的方式
+var numArr01 [3]int = [3]int{1, 2, 3}
+fmt.Println("numArr01=", numArr01)
+
+var numArr02 = [3]int{5, 6, 7}
+fmt.Println("numArr02=", numArr02)
+// 这里的 [...] 是规定的写法
+var numArr03 = [...]int{8, 9, 10}
+fmt.Println("numArr03=", numArr03)
+
+var numArr04 = [...]int{1: 800, 0: 900, 2: 999}
+fmt.Println("numArr04=", numArr04)
+
+// 类型推导
+strArr05 := [...]string{1: "tom", 0: "jack", 2: "mary"}
+fmt.Println("strArr05=", strArr05)
+```
 
 ## 7.6 数组的遍历
 
@@ -83,7 +157,30 @@ var a [5]int
 
 •for-range 的案例
 
-![图 8](./images/ch07-008.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+
+	//演示for-range遍历数组
+	heroes := [...]string{"宋江", "吴用", "卢俊义"}
+	//使用常规的方式遍历，我不写了..
+
+	for i, v := range heroes {
+		fmt.Printf("i=%v v=%v\n", i, v)
+		fmt.Printf("heroes[%d]=%v\n", i, heroes[i])
+	}
+
+	for _, v := range heroes {
+		fmt.Printf("元素的值=%v\n", v)
+	}
+
+}
+```
 
 ## 7.7 数组使用的注意事项和细节
 
@@ -98,12 +195,28 @@ var a [5]int
 字符串数组：默认值为""  
 bool 数组：默认值为false
 
-![图 10](./images/ch07-010.jpg)
+```go
+//数组创建后，如果没有赋值，有默认值(零值)
+//1. 数值(整数系列，浮点数系列) =>0
+//2. 字符串 ==> ""
+//3. 布尔类型 ==> false
+
+var arr01 [3]float32
+var arr02 [3]string
+var arr03 [3]bool
+fmt.Printf("arr01=%v arr02=%v arr03=%v\n", arr01, arr02, arr03)
+```
 
 5) 使用数组的步骤1. 声明数组并开辟空间2 给数组各个元素赋值(默认零值) 3 使用数组  
 6) 数组的下标是从0 开始的
 
-![图 11](./images/ch07-011.jpg)
+```go
+//数组的下标是从0开始的
+
+var arr04 [3]string // 0 - 2
+var index int = 3
+arr04[index] = "tom" // 因为下标是 0 - 2，因此arr04[3]就越界
+```
 
 7) 数组下标必须在指定范围内使用，否则报panic：数组越界，比如
 
@@ -125,19 +238,100 @@ var arr [5]int则有效下标为0-4
 1) 创建一个byte 类型的26 个元素的数组，分别放置'A'-'Z‘。使用for 循环访问所有元素并打印  
 出来。提示：字符数据运算'A'+1 -> 'B'
 
-![图 15](./images/ch07-015.jpg)
+```go
+func main() {
+	//1)创建一个byte类型的26个元素的数组，分别 放置'A'-'Z'。
+	//使用for循环访问所有元素并打印出来。提示：字符数据运算 'A'+1 -> 'B'
+
+	//思路
+	//1. 声明一个数组 var myChars [26]byte
+	//2. 使用for循环, 利用 字符可以进行运算的特点来赋值 'A'+1 -> 'B'
+	//3. 使用for打印即可
+	//代码:
+	var myChars [26]byte
+	for i := 0; i < 26; i++ {
+		myChars[i] = 'A' + byte(i) // 注意需要将 i => byte
+	}
+
+	for i := 0; i < 26; i++ {
+		fmt.Printf("%c ", myChars[i])
+	}
+}
+```
 
 2) 请求出一个数组的最大值，并得到对应的下标。
 
-![图 16](./images/ch07-016.jpg)
+```go
+//请出一个数组的最大值，并得到对应的下标
+
+//思路
+//1. 声明一个数组 var intArr[5] = [...]int {1, -1, 9, 90, 11}
+//2. 假定第一个元素就是最大值，下标就0
+//3. 然后从第二个元素开始循环比较，如果发现有更大，则交换
+
+fmt.Println()
+var intArr [6]int = [...]int{1, -1, 9, 90, 11, 9000}
+maxVal := intArr[0]
+maxValIndex := 0
+
+for i := 1; i < len(intArr); i++ {
+	//然后从第二个元素开始循环比较，如果发现有更大，则交换
+	if maxVal < intArr[i] {
+		maxVal = intArr[i]
+		maxValIndex = i
+	}
+}
+fmt.Printf("maxVal=%v maxValIndex=%v", maxVal, maxValIndex)
+```
 
 3) 请求出一个数组的和和平均值。for-range
 
-![图 17](./images/ch07-017.jpg)
+```go
+//请出一个数组的求和平均值。for-range
+// 思路
+// 1. 就是声明一个数组 var intArr[5] = [...]int {1, -1, 9, 90, 11}
+// 2. 求出和sum
+// 3. 求出平均值
+// 代码
+var intArr2 [5]int = [...]int{1, -1, 9, 90, 12}
+sum := 0
+for _, val := range intArr2 {
+	//累计求和
+	sum += val
+}
+
+// 如何让平均值保留到小数
+fmt.Printf("sum=%v 平均值=%v", sum, float64(sum)/float64(len(intArr2)))
+```
 
 4) 要求：随机生成五个数，并将其反转打印, 复杂应用.
 
-![图 18](./images/ch07-018.jpg)
+```go
+//要求: 随机生成五个数，并将其反转打印
+//思路
+//1. 随机生成五个数 ，rand.Intn() 函数
+//2. 当我们得到随机数后，就放到一个数组 int数组
+//3. 反转打印 ，交换的次数是 len / 2, 倒数第一个和第一个元素交换，倒数第2个和第2个元素交换
+
+var intArr3 [5]int
+// 为了每次生成的随机数不一样，我们需要给一个seed值
+len := len(intArr3)
+
+rand.Seed(time.Now().UnixNano())
+for i := 0; i < len; i++ {
+	intArr3[i] = rand.Intn(100) // 0=<n<100
+}
+fmt.Println("交换前~=", intArr3)
+// 反转打印 ，交换的次数是 len / 2,
+// 倒数第一个和第一个元素交换，倒数第2个和第2个元素交换
+temp := 0 //做一个临时变量
+for i := 0; i < len/2; i++ {
+	temp = intArr3[len-1-i]
+	intArr3[len-1-i] = intArr3[i]
+	intArr3[i] = temp
+}
+fmt.Println("交换后~=", intArr3)
+```
 
 ## 7.9 为什么需要切片
 
@@ -159,7 +353,23 @@ var 切片名[]类型
 
 演示一个切片的基本使用：
 
-![图 19](./images/ch07-019.jpg)
+```go
+func main() {
+
+	//演示切片的基本使用
+	var intArr [5]int = [...]int{1, 22, 33, 66, 99}
+	//声明/定义一个切片
+	//slice := intArr[1:3]
+	//1. slice 就是切片名
+	//2. intArr[1:3] 表示 slice 引用到intArr这个数组
+	//3. 引用intArr数组的起始下标为 1 ，最后的下标为3(但是不包含3)
+	slice := intArr[1:3]
+	fmt.Println("intArr=", intArr)
+	fmt.Println("slice 的元素是=", slice)        // 22, 33
+	fmt.Println("slice 的元素个数 =", len(slice)) // 2
+	fmt.Println("slice 的容量 =", cap(slice))   // 切片的容量是可以动态变化
+}
+```
 
 运行结果是：
 
@@ -191,7 +401,16 @@ capint
 第一种方式：定义一个切片，然后让切片去引用一个已经创建好的数组，比如前面的案例就是这  
 样的。
 
-![图 22](./images/ch07-022.jpg)
+```go
+func main() {
+	var arr [5]int = [...]int{1, 2, 3, 4, 5}
+	var slice = arr[1:3]
+	fmt.Println("arr=", arr)
+	fmt.Println("slice=", slice)
+	fmt.Println("slice len =", len(slice))
+	fmt.Println("slice cap =", cap(slice))
+}
+```
 
 •方式2  
 第二种方式：通过make 来创建切片.
@@ -213,7 +432,15 @@ false]
 第3 种方式：定义一个切片，直接就指定具体数组，使用原理类似make 的方式  
 案例演示：
 
-![图 24](./images/ch07-024.jpg)
+```go
+//方式3
+fmt.Println()
+// 第3种方式：定义一个切片，直接就指定具体数组，使用原理类似make的方式
+var strSlice []string = []string{"tom", "jack", "mary"}
+fmt.Println("strSlice=", strSlice)
+fmt.Println("strSlice size=", len(strSlice)) //3
+fmt.Println("strSlice cap=", cap(strSlice))  // ?
+```
 
 •方式1 和方式2 的区别(面试)
 
@@ -225,7 +452,23 @@ false]
 •for 循环常规方式遍历  
 •for-range 结构遍历切片
 
-![图 26](./images/ch07-026.jpg)
+```go
+func main() {
+
+	//使用常规的for循环遍历切片
+	var arr [5]int = [...]int{10, 20, 30, 40, 50}
+	slice := arr[1:4] // 20, 30, 40
+	for i := 0; i < len(slice); i++ {
+		fmt.Printf("slice[%v]=%v ", i, slice[i])
+	}
+
+	fmt.Println()
+	//使用for--range 方式遍历切片
+	for i, v := range slice {
+		fmt.Printf("i=%v v=%v \n", i, v)
+	}
+}
+```
 
 ## 7.15 切片的使用的注意事项和细节讨论
 
@@ -248,7 +491,17 @@ var slice = arr[0:len(arr)] 可以简写: var slice = arr[:]
 
 6) 用append 内置函数，可以对切片进行动态追加
 
-![图 28](./images/ch07-028.jpg)
+```go
+//用append内置函数，可以对切片进行动态追加
+var slice3 []int = []int{100, 200, 300}
+// 通过append直接给slice3追加具体的元素
+slice3 = append(slice3, 400, 500, 600)
+fmt.Println("slice3", slice3) //100, 200, 300,400, 500, 600
+
+// 通过append将切片slice3追加给slice3
+slice3 = append(slice3, slice3...) // 100, 200, 300,400, 500, 600 100, 200, 300,4...
+fmt.Println("slice3", slice3)
+```
 
 对上面代码的小结
 
@@ -264,7 +517,16 @@ slice 重新引用到newArr
 7) 切片的拷贝操作  
 切片使用copy 内置函数完成拷贝，举例说明
 
-![图 30](./images/ch07-030.jpg)
+```go
+//切片的拷贝操作
+// 切片使用copy内置函数完成拷贝，举例说明
+fmt.Println()
+var slice4 []int = []int{1, 2, 3, 4, 5}
+var slice5 = make([]int, 10)
+copy(slice5, slice4)
+fmt.Println("slice4=", slice4) // 1, 2, 3, 4, 5
+fmt.Println("slice5=", slice5) // 1, 2, 3, 4, 5, 0 , 0 ,0,0,0
+```
 
 对上面代码的说明:  
 (1) copy(para1, para2) 参数的数据类型是切片  
@@ -283,7 +545,16 @@ slice5[0] 仍然是1
 
 1) string 底层是一个byte 数组，因此string 也可以进行切片处理案例演示：
 
-![图 33](./images/ch07-033.jpg)
+```go
+func main() {
+
+	//string底层是一个byte数组，因此string也可以进行切片处理
+	str := "hello@atguigu"
+	//使用切片获取到 atguigu
+	slice := str[6:]
+	fmt.Println("slice=", slice)
+}
+```
 
 2) string 和切片在内存的形式，以"abcd" 画出内存示意图
 
@@ -307,6 +578,42 @@ slice5[0] 仍然是1
 arr[0] = 1; arr[1] = 1; arr[2]=2; arr[3] = 3; arr[4]=5; arr[5]=8  
 代码+思路：
 
-![图 37](./images/ch07-037.jpg)
+```go
+package main
 
-![图 38](./images/ch07-038.jpg)
+import (
+	"fmt"
+)
+
+func fbn(n int) []uint64 {
+	//声明一个切片，切片大小 n
+	fbnSlice := make([]uint64, n)
+	//第一个数和第二个数的斐波那契 为1
+	fbnSlice[0] = 1
+	fbnSlice[1] = 1
+	//进行for循环来存放斐波那契的数列
+	for i := 2; i < n; i++ {
+		fbnSlice[i] = fbnSlice[i-1] + fbnSlice[i-2]
+	}
+
+	return fbnSlice
+}
+
+func main() {
+
+	/*
+		1)可以接收一个 n int
+		2)能够将斐波那契的数列放到切片中
+		3)提示, 斐波那契的数列形式:
+		arr[0] = 1; arr[1] = 1; arr[2]=2; arr[3] = 3; arr[4]=5; arr[5]=8
+		思路
+		1. 声明一个函数 fbn(n int) ([]uint64)
+		2. 编程fbn(n int) 进行for循环来存放斐波那契的数列 0 => 1 1 => 1
+	*/
+
+	//测试一把看看是否好用
+	fbnSlice := fbn(20)
+	fmt.Println("fbnSlice=", fbnSlice)
+
+}
+```

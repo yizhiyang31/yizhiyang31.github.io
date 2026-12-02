@@ -343,7 +343,7 @@ _, err = c.Do("MSet", "name", "尚硅谷", "address", "北京昌平~")
 ```go
 r, err := redis.Strings(c.Do("MGet", "name", "address"))
 for _, v := range r {
-fmt.Println(v)
+	fmt.Println(v)
 }
 ```
 

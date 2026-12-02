@@ -106,6 +106,7 @@ Age int
 
 ```go
 }
+
 type Monster struct {
 ```
 
@@ -149,7 +150,19 @@ Type 是类型, Kind 是类别，Type 和Kind 可能是相同的，也可能是�
 5) 通过反射的来修改变量, 注意当使用SetXxx 方法来设置需要通过对应的指针类型来完成, 这样  
 才能改变传入的变量的值, 同时需要使用到reflect.Value.Elem()方
 
-![图 11](./images/ch17-011.jpg)
+```go
+func testInt(b interface{}) {
+	val := reflect.ValueOf(b)
+	fmt.Printf("val type=%T\n", val)
+	val.Elem().SetInt(110)
+	fmt.Printf("val=%v\n", val)
+}
+func main() {
+	var num int = 20
+	testInt(&num)
+	fmt.Println("num=", num)
+}
+```
 
 6) reflect.Value.Elem() 应该如何理解？
 
@@ -163,15 +176,17 @@ Kind 和值，并将reflect.Value 转换成interface{}, 再将interface{} 转换
 
 ```go
 package main
+
 import (
-"fmt"
-"reflect"
+	"fmt"
+	"reflect"
 )
+
 func main() {
-var str string = "tom"//ok
-fs := reflect.ValueOf(str) //ok fs -> string
-fs.SetString("jack") //error
-fmt.Printf("%v\n", str)
+	var str string = "tom"     //ok
+	fs := reflect.ValueOf(str) //ok fs -> string
+	fs.SetString("jack")       //error
+	fmt.Printf("%v\n", str)
 }
 ```
 
@@ -200,49 +215,52 @@ Sexstring
 
 ```go
 }
-//方法，返回两个数的和
+
+// 方法，返回两个数的和
 func (s Monster) GetSum(n1, n2 int) int {
-return n1 + n2
+	return n1 + n2
 }
-//方法，接收四个值，给s 赋值
+
+// 方法，接收四个值，给s 赋值
 func (s Monster) Set(name string, age int, score float32, sex string) {
-s.Name = name
-s.Age = age
-s.Score = score
-s.Sex = sex
+	s.Name = name
+	s.Age = age
+	s.Score = score
+	s.Sex = sex
 }
-//方法，显示s 的值
+
+// 方法，显示s 的值
 func (s Monster) Print() {
 fmt.Println("---start~----")
 fmt.Println(s)
 fmt.Println("---end~----")
 }
 func TestStruct(a interface{}) {
-//获取reflect.Type 类型
+// 获取reflect.Type 类型
 typ := reflect.TypeOf(a)
-//获取reflect.Value 类型
+// 获取reflect.Value 类型
 val := reflect.ValueOf(a)
-//获取到a 对应的类别
+// 获取到a 对应的类别
 kd := val.Kind()
-//如果传入的不是struct，就退出
-if kd !=reflect.Struct {
-fmt.Println("expect struct")
-return
+// 如果传入的不是struct，就退出
+if kd != reflect.Struct {
+	fmt.Println("expect struct")
+	return
 }
-//获取到该结构体有几个字段
+// 获取到该结构体有几个字段
 num := val.NumField()
 fmt.Printf("struct has %d fields\n", num) //4
-//变量结构体的所有字段
+// 变量结构体的所有字段
 for i := 0; i < num; i++ {
-fmt.Printf("Field %d: 值为=%v\n", i, val.Field(i))
-//获取到struct 标签, 注意需要通过reflect.Type 来获取tag 标签的值
-tagVal := typ.Field(i).Tag.Get("json")
-//如果该字段于tag 标签就显示，否则就不显示
-if tagVal != "" {
-fmt.Printf("Field %d: tag 为=%v\n", i, tagVal)
+	fmt.Printf("Field %d: 值为=%v\n", i, val.Field(i))
+	// 获取到struct 标签, 注意需要通过reflect.Type 来获取tag 标签的值
+	tagVal := typ.Field(i).Tag.Get("json")
+	// 如果该字段于tag 标签就显示，否则就不显示
+	if tagVal != "" {
+		fmt.Printf("Field %d: tag 为=%v\n", i, tagVal)
+	}
 }
-}
-//获取到该结构体有多少个方法
+// 获取到该结构体有多少个方法
 numOfMethod := val.NumMethod()
 fmt.Printf("struct has %d methods\n", numOfMethod)
 //var params []reflect.Value

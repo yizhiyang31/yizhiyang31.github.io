@@ -89,7 +89,7 @@ val int
 ```go
 }
 func main() {
-//1. 先创建一个原始数组
+// 1. 先创建一个原始数组
 var chessMap [11][11]int
 ```
 
@@ -216,11 +216,12 @@ rear int // 表示指向队列的尾部
 
 ```go
 }
-//添加数据到队列
+
+// 添加数据到队列
 func (this *Queue) AddQueue(val int) (err error) {
-//先判断队列是否已满
-if this.rear == this.maxSize - 1 { //重要重要的提示; rear 是队列尾部(含最后元素)
-return errors.New("queue full")
+// 先判断队列是否已满
+if this.rear == this.maxSize-1 { //重要重要的提示; rear 是队列尾部(含最后元素)
+	return errors.New("queue full")
 }
 ```
 
@@ -230,11 +231,12 @@ this.rear++ //rear 后移
 this.array[this.rear] = val
 return
 }
-//从队列中取出数据
+
+// 从队列中取出数据
 func (this *Queue) GetQueue() (val int, err error) {
-//先判断队列是否为空
+// 先判断队列是否为空
 if this.rear == this.front { //队空
-return -1, errors.New("queue empty")
+	return -1, errors.New("queue empty")
 }
 ```
 
@@ -333,11 +335,12 @@ tail int//指向队尾0
 
 ```go
 }
-//如队列AddQueue(push)GetQueue(pop)
-//入队列
-func (this *CircleQueue) Push(val int)(err error) {
+
+// 如队列AddQueue(push)GetQueue(pop)
+// 入队列
+func (this *CircleQueue) Push(val int) (err error) {
 if this.IsFull() {
-return errors.New("queue full")
+	return errors.New("queue full")
 }
 //分析出this.tail 在队列尾部，但是包含最后的元素
 ```
@@ -591,7 +594,30 @@ ListHeroNode(head)
 
 •删除结点：
 
-![图 17](./images/ch20-017.jpg)
+```go
+//删除一个结点
+func DelHerNode(head *HeroNode, id int) {
+	temp := head
+	flag := false
+	//找到要删除结点的no，和temp的下一个结点的no比较
+	for {
+		if temp.next == nil { //说明到链表的最后
+			break
+		} else if temp.next.no == id {
+			//说明我们找到了.
+			flag = true
+			break
+		}
+		temp = temp.next
+	}
+	if flag { //找到, 删除
+
+		temp.next = temp.next.next
+	} else {
+		fmt.Println("sorry, 要删除的id不存在")
+	}
+}
+```
 
 ### 20.6.4 双向链表的应用实例
 
@@ -1118,7 +1144,34 @@ R[n-2]~R[n-1]中选取最小值，与R[n-2]交换，总共通过n-1 次，得到
 
 ### 20.7.6 代码实现
 
-![图 25](./images/ch20-025.jpg)
+```go
+func SelectSort(arr *[6]int) {
+
+	//标准的访问方式
+	//(*arr)[1] = 600 等价于 arr[1] = 900
+	//arr[1] = 900
+	//1. 先完成将第一个最大值和 arr[0] => 先易后难
+
+	//1 假设  arr[0] 最大值
+
+	for j := 0; j < len(arr) - 1; j++ {
+
+		max := arr[j]
+		maxIndex := j
+		//2. 遍历后面 1---[len(arr) -1] 比较
+		for i := j + 1; i < len(arr); i++ {
+			if max < arr[i] { //找到真正的最大值
+				max = arr[i]
+				maxIndex = i
+			}
+		}
+		//交换
+		if maxIndex != j {
+			arr[j], arr[maxIndex] = arr[maxIndex], arr[j]
+		}
+
+		fmt.Printf("第%d次 %v\n  ", j+1 ,*arr)
+```
 
 ![图 26](./images/ch20-026.jpg)
 
@@ -1144,7 +1197,28 @@ R[n-2]~R[n-1]中选取最小值，与R[n-2]交换，总共通过n-1 次，得到
 
 ### 20.7.11 插入排序的代码实现
 
-![图 29](./images/ch20-029.jpg)
+```go
+func InsertSort(arr *[7]int) {
+
+	//完成第一次，给第二个元素找到合适的位置并插入
+
+	for i := 1; i < len(arr); i++ {
+
+		insertVal := arr[i]
+		insertIndex := i - 1 // 下标
+
+		//从大到小
+		for insertIndex >= 0 && arr[insertIndex] < insertVal {
+			arr[insertIndex + 1] = arr[insertIndex] // 数据后移
+			insertIndex--
+		}
+		//插入
+		if insertIndex + 1 != i {
+			arr[insertIndex + 1] = insertVal
+		}
+		fmt.Printf("第%d次插入后 %v\n",i, *arr)
+	}
+```
 
 ### 20.7.12 快速排序法介绍
 
@@ -1287,9 +1361,65 @@ fmt.Println(arr)
 
 •代码实现
 
-![图 35](./images/ch20-035.jpg)
+```go
+package main
 
-![图 36](./images/ch20-036.jpg)
+import (
+	"errors"
+	"fmt"
+)
+
+// 使用数组来模拟一个栈的使用
+type Stack struct {
+	MaxTop int    // 表示我们栈最大可以存放数个数
+	Top    int    // 表示栈顶，因为栈顶固定，因此我们直接使用Top
+	arr    [5]int // 数组模拟栈
+}
+
+// 入栈
+func (this *Stack) Push(val int) (err error) {
+
+	//先判断栈是否满了
+	if this.Top == this.MaxTop-1 {
+		fmt.Println("stack full")
+		return errors.New("stack full")
+	}
+	this.Top++
+	//放入数据
+	this.arr[this.Top] = val
+	return
+}
+```
+
+```go
+//出栈
+func (this *Stack) Pop() (val int, err error) {
+	//判断栈是否空
+	if this.Top == -1 {
+		fmt.Println("stack empty!")
+		return 0, errors.New("stack empty")
+	}
+
+	//先取值，再 this.Top--
+	val = this.arr[this.Top]
+	this.Top--
+	return val, nil
+
+}
+
+// 遍历栈，注意需要从栈顶开始遍历
+func (this *Stack) List() {
+	//先判断栈是否为空
+	if this.Top == -1 {
+		fmt.Println("stack empty")
+		return
+	}
+	fmt.Println("栈的情况如下： ")
+	for i := this.Top; i >= 0; i-- {
+		fmt.Printf("arr[%d]=%d\n", i, this.arr[i])
+	}
+}
+```
 
 ### 20.8.6 栈实现综合计算器
 
@@ -1316,12 +1446,13 @@ arr [20]int // 数组模拟栈
 
 ```go
 }
-//入栈
+
+// 入栈
 func (this *Stack) Push(val int) (err error) {
-//先判断栈是否满了
-if this.Top == this.MaxTop - 1 {
-fmt.Println("stack full")
-return errors.New("stack full")
+// 先判断栈是否满了
+if this.Top == this.MaxTop-1 {
+	fmt.Println("stack full")
+	return errors.New("stack full")
 }
 ```
 
@@ -1332,15 +1463,16 @@ this.Top++
 this.arr[this.Top] = val
 return
 }
-//出栈
+
+// 出栈
 func (this *Stack) Pop() (val int, err error) {
-//判断栈是否空
+// 判断栈是否空
 if this.Top == -1 {
-fmt.Println("stack empty!")
-return 0, errors.New("stack empty")
+	fmt.Println("stack empty!")
+	return 0, errors.New("stack empty")
 }
-//先取值，再this.Top--
-val =this.arr[this.Top]
+// 先取值，再this.Top--
+val = this.arr[this.Top]
 ```
 
 this.Top--
@@ -1686,9 +1818,10 @@ Next *Emp
 
 ```go
 }
-//方法待定..
-//定义EmpLink
-//我们这里的EmpLink 不带表头,即第一个结点就存放雇员
+
+// 方法待定..
+// 定义EmpLink
+// 我们这里的EmpLink 不带表头,即第一个结点就存放雇员
 type EmpLink struct {
 ```
 
@@ -1696,54 +1829,57 @@ Head *Emp
 
 ```go
 }
-//方法待定..
-//1. 添加员工的方法, 保证添加时，编号从小到大
+
+// 方法待定..
+// 1. 添加员工的方法, 保证添加时，编号从小到大
 func (this *EmpLink) Insert(emp *Emp) {
-cur := this.Head // 这是辅助指针
+cur := this.Head   // 这是辅助指针
 var pre *Emp = nil // 这是一个辅助指针pre 在cur 前面
-//如果当前的EmpLink 就是一个空链表
+// 如果当前的EmpLink 就是一个空链表
 if cur == nil {
-this.Head = emp //完成
-return
+	this.Head = emp //完成
+	return
 }
-//如果不是一个空链表,给emp 找到对应的位置并插入
-//思路是让cur 和emp 比较，然后让pre 保持在cur 前面
+// 如果不是一个空链表,给emp 找到对应的位置并插入
+// 思路是让cur 和emp 比较，然后让pre 保持在cur 前面
 for {
-if cur != nil {
-//比较
-if cur.Id > emp.Id {
-//找到位置
-break
+	if cur != nil {
+		// 比较
+		if cur.Id > emp.Id {
+			// 找到位置
+			break
+		}
+		pre = cur //保证同步
+		cur = cur.Next
+	} else {
+		break
+	}
 }
-pre = cur //保证同步
-cur = cur.Next
-}else {
-break
-}
-}
-//退出时，我们看下是否将emp 添加到链表最后
+// 退出时，我们看下是否将emp 添加到链表最后
 pre.Next = emp
 emp.Next = cur
 }
-//显示链表的信息
+
+// 显示链表的信息
 func (this *EmpLink) ShowLink(no int) {
 if this.Head == nil {
-fmt.Printf("链表%d 为空\n", no)
-return
+	fmt.Printf("链表%d 为空\n", no)
+	return
 }
-//变量当前的链表，并显示数据
+// 变量当前的链表，并显示数据
 cur := this.Head // 辅助的指针
 for {
-if cur != nil {
-fmt.Printf("链表%d 雇员id=%d 名字=%s ->", no, cur.Id, cur.Name)
-cur = cur.Next
-} else {
-break
-}
+	if cur != nil {
+		fmt.Printf("链表%d 雇员id=%d 名字=%s ->", no, cur.Id, cur.Name)
+		cur = cur.Next
+	} else {
+		break
+	}
 }
 fmt.Println() //换行处理
 }
-//定义hashtable ,含有一个链表数组
+
+// 定义hashtable ,含有一个链表数组
 type HashTable struct {
 ```
 

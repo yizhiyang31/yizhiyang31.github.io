@@ -36,9 +36,9 @@ Golang 中定义变量时采用合法的前向引用。如：
 
 ```go
 func main() {
-var num1 int = 10 //声明了num1
-var num2 int = num1 + 20 //使用num1
-fmt.Println(num2)
+	var num1 int = 10        //声明了num1
+	var num2 int = num1 + 20 //使用num1
+	fmt.Println(num2)
 }
 ```
 
@@ -46,9 +46,9 @@ fmt.Println(num2)
 
 ```go
 func main() {
-var num2 int = num1 + 20 //使用num1
-var num1 int = 10 //声明num1 (×)
-fmt.Println(num2)
+	var num2 int = num1 + 20 //使用num1
+	var num1 int = 10        //声明num1 (×)
+	fmt.Println(num2)
 }
 ```
 
@@ -73,7 +73,27 @@ fmt.Println(num2)
 于18,要对自己的行为负责!"需求---[分析]---->代码  
 代码:
 
-![图 4](./images/ch05-004.jpg)
+```go
+func main() {
+
+	//请大家看个案例[ifDemo.go]:
+	//编写一个程序,可以输入人的年龄,如果该同志的年龄大于18岁,则输出 "你年龄大
+	//于18,要对自己的行为负责!"
+
+	//分析
+	//1.年龄 ==> var age int
+	//2.从控制台接收一个输入 fmt.Scanln(&age)
+	//3.1 if判断
+
+	var age int
+	fmt.Println("请输入年龄:")
+	fmt.Scanln(&age)
+
+	if age > 18 {
+		fmt.Println("你年龄大于18,要对自己的行为负责!")
+	}
+}
+```
 
 输出的结果：
 
@@ -86,7 +106,12 @@ fmt.Println(num2)
 
 •单分支的细节说明
 
-![图 7](./images/ch05-007.jpg)
+```go
+//golang支持在if中，直接定义一个变量，比如下面
+if age := 20; age > 18 {
+	fmt.Println("你年龄大于18,要对自己的行为负责!")
+}
+```
 
 ### 5.3.3 双分支控制
 
@@ -99,7 +124,31 @@ fmt.Println(num2)
 编写一个程序,可以输入人的年龄,如果该同志的年龄大于18 岁,则输出“你年龄大于18,要对  
 自己的行为负责!”。否则,输出”你的年龄不大这次放过你了.”
 
-![图 9](./images/ch05-009.jpg)
+```go
+func main() {
+
+	//请大家看个案例[IfDemo2.go]:
+	//编写一个程序,可以输入人的年龄,如果该同志的年龄大于18岁,则输出 "你年龄大于18,要对
+	//自己的行为负责!"。否则 ,输出"你的年龄不大这次放过你了。"
+
+	//思路分析
+	//1. 年龄 ==>  var age int
+	//2. fmt.Scanln接收
+	//3. if --- else
+
+	//代码
+	var age int
+	fmt.Println("请输入年龄:")
+	fmt.Scanln(&age)
+
+	if age > 18 {
+		fmt.Println("你年龄大于18....")
+	} else {
+		fmt.Println("你的年龄不大这次放过你了")
+	}
+
+}
+```
 
 •双分支的流程图的分析
 
@@ -127,21 +176,57 @@ fmt.Println(num2)
 
 5) 编写程序，声明2 个int32 型变量并赋值。判断两数之和，如果大于等于50，打印“hello world!
 
-![图 15](./images/ch05-015.jpg)
+```go
+func main() {
+	//编写程序，声明2个int32型变量并赋值。判断两数之和，如果大于等于50，打印“hello world!”
+
+	//分析
+	//1. 变量
+	//2. 单分支
+
+	var n1 int32 = 10
+	var n2 int32 = 50
+	if n1+n2 >= 50 {
+		fmt.Println("hello,world!")
+	}
+}
+```
 
 6) 编写程序，声明2 个float64 型变量并赋值。判断第一个数大于10.0，且第2 个数小于20.0，打  
 印两数之和。
 
-![图 16](./images/ch05-016.jpg)
+```go
+//编写程序，声明2个float64型变量并赋值。判断第一个数大于10.0，
+//且第2个数小于20.0，打印两数之和
+
+var n3 float64 = 11.0
+var n4 float64 = 17.0
+if n3 > 10.0 && n4 < 20.0 {
+	fmt.Println("和=", (n3 + n4))
+}
+```
 
 7) 【选作】定义两个变量int32，判断二者的和，是否能被3 又能被5 整除，打印提示信息
 
-![图 17](./images/ch05-017.jpg)
+```go
+var num1 int32 = 10
+var num2 int32 = 5
+if (num1+num2)%3 == 0 && (num1+num2)%5 == 0 {
+	fmt.Println("能被3又能被5整除")
+}
+```
 
 8) 判断一个年份是否是闰年，闰年的条件是符合下面二者之一：(1)年份能被4 整除，但不能被100  
 整除；(2)能被400 整除
 
-![图 18](./images/ch05-018.jpg)
+```go
+//)判断一个年份是否是闰年，闰年的条件是符合下面二者之一：
+// (1)年份能被4整除，但不能被100整除；(2)能被400整除
+var year int = 2019
+if (year%4 == 0 && year%100 != 0) || year%400 == 0 {
+	fmt.Println(year, "是闰年~")
+}
+```
 
 ### 5.3.5 多分支控制
 
@@ -172,7 +257,30 @@ fmt.Println(num2)
 请从键盘输入岳小鹏的期末成绩，并加以判断  
 代码如下：
 
-![图 21](./images/ch05-021.jpg)
+```go
+// 其它时，什么奖励也没有。
+// 请从键盘输入岳小鹏的期末成绩，并加以判断
+
+//分析思路
+//1. score 分数变量 int
+//2. 选择多分支流程控制
+//3. 成绩从键盘输入 fmt.Scanln
+
+var score int
+fmt.Println("请输入成绩:")
+fmt.Scanln(&score)
+
+// 多分支判断
+if score == 100 {
+	fmt.Println("奖励一辆BMW")
+} else if score > 80 && score <= 99 {
+	fmt.Println("奖励一台iphone7plus")
+} else if score >= 60 && score <= 80 {
+	fmt.Println("奖励一个 iPad")
+} else {
+	fmt.Println("什么都不奖励")
+}
+```
 
 对初学者而言，有一个使用陷阱.
 
@@ -188,13 +296,61 @@ fmt.Println(num2)
 
 代码:
 
-![图 25](./images/ch05-025.jpg)
+```go
+//分析思路
+//1. a,b,c 是三个float64
+//2. 使用到给出的数学公式
+//3. 使用到多分支
+//4. 使用math.Squr方法 => 手册
+
+// 走代码
+var a float64 = 2.0
+var b float64 = 4.0
+var c float64 = 2.0
+
+m := b*b - 4*a*c
+// 多分支判断
+if m > 0 {
+	x1 := (-b + math.Sqrt(m)) / 2 * a
+	x2 := (-b - math.Sqrt(m)) / 2 * a
+	fmt.Printf("x1=%v x2=%v", x1, x2)
+} else if m == 0 {
+	x1 := (-b + math.Sqrt(m)) / 2 * a
+	fmt.Printf("x1=%v", x1)
+} else {
+	fmt.Println("无解...")
+}
+```
 
 ![图 26](./images/ch05-026.jpg)
 
 代码：
 
-![图 27](./images/ch05-027.jpg)
+```go
+//分析思路
+//1. 应该设计三个变量 var height int32 | var money float32 | var handsome bool
+//2. 而且需要从终端输入 fmt.Scanln
+//3. 使用多分支if-else if -- else
+
+var height int32
+var money float32
+var handsome bool
+
+fmt.Println("请输入身高(厘米)")
+fmt.Scanln(&height)
+fmt.Println("请输入财富(千万)")
+fmt.Scanln(&money)
+fmt.Println("请输入是否帅(true/false)")
+fmt.Scanln(&handsome)
+
+if height > 180 && money > 1.0 && handsome {
+	fmt.Println("我一定要嫁给他!!!")
+} else if height > 180 || money > 1.0 || handsome {
+	fmt.Println("嫁吧，比上不足，比下有余")
+} else {
+	fmt.Println("不嫁...")
+}
+```
 
 ### 5.3.6 嵌套分支
 
@@ -210,7 +366,31 @@ fmt.Println(num2)
 子组。【可以让学员先练习下】, 输入成绩和性别。  
 代码:
 
-![图 29](./images/ch05-029.jpg)
+```go
+//分析思路
+//1. 定义一个变量，来接收跑步使用秒数。float64
+//2. 定义一个变量，来接收性别string
+//3. 因为判断是嵌套的判断，因此我们会使用嵌套分支
+
+var second float64
+
+fmt.Println("请输入秒数")
+fmt.Scanln(&second)
+
+if second <= 8 {
+	//进入决赛
+	var gender string
+	fmt.Println("请输入性别")
+	fmt.Scanln(&gender)
+	if gender == "男" {
+		fmt.Println("进入决赛的男子组")
+	} else {
+		fmt.Println("进入决赛的女子组")
+	}
+} else {
+	fmt.Println("out...")
+}
+```
 
 •应用案例2  
 出票系统：根据淡旺季的月份和年龄，打印票价[考虑学生先做]  
@@ -223,9 +403,37 @@ fmt.Println(num2)
 其他：20  
 代码：
 
-![图 30](./images/ch05-030.jpg)
+```go
+//分析思路
+//1.month age 的两个变量 byte
+//2.使用嵌套分支
 
-![图 31](./images/ch05-031.jpg)
+var month byte
+var age byte
+var price float64 = 60.0
+fmt.Println("请输入游玩月份")
+fmt.Scanln(&month)
+fmt.Println("请输入游客的年龄")
+fmt.Scanln(&age)
+
+if month >= 4 && month <= 10 {
+	if age > 60 {
+		fmt.Printf("%v月 票价 %v 年龄 %v ", month, price / 3 , age)
+	} else if age >= 18 {
+		fmt.Printf("%v月 票价 %v 年龄 %v ", month, price, age)
+	} else {
+		fmt.Printf("%v月 票价 %v 年龄 %v ", month, price / 2,  age)
+	}
+} else {
+	//淡季
+	if age >= 18 && age < 60 {
+		fmt.Println("淡季成人 票价 40")
+	} else {
+		fmt.Println("淡季儿童和老人  票价 20")
+	}
+}
+}
+```
 
 ## 5.4 switch 分支控制
 
@@ -259,13 +467,54 @@ fmt.Println(num2)
 据用户的输入显示相依的信息.要求使用switch 语句完成  
 •代码
 
-![图 34](./images/ch05-034.jpg)
+```go
+//分析思路
+// 1. 定义一个变量接收字符
+// 2. 使用switch完成
+var key byte
+fmt.Println("请输入一个字符 a,b,c,d,e,f,g")
+fmt.Scanf("%c", &key)
+
+switch key {
+case 'a':
+	fmt.Println("周一，猴子穿新衣")
+case 'b':
+	fmt.Println("周二，猴子当小二")
+case 'c':
+	fmt.Println("周三，猴子爬雪山")
+// ...
+default:
+	fmt.Println("输入有误...")
+
+}
+```
 
 ### 5.4.5 switch 的使用的注意事项和细节
 
 1) case/switch 后是一个表达式( 即：常量值、变量、一个有返回值的函数等都可以)
 
-![图 35](./images/ch05-035.jpg)
+```go
+//写一个非常简单的函数
+func test(char byte) byte {
+	return char + 1
+}
+
+
+func main() {
+
+	//  案例：
+	//  请编写一个程序，该程序可以接收一个字符，比如：a,b,c,d,e,f,g
+	//  a表示星期一，b表示星期二 …  根据用户的输入显示相依的信息.
+
+	// 要求使用 switch 语句完成
+
+	//分析思路
+	//1. 定义一个变量接收字符
+	//2. 使用switch完成
+	var key byte
+	fmt.Println("请输入一个字符 a,b,c,d,e,f,g")
+	fmt.Scanf("%c", &key)
+```
 
 ![图 36](./images/ch05-036.jpg)
 
@@ -275,7 +524,16 @@ fmt.Println(num2)
 
 3) case 后面可以带多个表达式，使用逗号间隔。比如case 表达式1, 表达式2 ...
 
-![图 38](./images/ch05-038.jpg)
+```go
+var n1 int32 = 5
+var n2 int32 = 20
+switch n1 {
+case n2, 10, 5: // case 后面可以有多个表达式
+	fmt.Println("ok1")
+default:
+	fmt.Println("没有匹配到")
+}
+```
 
 4) case 后面的表达式如果是常量值(字面量)，则要求不能重复
 
@@ -290,34 +548,140 @@ fmt.Println(num2)
 
 8) switch 后也可以直接声明/定义一个变量，分号结束，不推荐。【案例演示】
 
-![图 41](./images/ch05-041.jpg)
+```go
+//switch 后也可以直接声明/定义一个变量，分号结束，不推荐
+
+switch grade := 90; { // 在golang中，可以这样写
+case grade > 90:
+	fmt.Println("成绩优秀~..")
+case grade >= 70 && grade <= 90:
+	fmt.Println("成绩优良~..")
+case grade >= 60 && grade < 70:
+	fmt.Println("成绩及格~..")
+default:
+	fmt.Println("不及格")
+}
+```
 
 9) switch 穿透-fallthrough ，如果在case 语句块后增加fallthrough ,则会继续执行下一个case，也  
 叫switch 穿透
 
-![图 42](./images/ch05-042.jpg)
+```go
+//switch 的穿透 fallthrought
+
+var num int = 10
+switch num {
+case 10:
+	fmt.Println("ok1")
+	fallthrough //默认只能穿透一层
+case 20:
+	fmt.Println("ok2")
+	fallthrough
+case 30:
+	fmt.Println("ok3")
+default:
+	fmt.Println("没有匹配到...")
+}
+```
 
 10) Type Switch：switch 语句还可以被用于type-switch 来判断某个interface 变量中实际指向的  
 变量类型【还没有学interface, 先体验一把】
 
-![图 43](./images/ch05-043.jpg)
+```go
+var x interface{}
+var y = 10.0
+x = y
+switch i := x.(type) {
+case nil:
+	fmt.Printf(" x 的类型~ :%T", i)
+case int:
+	fmt.Printf("x 是 int 型")
+case float64:
+	fmt.Printf("x 是 float64 型")
+case func(int) float64:
+	fmt.Printf("x 是 func(int) 型")
+case bool, string:
+	fmt.Printf("x 是 bool 或 string 型")
+default:
+	fmt.Printf("未知型")
+}
+```
 
 ### 5.4.6 switch 的课堂练习
 
 1) 使用switch 把小写类型的char 型转为大写(键盘输入)。只转换a, b, c, d, e. 其它的输出  
 “other”。
 
-![图 44](./images/ch05-044.jpg)
+```go
+func main() {
+	//1)使用 switch 把小写类型的 char型转为大写(键盘输入)。
+	//只转换 a, b, c, d, e. 其它的输出 "other"。
+
+	var char byte
+	fmt.Println("请输入一个字符..")
+	fmt.Scanf("%c", &char)
+
+	switch char {
+	case 'a':
+		fmt.Println("A")
+	case 'b':
+		fmt.Println("B")
+	case 'c':
+		fmt.Println("C")
+	case 'd':
+		fmt.Println("D")
+	case 'e':
+		fmt.Println("E")
+	default:
+		fmt.Println("other")
+	}
+}
+```
 
 2) 对学生成绩大于60 分的，输出“合格”。低于60 分的，输出“不合格”。(注：输入的成绩不  
 能大于100)
 
-![图 45](./images/ch05-045.jpg)
+```go
+//2)对学生成绩大于60分的，输出"合格"。低于60分的，输出"不合格"。
+//(注：输入的成绩不能大于100)
+
+var score float64
+fmt.Println("请输入成绩")
+fmt.Scanln(&score)
+
+switch int(score / 60) {
+case 1:
+	fmt.Println("及格")
+case 0:
+	fmt.Println("不及格")
+default:
+	fmt.Println("输入有误..")
+}
+```
 
 3) 根据用户指定月份，打印该月份所属的季节。3,4,5 春季6,7,8 夏季9,10,11 秋季12, 1, 2 冬  
 季
 
-![图 46](./images/ch05-046.jpg)
+```go
+//3)根据用户指定月份，
+//打印该月份所属的季节。3,4,5 春季 6,7,8 夏季  9,10,11 秋季 12，1，2 冬季
+
+var month byte
+fmt.Println("请输入月份")
+fmt.Scanln(&month)
+switch month {
+case 3, 4, 5:
+	fmt.Println("spring")
+case 6, 7, 8:
+	fmt.Println("summer")
+case 9, 10, 11:
+	fmt.Println("autumn")
+case 12, 1, 2:
+	fmt.Println("winter")
+default:
+	fmt.Println("输入有误...")
+}
+```
 
 ### 5.4.7 switch 和if 的比较
 
@@ -339,11 +703,30 @@ fmt.Println(num2)
 "你好，尚硅谷!"。请大家想想怎么做?  
 •使用传统的方式实现
 
-![图 47](./images/ch05-047.jpg)
+```go
+func main() {
+	//输出10句 "你好，尚硅谷"
+
+
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+	// fmt.Println("你好，尚硅谷")
+```
 
 •for 循环的快速入门
 
-![图 48](./images/ch05-048.jpg)
+```go
+//golang中，有循环控制语句来处理循环的执行某段代码的方法->for循环
+// for循环快速入门
+for i := 1; i <= 10; i++ {
+	fmt.Println("你好，尚硅谷", i)
+}
+```
 
 ### 5.5.3 for 循环的基本语法
 
@@ -390,52 +773,125 @@ for循环判断条件{
 将变量初始化和变量迭代写到其它位置  
 •案例演示：
 
-![图 51](./images/ch05-051.jpg)
+```go
+//for循环的第二种写法
+j := 1        //循环变量初始化
+for j <= 10 { //循环条件
+
+	fmt.Println("你好，尚硅谷~", j)
+	j++ //循环变量迭代
+}
+```
 
 3) for 循环的第三种使用方式
 
 ```go
-for{
-//循环执行语句
+for {
+	// 循环执行语句
 }
 ```
 
 上面的写法等价for ; ; {}是一个无限循环，通常需要配合break 语句使用
 
-![图 52](./images/ch05-052.jpg)
+```go
+//for循环的第三种写法，这种写法通常会配合break使用
+k := 1
+for { // 这里也等价 for ; ; {
+	if k <= 10 {
+		fmt.Println("ok~~", k)
+	} else {
+		break //break就是跳出这个for循环
+	}
+	k++
+}
+```
 
 4) Golang 提供for-range 的方式，可以方便遍历字符串和数组(注: 数组的遍历，我们放到讲数组  
 的时候再讲解) ，案例说明如何遍历字符串。  
 •字符串遍历方式1-传统方式
 
-![图 53](./images/ch05-053.jpg)
+```go
+//字符串遍历方式1-传统方式
+var str string = "hello,world!"
+for i := 0; i < len(str); i++ {
+	fmt.Printf("%c \n", str[i]) //使用到下标...
+}
+```
 
 •字符串遍历方式2-for - range
 
-![图 54](./images/ch05-054.jpg)
+```go
+fmt.Println()
+// 字符串遍历方式2-for-range
+str = "abc~ok"
+for index, val := range str {
+	fmt.Printf("index=%d, val=%c \n", index, val)
+}
+```
 
 •上面代码的细节讨论  
 如果我们的字符串含有中文，那么传统的遍历字符串方式，就是错误，会出现乱码。原因是传统的  
 对字符串的遍历是按照字节来遍历，而一个汉字在utf8 编码是对应3 个字节。  
 如何解决需要要将str 转成[]rune 切片.=> 体验一把
 
-![图 55](./images/ch05-055.jpg)
+```go
+//字符串遍历方式1-传统方式
+var str string = "hello,world!北京"
+str2 := []rune(str) // 就是把 str 转成 []rune
+for i := 0; i < len(str2); i++ {
+	fmt.Printf("%c \n", str2[i]) //使用到下标...
+}
+```
 
 对应for-range 遍历方式而言，是按照字符方式遍历。因此如果有字符串有中文，也是ok
 
-![图 56](./images/ch05-056.jpg)
+```go
+fmt.Println()
+// 字符串遍历方式2-for-range
+str = "abc~ok上海"
+for index, val := range str {
+	fmt.Printf("index=%d, val=%c \n", index, val)
+}
+```
 
 ### 5.5.6 for 循环的课堂练习
 
 1) 打印1~100 之间所有是9 的倍数的整数的个数及总和
 
-![图 57](./images/ch05-057.jpg)
+```go
+func main() {
+	//打印1~100之间所有是9的倍数的整数的个数及总和
+
+	//分析思路
+	//1. 使用for循环对 max 进行遍历
+	//2. 当一个数% 9 ==0 就是9的倍数
+	//3. 我们需要声明两个变量 count 和 sum 来保存个数和总和
+	var max uint64 = 100
+	var count uint64 = 0
+	var sum uint64 = 0
+	var i uint64 = 1
+	for ; i <= max; i++ {
+		if i%9 == 0 {
+			count++
+			sum += i
+		}
+	}
+	fmt.Printf("count=%v sum=%v\n", count, sum)
+}
+```
 
 2) 完成下面的表达式输出，6 是可变的。
 
 ![图 58](./images/ch05-058.jpg)
 
-![图 59](./images/ch05-059.jpg)
+```go
+fmt.Println("--------------------------------")
+// 完成下面的表达式输出，6是可变的
+var n int = 60
+for i := 0; i <= n; i++ {
+	fmt.Printf("%v + %v = %v \n", i, n-i, n)
+}
+```
 
 ## 5.6 while 和do..while 的实现
 
@@ -451,7 +907,24 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 2) break 语句就是跳出for 循环  
 •使用上面的while 实现完成输出10 句”hello,wrold”
 
-![图 61](./images/ch05-061.jpg)
+```go
+func main() {
+
+	//使用while方式输出10句 "hello,world"
+	//循环变量初始化
+	var i int = 1
+	for {
+		if i > 10 { //循环条件
+			break // 跳出for循环,结束for循环
+		}
+		fmt.Println("hello,world", i)
+		i++ //循环变量的迭代
+	}
+
+	fmt.Println("i=", i)
+
+}
+```
 
 ### 5.6.2 do..while 的实现
 
@@ -463,7 +936,17 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 •案例演示  
 使用上面的do...while 实现完成输出10 句”hello,ok”
 
-![图 63](./images/ch05-063.jpg)
+```go
+//使用的do...while实现完成输出10句"hello,ok"
+var j int = 1
+for {
+	fmt.Println("hello,ok", j)
+	j++ //循环变量的迭代
+	if j > 10 {
+		break //break 就是跳出for循环
+	}
+}
+```
 
 ## 5.7 多重循环控制(重点，难点)
 
@@ -484,9 +967,51 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 (2) 先死后活  
 代码:
 
-![图 64](./images/ch05-064.jpg)
+```go
+package main
+import "fmt"
+func main(){
 
-![图 65](./images/ch05-065.jpg)
+	//1)统计3个班成绩情况，每个班有5名同学，
+	//求出各个班的平均分和所有班级的平均分[学生的成绩从键盘输入]
+
+	//分析实现思路
+	//1. 统计1个班成绩情况，每个班有5名同学，求出该班的平均分【学生的成绩从键盘输入】=》先易后
+	//2. 学生数就是5个 [先死后活]
+	//3. 声明一个sum 统计班级的总分
+
+	//分析实现思路2
+	//1. 统计3个班成绩情况，每个班有5名同学，求出每个班的平均分【学生的成绩从键盘输入】
+	//2. j 表示第几个班级
+	//3. 定义一个变量存放总成绩
+
+	//分析实现思路3
+	//1. 我们可以把代码做活
+	//2. 定义两个变量，表示班级的个数和班级的人数
+
+
+	//走代码实现
+	var classNum int = 2
+	var stuNum int = 5
+	var totalSum float64 = 0.0
+	for j := 1; j <= classNum; j ++ {
+		sum := 0.0
+		for i := 1; i <= stuNum; i++ {
+			var score float64
+			fmt.Printf("请输入第%d班 第%d个学生的成绩 \n", j, i)
+			fmt.Scanln(&score)
+			//累计总分
+			sum += score
+		}
+
+		fmt.Printf("第%d个班级的平均分是%v\n", j, sum / float64(stuNum) )
+		//将各个班的总成绩累计到totalSum
+		totalSum += sum
+	}
+
+	fmt.Printf("各个班级的总成绩%v 所有班级平均分是%v\n", totalSum, totalSum / float64(stuN
+}
+```
 
 2) 统计三个班及格人数，每个班有5 名同学  
 对上面的代码进行了一点修改.
@@ -500,11 +1025,73 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 •分析编程思路  
 •走代码
 
-![图 68](./images/ch05-068.jpg)
+```go
+package main
 
-![图 69](./images/ch05-069.jpg)
+import "fmt"
 
-![图 70](./images/ch05-070.jpg)
+func main() {
+
+	//使用 for 循环完成下面的案例请编写一个程序，可以接收一个整数,表示层数，打印出金字塔
+
+	//编程思路
+	//1. 打印一个矩形
+	/*
+	***
+	***
+	***
+	 */
+
+	//2. 打印半个金字塔
+	/*
+	*   1 个 *
+	**  2 个 *
+	*** 3 个 *
+	 */
+
+	//3. 打印整个金字塔
+	/*
+	*     1层 1个*   规律: 2 * 层数 - 1   空格 2 规律 总层数-当前层数
+	***   2层 3个*   规律: 2 * 层数 - 1   空格 1 规律 总层数-当前层数
+	*****  3层 5个*   规律: 2 * 层数 - 1   空格 0 规律 总层数-当前层数
+	 */
+	//4. 将层数做成一个变量，先死后活
+	//var totalLevel int
+
+	//5. 打印空心金字塔
+	/*
+		*
+		* *
+		*****
+		分析：在我们给每行打印*号时，需要考虑是打印 * 还是打印 空格
+		我们的分析的结果是：每层的第一个和最后一个是打印*，其它就应该是空的，即输出空格
+		我们还分析到一个例外情况，最后一层（底层）是全部打*
+
+	*/
+
+	var totalLevel int = 20
+
+	//i 表示层数
+	for i := 1; i <= totalLevel; i++ {
+		//在打印*前先打印空格
+		for k := 1; k <= totalLevel-i; k++ {
+			fmt.Print(" ")
+		}
+		//j 表示每层打印多少*
+		for j := 1; j <= 2*i-1; j++ {
+			if j == 1 || j == 2*i-1 || i == totalLevel {
+				fmt.Print("*")
+			} else {
+				fmt.Print(" ")
+			}
+
+		}
+		fmt.Println()
+
+	}
+
+}
+```
 
 4) 打印出九九乘法表
 
@@ -512,7 +1099,17 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 
 代码：
 
-![图 72](./images/ch05-072.jpg)
+```go
+//打印出九九乘法表
+// i 表示层数
+var num int = 9
+for i := 1; i <= num; i++ {
+	for j := 1; j <= i; j++ {
+		fmt.Printf("%v * %v = %v \t", j, i, j*i)
+	}
+	fmt.Println()
+}
+```
 
 ## 5.8 跳转控制语句-break
 
@@ -523,13 +1120,42 @@ Go 语言没有while 和do...while 语法，这一点需要同学们注意一下
 ==》break 提示使用  
 这里我们给大家说一下，如下随机生成1-100 整数.
 
-![图 73](./images/ch05-073.jpg)
+```go
+//在go中，需要生成一个随机额种子，否则返回的值总是固定的。
+// time.Now().Unix() : 返回一个从 1970 1-1 0:0:0 到现在的一个秒数
+rand.Seed(time.Now().Unix())
+fmt.Println("n", rand.Intn(100)+1)
+```
 
 ### 5.8.2 break 的快速入门案例
 
-![图 74](./images/ch05-074.jpg)
+```go
+func main() {
 
-![图 75](./images/ch05-075.jpg)
+	//我们为了生成一个随机数，还需要个rand设置一个种子.
+	//time.Now().Unix() : 返回一个从1970:01:01 的0时0分0秒到现在的秒数
+	//rand.Seed(time.Now().Unix())
+	//如何随机的生成1-100整数
+	//n := rand.Intn(100) + 1 // [0 100)
+	//fmt.Println(n)
+
+	//随机生成1-100的一个数，直到生成了99这个数，看看你一共用了几次
+	//分析思路:
+	//编写一个无限循环的控制，然后不停的随机生成数，当生成了99时，就退出这个无限循环==> break
+	var count int = 0
+	for {
+		rand.Seed(time.Now().UnixNano())
+		n := rand.Intn(100) + 1
+		fmt.Println("n=", n)
+		count++
+		if n == 99 {
+			break //表示跳出for循环
+		}
+	}
+
+	fmt.Println("生成99 一共使用了 ", count)
+}
+```
 
 ### 5.8.3 基本介绍：
 
@@ -553,7 +1179,21 @@ break
 1) break 语句出现在多层嵌套的语句块中时，可以通过标签指明要终止的是哪一层语句块  
 2) 看一个案例
 
-![图 77](./images/ch05-077.jpg)
+```go
+//这里演示一下指定标签的形式来使用 break
+lable2:
+for i := 0; i < 4; i++ {
+	//lable1: // 设置一个标签
+	for j := 0; j < 10; j++ {
+		if j == 2 {
+			//break // break 默认会跳出最近的for循环
+			//break lable1
+			break lable2 // j=0 j=1
+		}
+		fmt.Println("j=", j)
+	}
+}
+```
 
 3) 对上面案例的说明  
 (1) break 默认会跳出最近的for 循环  
@@ -563,12 +1203,47 @@ break
 
 1) 100 以内的数求和，求出当和第一次大于20 的当前数
 
-![图 78](./images/ch05-078.jpg)
+```go
+//100以内的数求和，求出 当和 第一次大于20的当前数
+sum := 0
+for i := 1; i <= 100; i++ {
+	sum += i //求和
+	if sum > 20 {
+		fmt.Println("当sum>20时，当前数是", i)
+		break
+	}
+}
+```
 
 2) 实现登录验证，有三次机会，如果用户名为”张无忌” ,密码”888”提示登录成功，否则提示  
 还有几次机会.
 
-![图 79](./images/ch05-079.jpg)
+```go
+//实现登录验证，有三次机会，如果用户名为"张无忌" ,密码"888"提示登录成功，
+//否则提示还有几次机会。
+
+var name string
+var pwd string
+var loginChance = 3 //
+for i := 1; i <= 3; i++ {
+	fmt.Println("请输入用户名")
+	fmt.Scanln(&name)
+	fmt.Println("请输入密码")
+	fmt.Scanln(&pwd)
+
+	if name == "张无忌" && pwd == "888" {
+		fmt.Println("恭喜你登录成功!")
+		break
+	} else {
+		loginChance--
+		fmt.Printf("你还有%v次登录机会，请珍惜\n", loginChance)
+	}
+}
+
+if loginChance == 0 {
+	fmt.Println("机会用完，没有登录成功！")
+}
+```
 
 ## 5.9 跳转控制语句-continue
 
@@ -607,11 +1282,47 @@ continue
 •continue 实现打印1——100 之内的奇数[要求使用for 循环+continue]  
 代码：
 
-![图 83](./images/ch05-083.jpg)
+```go
+package main
+
+import "fmt"
+
+func main() {
+	//continue实现 打印1—100之内的奇数[要求使用for循环+continue]
+
+	for i := 1; i <= 100; i++ {
+		if i%2 == 0 {
+			continue
+		}
+		fmt.Println("奇数是", i)
+	}
+}
+```
 
 •从键盘读入个数不确定的整数，并判断读入的正数和负数的个数，输入为0 时结束程序
 
-![图 84](./images/ch05-084.jpg)
+```go
+//从键盘读入个数不确定的整数，并判断读入的正数和负数的个数，输入为0时结束程序
+
+var positiveCount int // 正数的个数
+var negativeCount int // 负数个数
+var num int
+for {
+	fmt.Println("请输入一个整数")
+	fmt.Scanln(&num)
+	if num == 0 {
+		break //终止for循环
+	}
+
+	if num > 0 {
+		positiveCount++
+		continue//结束本次循环，进入下次循环
+	}
+	negativeCount++
+}
+fmt.Printf("正数个数是%v 负数的个数是%v\n", positiveCount, negativeCount)
+}
+```
 
 •课后练习题(同学们课后自己完成)：  
 某人有100,000 元,每经过一次路口，需要交费,规则如下:  
@@ -640,7 +1351,24 @@ label: statement
 
 ### 5.10.4 快速入门案例
 
-![图 86](./images/ch05-086.jpg)
+```go
+func main() {
+
+	var n int = 30
+	//演示goto的使用
+	fmt.Println("ok1")
+	if n > 20 {
+		goto label1
+	}
+	fmt.Println("ok2")
+	fmt.Println("ok3")
+	fmt.Println("ok4")
+label1:
+	fmt.Println("ok5")
+	fmt.Println("ok6")
+	fmt.Println("ok7")
+}
+```
 
 ## 5.11 跳转控制语句-return
 
@@ -648,7 +1376,20 @@ label: statement
 
 return 使用在方法或者函数中，表示跳出所在的方法或函数，在讲解函数的时候，会详细的介绍。
 
-![图 87](./images/ch05-087.jpg)
+```go
+func main() {
+
+	for i := 1; i <= 10; i++ {
+
+		if i == 3 {
+			return
+		}
+		fmt.Println("哇哇", i)
+	}
+
+	fmt.Println("Hello World!")
+}
+```
 
 说明  
 1) 如果return 是在普通的函数，则表示跳出该函数，即不再执行函数中return 后面代码，也可以  

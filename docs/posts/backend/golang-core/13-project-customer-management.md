@@ -180,11 +180,33 @@ customerView.mainMenu()
 •代码实现  
 customerManage/model/customer.go
 
-![图 9](./images/ch13-009.jpg)
+```go
+//返回用户的信息,格式化的字符串
+func (this Customer) GetInfo() string {
+	info := fmt.Sprintf("%v\t%v\t%v\t%v\t%v\t%v\t", this.Id,
+		this.Name, this.Gender, this.Age, this.Phone, this.Email)
+	return info
+}
+```
 
 customerManage/service/customerService.go[增加了两个方法]
 
-![图 10](./images/ch13-010.jpg)
+```go
+//编写一个方法，可以返回 *CustomerService
+func NewCustomerService() *CustomerService {
+	//为了能够看到有客户在切片中，我们初始化一个客户
+	customerService := &CustomerService{}
+	customerService.customerNum = 1
+	customer := model.NewCustomer(1, "张三", "男", 20, "112", "zs@sohu.com")
+	customerService.customers = append(customerService.customers, customer)
+	return customerService
+}
+
+// 返回客户切片
+func (this *CustomerService) List() []model.Customer {
+	return this.customers
+}
+```
 
 customerManage/view/customerView.go
 
@@ -280,7 +302,19 @@ customerView.mainMenu()
 •代码实现  
 customerManage/model/customer.go
 
-![图 13](./images/ch13-013.jpg)
+```go
+//第二种创建Customer实例方法，不带id
+func NewCustomer2(name string, gender string,
+	age int, phone string, email string) Customer {
+	return Customer{
+		Name:   name,
+		Gender: gender,
+		Age:    age,
+		Phone:  phone,
+		Email:  email,
+	}
+}
+```
 
 customerManage/service/customerService.go
 
@@ -291,31 +325,31 @@ customerManage/service/customerView.go
 ```go
 //得到用户的输入，信息构建新的客户，并完成添加
 func (this *customerView) add() {
-fmt.Println("---------------------添加客户---------------------")
-fmt.Println("姓名:")
-name := ""
-fmt.Scanln(&name)
-fmt.Println("性别:")
-gender := ""
-fmt.Scanln(&gender)
-fmt.Println("年龄:")
-age := 0
-fmt.Scanln(&age)
-fmt.Println("电话:")
-phone := ""
-fmt.Scanln(&phone)
-fmt.Println("电邮:")
-email := ""
-fmt.Scanln(&email)
-//构建一个新的Customer 实例
-//注意: id 号，没有让用户输入，id 是唯一的，需要系统分配
-customer := model.NewCustomer2(name, gender, age, phone, email)
-//调用
-if this.customerService.Add(customer) {
-fmt.Println("---------------------添加完成---------------------")
-} else {
-fmt.Println("---------------------添加失败---------------------")
-}
+	fmt.Println("---------------------添加客户---------------------")
+	fmt.Println("姓名:")
+	name := ""
+	fmt.Scanln(&name)
+	fmt.Println("性别:")
+	gender := ""
+	fmt.Scanln(&gender)
+	fmt.Println("年龄:")
+	age := 0
+	fmt.Scanln(&age)
+	fmt.Println("电话:")
+	phone := ""
+	fmt.Scanln(&phone)
+	fmt.Println("电邮:")
+	email := ""
+	fmt.Scanln(&email)
+	// 构建一个新的Customer 实例
+	// 注意: id 号，没有让用户输入，id 是唯一的，需要系统分配
+	customer := model.NewCustomer2(name, gender, age, phone, email)
+	// 调用
+	if this.customerService.Add(customer) {
+		fmt.Println("---------------------添加完成---------------------")
+	} else {
+		fmt.Println("---------------------添加失败---------------------")
+	}
 }
 ```
 
@@ -349,7 +383,25 @@ customerManage/view/customerView.go
 需要编写customerView.go  
 •代码实现：
 
-![图 20](./images/ch13-020.jpg)
+```go
+//退出软件
+func (this *customerView) exit() {
+
+	fmt.Println("确认是否退出(Y/N)： ")
+	for {
+		fmt.Scanln(&this.key)
+		if this.key == "Y" || this.key == "y" || this.key == "N" || this.key == "n" {
+			break
+		}
+
+		fmt.Println("你的输入有误，确认是否退出(Y/N)： ")
+	}
+
+	if this.key == "Y" || this.key == "y" {
+		this.loop = false
+	}
+}
+```
 
 ## 13.9 客户关系管理系统-课后练习
 

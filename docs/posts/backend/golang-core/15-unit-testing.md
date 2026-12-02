@@ -15,7 +15,15 @@ tag:
 在我们工作中，我们会遇到这样的情况，就是去确认一个函数，或者一个模块的结果是否正确，  
 如：
 
-![图 1](./images/ch15-001.jpg)
+```go
+func addUpper(n int) int {
+	res := 0
+	for i := 1; i <= n; i++ {
+		res += i
+	}
+	return res
+}
+```
 
 ## 15.2 传统的方法
 
@@ -25,7 +33,33 @@ tag:
 则说明函数正确，否则函数有错误，然后修改错误  
 代码实现：
 
-![图 2](./images/ch15-002.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// 一个被测试函数
+func addUpper(n int) int {
+	res := 0
+	for i := 1; i <= n-1; i++ {
+		res += i
+	}
+	return res
+}
+
+func main() {
+
+	//传统的测试方法，就是在main函数中使用看看结果是否正确
+	res := addUpper(10) // 1.+ 10 = 55
+	if res != 55 {
+		fmt.Printf("addUpper错误 返回值=%v 期望值=%v\n", res, 55)
+	} else {
+		fmt.Printf("addUpper正确 返回值=%v 期望值=%v\n", res, 55)
+	}
+}
+```
 
 ### 15.2.2 传统方法的缺点分析
 

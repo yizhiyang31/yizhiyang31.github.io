@@ -20,7 +20,32 @@ tag:
 
 •走代码
 
-![图 1](./images/ch06-001.jpg)
+```go
+func main() {
+
+	//请大家完成这样一个需求：
+	//输入两个数,再输入一个运算符(+,-,*,/)，得到结果.。
+
+	//分析思路....
+	var n1 float64 = 1.2
+	var n2 float64 = 2.3
+	var operator byte = '-'
+	var res float64
+	switch operator {
+	case '+':
+		res = n1 + n2
+	case '-':
+		res = n1 - n2
+	case '*':
+		res = n1 * n2
+	case '/':
+		res = n1 / n2
+	default:
+		fmt.Println("操作符错误...")
+	}
+	fmt.Println("res=", res)
+}
+```
 
 •分析一下上面代码问题  
 1) 上面的写法是可以完成功能, 但是代码冗余  
@@ -41,7 +66,26 @@ tag:
 使用函数解决前面的计算问题。  
 走代码:
 
-![图 3](./images/ch06-003.jpg)
+```go
+//将计算的功能，放到一个函数中，然后在需要使用，调用即可
+func cal(n1 float64, n2 float64, operator byte) float64 {
+
+	var res float64
+	switch operator {
+	case '+':
+		res = n1 + n2
+	case '-':
+		res = n1 - n2
+	case '*':
+		res = n1 * n2
+	case '/':
+		res = n1 / n2
+	default:
+		fmt.Println("操作符错误...")
+	}
+	return res
+}
+```
 
 ![图 4](./images/ch06-004.jpg)
 
@@ -107,9 +151,8 @@ main.go 文件
 •引入方式2：
 
 ```go
-import(
-"包名"
-"包名"
+import (
+	"包名"
 )
 ```
 
@@ -122,11 +165,21 @@ import(
 
 4) 在访问其它包函数，变量时，其语法是包名.函数名，比如这里的main.go 文件中
 
-![图 11](./images/ch06-011.jpg)
+```go
+utils.Cal(90, 80, "+")
+utils.Cal(90, 80, "-")
+```
 
 5) 如果包名较长，Go 支持给包取别名，注意细节：取别名后，原来的包名就不能使用了
 
-![图 12](./images/ch06-012.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	util "go_code/chapter06/fundemo01/utils"
+)
+```
 
 说明: 如果给包取了别名，则需要使用别名来访问该包的函数和变量。  
 6) 在同一包下，不能有相同的函数名（也不能有相同的全局变量名），否则报重复定义  
@@ -155,9 +208,40 @@ import(
 (3) 当一个函数调用完毕(执行完毕)后，程序会销毁这个函数对应的栈空间。  
 2) 计算两个数,并返回
 
-![图 16](./images/ch06-016.jpg)
+```go
+package main
 
-![图 17](./images/ch06-017.jpg)
+import (
+	"fmt"
+)
+
+// 一个函数 test
+func test(n1 int) {
+
+	n1 = n1 + 1
+	fmt.Println("test() n1=", n1) //输出结果= ?
+}
+
+// 一个函数 getSum
+func getSum(n1 int, n2 int) int {
+	sum := n1 + n2
+	fmt.Println("getSum sum = ", sum) // 30
+	//当函数有return语句时，就是将结果返回给调用者
+	//即谁调用我，就返回给谁
+	return sum
+}
+
+func main() {
+
+	n1 := 10
+	//调用test
+	test(n1)
+	fmt.Println("main() n1=", n1) //输出结果= ?
+
+	sum := getSum(10, 20)
+	fmt.Println("main sum = ", sum) // 30
+}
+```
 
 ### 6.12.3 return 语句
 
@@ -170,12 +254,23 @@ import(
 
 ![图 19](./images/ch06-019.jpg)
 
-![图 20](./images/ch06-020.jpg)
+```go
+//请编写要给函数，可以计算两个数的和与差，并返回结果
+func getSumAndSub(n1 int, n2 int) (int, int) {
+	sum := n1 + n2
+	sub := n1 - n2
+	return sum, sub
+}
+```
 
 •案例演示2  
 一个细节说明: 希望忽略某个返回值，则使用_ 符号表示占位忽略
 
-![图 21](./images/ch06-021.jpg)
+```go
+//希望忽略某个返回值，则使用 _ 符号表示占位忽略
+_, res3 = getSumAndSub(3, 9)
+fmt.Println("res3=", res3)
+```
 
 ## 6.13 函数的递归调用
 
@@ -187,7 +282,26 @@ import(
 
 •代码1
 
-![图 22](./images/ch06-022.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func test(n int) {
+	if n > 2 {
+		n--
+		test(n)
+	}
+	fmt.Println("n=", n)
+}
+
+func main() {
+	//看一段代码
+	test(4) // ?通过分析来看下递归调用的特点
+}
+```
 
 上面代码的分析图:
 
@@ -195,7 +309,23 @@ import(
 
 •代码2
 
-![图 24](./images/ch06-024.jpg)
+```go
+func test2(n int) {
+	if n > 2 {
+		n--
+		test2(n)
+	} else {
+		fmt.Println("n=", n)
+	}
+}
+
+func main() {
+
+	//看一段代码
+	//test(4) // ?通过分析来看下递归调用的特点
+	test2(4) // ?通过分析来看下递归调用的特点
+}
+```
 
 对上面代码分析的示意图：
 
@@ -220,7 +350,28 @@ import(
 2) 当n >= 2, 返回前面两个数的和f(n-1) + f(n-2)  
 代码:
 
-![图 26](./images/ch06-026.jpg)
+```go
+/*
+请使用递归的方式，求出斐波那契数1,1,2,3,5,8,13...
+给你一个整数n，求出它的斐波那契数是多少？
+*/
+func fbn(n int) int {
+	if n == 1 || n == 2 {
+		return 1
+	} else {
+		return fbn(n-1) + fbn(n-2)
+	}
+}
+
+func main() {
+	res := fbn(3)
+	//测试
+	fmt.Println("res=", res)
+	fmt.Println("res=", fbn(4)) // 3
+	fmt.Println("res=", fbn(5)) // 5
+	fmt.Println("res=", fbn(6)) // 8
+}
+```
 
 •题2：求函数值  
 已知f(1)=3; f(n) = 2*f(n-1)+1;  
@@ -229,7 +380,31 @@ import(
 直接使用给出的表达式即可完成  
 代码：
 
-![图 27](./images/ch06-027.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+/*
+题2：求函数值已知 f(1)=3; f(n) = 2*f(n-1)+1; 请使用递归的思想编程，求出 f(n)的值?
+*/
+func f(n int) int {
+	if n == 1 {
+		return 3
+	} else {
+		return 2*f(n-1) + 1
+	}
+}
+
+func main() {
+
+	//测试一下
+	fmt.Println("f(1)=", f(1))
+	fmt.Println("f(5)=", f(5))
+}
+```
 
 •练习题3  
 题3：猴子吃桃子问题  
@@ -241,9 +416,43 @@ import(
 3) 规律: 第n 天的桃子数据peach(n) = (peach(n+1) + 1) * 2  
 代码:
 
-![图 28](./images/ch06-028.jpg)
+```go
+package main
 
-![图 29](./images/ch06-029.jpg)
+import (
+	"fmt"
+)
+
+//题3: 猴子吃桃子问题?有一堆桃子, 猴子第一天吃了其中的一半,
+//并再多吃了一个! 以后每天猴子都吃其中的一半, 然后再多吃一个。
+//当到第十天时, 想再吃时(还没吃), 发现只有1个桃子了。问题: 最初共多少个桃子?
+
+//思路分析
+
+/*
+1)第10天只有一个桃子
+2)第9天有几个桃子  =  (第10天桃子数量 + 1) * 2
+3)规律: 第n天的桃子数据  peach(n) = (peach(n+1) + 1) * 2
+
+*/
+//n 范围是 1 -- 10 之间
+func peach(n int) int {
+	if n > 10 || n < 1 {
+		fmt.Println("输入的天数不对")
+		return 0 //返回0表示没有得到正确数量
+	}
+	if n == 10 {
+		return 1
+	} else {
+		return (peach(n+1) + 1) * 2
+	}
+}
+
+func main() {
+
+	fmt.Println("第1天桃子数量是=", peach(1)) //1534
+}
+```
 
 ## 6.14 函数使用的注意事项和细节讨论
 
@@ -253,11 +462,34 @@ import(
 它包文件使用，类似public , 首字母小写，只能被本包文件使用，其它包文件不能使用，类似privat  
 4) 函数中的变量是局部的，函数外不生效【案例说明】
 
-![图 30](./images/ch06-030.jpg)
+```go
+//函数中的变量是局部的，函数外不生效
+func test() {
+	//n1 是 test函数的局部变量，只能在test函数中使用
+	var n1 int = 10
+}
+
+func main() {
+	// 这里不能使用n1,因为n1是test函数的局部变量
+	//fmt.Println("n1=", n1)
+}
+```
 
 5) 基本数据类型和数组默认都是值传递的，即进行值拷贝。在函数内修改，不会影响到原来的值。
 
-![图 31](./images/ch06-031.jpg)
+```go
+func test02(n1 int) {
+
+	n1 = n1 + 10
+	fmt.Println("test02() n1= ", n1)
+}
+
+func main() {
+	num := 20
+	test02(num)
+	fmt.Println("main() num= ", num)
+}
+```
 
 6) 如果希望函数内的变量能修改函数外的变量(指的是默认以值传递的方式的数据类型)，可以传  
 入变量的地址&，函数内以指针的方式操作变量。从效果上看类似引用。
@@ -271,13 +503,35 @@ import(
 8) 在Go 中，函数也是一种数据类型，可以赋值给一个变量，则该变量就是一个函数类型的变量  
 了。通过该变量可以对函数调用
 
-![图 34](./images/ch06-034.jpg)
+```go
+//在Go中，函数也是一种数据类型，
+//可以赋值给一个变量，则该变量就是一个函数类型的变量了。通过该变量可以对函数调用
+
+func getSum(n1 int, n2 int) int {
+	return n1 + n2
+}
+func main() {
+
+	a := getSum
+	fmt.Printf("a的类型%T, getSum类型是%T\n", a, getSum)
+
+	res := a(10, 40) // 等价  res := getSum(10, 40)
+	fmt.Println("res=", res)
+}
+```
 
 9) 函数既然是一种数据类型，因此在Go 中，函数可以作为形参，并且调用
 
-![图 35](./images/ch06-035.jpg)
+```go
+//看案例
+res2 := myFun(getSum, 50, 60)
+fmt.Println("res2=", res2)
 
-![图 36](./images/ch06-036.jpg)
+//函数既然是一种数据类型，因此在go中，函数可以作为形参，并且调用
+func myFun(funvar func(int, int) int, num1 int, num2 int ) int {
+	return funvar(num1, num2)
+}
+```
 
 10) 为了简化数据类型定义，Go 支持自定义数据类型  
 基本语法：type 自定义数据类型名数据类型//理解: 相当于一个别名  
@@ -290,19 +544,49 @@ int
 
 ----------------------------------------------------------------------------------------------
 
-![图 38](./images/ch06-038.jpg)
+```go
+//再添加一个案例
+//这时 myFun 就是 func(int, int) int类型
+type myFunType func(int, int) int
 
-![图 39](./images/ch06-039.jpg)
+//函数既然是一种数据类型，因此在Go中，函数可以作为形参，并且调用
+func myFun2(funvar myFunType, num1 int, num2 int ) int {
+	return funvar(num1, num2)
+}
+
+//看案例
+res3 := myFun2(getSum, 500, 600)
+fmt.Println("res3=", res3)
+```
 
 11) 支持对函数返回值命名
 
-![图 40](./images/ch06-040.jpg)
+```go
+//支持对函数返回值命名
+func getSumAndSub(n1 int, n2 int) (sum int, sub int){
+	sub = n1 - n2
+	sum = n1 + n2
+	return
+}
 
-![图 41](./images/ch06-041.jpg)
+//看案例
+a1, b1 := getSumAndSub(1, 2)
+fmt.Printf("a=%v b=%v\n", a1, b1)
+```
 
 12) 使用_ 标识符，忽略返回值
 
-![图 42](./images/ch06-042.jpg)
+```go
+func cal(n1 int, n2 int) (sum int, sub int) {
+	sum = n1 + n2
+	sub = n1 - n2
+	return
+}
+func main() {
+	res1, _ := cal(10, 20)
+	fmt.Printf("res1=%d ", res1)
+}
+```
 
 13) Go 支持可变参数
 
@@ -311,15 +595,39 @@ int
 (3) 如果一个函数的形参列表中有可变参数，则可变参数需要放在形参列表最后。  
 代码演示：
 
-![图 44](./images/ch06-044.jpg)
+```go
+//案例演示： 编写一个函数sum ,可以求出 1到多个int的和
+//可以参数的使用
+func sum(n1 int,args... int) int {
+	sum := n1
+	//遍历args
+	for i := 0; i < len(args); i++ {
+		sum += args[i]  //args[0] 表示取出args切片的第一个元素值，其它依次类推
+	}
+	return sum
+}
 
-![图 45](./images/ch06-045.jpg)
+//测试一下可变参数的使用
+res4 := sum(10, 0, -1, 90, 10,100)
+fmt.Println("res4=", res4)
+```
 
 ## 6.15 函数的课堂练习
 
 •题1
 
-![图 46](./images/ch06-046.jpg)
+```go
+func sum(n1, n2 float32) float32 {
+	fmt.Printf("n1 type = %T\n", n1)
+	// n1 type = float32
+	return n1 + n2
+}
+
+func main() {
+	fmt.Println("sum=", sum(1, 2)) // sum = 3
+	// 题1：代码有无错误，输出什么？
+}
+```
 
 •题2
 
@@ -327,7 +635,23 @@ int
 
 •题3:请编写一个函数swap(n1 *int, n2 *int) 可以交换n1 和n2 的值
 
-![图 48](./images/ch06-048.jpg)
+```go
+//请编写一个函数 swap(n1 *int, n2 *int) 可以交换 n1 和 n2 的值
+func swap(n1 *int, n2 *int) {
+	//定义一个临时变量
+	t := *n1
+	*n1 = *n2
+	*n2 = t
+}
+
+func main() {
+
+	a := 10
+	b := 20
+	swap(&a, &b) //传入的地址
+	fmt.Printf("a=%v, b=%v", a, b)
+}
+```
 
 ## 6.16 init 函数
 
@@ -338,7 +662,22 @@ int
 
 ### 6.16.2 案例说明：
 
-![图 49](./images/ch06-049.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// init函数,通常可以在init函数中完成初始化工作
+func init() {
+	fmt.Println("init()...")
+}
+
+func main() {
+	fmt.Println("main()...")
+}
+```
 
 输出的结果是:
 
@@ -349,13 +688,62 @@ int
 1) 如果一个文件同时包含全局变量定义，init 函数和main 函数，则执行的流程全局变量定义->init  
 函数->main 函数
 
-![图 51](./images/ch06-051.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+var age = test()
+
+// 为了看到全局变量是先被初始化的，我们这里先写函数
+func test() int {
+	fmt.Println("test()") //1
+	return 90
+}
+
+// init函数,通常可以在init函数中完成初始化工作
+func init() {
+	fmt.Println("init()...") //2
+}
+
+func main() {
+	fmt.Println("main()...age=", age) //3
+}
+```
 
 2) init 函数最主要的作用，就是完成一些初始化的工作，比如下面的案例
 
 ![图 52](./images/ch06-052.jpg)
 
-![图 53](./images/ch06-053.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	//引入包
+	"go_code/chapter06/funcinit/utils"
+)
+
+var age = test()
+
+// 为了看到全局变量是先被初始化的，我们这里先写函数
+func test() int {
+	fmt.Println("test()") //1
+	return 90
+}
+
+// init函数,通常可以在init函数中完成初始化工作
+func init() {
+	fmt.Println("init()...") //2
+}
+
+func main() {
+	fmt.Println("main()...age=", age) //3
+	fmt.Println("Age=", utils.Age, "Name=", utils.Name)
+}
+```
 
 3) 细节说明: 面试题：案例如果main.go 和utils.go 都含有变量定义，init 函数时，执行的流程  
 又是怎么样的呢？
@@ -373,22 +761,56 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 
 在定义匿名函数时就直接调用，这种方式匿名函数只能调用一次。【案例演示】
 
-![图 55](./images/ch06-055.jpg)
+```go
+func main() {
+	//在定义匿名函数时就直接调用，这种方式匿名函数只能调用一次
+
+	//案例演示，求两个数的和，使用匿名函数的方式完成
+	res1 := func(n1 int, n2 int) int {
+		return n1 + n2
+	}(10, 20)
+
+	fmt.Println("res1=", res1)
+
+}
+```
 
 ### 6.17.3 匿名函数使用方式2
 
 将匿名函数赋给一个变量(函数变量)，再通过该变量来调用匿名函数【案例演示】
 
-![图 56](./images/ch06-056.jpg)
+```go
+//将匿名函数func (n1 int, n2 int) int 赋给 a变量
+// 则a 的数据类型就是函数类型，此时，我们可以通过a完成调用
+a := func(n1 int, n2 int) int {
+	return n1 - n2
+}
+
+res2 := a(10, 30)
+fmt.Println("res2=", res2)
+res3 := a(90, 30)
+fmt.Println("res3=", res3)
+```
 
 ### 6.17.4 全局匿名函数
 
 如果将匿名函数赋给一个全局变量，那么这个匿名函数，就成为一个全局匿名函数，可以在程序  
 有效。
 
-![图 57](./images/ch06-057.jpg)
+```go
+var (
+	//fun1就是一个全局匿名函数
+	Fun1 = func(n1 int, n2 int) int {
+		return n1 * n2
+	}
+)
+```
 
-![图 58](./images/ch06-058.jpg)
+```go
+//全局匿名函数的使用
+res4 := Fun1(4, 9)
+fmt.Println("res4=", res4)
+```
 
 ## 6.18 闭包
 
@@ -398,13 +820,38 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 
 ### 6.18.2 案例演示：
 
-![图 59](./images/ch06-059.jpg)
+```go
+//累加器
+func AddUpper() func(int) int {
+	var n int = 10
+	return func(x int) int {
+		n = n + x
+		return n
+	}
+}
+
+func main() {
+
+	//使用前面的代码
+	f := AddUpper()
+	fmt.Println(f(1)) // 11
+	fmt.Println(f(2)) // 13
+	fmt.Println(f(3)) // 16
+
+}
+```
 
 •对上面代码的说明和总结  
 1) AddUpper 是一个函数，返回的数据类型是fun (int) int  
 2) 闭包的说明
 
-![图 60](./images/ch06-060.jpg)
+```go
+var n int = 10
+return func(x int) int {
+	n = n + x
+	return n
+}
+```
 
 返回的是一个匿名函数, 但是这个匿名函数引用到函数外的n ,因此这个匿名函数就和n 形成一  
 个整体，构成闭包。  
@@ -414,7 +861,29 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 用到的变量共同构成闭包。  
 6) 对上面代码的一个修改，加深对闭包的理解
 
-![图 61](./images/ch06-061.jpg)
+```go
+//累加器
+func AddUpper() func(int) int {
+	var n int = 10
+	var str = "hello"
+	return func(x int) int {
+		n = n + x
+		str += string(36)        // => 36 = '$'
+		fmt.Println("str=", str) // 1. str="hello$" 2. str="hello$$" 3. str="hello$$$"
+		return n
+	}
+}
+
+func main() {
+
+	//使用前面的代码
+	f := AddUpper()
+	fmt.Println(f(1)) // 11
+	fmt.Println(f(2)) // 13
+	fmt.Println(f(3)) // 16
+
+}
+```
 
 ### 6.18.3 闭包的最佳实践
 
@@ -426,9 +895,33 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 4) strings.HasSuffix , 该函数可以判断某个字符串是否有指定的后缀。  
 代码：
 
-![图 62](./images/ch06-062.jpg)
+```go
+//
+// 1)编写一个函数 makeSuffix(suffix string)  可以接收一个文件后缀名(比如.jpg)，并返回一个闭包
+// 2)调用闭包，可以传入一个文件名，如果该文件名没有指定的后缀(比如.jpg) ,则返回 文件名.jpg，如
+// 3)要求使用闭包的方式完成
+// 4)strings.HasSuffix , 该函数可以判断某个字符串是否有指定的后缀。
 
-![图 63](./images/ch06-063.jpg)
+func makeSuffix(suffix string) func(string) string {
+
+	return func(name string) string {
+		//如果 name 没有指定后缀，则加上，否则就返回原来的名字
+		if !strings.HasSuffix(name, suffix) {
+			return name + suffix
+		}
+
+		return name
+	}
+}
+```
+
+```go
+//测试makeSuffix 的使用
+// 返回一个闭包
+f2 := makeSuffix(".jpg")
+fmt.Println("文件名处理后=", f2("winter"))   // winter.jpg
+fmt.Println("文件名处理后=", f2("bird.jpg")) // bird.jpg
+```
 
 •上面代码的总结和说明:  
 1) 返回的匿名函数和makeSuffix (suffix string) 的suffix 变量组合成一个闭包,因为返回的函数引用  
@@ -460,7 +953,27 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 所以同学们看到前面案例输出的顺序。  
 3) 在defer 将语句放入到栈时，也会将相关的值拷贝同时入栈。请看一段代码：
 
-![图 66](./images/ch06-066.jpg)
+```go
+func sum(n1 int, n2 int) int {
+
+	//当执行到defer时，暂时不执行，会将defer后面的语句压入到独立的栈(defer栈)
+	//当函数执行完毕后，再从defer栈，按照先入后出的方式出栈，执行
+	defer fmt.Println("ok1 n1=", n1) //defer 3. ok1 n1 = 10
+	defer fmt.Println("ok2 n2=", n2) //defer 2. ok2 n2= 20
+	//增加一句话
+	n1++                         // n1 = 11
+	n2++                         // n2 = 21
+	res := n1 + n2               // res = 32
+	fmt.Println("ok3 res=", res) // 1. ok3 res= 32
+	return res
+
+}
+
+func main() {
+	res := sum(10, 20)
+	fmt.Println("res=", res) // 4. res= 32
+}
+```
 
 上面代码输出的结果如下：
 
@@ -470,7 +983,21 @@ Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们�
 
 defer 最主要的价值是在，当函数执行完毕后，可以及时的释放函数创建的资源。看下模拟代码。。
 
-![图 68](./images/ch06-068.jpg)
+```go
+func test() {
+	//关闭文件资源
+	file = openFile(文件名)
+	defer file.close()
+	//其它代码
+}
+
+func test() {
+	//释放数据库资源
+	connect = openDatabase()
+	defer connect.close()
+	//其它代码
+}
+```
 
 说明  
 1) 在golang 编程中的通常做法是，创建资源后，比如(打开了文件，获取了数据库的链接，或者是  
@@ -517,7 +1044,35 @@ defer 最主要的价值是在，当函数执行完毕后，可以及时的释�
 2) 函数外部声明/定义的变量叫全局变量，作用域在整个包都有效，如果其首字母为大写，则作用  
 域在整个程序有效
 
-![图 72](./images/ch06-072.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// 函数外部声明/定义的变量叫全局变量，
+// 作用域在整个包都有效，如果其首字母为大写，则作用域在整个程序有效
+var age int = 50
+var Name string = "jack~"
+
+// 函数
+func test() {
+	//age 和 Name的作用域就只在test函数内部
+	age := 10
+	Name := "tom~"
+	fmt.Println("age=", age)   // 10
+	fmt.Println("Name=", Name) // tom~
+
+}
+
+func main() {
+
+	fmt.Println("age=", age)   // 50
+	fmt.Println("Name=", Name) // jack~
+	test()
+}
+```
 
 3) 如果变量是在一个代码块，比如for / if 中，那么这个变量的的作用域就在该代码块
 
@@ -525,7 +1080,22 @@ defer 最主要的价值是在，当函数执行完毕后，可以及时的释�
 
 ### 6.21.1 变量作用域的课堂练习
 
-![图 74](./images/ch06-074.jpg)
+```go
+var name = "tom" //全局变量
+func test01() {
+	fmt.Println(name) // tom tom
+}
+func test02() { //编译器采用就近原则
+	name := "jack"
+	fmt.Println(name) // jack
+}
+func main() {
+	fmt.Println(name) // tom
+	test01()          //tom
+	test02()          //jack
+	test01()          //tom
+}
+```
 
 输出的结果是: tom tom jack tom
 
@@ -537,14 +1107,64 @@ defer 最主要的价值是在，当函数执行完毕后，可以及时的释�
 分析思路：就是将原来写的打印金字塔的案例，使用函数的方式封装，在需要打印时，直接调用  
 即可。
 
-![图 76](./images/ch06-076.jpg)
+```go
+//将打印金字塔的代码封装到函数中
+func printPyramid(totalLevel int) {
+
+	//i 表示层数
+	for i := 1; i <= totalLevel; i++ {
+		//在打印*前先打印空格
+		for k := 1; k <= totalLevel-i; k++ {
+			fmt.Print(" ")
+		}
+
+		//j 表示每层打印多少*
+		for j := 1; j <= 2*i-1; j++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+
+func main() {
+	//调用printPyramid函数，就可以打印金字塔
+	//从终端输入一个整数打印出对应的金字塔
+	var n int
+	fmt.Println("请输入打印金字塔的层数")
+	fmt.Scanln(&n)
+	printPyramid(n)
+}
+```
 
 2) 编写一个函数,从终端输入一个整数(1—9),打印出对应的乘法表  
 分析思路：就是将原来写的调用九九乘法表的案例，使用函数的方式封装，在需要打印时，直接调  
 用即可  
 代码：
 
-![图 77](./images/ch06-077.jpg)
+```go
+//编写一个函数调用九九乘法表
+
+func printMulti(num int) {
+
+	//打印出九九乘法表
+	//i 表示层数
+	for i := 1; i <= num; i++ {
+		for j := 1; j <= i; j++ {
+			fmt.Printf("%v * %v = %v \t", j, i, j*i)
+		}
+		fmt.Println()
+	}
+}
+
+func main() {
+
+	//从终端输入一个整数表示要打印的乘法表对应的数
+	var num int
+	fmt.Println("请输入九九乘法表的对应数")
+	fmt.Scanln(&num)
+	printMulti(num)
+}
+```
 
 3) 编写函数,对给定的一个二维数组(3×3)转置，这个题讲数组的时候再完成
 
@@ -556,77 +1176,174 @@ defer 最主要的价值是在，当函数执行完毕后，可以及时的释�
 官方编程指南]:  
 1) 统计字符串的长度，按字节len(str)
 
-![图 79](./images/ch06-079.jpg)
+```go
+func main() {
+
+	//统计字符串的长度，按字节 len(str)
+	////golang的编码统一为utf-8 (ascii的字符(字母和数字) 占一个字节，汉字占用3个字节)
+	str := "hello北"
+	fmt.Println("str len=", len(str)) // 8
+}
+```
 
 2) 字符串遍历，同时处理有中文的问题r := []rune(str)
 
-![图 80](./images/ch06-080.jpg)
+```go
+str2 := "hello北京"
+// 字符串遍历，同时处理有中文的问题 r := []rune(str)
+r := []rune(str2)
+for i := 0; i < len(r); i++ {
+	fmt.Printf("字符=%c\n", r[i])
+}
+```
 
 3) 字符串转整数:n, err := strconv.Atoi("12")
 
-![图 81](./images/ch06-081.jpg)
+```go
+//字符串转整数： n, err := strconv.Atoi("12")
+n, err := strconv.Atoi("hello")
+if err != nil {
+	fmt.Println("转换错误", err)
+} else {
+	fmt.Println("转成的结果是", n)
+}
+```
 
 4) 整数转字符串str = strconv.Itoa(12345)
 
-![图 82](./images/ch06-082.jpg)
+```go
+//4)整数转字符串  str = strconv.Itoa(12345)
+str = strconv.Itoa(12345)
+fmt.Printf("str=%v, str=%T", str, str)
+```
 
 5) 字符串转[]byte:var bytes = []byte("hello go")
 
-![图 83](./images/ch06-083.jpg)
+```go
+//5)字符串 转 []byte:  var bytes = []byte("hello go")
+var bytes = []byte("hello go")
+fmt.Printf("bytes=%v\n", bytes)
+```
 
 6) []byte 转字符串: str = string([]byte{97, 98, 99})
 
-![图 84](./images/ch06-084.jpg)
+```go
+//6)[]byte 转 字符串: str = string([]byte{97, 98, 99})
+str = string([]byte{97, 98, 99})
+fmt.Printf("str=%v\n", str)
+```
 
 7) 10 进制转2, 8, 16 进制:str = strconv.FormatInt(123, 2) // 2-> 8 , 16
 
-![图 85](./images/ch06-085.jpg)
+```go
+//10)进制转 2，8，16进制： str = strconv.FormatInt(123, 2),返回对应的字符串
+str = strconv.FormatInt(123, 2)
+fmt.Printf("123对应的二进制是=%v\n", str)
+str = strconv.FormatInt(123, 16)
+fmt.Printf("123对应的16进制是=%v\n", str)
+```
 
 8) 查找子串是否在指定的字符串中: strings.Contains("seafood", "foo") //true
 
-![图 86](./images/ch06-086.jpg)
+```go
+//查找子串是否在指定的字符串中: strings.Contains("seafood", "foo") //tru
+b := strings.Contains("seafood", "mary")
+fmt.Printf("b=%v\n", b)
+```
 
 9) 统计一个字符串有几个指定的子串：strings.Count("ceheese", "e") //4
 
-![图 87](./images/ch06-087.jpg)
+```go
+//统计一个字符串有几个指定的子串： strings.Count("ceheese", "e") //4
+num := strings.Count("ceheese", "e")
+fmt.Printf("num=%v\n", num)
+```
 
 10) 不区分大小写的字符串比较(==是区分字母大小写的): fmt.Println(strings.EqualFold("abc",
 
 "Abc")) // true
 
-![图 88](./images/ch06-088.jpg)
+```go
+//10)不区分大小写的字符串比较(==是区分字母大小写的): fmt.Println(strin
+b = strings.EqualFold("abc", "Abc")
+fmt.Printf("b=%v\n", b) //true
+
+fmt.Println("结果", "abc" == "Abc") // false //区分字母大小写
+```
 
 11) 返回子串在字符串第一次出现的index 值，如果没有返回-1 : strings.Index("NLT_abc", "abc") // 4
 
-![图 89](./images/ch06-089.jpg)
+```go
+//11)返回子串在字符串第一次出现的index值，如果没有返回-1：
+// strings.Index("NLT_abc", "abc") // 4
+index := strings.Index("NLT_abcabcabc", "abc") // 4
+fmt.Printf("index=%v\n", index)
+```
 
 12) 返回子串在字符串最后一次出现的index，如没有返回-1 : strings.LastIndex("go golang", "go")
 
-![图 90](./images/ch06-090.jpg)
+```go
+//12)返回子串在字符串最后一次出现的index，
+// 如果没有返回-1： strings.LastIndex("go golang", "go")
+index = strings.LastIndex("go golang", "go") //3
+fmt.Printf("index=%v\n", index)
+```
 
 13) 将指定的子串替换成另外一个子串: strings.Replace("go go hello", "go", "go 语言", n) n 可以指  
 定你希望替换几个，如果n=-1 表示全部替换
 
-![图 91](./images/ch06-091.jpg)
+```go
+//将指定的子串换成 另外一个字串: strings.Replace("go go hello", "go", "go语言", n)
+//n可以指定你希望替换几个，如果n=-1表示全部替换
+
+str2 = "go go hello"
+str = strings.Replace(str2, "go", "北京", -1)
+fmt.Printf("str=%v str2=%v\n", str, str2)
+```
 
 14) 按照指定的某个字符，为分割标识，将一个字符串拆分成字符串数组：
 
 strings.Split("hello,wrold,ok", ",")
 
-![图 92](./images/ch06-092.jpg)
+```go
+//按照指定的某个字符，为分割标识，将一个字符串拆分成字符串数组:
+// strings.Split("hello,wrold,ok", ",")
+strArr := strings.Split("hello,wrold,ok", ",")
+for i := 0; i < len(strArr); i++ {
+	fmt.Printf("str[%v]=%v\n", i, strArr[i])
+}
+fmt.Printf("strArr=%v\n", strArr)
+```
 
 15) 将字符串的字母进行大小写的转换: strings.ToLower("Go") // go strings.ToUpper("Go") // GO
 
-![图 93](./images/ch06-093.jpg)
+```go
+//15)将字符串的字母进行大小写的转换:
+//strings.ToLower("Go") // go strings.ToUpper("Go") // GO
+
+str = "golang Hello"
+str = strings.ToLower(str)
+str = strings.ToUpper(str)
+fmt.Printf("str=%v\n", str) //golang hello
+```
 
 16) 将字符串左右两边的空格去掉：strings.TrimSpace(" tn a lone gopher ntrn")
 
-![图 94](./images/ch06-094.jpg)
+```go
+//将字符串左右两边的空格去掉: strings.TrimSpace(" \t\n a lone gopher \n\t\r\n")
+str = strings.TrimSpace(" \t\n a lone gopher \n\t\r\n")
+fmt.Printf("str=%q\n", str)
+```
 
 17) 将字符串左右两边指定的字符去掉：strings.Trim("! hello! ", " !")// ["hello"] //将左右两边!  
 和" "去掉
 
-![图 95](./images/ch06-095.jpg)
+```go
+//17)将字符串左右两边指定的字符去掉 :
+// strings.Trim("! hello! ", " !")  // ["hello"] //将左右两边 ! 和 " "去掉
+str = strings.Trim("! he!llo! ", " !")
+fmt.Printf("str=%q\n", str)
+```
 
 18) 将字符串左边指定的字符去掉：strings.TrimLeft("! hello! ", " !")// ["hello"] //将左边! 和"  
 "去掉  
@@ -634,7 +1351,13 @@ strings.Split("hello,wrold,ok", ",")
 "去掉  
 20) 判断字符串是否以指定的字符串开头: strings.HasPrefix("ftp://192.168.10.1", "ftp") // true
 
-![图 96](./images/ch06-096.jpg)
+```go
+//20)判断字符串是否以指定的字符串开头:
+//strings.HasPrefix("ftp://192.168.10.1", "ftp") // true
+
+b = strings.HasPrefix("ftp://192.168.10.1", "hsp") //true
+fmt.Printf("b=%v\n", b)
+```
 
 21) 判断字符串是否以指定的字符串结束: strings.HasSuffix("NLT_abc.jpg", "abc") //false
 
@@ -650,13 +1373,43 @@ strings.Split("hello,wrold,ok", ",")
 
 2) time.Time 类型，用于表示时间
 
-![图 98](./images/ch06-098.jpg)
+```go
+func main() {
+	//看看日期和时间相关函数和方法使用
+	//1. 获取当前时间
+	now := time.Now()
+	fmt.Printf("now=%v now type=%T", now, now)
+}
+```
 
 ![图 99](./images/ch06-099.jpg)
 
 3) 如何获取到其它的日期信息
 
-![图 100](./images/ch06-100.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"time"
+)
+
+func main() {
+	//看看日期和时间相关函数和方法使用
+	//1. 获取当前时间
+	now := time.Now()
+	fmt.Printf("now=%v now type=%T\n", now, now)
+
+	//2.通过now可以获取到年月日，时分秒
+	fmt.Printf("年=%v\n", now.Year())
+	fmt.Printf("月=%v\n", now.Month())
+	fmt.Printf("月=%v\n", int(now.Month()))
+	fmt.Printf("日=%v\n", now.Day())
+	fmt.Printf("时=%v\n", now.Hour())
+	fmt.Printf("分=%v\n", now.Minute())
+	fmt.Printf("秒=%v\n", now.Second())
+}
+```
 
 4) 格式化日期时间  
 方式1: 就是使用Printf 或者SPrintf
@@ -665,7 +1418,15 @@ strings.Split("hello,wrold,ok", ",")
 
 方式二: 使用time.Format() 方法完成:
 
-![图 102](./images/ch06-102.jpg)
+```go
+//格式化日期时间的第二种方式
+fmt.Printf(now.Format("2006-01-02 15:04:05"))
+fmt.Println()
+fmt.Printf(now.Format("2006-01-02"))
+fmt.Println()
+fmt.Printf(now.Format("15:04:05"))
+fmt.Println()
+```
 
 对上面代码的说明:  
 "2006/01/02 15:04:05"这个字符串的各个数字是固定的，必须是这样写。  
@@ -675,12 +1436,12 @@ strings.Split("hello,wrold,ok", ",")
 
 ```go
 const (
-NanosecondDuration = 1 //纳秒
-Microsecond= 1000 * Nanosecond//微秒
-Millisecond= 1000 * Microsecond //毫秒
-Second= 1000 * Millisecond //秒
-Minute= 60 * Second //分钟
-Hour= 60 * Minute //小时
+	NanosecondDuration = 1                  //纳秒
+	Microsecond        = 1000 * Nanosecond  //微秒
+	Millisecond        = 1000 * Microsecond //毫秒
+	Second             = 1000 * Millisecond //秒
+	Minute             = 60 * Second        //分钟
+	Hour               = 60 * Minute        //小时
 )
 ```
 
@@ -694,7 +1455,10 @@ Hour= 60 * Minute //小时
 
 ![图 104](./images/ch06-104.jpg)
 
-![图 105](./images/ch06-105.jpg)
+```go
+//Unix和UnixNano的使用
+fmt.Printf("unix时间戳=%v unixnano时间戳=%v\n", now.Unix(), now.UnixNano())
+```
 
 得到的结果是：
 
@@ -704,7 +1468,31 @@ Hour= 60 * Minute //小时
 
 编写一段代码来统计函数test03 执行的时间
 
-![图 107](./images/ch06-107.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"strconv"
+	"time"
+)
+
+func test03() {
+
+	str := ""
+	for i := 0; i < 100000; i++ {
+		str += "hello" + strconv.Itoa(i)
+	}
+}
+
+func main() {
+	//在执行test03前，先获取到当前的unix时间戳
+	start := time.Now().Unix()
+	test03()
+	end := time.Now().Unix()
+	fmt.Printf("执行test03()耗费时间为%v秒\n", end-start)
+}
+```
 
 ## 6.25 内置函数
 
@@ -716,7 +1504,22 @@ Golang 设计者为了编程方便，提供了一些函数，这些函数可以�
 2) new：用来分配内存，主要用来分配值类型，比如int、float32,struct...返回的是指针  
 举例说明new 的使用：
 
-![图 108](./images/ch06-108.jpg)
+```go
+func main() {
+
+	num1 := 100
+	fmt.Printf("num1的类型%T , num1的值=%v , num1的地址%v\n", num1, num1, &num1)
+
+	num2 := new(int) // *int
+	//num2的类型%T => *int
+	//num2的值 = 地址 0xc04204c098 （这个地址是系统分配）
+	//num2的地址%v = 地址 0xc04206a020 （这个地址是系统分配）
+	//num2指向的值 = 100
+	*num2 = 100
+	fmt.Printf("num2的类型%T , num2的值=%v , num2的地址%v\n num2这个指针，指向的值=%v",
+		num2, num2, &num2, *num2)
+}
+```
 
 上面代码对应的内存分析图：
 
@@ -728,7 +1531,26 @@ Golang 设计者为了编程方便，提供了一些函数，这些函数可以�
 
 ### 6.26.1 看一段代码，因此错误处理
 
-![图 110](./images/ch06-110.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func test() {
+	num1 := 10
+	num2 := 0
+	res := num1 / num2
+	fmt.Println("res=", res)
+}
+
+func main() {
+	//测试
+	test()
+	fmt.Println("main()下面的代码...")
+}
+```
 
 对上面代码的总结  
 1) 在默认情况下，当发生错误后(panic) ,程序就会退出（崩溃.）  
@@ -745,9 +1567,39 @@ Golang 设计者为了编程方便，提供了一些函数，这些函数可以�
 
 ### 6.26.3 使用defer+recover 来处理错误
 
-![图 111](./images/ch06-111.jpg)
+```go
+package main
 
-![图 112](./images/ch06-112.jpg)
+import (
+	"fmt"
+	"time"
+)
+
+func test() {
+	//使用defer + recover 来捕获和处理异常
+	defer func() {
+		err := recover() // recover()内置函数，可以捕获到异常
+		if err != nil {  // 说明捕获到错误
+			fmt.Println("err=", err)
+		}
+	}()
+	num1 := 10
+	num2 := 0
+	res := num1 / num2
+	fmt.Println("res=", res)
+}
+
+func main() {
+
+	//测试
+	test()
+	for {
+		fmt.Println("main()下面的代码...")
+		time.Sleep(time.Second)
+	}
+
+}
+```
 
 ### 6.26.4 错误处理的好处
 

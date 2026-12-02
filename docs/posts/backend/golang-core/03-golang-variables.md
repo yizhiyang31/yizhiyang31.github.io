@@ -20,7 +20,21 @@ tag:
 
 不论是使用哪种高级程序语言编写程序,变量都是其程序的基本组成单位，比如一个示意图：
 
-![图 2](./images/ch03-002.jpg)
+```go
+func getVal(num1 int, num2 int) (int, int) {
+	sum := num1 + num2
+	sub := num2 - num2
+	return sum, sub
+}
+
+func main() {
+
+	sum, sub := getVal(30, 30)
+	fmt.Println("sum=", sum, "sub=", sub)
+	sum2, _ := getVal(10, 30) //只取出第一个返回值
+	fmt.Println("sum=", sum2)
+}
+```
 
 比如上图的sum,sub 都是变量。
 
@@ -42,7 +56,20 @@ tag:
 
 看一个案例：
 
-![图 3](./images/ch03-003.jpg)
+```go
+package main
+
+import "fmt"
+
+func main() {
+	//定义变量/声明变量
+	var i int
+	//给i 赋值
+	i = 10
+	//使用变量
+	fmt.Println("i=", i)
+}
+```
 
 输出：
 
@@ -59,25 +86,78 @@ tag:
 3) Golang 变量使用的三种方式  
 (1) 第一种：指定变量类型，声明后若不赋值，使用默认值
 
-![图 6](./images/ch03-006.jpg)
+```go
+package main
+
+func main() {
+	//golang的变量使用方式1
+	//第一种：指定变量类型，声明后若不赋值，使用默认值
+	// int 的默认值是0 ，其它数据类型的默认值后面马上介绍
+	var i int
+	fmt.Println("i=", i)
+}
+```
 
 (2) 第二种：根据值自行判定变量类型(类型推导)
 
-![图 7](./images/ch03-007.jpg)
+```go
+//第二种：根据值自行判定变量类型(类型推导)
+var num = 10.11
+fmt.Println("num=", num)
+```
 
 (3) 第三种：省略var, 注意:=左侧的变量不应该是已经声明过的，否则会导致编译错误
 
-![图 8](./images/ch03-008.jpg)
+```go
+//第三种：省略var，注意 :=左侧的变量不应该是已经声明过的，否则会导致编译错误
+// 下面的方式等价 var name string   name = "tom"
+// := 的 :不能省略，否则错误
+name := "tom"
+fmt.Println("name=", name)
+```
 
 4) 多变量声明  
 在编程中，有时我们需要一次性声明多个变量，Golang 也提供这样的语法  
 举例说明:
 
-![图 9](./images/ch03-009.jpg)
+```go
+package main
+
+import "fmt"
+
+func main() {
+
+	//该案例演示golang如何一次性声明多个变量
+	// var n1, n2, n3 int
+	// fmt.Println("n1=",n1, "n2=", n2, "n3=", n3)
+
+	//一次性声明多个变量的方式2
+	// var n1, name , n3 = 100, "tom", 888
+	// fmt.Println("n1=",n1, "name=", name, "n3=", n3)
+
+	//一次性声明多个变量的方式3, 同样可以使用类型推导
+	n1, name, n3 := 100, "tom", 888
+	fmt.Println("n1=", n1, "name=", name, "n3=", n3)
+
+}
+```
 
 如何一次性声明多个全局变量【在go 中函数外部定义变量就是全局变量】：
 
-![图 10](./images/ch03-010.jpg)
+```go
+//定义全局变量
+
+var n1 = 100
+var n2 = 200
+var name = "jack"
+
+// 上面的声明方式，也可以改成一次性声明
+var (
+	n3    = 300
+	n4    = 900
+	name2 = "mary"
+)
+```
 
 5) 该区域的数据值可以在同一类型范围内不断变化(重点)
 
@@ -100,7 +180,26 @@ tag:
 1) 当左右两边都是数值型时，则做加法运算  
 2) 当左右两边都是字符串，则做字符串拼接
 
-![图 14](./images/ch03-014.jpg)
+```go
+package main
+
+import "fmt"
+
+// 演示golang中+的使用
+func main() {
+
+	var i = 1
+	var j = 2
+	var r = i + j //做加法运算
+	fmt.Println("r=", r)
+
+	var str1 = "hello "
+	var str2 = "world"
+	var res = str1 + str2 //做拼接操作
+	fmt.Println("res=", res)
+
+}
+```
 
 ## 3.7 数据类型的基本介绍
 
@@ -118,26 +217,56 @@ tag:
 
 ![图 16](./images/ch03-016.jpg)
 
-![图 17](./images/ch03-017.jpg)
+```go
+//演示golang中整数类型使用
+func main() {
+
+	var i int = 1
+	fmt.Println("i=", i)
+
+	//测试一下int8的范围 -128~127,
+	//其它的 int16, int32, int64,类推。。。
+	var j int8 = 127
+	fmt.Println("j=", j)
+
+}
+```
 
 int 的无符号的类型：
 
 ![图 18](./images/ch03-018.jpg)
 
-![图 19](./images/ch03-019.jpg)
+```go
+//测试一下 uint8的范围(0-255),其它的 uint16, uint32, uint64类推即可
+var k uint16 = 255
+fmt.Println("k=", k)
+```
 
 int 的其它类型的说明:
 
 ![图 20](./images/ch03-020.jpg)
 
-![图 21](./images/ch03-021.jpg)
+```go
+//int , uint , rune , byte的使用
+var a int = 8900
+fmt.Println("a=", a)
+var b uint = 1
+var c byte = 255
+fmt.Println("b=", b, "c=", c)
+```
 
 ### 3.8.4 整型的使用细节
 
 1) Golang 各整数类型分：有符号和无符号，int uint 的大小和系统有关。  
 2) Golang 的整型默认声明为int 型
 
-![图 22](./images/ch03-022.jpg)
+```go
+//整型的使用细节
+var n1 = 100 // ? n1 是什么类型
+// 这里我们给介绍一下如何查看某个变量的数据类型
+// fmt.Printf() 可以用于做格式化输出。
+fmt.Printf("n1 的类型 %T \n", n1)
+```
 
 3) 如何在程序查看某个变量的字节大小和数据类型（使用较多）
 
@@ -146,7 +275,11 @@ int 的其它类型的说明:
 4) Golang 程序中整型变量在使用时，遵守保小不保大的原则，即：在保证程序正确运行下，尽量  
 使用占用空间小的数据类型。【如：年龄】
 
-![图 24](./images/ch03-024.jpg)
+```go
+//Golang程序中整型变量在使用时，遵守保小不保大的原则，
+// 即：在保证程序正确运行下，尽量使用占用空间小的数据类型
+var age byte = 90
+```
 
 5) bit: 计算机中的最小存储单位。byte:计算机中基本存储单元。[二进制再详细说] 1byte = 8 bit
 
@@ -158,7 +291,20 @@ int 的其它类型的说明:
 
 ### 3.9.2 案例演示
 
-![图 25](./images/ch03-025.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// 演示golang中小数类型使用
+func main() {
+
+	var price float32 = 89.12
+	fmt.Println("price=", price)
+}
+```
 
 ### 3.9.3 小数类型分类
 
@@ -172,7 +318,12 @@ int 的其它类型的说明:
 
 2) 尾数部分可能丢失，造成精度损失。-123.0000901
 
-![图 28](./images/ch03-028.jpg)
+```go
+//尾数部分可能丢失，造成精度损失。 -123.0000901
+var num3 float32 = -123.0000901
+var num4 float64 = -123.0000901
+fmt.Println("num3=", num3, "num4=", num4)
+```
 
 ![图 29](./images/ch03-029.jpg)
 
@@ -205,7 +356,26 @@ Golang 中没有专门的字符类型，如果要存储单个字符(字母)，�
 
 ### 3.10.2 案例演示
 
-![图 32](./images/ch03-032.jpg)
+```go
+//演示golang中字符类型使用
+func main() {
+
+	var c1 byte = 'a'
+	var c2 byte = '0' //字符的0
+
+	//当我们直接输出byte值，就是输出了的对应的字符的码值
+	// 'a' =>
+	fmt.Println("c1=", c1)
+	fmt.Println("c2=", c2)
+	//如果我们希望输出对应字符，需要使用格式化输出
+	fmt.Printf("c1=%c c2=%c\n", c1, c2)
+
+	//var c3 byte = '北' //overflow溢出
+	var c3 int = '北' //overflow溢出
+	fmt.Printf("c3=%c c3对应码值=%d", c3, c3)
+
+}
+```
 
 对上面代码说明  
 1) 如果我们保存的字符在ASCII 表的,比如[0-1, a-z,A-Z..]直接可以保存到byte  
@@ -226,7 +396,11 @@ http://www.mytju.com/classcode/tools/encode_utf8.asp
 4) 在Go 中，字符的本质是一个整数，直接输出时，是该字符对应的UTF-8 编码的码值。  
 5) 可以直接给某个变量赋一个数字，然后按格式化输出时%c，会输出该数字对应的unicode 字符
 
-![图 33](./images/ch03-033.jpg)
+```go
+//可以直接给某个变量赋一个数字，然后按格式化输出时%c，会输出该数字对应的unicode 字符
+var c4 int = 22269 // 22269 -> '国' 120->'x'
+fmt.Printf("c4=%c\n", c4)
+```
 
 6) 字符类型是可以进行运算的，相当于一个整数，因为它都对应有Unicode 码.
 
@@ -252,7 +426,17 @@ http://www.mytju.com/classcode/tools/encode_utf8.asp
 
 ### 3.11.2 案例演示
 
-![图 35](./images/ch03-035.jpg)
+```go
+//演示golang中bool类型使用
+func main() {
+	var b = false
+	fmt.Println("b=", b)
+	//注意事项
+	//1. bool类型占用存储空间是1个字节
+	fmt.Println("b 的占用空间 =", unsafe.Sizeof(b))
+	//2. bool类型只能取true或者false
+}
+```
 
 ## 3.12 string 类型
 
@@ -263,7 +447,14 @@ http://www.mytju.com/classcode/tools/encode_utf8.asp
 
 ### 3.12.2 案例演示
 
-![图 36](./images/ch03-036.jpg)
+```go
+//演示golang中string类型使用
+func main() {
+	//string的基本使用
+	var address string = "北京长城 110 hello world!"
+	fmt.Println(address)
+}
+```
 
 ### 3.12.3 string 使用注意事项和细节
 
@@ -282,7 +473,11 @@ http://www.mytju.com/classcode/tools/encode_utf8.asp
 
 4) 字符串拼接方式
 
-![图 39](./images/ch03-039.jpg)
+```go
+//字符串拼接方式
+var str = "hello" + "world"
+str += " haha!"
+```
 
 5) 当一行字符串太长时，需要使用到多行字符串，可以如下处理
 
@@ -301,7 +496,15 @@ http://www.mytju.com/classcode/tools/encode_utf8.asp
 
 案例:
 
-![图 42](./images/ch03-042.jpg)
+```go
+var a int          // 0
+var b float32      // 0
+var c float64      // 0
+var isMarried bool // false
+var name string    // ""
+// 这里的%v 表示按照变量的值输出
+fmt.Printf("a=%d,b=%v,c=%v,isMarried=%v name=%v", a, b, c, isMarried, name)
+```
 
 ## 3.14 基本数据类型的相互转换
 
@@ -318,7 +521,26 @@ v: 就是需要转换的变量
 
 ### 3.14.3 案例演示
 
-![图 43](./images/ch03-043.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+// 演示golang中基本数据类型的转换
+func main() {
+
+	var i int32 = 100
+	//希望将 i => float
+	var n1 float32 = float32(i)
+	var n2 int8 = int8(i)
+	var n3 int64 = int64(i) //低精度->高精度
+
+	fmt.Printf("i=%v n1=%v n2=%v n3=%v", i, n1, n2, n3)
+
+}
+```
 
 ### 3.14.4 基本数据类型相互转换的注意事项
 
@@ -364,7 +586,32 @@ v: 就是需要转换的变量
 fmt.Sprintf().. 会返回转换后的字符串  
 •案例演示
 
-![图 50](./images/ch03-050.jpg)
+```go
+//演示golang中基本数据练习转成string使用
+func main() {
+
+	var num1 int = 99
+	var num2 float64 = 23.456
+	var b bool = true
+	var myChar byte = 'h'
+	var str string //空的str
+
+	//使用第一种方式来转换 fmt.Sprintf方法
+
+	str = fmt.Sprintf("%d", num1)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	str = fmt.Sprintf("%f", num2)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	str = fmt.Sprintf("%t", b)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	str = fmt.Sprintf("%c", myChar)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+}
+```
 
 •方式2：使用strconv 包的函数
 
@@ -372,9 +619,28 @@ fmt.Sprintf().. 会返回转换后的字符串
 
 •案例说明
 
-![图 52](./images/ch03-052.jpg)
+```go
+	//第二种方式 strconv 函数
+	var num3 int = 99
+	var num4 float64 = 23.456
+	var b2 bool = true
 
-![图 53](./images/ch03-053.jpg)
+	str = strconv.FormatInt(int64(num3), 10)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	// strconv.FormatFloat(num4, 'f', 10, 64)
+	// 说明: 'f' 格式 10: 表示小数位保留10位 64 :表示这个小数是float64
+	str = strconv.FormatFloat(num4, 'f', 10, 64)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	str = strconv.FormatBool(b2)
+	fmt.Printf("str type %T str=%q\n", str, str)
+
+	//strconv包中有一个函数Itoa
+	var num5 int64 = 4567
+	str = strconv.Itoa(int(num5))
+	fmt.Printf("str type %T str=%q\n", str, str)
+```
 
 ### 3.15.3 string 类型转基本数据类型
 

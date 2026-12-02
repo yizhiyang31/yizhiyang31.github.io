@@ -36,7 +36,33 @@ tag:
 
 •案例演示
 
-![图 5](./images/ch14-005.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+	//打开文件
+	//概念说明: file 的叫法
+	//1. file 叫 file对象
+	//2. file 叫 file指针
+	//3. file 叫 file 文件句柄
+	file, err := os.Open("d:/test.txt")
+	if err != nil {
+		fmt.Println("open file err=", err)
+	}
+	//输出下文件，看看文件是什么，看出file 就是一个指针 *File
+	fmt.Printf("file=%v", file)
+	//关闭文件
+	err = file.Close()
+	if err != nil {
+		fmt.Println("close file err=", err)
+	}
+}
+```
 
 ## 14.3 读文件操作应用实例
 
@@ -46,41 +72,43 @@ reader.ReadString 函数和方法.
 
 ```go
 package main
+
 import (
-"fmt"
-"os"
-"bufio"
-"io"
+	"bufio"
+	"fmt"
+	"io"
+	"os"
 )
+
 func main() {
-//打开文件
-//概念说明: file 的叫法
-//1. file 叫file 对象
-//2. file 叫file 指针
-//3. file 叫file 文件句柄
-file , err := os.Open("d:/test.txt")
-if err != nil {
-fmt.Println("open file err=", err)
-}
-//当函数退出时，要及时的关闭file
-defer file.Close() //要及时关闭file 句柄，否则会有内存泄漏.
-// 创建一个*Reader，是带缓冲的
-/*
-const (
-defaultBufSize = 4096 //默认的缓冲区为4096
-)
-*/
-reader := bufio.NewReader(file)
-//循环的读取文件的内容
-for {
-str, err := reader.ReadString('\n') // 读到一个换行就结束
-if err == io.EOF { // io.EOF 表示文件的末尾
-break
-}
-//输出内容
-fmt.Print(str)
-}
-fmt.Println("文件读取结束...")
+	// 打开文件
+	// 概念说明: file 的叫法
+	// 1. file 叫file 对象
+	// 2. file 叫file 指针
+	// 3. file 叫file 文件句柄
+	file, err := os.Open("d:/test.txt")
+	if err != nil {
+		fmt.Println("open file err=", err)
+	}
+	// 当函数退出时，要及时的关闭file
+	defer file.Close() //要及时关闭file 句柄，否则会有内存泄漏.
+	// 创建一个*Reader，是带缓冲的
+	/*
+	   const (
+	   defaultBufSize = 4096 //默认的缓冲区为4096
+	   )
+	*/
+	reader := bufio.NewReader(file)
+	// 循环的读取文件的内容
+	for {
+		str, err := reader.ReadString('\n') // 读到一个换行就结束
+		if err == io.EOF {                  // io.EOF 表示文件的末尾
+			break
+		}
+		// 输出内容
+		fmt.Print(str)
+	}
+	fmt.Println("文件读取结束...")
 }
 ```
 
@@ -88,7 +116,30 @@ fmt.Println("文件读取结束...")
 不大的情况。相关方法和函数(ioutil.ReadFile)  
 代码演示：
 
-![图 6](./images/ch14-006.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"io/ioutil"
+)
+
+func main() {
+
+	//使用ioutil.ReadFile一次性将文件读取到位
+	file := "d:/test.txt"
+	content, err := ioutil.ReadFile(file)
+	if err != nil {
+		fmt.Printf("read file err=%v", err)
+	}
+	//把读取到的内容显示到终端
+	//fmt.Printf("%v", content) // []byte
+	fmt.Printf("%v", string(content)) // []byte
+
+	//我们没有显式的Open文件，因此也不需要显式的close文件
+	//因为，文件的Open和Close被封装到 ReadFile 函数内部
+}
+```
 
 ## 14.4 写文件操作应用实例
 
@@ -101,42 +152,75 @@ fmt.Println("文件读取结束...")
 1) 创建一个新文件，写入内容5 句"hello, Gardon"  
 代码实现：
 
-![图 8](./images/ch14-008.jpg)
+```go
+package main
+import (
+	"fmt"
+	"bufio"
+	"os"
+)
+func main() {
+	//创建一个新文件，写入内容 5句 "hello, Gardon"
+	//1 .打开文件 d:/abc.txt
+	filePath := "d:/abc.txt"
+	file, err := os.OpenFile(filePath, os.O_WRONLY | os.O_CREATE, 0666)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	//及时关闭file句柄
+	defer file.Close()
+	//准备写入5句 "hello, Gardon"
+	str := "hello,Gardon\n" // \n 表示换行
+	//写入时，使用带缓存的 *Writer
+	writer := bufio.NewWriter(file)
+	for i := 0; i < 5; i++ {
+		writer.WriteString(str)
+```
 
-![图 9](./images/ch14-009.jpg)
+```go
+	}
+	//因为writer是带缓存，因此在调用WriterString方法时，其实
+	//内容是先写入到缓存的,所以需要调用Flush方法，将缓冲的数据
+	//真正写入到文件中，否则文件中会没有数据!!!
+	writer.Flush()
+}
+```
 
 2) 打开一个存在的文件中，将原来的内容覆盖成新的内容10 句"你好，尚硅谷!"
 
 ```go
 package main
+
 import (
-"fmt"
-"bufio"
-"os"
+	"bufio"
+	"fmt"
+	"os"
 )
+
 func main() {
-//打开一个存在的文件中，将原来的内容覆盖成新的内容10 句"你好，尚硅谷!"
-//创建一个新文件，写入内容5 句"hello, Gardon"
-//1 .打开文件已经存在文件, d:/abc.txt
-filePath := "d:/abc.txt"
-file, err := os.OpenFile(filePath, os.O_WRONLY | os.O_TRUNC, 0666)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-return
-}
-//及时关闭file 句柄
-defer file.Close()
-//准备写入5 句"你好,尚硅谷!"
-str := "你好,尚硅谷!\r\n" // \r\n 表示换行
-//写入时，使用带缓存的*Writer
-writer := bufio.NewWriter(file)
-for i := 0; i < 10; i++ {
-writer.WriteString(str)
-}
-//因为writer 是带缓存，因此在调用WriterString 方法时，其实
-//内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
-//真正写入到文件中，否则文件中会没有数据!!!
-writer.Flush()
+	// 打开一个存在的文件中，将原来的内容覆盖成新的内容10 句"你好，尚硅谷!"
+	// 创建一个新文件，写入内容5 句"hello, Gardon"
+	// 1 .打开文件已经存在文件, d:/abc.txt
+	filePath := "d:/abc.txt"
+	file, err := os.OpenFile(filePath, os.O_WRONLY|os.O_TRUNC, 0666)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	// 及时关闭file 句柄
+	defer file.Close()
+	// 准备写入5 句"你好,尚硅谷!"
+	str := "你好,尚硅谷!\r\n" // \r\n 表示换行
+	// 写入时，使用带缓存的*Writer
+	writer := bufio.NewWriter(file)
+	for i := 0; i < 10; i++ {
+		writer.WriteString(str)
+	}
+	// 因为writer 是带缓存，因此在调用WriterString 方法时，其实
+	// 内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
+	// 真正写入到文件中，否则文件中会没有数据!!!
+	writer.Flush()
 }
 ```
 
@@ -145,33 +229,35 @@ writer.Flush()
 
 ```go
 package main
+
 import (
-"fmt"
-"bufio"
-"os"
+	"bufio"
+	"fmt"
+	"os"
 )
+
 func main() {
-//打开一个存在的文件，在原来的内容追加内容'ABC! ENGLISH!'
-//1 .打开文件已经存在文件, d:/abc.txt
-filePath := "d:/abc.txt"
-file, err := os.OpenFile(filePath, os.O_WRONLY | os.O_APPEND, 0666)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-return
-}
-//及时关闭file 句柄
-defer file.Close()
-//准备写入5 句"你好,尚硅谷!"
-str := "ABC,ENGLISH!\r\n" // \r\n 表示换行
-//写入时，使用带缓存的*Writer
-writer := bufio.NewWriter(file)
-for i := 0; i < 10; i++ {
-writer.WriteString(str)
-}
-//因为writer 是带缓存，因此在调用WriterString 方法时，其实
-//内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
-//真正写入到文件中，否则文件中会没有数据!!!
-writer.Flush()
+	// 打开一个存在的文件，在原来的内容追加内容'ABC! ENGLISH!'
+	// 1 .打开文件已经存在文件, d:/abc.txt
+	filePath := "d:/abc.txt"
+	file, err := os.OpenFile(filePath, os.O_WRONLY|os.O_APPEND, 0666)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	// 及时关闭file 句柄
+	defer file.Close()
+	// 准备写入5 句"你好,尚硅谷!"
+	str := "ABC,ENGLISH!\r\n" // \r\n 表示换行
+	// 写入时，使用带缓存的*Writer
+	writer := bufio.NewWriter(file)
+	for i := 0; i < 10; i++ {
+		writer.WriteString(str)
+	}
+	// 因为writer 是带缓存，因此在调用WriterString 方法时，其实
+	// 内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
+	// 真正写入到文件中，否则文件中会没有数据!!!
+	writer.Flush()
 }
 ```
 
@@ -180,44 +266,46 @@ writer.Flush()
 
 ```go
 package main
+
 import (
-"fmt"
-"bufio"
-"os"
-"io"
+	"bufio"
+	"fmt"
+	"io"
+	"os"
 )
+
 func main() {
-//打开一个存在的文件，将原来的内容读出显示在终端，并且追加5 句"hello,北京!"
-//1 .打开文件已经存在文件, d:/abc.txt
-filePath := "d:/abc.txt"
-file, err := os.OpenFile(filePath, os.O_RDWR | os.O_APPEND, 0666)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-return
-}
-//及时关闭file 句柄
-defer file.Close()
-//先读取原来文件的内容，并显示在终端.
-reader := bufio.NewReader(file)
-for {
-str, err := reader.ReadString('\n')
-if err == io.EOF { //如果读取到文件的末尾
-break
-}
-//显示到终端
-fmt.Print(str)
-}
-//准备写入5 句"你好,尚硅谷!"
-str := "hello,北京!\r\n" // \r\n 表示换行
-//写入时，使用带缓存的*Writer
-writer := bufio.NewWriter(file)
-for i := 0; i < 5; i++ {
-writer.WriteString(str)
-}
-//因为writer 是带缓存，因此在调用WriterString 方法时，其实
-//内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
-//真正写入到文件中，否则文件中会没有数据!!!
-writer.Flush()
+	// 打开一个存在的文件，将原来的内容读出显示在终端，并且追加5 句"hello,北京!"
+	// 1 .打开文件已经存在文件, d:/abc.txt
+	filePath := "d:/abc.txt"
+	file, err := os.OpenFile(filePath, os.O_RDWR|os.O_APPEND, 0666)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	// 及时关闭file 句柄
+	defer file.Close()
+	// 先读取原来文件的内容，并显示在终端.
+	reader := bufio.NewReader(file)
+	for {
+		str, err := reader.ReadString('\n')
+		if err == io.EOF { //如果读取到文件的末尾
+			break
+		}
+		// 显示到终端
+		fmt.Print(str)
+	}
+	// 准备写入5 句"你好,尚硅谷!"
+	str := "hello,北京!\r\n" // \r\n 表示换行
+	// 写入时，使用带缓存的*Writer
+	writer := bufio.NewWriter(file)
+	for i := 0; i < 5; i++ {
+		writer.WriteString(str)
+	}
+	// 因为writer 是带缓存，因此在调用WriterString 方法时，其实
+	// 内容是先写入到缓存的,所以需要调用Flush 方法，将缓冲的数据
+	// 真正写入到文件中，否则文件中会没有数据!!!
+	writer.Flush()
 }
 ```
 
@@ -227,7 +315,32 @@ writer.Flush()
 说明：使用ioutil.ReadFile / ioutil.WriteFile 完成写文件的任务.  
 代码实现：
 
-![图 10](./images/ch14-010.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"io/ioutil"
+)
+
+func main() {
+	//将d:/abc.txt 文件内容导入到 e:/kkk.txt
+	//1. 首先将 d:/abc.txt 内容读取到内存
+	//2. 将读取到的内容写入 e:/kkk.txt
+	file1Path := "d:/abc.txt"
+	file2Path := "e:/kkk.txt"
+	data, err := ioutil.ReadFile(file1Path)
+	if err != nil {
+		//说明读取文件有错误
+		fmt.Printf("read file err=%v\n", err)
+		return
+	}
+	err = ioutil.WriteFile(file2Path, data, 0666)
+	if err != nil {
+		fmt.Printf("write file error=%v\n", err)
+	}
+}
+```
 
 ### 14.4.4 判断文件是否存在
 
@@ -245,43 +358,45 @@ func Copy(dst Writer, src Reader) (written int64, err error)
 
 ```go
 package main
+
 import (
-"fmt"
-"os"
-"io"
-"bufio"
+	"bufio"
+	"fmt"
+	"io"
+	"os"
 )
-//自己编写一个函数，接收两个文件路径srcFileName dstFileName
+
+// 自己编写一个函数，接收两个文件路径srcFileName dstFileName
 func CopyFile(dstFileName string, srcFileName string) (written int64, err error) {
-srcFile, err := os.Open(srcFileName)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-}
-defer srcFile.Close()
-//通过srcfile ,获取到Reader
-reader := bufio.NewReader(srcFile)
-//打开dstFileName
-dstFile, err := os.OpenFile(dstFileName, os.O_WRONLY | os.O_CREATE, 0666)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-return
-}
-//通过dstFile, 获取到Writer
-writer := bufio.NewWriter(dstFile)
-defer dstFile.Close()
-return io.Copy(writer, reader)
+	srcFile, err := os.Open(srcFileName)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+	}
+	defer srcFile.Close()
+	// 通过srcfile ,获取到Reader
+	reader := bufio.NewReader(srcFile)
+	// 打开dstFileName
+	dstFile, err := os.OpenFile(dstFileName, os.O_WRONLY|os.O_CREATE, 0666)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	// 通过dstFile, 获取到Writer
+	writer := bufio.NewWriter(dstFile)
+	defer dstFile.Close()
+	return io.Copy(writer, reader)
 }
 func main() {
-//将d:/flower.jpg 文件拷贝到e:/abc.jpg
-//调用CopyFile 完成文件拷贝
-srcFile := "d:/flower.jpg"
-dstFile := "e:/abc.jpg"
-_, err := CopyFile(dstFile, srcFile)
-if err == nil {
-fmt.Printf("拷贝完成\n")
-} else {
-fmt.Printf("拷贝错误err=%v\n", err)
-}
+	// 将d:/flower.jpg 文件拷贝到e:/abc.jpg
+	// 调用CopyFile 完成文件拷贝
+	srcFile := "d:/flower.jpg"
+	dstFile := "e:/abc.jpg"
+	_, err := CopyFile(dstFile, srcFile)
+	if err == nil {
+		fmt.Printf("拷贝完成\n")
+	} else {
+		fmt.Printf("拷贝错误err=%v\n", err)
+	}
 }
 ```
 
@@ -382,7 +497,23 @@ os.Args 是一个string 的切片，用来存储所有的命令行参数
 
 代码实现:
 
-![图 14](./images/ch14-014.jpg)
+```go
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func main() {
+
+	fmt.Println("命令行的参数有", len(os.Args))
+	//遍历os.Args切片，就可以得到所有的命令行输入参数值
+	for i, v := range os.Args {
+		fmt.Printf("args[%v]=%v\n", i, v)
+	}
+}
+```
 
 ### 14.6.4 flag 包用来解析命令行参数
 
@@ -396,9 +527,39 @@ os.Args 是一个string 的切片，用来存储所有的命令行参数
 
 代码实现：
 
-![图 16](./images/ch14-016.jpg)
+```go
+package main
+import (
+	"fmt"
+	"flag"
+)
+func main() {
 
-![图 17](./images/ch14-017.jpg)
+	//定义几个变量，用于接收命令行的参数值
+	var user string
+	var pwd string
+	var host string
+	var port int
+
+	//&user 就是接收用户命令行中输入的 -u 后面的参数值
+	//"u" ,就是 -u 指定参数
+	//"" , 默认值
+	//"用户名,默认为空" 说明
+	flag.StringVar(&user, "u", "", "用户名,默认为空")
+	flag.StringVar(&pwd, "pwd", "", "密码,默认为空")
+	flag.StringVar(&host, "h", "localhost", "主机名,默认为localhost")
+	flag.IntVar(&port, "port", 3306, "端口号,默认为3306")
+	//这里有一个非常重要的操作,转换， 必须调用该方法
+```
+
+```go
+	flag.Parse()
+
+	//输出结果
+	fmt.Printf("user=%v pwd=%v host=%v port=%v",
+		user, pwd, host, port)
+}
+```
 
 ## 14.7 json 基本介绍
 
@@ -486,19 +647,20 @@ a["address"] = "洪崖洞"
 
 ```go
 //将a 这个map 进行序列化
-//将monster 序列化
+// 将monster 序列化
 data, err := json.Marshal(a)
 if err != nil {
-fmt.Printf("序列化错误err=%v\n", err)
+	fmt.Printf("序列化错误err=%v\n", err)
 }
-//输出序列化后的结果
+// 输出序列化后的结果
 fmt.Printf("a map 序列化后=%v\n", string(data))
 }
-//演示对切片进行序列化, 我们这个切片[]map[string]interface{}
+
+// 演示对切片进行序列化, 我们这个切片[]map[string]interface{}
 func testSlice() {
 var slice []map[string]interface{}
 var m1 map[string]interface{}
-//使用map 前，需要先make
+// 使用map 前，需要先make
 m1 = make(map[string]interface{})
 m1["name"] = "jack"
 m1["age"] = "7"
@@ -509,7 +671,7 @@ m1["address"] = "北京"
 ```go
 slice = append(slice, m1)
 var m2 map[string]interface{}
-//使用map 前，需要先make
+// 使用map 前，需要先make
 m2 = make(map[string]interface{})
 m2["name"] = "tom"
 m2["age"] = "20"
@@ -519,27 +681,28 @@ m2["address"] = [2]string{"墨西哥","夏威夷"}
 
 ```go
 slice = append(slice, m2)
-//将切片进行序列化操作
+// 将切片进行序列化操作
 data, err := json.Marshal(slice)
 if err != nil {
-fmt.Printf("序列化错误err=%v\n", err)
+	fmt.Printf("序列化错误err=%v\n", err)
 }
-//输出序列化后的结果
+// 输出序列化后的结果
 fmt.Printf("slice 序列化后=%v\n", string(data))
 }
-//对基本数据类型序列化，对基本数据类型进行序列化意义不大
+
+// 对基本数据类型序列化，对基本数据类型进行序列化意义不大
 func testFloat64() {
 var num1 float64 = 2345.67
-//对num1 进行序列化
+// 对num1 进行序列化
 data, err := json.Marshal(num1)
 if err != nil {
-fmt.Printf("序列化错误err=%v\n", err)
+	fmt.Printf("序列化错误err=%v\n", err)
 }
-//输出序列化后的结果
+// 输出序列化后的结果
 fmt.Printf("num1 序列化后=%v\n", string(data))
 }
 func main() {
-//演示将结构体, map , 切片进行序列号
+// 演示将结构体, map , 切片进行序列号
 testStruct()
 testMap()
 ```

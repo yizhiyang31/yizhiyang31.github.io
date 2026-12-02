@@ -175,9 +175,53 @@ return var.age;
 •代码实现  
 model/person.go
 
-![图 6](./images/ch11-006.jpg)
+```go
+package model
+import "fmt"
 
-![图 7](./images/ch11-007.jpg)
+type person struct {
+	Name string
+	age int   //其它包不能直接访问..
+	sal float64
+}
+
+//写一个工厂模式的函数，相当于构造函数
+func NewPerson(name string) *person {
+	return &person{
+		Name : name,
+	}
+}
+
+//为了访问age 和 sal 我们编写一对SetXxx的方法和GetXxx的方法
+func (p *person) SetAge(age int) {
+	if age >0 && age <150 {
+		p.age = age
+	} else {
+		fmt.Println("年龄范围不正确..")
+		//给程序员给一个默认值
+```
+
+```go
+//给程序员给一个默认值
+	}
+}
+
+func (p *person) GetAge() int {
+	return p.age
+}
+
+func (p *person) SetSal(sal float64) {
+	if sal >= 3000 && sal <= 30000 {
+		p.sal = sal
+	} else {
+		fmt.Println("薪水范围不正确..")
+	}
+}
+
+func (p *person) GetSal() float64 {
+	return p.sal
+}
+```
 
 main/main.go
 
@@ -278,18 +322,20 @@ main/main.go
 
 ```go
 package main
+
 import (
-"fmt"
-"go_code/chapter11/encapexercise/model"
+	"fmt"
+	"go_code/chapter11/encapexercise/model"
 )
+
 func main() {
-//创建一个account 变量
-account := model.NewAccount("jzh11111", "000", 40)
-if account != nil {
-fmt.Println("创建成功=", account)
-} else {
-fmt.Println("创建失败")
-}
+	// 创建一个account 变量
+	account := model.NewAccount("jzh11111", "000", 40)
+	if account != nil {
+		fmt.Println("创建成功=", account)
+	} else {
+		fmt.Println("创建失败")
+	}
 }
 ```
 
@@ -323,19 +369,21 @@ Score int
 
 ```go
 }
-//显示他的成绩
+
+// 显示他的成绩
 func (p *Pupil) ShowInfo() {
 fmt.Printf("学生名=%v 年龄=%v 成绩=%v\n", p.Name, p.Age, p.Score)
 }
 func (p *Pupil) SetScore(score int) {
-//业务判断
+// 业务判断
 p.Score = score
 }
 func (p *Pupil) testing() {
 fmt.Println("小学生正在考试中.....")
 }
-//大学生, 研究生。。
-//大学生
+
+// 大学生, 研究生。。
+// 大学生
 type Graduate struct {
 ```
 
@@ -412,6 +460,7 @@ Price int
 
 ```go
 }
+
 type Book struct {
 ```
 
@@ -445,15 +494,17 @@ Score int
 
 ```go
 }
-//将Pupil 和Graduate 共有的方法也绑定到*Student
+
+// 将Pupil 和Graduate 共有的方法也绑定到*Student
 func (stu *Student) ShowInfo() {
 fmt.Printf("学生名=%v 年龄=%v 成绩=%v\n", stu.Name, stu.Age, stu.Score)
 }
 func (stu *Student) SetScore(score int) {
-//业务判断
+// 业务判断
 stu.Score = score
 }
-//小学生
+
+// 小学生
 type Pupil struct {
 ```
 
@@ -461,13 +512,15 @@ Student //嵌入了Student 匿名结构体
 
 ```go
 }
-//显示他的成绩
-//这时Pupil 结构体特有的方法，保留
+
+// 显示他的成绩
+// 这时Pupil 结构体特有的方法，保留
 func (p *Pupil) testing() {
 fmt.Println("小学生正在考试中.....")
 }
-//大学生, 研究生。。
-//大学生
+
+// 大学生, 研究生。。
+// 大学生
 type Graduate struct {
 ```
 
@@ -508,7 +561,33 @@ graduate.Student.ShowInfo()
 1) 结构体可以使用嵌套匿名结构体所有的字段和方法，即：首字母大写或者小写的字段、方法，  
 都可以使用。【举例说明】
 
-![图 12](./images/ch11-012.jpg)
+```go
+package main
+import (
+	"fmt"
+)
+
+type A struct {
+	Name string
+	age int
+}
+
+func (a *A) SayOk() {
+	fmt.Println("A SayOk", a.Name)
+}
+
+func (a *A) hello() {
+	fmt.Println("A hello", a.Name)
+}
+
+type B struct {
+	A
+}
+
+func main() {
+
+	var b B
+```
 
 ![图 13](./images/ch11-013.jpg)
 
@@ -529,7 +608,30 @@ graduate.Student.ShowInfo()
 4) 结构体嵌入两个(或多个)匿名结构体，如两个匿名结构体有相同的字段和方法(同时结构体本身  
 没有同名的字段和方法)，在访问时，就必须明确指定匿名结构体名字，否则编译报错。【举例说明】
 
-![图 16](./images/ch11-016.jpg)
+```go
+type A struct {
+	Name string
+	age  int
+}
+type B struct {
+	Name  string
+	Score float64
+}
+
+type C struct {
+	A
+	B
+	//Name string
+}
+
+func main() {
+	var c C
+	//如果c 没有Name字段，而A 和 B有Name，这时就必须通过指定匿名结构体名字来区分
+	//所以 c.Name 就会包编译错误， 这个规则对方法也是一样的！
+	c.A.Name = "tom" // error
+	fmt.Println("c")
+}
+```
 
 5) 如果一个struct 嵌套了一个有名结构体，这种模式就是组合，如果是组合关系，那么在访问组合  
 的结构体的字段或方法时，必须带上结构体的名字
@@ -544,7 +646,16 @@ graduate.Student.ShowInfo()
 
 ![图 20](./images/ch11-020.jpg)
 
-![图 21](./images/ch11-021.jpg)
+```go
+			Name : "长虹",
+			Address : "四川",
+		},
+	}
+
+	fmt.Println("tv3", *tv3.Goods, *tv3.Brand)
+	fmt.Println("tv4", *tv4.Goods, *tv4.Brand)
+}
+```
 
 ### 11.4.7 课堂练习
 
@@ -552,7 +663,15 @@ graduate.Student.ShowInfo()
 
 ![图 22](./images/ch11-022.jpg)
 
-![图 23](./images/ch11-023.jpg)
+```go
+//演示一下匿名字段时基本数据类型的使用
+var e E
+e.Name = "狐狸精"
+e.Age = 300
+e.int = 20
+e.n = 40
+fmt.Println("e=", e)
+```
 
 说明  
 1) 如果一个结构体有int 类型的匿名字段，就不能第二个。  
@@ -595,52 +714,59 @@ graduate.Student.ShowInfo()
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//声明/定义一个接口
+
+// 声明/定义一个接口
 type Usb interface {
-//声明了两个没有实现的方法
-Start()
-Stop()
+	// 声明了两个没有实现的方法
+	Start()
+	Stop()
 }
 type Phone struct {
 }
-//让Phone 实现Usb 接口的方法
+
+// 让Phone 实现Usb 接口的方法
 func (p Phone) Start() {
-fmt.Println("手机开始工作。。。")
+	fmt.Println("手机开始工作。。。")
 }
 func (p Phone) Stop() {
-fmt.Println("手机停止工作。。。")
+	fmt.Println("手机停止工作。。。")
 }
+
 type Camera struct {
 }
-//让Camera 实现Usb 接口的方法
+
+// 让Camera 实现Usb 接口的方法
 func (c Camera) Start() {
-fmt.Println("相机开始工作。。。")
+	fmt.Println("相机开始工作。。。")
 }
 func (c Camera) Stop() {
-fmt.Println("相机停止工作。。。")
+	fmt.Println("相机停止工作。。。")
 }
-//计算机
+
+// 计算机
 type Computer struct {
 }
-//编写一个方法Working 方法，接收一个Usb 接口类型变量
-//只要是实现了Usb 接口（所谓实现Usb 接口，就是指实现了Usb 接口声明所有方法）
+
+// 编写一个方法Working 方法，接收一个Usb 接口类型变量
+// 只要是实现了Usb 接口（所谓实现Usb 接口，就是指实现了Usb 接口声明所有方法）
 func (c Computer) Working(usb Usb) { //usb 变量会根据传入的实参，来判断到底是Phone,还是Camera
-//通过usb 接口变量来调用Start 和Stop 方法
-usb.Start()
-usb.Stop()
+	// 通过usb 接口变量来调用Start 和Stop 方法
+	usb.Start()
+	usb.Stop()
 }
 func main() {
-//测试
-//先创建结构体变量
-computer := Computer{}
-phone := Phone{}
-camera := Camera{}
-//关键点
-computer.Working(phone)
-computer.Working(camera) //
+	// 测试
+	// 先创建结构体变量
+	computer := Computer{}
+	phone := Phone{}
+	camera := Camera{}
+	// 关键点
+	computer.Working(phone)
+	computer.Working(camera) //
 }
 ```
 
@@ -679,9 +805,19 @@ interface 类型可以定义一组方法，但是这些不需要实现。并且i
 4) 一个自定义类型只有实现了某个接口，才能将该自定义类型的实例(变量)赋给接口类型  
 5) 只要是自定义数据类型，就可以实现接口，不仅仅是结构体类型。
 
-![图 31](./images/ch11-031.jpg)
+```go
+type integer int
 
-![图 32](./images/ch11-032.jpg)
+func (i integer) Say() {
+	fmt.Println("integer Say i =", i)
+}
+```
+
+```go
+var i integer = 10
+var b AInterface = i
+b.Say() // integer Say i = 10
+```
 
 6)一个自定义类型可以实现多个接口
 
@@ -696,9 +832,45 @@ interface 类型可以定义一组方法，但是这些不需要实现。并且i
 8) 一个接口(比如A 接口)可以继承多个别的接口(比如B,C 接口)，这时如果要实现A 接口，也必  
 须将B,C 接口的方法也全部实现。
 
-![图 36](./images/ch11-036.jpg)
+```go
+package main
+import (
+	_ "fmt"
+)
 
-![图 37](./images/ch11-037.jpg)
+type BInterface interface {
+	test01()
+}
+
+type CInterface interface {
+	test02()
+}
+
+type AInterface interface {
+	BInterface
+	CInterface
+	test03()
+}
+
+//如果需要实现AInterface,就需要将BInterface CInterface的方法都实现
+type Stu struct {
+}
+func (stu Stu) test01() {
+}
+func (stu Stu) test02() {
+```
+
+```go
+}
+func (stu Stu) test03() {
+}
+
+func main() {
+	var stu Stu
+	var a AInterface = stu
+	a.test01()
+}
+```
 
 9) interface 类型默认是一个指针(引用类型)，如果没有对interface 初始化就使用，那么会输出nil  
 10) 空接口interface{} 没有任何方法，所以所有类型都实现了空接口, 即我们可以把任何一个变量  
@@ -831,11 +1003,64 @@ Score float64
 
 代码说明:
 
-![图 44](./images/ch11-044.jpg)
+```go
+package main
 
-![图 45](./images/ch11-045.jpg)
+import (
+	"fmt"
+)
 
-![图 46](./images/ch11-046.jpg)
+// Monkey结构体
+type Monkey struct {
+	Name string
+}
+
+// 声明接口
+type BirdAble interface {
+	Flying()
+}
+
+type FishAble interface {
+	Swimming()
+}
+
+func (this *Monkey) climbing() {
+	fmt.Println(this.Name, " 生来会爬树..")
+}
+```
+
+```go
+//LittleMonkey结构体
+type LittleMonkey struct {
+	Monkey //继承
+}
+
+//让LittleMonkey实现BirdAble
+func (this *LittleMonkey) Flying() {
+	fmt.Println(this.Name, " 通过学习，会飞翔...")
+}
+
+//让LittleMonkey实现FishAble
+func (this *LittleMonkey) Swimming() {
+	fmt.Println(this.Name, " 通过学习，会游泳...")
+}
+
+func main() {
+
+	//创建一个LittleMonkey 实例
+	monkey := LittleMonkey{
+		Monkey {
+			Name : "悟空",
+		},
+```
+
+```go
+}
+monkey.climbing()
+monkey.Flying()
+monkey.Swimming()
+}
+```
 
 •对上面代码的小结  
 1) 当A 结构体继承了B 结构体，那么A 结构就自动的继承了B 结构体的字段和方法，并且可以直  
@@ -894,13 +1119,15 @@ name string
 
 ```go
 }
-//让Phone 实现Usb 接口的方法
+
+// 让Phone 实现Usb 接口的方法
 func (p Phone) Start() {
 fmt.Println("手机开始工作。。。")
 }
 func (p Phone) Stop() {
 fmt.Println("手机停止工作。。。")
 }
+
 type Camera struct {
 ```
 
@@ -908,7 +1135,8 @@ name string
 
 ```go
 }
-//让Camera 实现Usb 接口的方法
+
+// 让Camera 实现Usb 接口的方法
 func (c Camera) Start() {
 fmt.Println("相机开始工作。。。")
 }
@@ -916,8 +1144,8 @@ func (c Camera) Stop() {
 fmt.Println("相机停止工作。。。")
 }
 func main() {
-//定义一个Usb 接口数组，可以存放Phone 和Camera 的结构体变量
-//这里就体现出多态数组
+// 定义一个Usb 接口数组，可以存放Phone 和Camera 的结构体变量
+// 这里就体现出多态数组
 var usbArr [3]Usb
 usbArr[0] = Phone{"vivo"}
 ```
@@ -941,7 +1169,15 @@ fmt.Println(usbArr)
 类型断言，由于接口是一般类型，不知道具体类型，如果要转成具体类型，就需要使用类型断言，  
 具体的如下:
 
-![图 50](./images/ch11-050.jpg)
+```go
+//类型断言的其它案例
+var x interface{}
+var b2 float32 = 1.1
+x = b2 //空接口，可以接收任意类型
+// x=>float32 [使用类型断言]
+y := x.(float32)
+fmt.Printf("y 的类型是 %T 值是=%v", y, y)
+```
 
 •对上面代码的说明:  
 在进行类型断言时，如果类型不匹配，就会报panic, 因此进行类型断言时，要确保原来的空接口  
@@ -974,7 +1210,8 @@ name string
 
 ```go
 }
-//让Phone 实现Usb 接口的方法
+
+// 让Phone 实现Usb 接口的方法
 func (p Phone) Start() {
 fmt.Println("手机开始工作。。。")
 }
@@ -984,6 +1221,7 @@ fmt.Println("手机停止工作。。。")
 func (p Phone) Call() {
 fmt.Println("手机在打电话..")
 }
+
 type Camera struct {
 ```
 
@@ -991,27 +1229,30 @@ name string
 
 ```go
 }
-//让Camera 实现Usb 接口的方法
+
+// 让Camera 实现Usb 接口的方法
 func (c Camera) Start() {
 fmt.Println("相机开始工作。。。")
 }
 func (c Camera) Stop() {
 fmt.Println("相机停止工作。。。")
 }
+
 type Computer struct {
 }
+
 func (computer Computer) Working(usb Usb) {
 usb.Start()
-//如果usb 是指向Phone 结构体变量，则还需要调用Call 方法
-//类型断言..[注意体会!!!]
+// 如果usb 是指向Phone 结构体变量，则还需要调用Call 方法
+// 类型断言..[注意体会!!!]
 if phone, ok := usb.(Phone); ok {
-phone.Call()
+	phone.Call()
 }
 usb.Stop()
 }
 func main() {
-//定义一个Usb 接口数组，可以存放Phone 和Camera 的结构体变量
-//这里就体现出多态数组
+// 定义一个Usb 接口数组，可以存放Phone 和Camera 的结构体变量
+// 这里就体现出多态数组
 var usbArr [3]Usb
 usbArr[0] = Phone{"vivo"}
 ```
@@ -1036,9 +1277,48 @@ fmt.Println()
 
 写一函数，循环判断传入参数的类型:
 
-![图 52](./images/ch11-052.jpg)
+```go
+package main
+import (
+	"fmt"
+)
+//编写一个函数，可以判断输入的参数是什么类型
+func TypeJudge(items... interface{}) {
 
-![图 53](./images/ch11-053.jpg)
+	for index, x := range items {
+
+		switch x.(type) {
+			case bool :
+				fmt.Printf("第%v个参数是 bool 类型，值是%v\n", index, x)
+			case float32 :
+				fmt.Printf("第%v个参数是 float32 类型，值是%v\n", index, x)
+			case float64 :
+				fmt.Printf("第%v个参数是 float64 类型，值是%v\n", index, x)
+			case int, int32, int64 :
+				fmt.Printf("第%v个参数是 整数 类型，值是%v\n", index, x)
+			case string :
+				fmt.Printf("第%v个参数是 string 类型，值是%v\n", index, x)
+			default :
+				fmt.Printf("第%v个参数是  类型 不确定，值是%v\n", index, x)
+		}
+```
+
+```go
+}
+}
+func main() {
+
+	var n1 float32 = 1.1
+	var n2 float64 = 2.3
+	var n3 int32 = 30
+	var name string = "tom"
+	address := "北京"
+	n4 := 300
+
+	TypeJudge(n1, n2, n3, name, address, n4)
+
+}
+```
 
 ### 11.7.5 类型断言的最佳实践3 【学员自己完成】
 

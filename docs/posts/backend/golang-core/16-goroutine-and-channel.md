@@ -65,7 +65,25 @@ goroutine.【速度提高4 倍】
 4) 画出主线程和协程执行流程图  
 •代码实现
 
-![图 6](./images/ch16-006.jpg)
+```go
+//编写一个函数, 每隔1秒输出 "hello,world"
+func test() {
+	for i := 1; i <= 10; i++ {
+		fmt.Println("tesst () hello,world " + strconv.Itoa(i))
+		time.Sleep(time.Second)
+	}
+}
+
+func main() {
+
+	go test() // 开启了一个协程
+
+	for i := 1; i <= 10; i++ {
+		fmt.Println(" main() hello,golang" + strconv.Itoa(i))
+		time.Sleep(time.Second)
+	}
+}
+```
 
 输出的效果说明，main 这个主线程和test 协程同时执行.
 
@@ -117,10 +135,12 @@ goroutine.【速度提高4 倍】
 
 ```go
 package main
+
 import (
-"fmt"
-"time"
+	"fmt"
+	"time"
 )
+
 // 需求：现在要计算1-200 的各个数的阶乘，并且把各个数的阶乘放入到map 中。
 // 最后显示出来。要求使用goroutine 完成
 // 思路
@@ -128,28 +148,29 @@ import (
 // 2. 我们启动的协程多个，统计的将结果放入到map 中
 // 3. map 应该做出一个全局的.
 var (
-myMap = make(map[int]int, 10)
+	myMap = make(map[int]int, 10)
 )
+
 // test 函数就是计算n!, 让将这个结果放入到myMap
 func test(n int) {
-res := 1
-for i := 1; i <= n; i++ {
-res *= i
-}
-//这里我们将res 放入到myMap
-myMap[n] = res //concurrent map writes?
+	res := 1
+	for i := 1; i <= n; i++ {
+		res *= i
+	}
+	// 这里我们将res 放入到myMap
+	myMap[n] = res //concurrent map writes?
 }
 func main() {
-// 我们这里开启多个协程完成这个任务[200 个]
-for i := 1; i <= 200; i++ {
-go test(i)
-}
-//休眠10 秒钟【第二个问题】
-time.Sleep(time.Second * 10)
-//这里我们输出结果,变量这个结果
-for i, v := range myMap {
-fmt.Printf("map[%d]=%d\n", i, v)
-}
+	// 我们这里开启多个协程完成这个任务[200 个]
+	for i := 1; i <= 200; i++ {
+		go test(i)
+	}
+	// 休眠10 秒钟【第二个问题】
+	time.Sleep(time.Second * 10)
+	// 这里我们输出结果,变量这个结果
+	for i, v := range myMap {
+		fmt.Printf("map[%d]=%d\n", i, v)
+	}
 }
 ```
 
@@ -174,7 +195,14 @@ writes
 
 ![图 15](./images/ch16-015.jpg)
 
-![图 16](./images/ch16-016.jpg)
+```go
+//这里我们输出结果,变量这个结果
+lock.Lock()
+for i, v := range myMap {
+	fmt.Printf("map[%d]=%d\n", i, v)
+}
+lock.Unlock()
+```
 
 ### 16.6.3 为什么需要channel
 
@@ -284,7 +312,27 @@ fmt.Println("num3=", num3, "num4=", num4, "num5=", num5)
 可以从该channel 读取数据  
 案例演示：
 
-![图 26](./images/ch16-026.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func main() {
+
+	intChan := make(chan int, 3)
+	intChan <- 100
+	intChan <- 200
+	close(intChan) // close
+	//这是不能够再写入数到channel
+	//intChan<- 300
+	fmt.Println("okook~")
+	//当管道关闭后，读取数据是可以的
+	n1 := <-intChan
+	fmt.Println("n1=", n1)
+}
+```
 
 ### 16.8.2 channel 的遍历
 
@@ -336,15 +384,16 @@ close(intChan) //关闭
 
 ```go
 }
-//read data
+
+// read data
 func readData(intChan chan int, exitChan chan bool) {
 for {
-v, ok := <-intChan
-if !ok {
-break
-}
-//time.Sleep(time.Second)
-fmt.Printf("readData 读到数据=%v\n", v)
+	v, ok := <-intChan
+	if !ok {
+		break
+	}
+	// time.Sleep(time.Second)
+	fmt.Printf("readData 读到数据=%v\n", v)
 }
 //readData 读取完数据后，即任务完成
 ```
@@ -496,7 +545,51 @@ fmt.Println("main 线程退出")
 
 2) channel 只读和只写的最佳实践案例
 
-![图 33](./images/ch16-033.jpg)
+```go
+func main() {
+	var ch chan int
+	ch = make(chan int, 10)
+	exitChan := make(chan struct{}, 2)
+	go send(ch, exitChan)
+	go recv(ch, exitChan)
+
+	var total = 0
+	for _ = range exitChan {
+		total++
+		if total == 2 {
+			break
+		}
+	}
+	fmt.Println("结束....")
+}
+```
+
+```go
+// ch chan<- int ,这样ch就只能写操作了
+func send(ch chan<- int, exitChan chan struct{}) {
+	for i := 0; i < 10; i++ {
+		ch <- i
+	}
+	close(ch)
+	var a struct{}
+	exitChan <- a
+}
+```
+
+```go
+// ch <-chan int ,这样ch就只能读操作了
+func recv(ch <-chan int, exitChan chan struct{}) {
+	for {
+		v, ok := <-ch
+		if !ok {
+			break
+		}
+		fmt.Println(v)
+	}
+	var a struct{}
+	exitChan <- a
+}
+```
 
 3) 使用select 可以解决从管道取数据的阻塞问题
 
