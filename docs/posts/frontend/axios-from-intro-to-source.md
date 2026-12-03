@@ -19,10 +19,10 @@ tag:
 
 ### 1.1. axios 是什么?
 
-1. axios 是一个基于 promise 的 HTTP 客户端, 本质上是对浏览器原生 XMLHttpRequest 和 Node.js http 模块的封装, 让我们可以用统一、简洁的方式发送异步请求  
-2. 前端最流行的ajax 请求库  
-3. react/vue 官方都推荐使用axios 发ajax 请求  
-4. 它是同构的 (isomorphic): 同一套 API 既能运行在浏览器端, 也能运行在 Node 端, 因此可用于服务端渲染 (SSR) 场景  
+1. `axios` 是一个基于 `promise` 的 `HTTP` 客户端, 本质上是对浏览器原生 `XMLHttpRequest` 和 `Node.js` `http` 模块的封装, 让我们可以用统一、简洁的方式发送异步请求  
+2. 前端最流行的 `ajax` 请求库  
+3. `react`/`vue` 官方都推荐使用 `axios` 发 `ajax` 请求  
+4. 它是同构的 (`isomorphic`): 同一套 `API` 既能运行在浏览器端, 也能运行在 `Node` 端, 因此可用于服务端渲染 (`SSR`) 场景  
 5. 文档: https://github.com/axios/axios  
 
 一个简单的使用示例:
@@ -50,22 +50,24 @@ axios.get('/user?ID=12345')
 
 ### 1.3. axios 常用语法
 
-axios(config): 通用/最本质的发任意类型请求的方式  
-axios(url[, config]): 可以只指定url 发get 请求  
-axios.request(config): 等同于axios(config)  
-axios.get(url[, config]): 发get 请求  
-axios.delete(url[, config]): 发delete 请求  
-axios.post(url[, data, config]): 发post 请求  
-axios.put(url[, data, config]): 发put 请求  
-axios.defaults.xxx: 请求的默认全局配置  
-axios.interceptors.request.use(): 添加请求拦截器  
-axios.interceptors.response.use(): 添加响应拦截器  
-axios.create([config]): 创建一个新的axios(它没有下面的功能)  
-axios.Cancel(): 用于创建取消请求的错误对象  
-axios.CancelToken(): 用于创建取消请求的token 对象  
-axios.isCancel(): 是否是一个取消请求的错误  
-axios.all(promises): 用于批量执行多个异步请求  
-axios.spread(): 用来指定接收所有成功数据的回调函数的方法  
+| 语法 | 说明 |
+| --- | --- |
+| `axios(config)` | 通用/最本质的发任意类型请求的方式 |
+| `axios(url[, config])` | 可以只指定 `url` 发 `get` 请求 |
+| `axios.request(config)` | 等同于 `axios(config)` |
+| `axios.get(url[, config])` | 发 `get` 请求 |
+| `axios.delete(url[, config])` | 发 `delete` 请求 |
+| `axios.post(url[, data, config])` | 发 `post` 请求 |
+| `axios.put(url[, data, config])` | 发 `put` 请求 |
+| `axios.defaults.xxx` | 请求的默认全局配置 |
+| `axios.interceptors.request.use()` | 添加请求拦截器 |
+| `axios.interceptors.response.use()` | 添加响应拦截器 |
+| `axios.create([config])` | 创建一个新的 `axios` (它没有下面的功能) |
+| `axios.Cancel()` | 用于创建取消请求的错误对象 |
+| `axios.CancelToken()` | 用于创建取消请求的 `token` 对象 |
+| `axios.isCancel()` | 是否是一个取消请求的错误 |
+| `axios.all(promises)` | 用于批量执行多个异步请求 |
+| `axios.spread()` | 用来指定接收所有成功数据的回调函数的方法 |
 
 ![第 2 页图片](./images/axios_p2_2.png)
 
@@ -73,23 +75,40 @@ axios.spread(): 用来指定接收所有成功数据的回调函数的方法
 
 #### 1.4.1. axios.create(config)
 
-1. 根据指定配置创建一个新的axios, 也就就每个新axios 都有自己的配置  
-2. 新axios 只是没有取消请求和批量发请求的方法, 其它所有语法都是一致的  
-3. 为什么要设计这个语法?  
-  (1) 需求: 项目中有部分接口需要的配置与另一部分接口需要的配置不太一  
-  样, 如何处理  
-  (2) 解决: 创建2 个新axios, 每个都有自己特有的配置, 分别应用到不同要  
-  求的接口请求中  
+1. **作用**: 根据指定配置创建一个新的 `axios` 实例, 也就是说每个新 `axios` 实例都有自己独立、互不干扰的配置  
+2. **能力差异**: 新 `axios` 只是没有**取消请求**和**批量发请求**的方法 (`Cancel` / `CancelToken` / `all` / `spread`), 其它所有语法与默认的 `axios` 都是一致的  
+3. **为什么要设计这个语法?**  
+   - **需求**: 项目中有部分接口需要的配置与另一部分接口需要的配置不太一样, 如何处理?  
+   - **解决**: 创建 2 个新 `axios` 实例, 每个都有自己特有的配置, 分别应用到不同要求的接口请求中  
 
-#### 拦截器函数/ajax 请求/请求的回调函数的调用顺序
+示例:
 
-1. 说明: 调用axios()并不是立即发送ajax 请求, 而是需要经历一个较长的流程  
-2. 流程: 请求拦截器2 => 请求拦截器1 => 发ajax 请求 => 响应拦截器1 => 响  
-  应拦截器2 => 请求的回调  
-3. 注意: 此流程是通过promise 串连起来的, 请求拦截器传递的是config, 响应  
-  拦截器传递的是response  
+```js
+// 通用请求实例
+const request = axios.create({
+  baseURL: 'https://api.example.com',
+  timeout: 10000
+})
 
-#### 1.4.2. 取消请求
+// 另一个需要不同配置的实例
+const upload = axios.create({
+  baseURL: 'https://upload.example.com',
+  headers: { 'Content-Type': 'multipart/form-data' }
+})
+
+request.get('/users')      // 请求 api.example.com
+upload.post('/file', data) // 请求 upload.example.com
+```
+
+#### 1.4.2. 拦截器函数 / ajax 请求 / 请求的回调函数的调用顺序
+
+1. **说明**: 调用 `axios()` 并不是立即发送 `ajax` 请求, 而是需要经历一个较长的流程  
+2. **流程**: 请求拦截器 2 => 请求拦截器 1 => 发 `ajax` 请求 => 响应拦截器 1 => 响应拦截器 2 => 请求的回调  
+3. **注意**: 此流程是通过 `promise` 串连起来的, **请求拦截器传递的是 `config`, 响应拦截器传递的是 `response`**  
+
+> **记忆要点**: 请求拦截器**后添加的先执行** (`unshift`), 响应拦截器**先添加的先执行** (`push`), 类似洋葱模型。
+
+#### 1.4.3. 取消请求
 
 1. 基本流程  
   配置cancelToken 对象  
