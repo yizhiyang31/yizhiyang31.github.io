@@ -298,6 +298,38 @@ const catalog: Book[] = [
     coverTheme: "blue",
     tab: "algorithm",
   },
+  {
+    id: "linux-command-quick-reference-2nd",
+    title: "Linux 指令范例速查手册（第 2 版）",
+    subtitle: "Linux Command Quick Reference, 2nd Edition",
+    category: "后端 · Linux",
+    level: "速查手册",
+    description:
+      "按命令与使用场景整理 Linux 常用指令，配合大量范例说明参数与用法，适合日常运维查阅和快速上手。",
+    file: "/books/linux-command-quick-reference-2nd.pdf",
+    size: "213.0 MB",
+    coverLabel: "LINUX",
+    coverTitle: "COMMAND REFERENCE",
+    coverEdition: "2nd Edition",
+    coverTheme: "amber",
+    tab: "backend",
+  },
+  {
+    id: "linux-command-line-shell-scripting-3rd",
+    title: "Linux 命令行与 shell 脚本编程大全（第 3 版）",
+    subtitle: "Linux Command Line and Shell Scripting Bible, 3rd Edition",
+    category: "后端 · Linux",
+    level: "脚本进阶",
+    description:
+      "系统讲解 Linux 命令行、Shell 脚本语法与文本处理，覆盖变量、流程控制、函数、sed 与 awk 等实用主题。",
+    file: "/books/linux-command-line-and-shell-scripting-3rd.pdf",
+    size: "21.0 MB",
+    coverLabel: "LINUX",
+    coverTitle: "SHELL SCRIPTING",
+    coverEdition: "3rd Edition",
+    coverTheme: "teal",
+    tab: "backend",
+  },
 ];
 
 const fallbackBook = (file: string, size: string): Book => {

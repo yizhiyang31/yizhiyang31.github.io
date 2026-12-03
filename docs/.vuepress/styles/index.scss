@@ -1574,17 +1574,27 @@ html {
 }
 
 [vp-content] table th {
-  background: transparent;
-  color: var(--vp-c-text-1);
+  background: var(--vp-c-brand-1);
+  color: #fff;
   font-family: var(--font-heading);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-wide);
+
+  [data-theme="dark"] & {
+    color: #0f172a;
+  }
 }
 
 [vp-content] table td {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   line-height: var(--lh-snug);
+}
+
+// 覆盖主题默认的斑马纹，表体统一使用透明背景
+[vp-content] tbody tr:nth-child(odd),
+[vp-content] tbody tr:nth-child(odd) > td {
+  background: transparent;
 }
 
 [vp-content] blockquote {

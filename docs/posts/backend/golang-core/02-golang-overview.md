@@ -12,21 +12,24 @@ tag:
 
 ## 2.1 什么是程序
 
-程序：就是完成某个功能的指令的集合。画一个图理解：
+程序：为了让计算机执行某些操作或解决某个问题而编写的一系列有序指令的集合。
+- 可以用"老板与秘书"来类比理解：老板依次下达口述、信函、传真等指令，秘书则逐条执行——程序就是这样一组要被执行的有序指令。画个图理解：
 
-![图 1](./images/ch02-001.jpg)
-
-![图 2](./images/ch02-002.jpg)
+![图 1](./images/ch02-001.png)
 
 ## 2.2 Go 语言的诞生小故事
 
 ### 2.2.1 Go 语言的核心开发团队-三个大牛
 
-![图 3](./images/ch02-003.jpg)
+- **Ken Thompson（肯·汤普森）**：1983 年图灵奖（Turing Award）和 1998 年美国国家技术奖（National Medal of Technology）得主。他与 Dennis Ritchie 是 Unix 的原创者。Thompson 也发明了后来衍生出 C 语言的 B 程序语言，同时也是 C 语言的主要发明人。2000 年……
+- **Rob Pike（罗布·派克）**：曾是贝尔实验室（Bell Labs）的 Unix 团队和 Plan 9 操作系统计划的成员。他与 Thompson 共事多年，并共创出广泛使用的 UTF-8 字元编码。
+- **Robert Griesemer**：曾协助制作 Java 的 HotSpot 编译器和 Chrome 浏览器的 JavaScript 引擎 V8。
 
 ### 2.2.2 Google 创造Golang 的原因
 
-![图 4](./images/ch02-004.jpg)
+1. 计算机硬件技术更新频繁，性能提高很快。目前主流的编程语言发展明显落后于硬件，不能合理利用多核多 CPU 的优势提升软件系统性能。
+2. 软件系统复杂度越来越高，维护成本越来越高，目前缺乏一个足够简洁高效的编程语言。【现有的编程语言：1. 风格不统一 2. 计算能力不够 3. 处理大并发不够好】
+3. 企业运行维护很多 C/C++ 的项目，C/C++ 程序运行速度虽然很快，但是编译速度确很慢，同时还存在内存泄漏的一系列的困扰需要解决。
 
 ### 2.2.3 Golang 的发展历程
 
@@ -40,60 +43,64 @@ Go 语言的最初原型。
 
 ## 2.3 Golang 的语言的特点
 
-•简介：  
-Go 语言保证了既能到达静态编译语言的安全和性能，又达到了动态语言开发维护的高效率  
-，使用一个表达式来形容Go 语言：Go = C + Python , 说明Go 语言既有C 静态语言程  
-序的运行速度，又能达到Python 动态语言的快速开发。  
-1) 从C 语言中继承了很多理念，包括表达式语法，控制结构，基础数据类型，调用参数传值，指针等  
-等，也保留了和C 语言一样的编译执行方式及弱化的指针  
-举一个案例(体验)：
+- 简介：Go 语言保证了既能到达静态编译语言的安全和性能，又达到了动态语言开发维护的高效率，使用一个表达式来形容Go 语言：Go = C + Python , 说明Go 语言既有C 静态语言程  序的运行速度，又能达到Python 动态语言的快速开发。  
 
-```go
-//go 语言的指针的使用特点(体验)
-func testPtr(num *int) {
-	*num = 20
-}
-```
+1) 从C 语言中继承了很多理念，包括表达式语法，控制结构，基础数据类型，调用参数传值，指针等等，也保留了和C 语言一样的编译执行方式及弱化的指针举一个案例(体验)：
+
+	```go
+	//go 语言的指针的使用特点(体验)
+	func testPtr(num *int) {
+		*num = 20
+	}
+	```
 
 2) 引入包的概念，用于组织程序结构，Go 语言的一个文件都要归属于一个包，而不能单独存在。
 
-![图 5](./images/ch02-005.jpg)
+	```go
+	package main // 一个go文件需要在一个包
 
+	import "fmt"
+
+	func sayOk() {
+		// 输出一句话
+		fmt.Println("ok")
+	}
+	```
 3) 垃圾回收机制，内存自动回收，不需开发人员管理  
 4) 天然并发(重要特点)  
-(1) 从语言层面支持并发，实现简单  
-(2) goroutine，轻量级线程，可实现大并发处理，高效利用多核。  
-(3) 基于CPS 并发模型(Communicating Sequential Processes )实现  
-5) 吸收了管道通信机制，形成Go 语言特有的管道channel 通过管道channel , 可以实现不同的goroute  
-之间的相互通信。  
+	(1) 从语言层面支持并发，实现简单  
+	(2) goroutine，轻量级线程，可实现大并发处理，高效利用多核。  
+	(3) 基于CPS 并发模型(Communicating Sequential Processes )实现  
+5) 吸收了管道通信机制，形成Go 语言特有的管道channel 通过管道channel , 可以实现不同的goroute之间的相互通信。  
 6) 函数可以返回多个值。举例：
-
-```go
-//写一个函数，实现同时返回和，差
-// go 函数支持返回多个值
-func getSumAndSub(n1 int, n2 int) (int, int) {
-	sum := n1 + n2 //go 语句后面不要带分号.
-	sub := n1 - n2
-	return sum, sub
-}
-```
+	```go
+	//写一个函数，实现同时返回和，差
+	// go 函数支持返回多个值
+	func getSumAndSub(n1 int, n2 int) (int, int) {
+		sum := n1 + n2 //go 语句后面不要带分号.
+		sub := n1 - n2
+		return sum, sub
+	}
+	```
 
 7) 新的创新：比如切片slice、延时执行defer
 
 ## 2.4 Golang 的开发工具的介绍
 
 ### 2.4.1 工具介绍
-
-![图 6](./images/ch02-006.jpg)
-
-![图 7](./images/ch02-007.jpg)
+1) Visual Studio Code（Microsoft 产品，VSCode）：一个运行于 Mac OS X、Windows 和 Linux 之上的，默认提供 Go 语言的语法高亮，安装 Go 语言插件，还可以支持智能提示，编译运行等功能。
+2) Sublime Text：可以免费使用，默认也支持 Go 代码语法高亮，只是保存次数达到一定数量之后就会提示是否购买，点击取消继续用，和正式注册版本没有任何区别。
+3) Vim：Vim 是从 vi 发展出来的一个文本编辑器，代码补全、编译及错误跳转等方便编程的功能特别丰富，在程序员中被广泛使用。
+4) Emacs：Emacs 传说中的神器，她不仅仅是一个编辑器，因为功能强大，可称它为集成开发环境。
+5) Eclipse：IDE 工具，开源免费，并提供 GoEclipse 插件。
+6) LiteIDE：LiteIDE 是一款专门为 Go 语言开发的跨平台轻量级集成开发环境（IDE），是国人开发的。
+7) JetBrains 公司的产品：PhpStorm、WebStorm 和 PyCharm 等 IDE 工具，都需要安装 Go 插件。
 
 ### 2.4.2 工具选择：
 
-•如何选择开发工具  
-我们先选择用visual studio code 或者vim 文本编辑器本，到大家对Go 语言有一定了解后，我们再  
-使用Eclipse 等IDE 开发工具。  
-•这是为什么呢?  
+如何选择开发工具  
+- 我们先选择用visual studio code 或者vim 文本编辑器本，到大家对Go 语言有一定了解后，我们再使用Eclipse 等IDE 开发工具。  
+这是为什么呢?  
 1) 更深刻的理解Go 语言技术,培养代码感。->写代码的感觉。  
 2) 有利于公司面试。-> 给你纸，写程序
 
@@ -113,13 +120,25 @@ https://code.visualstudio.com/download
 
 步骤2：双击安装文件，就可以一步一步安装，我个人的习惯是安装到d:/programs 目录.  
 当看到如下界面时，就表示安装成功!
-
 ![图 11](./images/ch02-011.jpg)
 
-步骤3: 简单的使用一下vscode  
-在d 盘创建了一个文件夹gocode.
+步骤3: 简单的使用一下vscode在d 盘创建了一个文件夹gocode.
 
-![图 12](./images/ch02-012.jpg)
+```
+d:/gocode/
+└── test.go
+```
+
+```go
+package main // 把这个 test.go 归属一个包
+
+import "fmt" // 引入一个包 fmt
+
+func main() {
+	// 输出 hello
+	fmt.Println("hello")
+}
+```
 
 3) 演示如何在Linux(ubuntu /centos)下安装vscode 并使用  
 这里，我们介绍一下我的linux 的环境:  
@@ -127,15 +146,14 @@ https://code.visualstudio.com/download
 
 ![图 13](./images/ch02-013.jpg)
 
-步骤2: 因为我这里使用的是虚拟机的ubuntu, 因此我们需要先将vscode 安装软件传输到ubuntu  
-下,使用的xftp5 软件上传。  
+步骤2: 因为我这里使用的是虚拟机的ubuntu, 因此我们需要先将vscode 安装软件传输到ubuntu下,使用的xftp5 软件上传。  
 步骤3: 如果你是在ubuntu 下做go 开发，我们建议将vscode 安装到/opt 目录..  
 步骤4：将安装软件拷贝到/opt  
 步骤5:cd/opt 【切换到/opt】  
 步骤6: 将安装文件解决即可
-
-![图 14](./images/ch02-014.jpg)
-
+	```bash
+	root@ubuntu:/opt# tar -zxvf code-stable-code_1.22.2-1523551015_amd64.tar.gz
+	```
 步骤7: 现在进入解压后的目录，即可运行我们的vscode
 
 ![图 15](./images/ch02-015.jpg)
@@ -152,14 +170,21 @@ https://code.visualstudio.com/download
 细节: 在，默认情况下mac 没有启动ssh 服务，所以需要我们启动一下，才能远程传输文件.  
 mac 本身安装了ssh 服务，默认情况下不会开机自启  
 1.启动sshd 服务：  
-sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist  
+	```bash
+	sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
+	```
 2.停止sshd 服务：  
-sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist  
+	```bash
+	sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
+	``` 
 3 查看是否启动：  
-sudo launchctl list | grep ssh  
+	```bash
+	sudo launchctl list | grep ssh  
+	```
 如果看到下面的输出表示成功启动了：  
 －－－－－－－－－－－－－－  
 - 0 com.openssh.sshd  
+
 步骤3：将安装软件解压后即可使用.
 
 ![图 18](./images/ch02-018.jpg)
@@ -211,22 +236,37 @@ Windows 下：根据自己系统是32 位还是64 位进行下载：
 
 如何测试我们的go 的sdk 安装成功。
 
-![图 23](./images/ch02-023.jpg)
+```bash
+D:\programfiles\go\bin>go version
+go version go1.9.2 windows/amd64
+```
 
 ### 2.5.4 windows 下配置Golang 环境变量：
 
-•为什么需要配置环境变量
+为什么需要配置环境变量
 
-![图 24](./images/ch02-024.jpg)
+1) 看一个现象：在 dos 命令行中敲入 `go`，出现错误提示
 
-•配置环境变量介绍  
-根据windows 系统在查找可执行程序的原理，可以将Go 所在路径定义到环境变量中，让系统帮我  
-们去找运行执行的程序，这样在任何目录下都可以执行go 指令。  
-•在Go 开发中，需要配置哪些环境变量
+	```bash
+	C:\Users\Administrator>go
+	'go' 不是内部或外部命令，也不是可运行的程序或批处理文件。
+	```
 
-![图 25](./images/ch02-025.jpg)
+2) 原因分析
 
-•看老师如何配置  
+- 错误原因：当前执行的程序在当前目录下如果不存在，windows 系统会在系统中已有的一个名为 `path` 的环境变量指定的目录中查找。如果仍未找到，会出现以上的错误提示。所以进入到 go 安装路径 `\bin` 目录下，执行 go，会看到 go 参数提示信息。
+
+配置环境变量介绍  
+根据windows 系统在查找可执行程序的原理，可以将Go 所在路径定义到环境变量中，让系统帮我们去找运行执行的程序，这样在任何目录下都可以执行go 指令。  
+在Go 开发中，需要配置哪些环境变量
+
+| 环境变量 | 说明 |
+| --- | --- |
+| GOROOT | 指定 SDK 的安装路径 `d:/programs/go` |
+| Path | 添加 SDK 的 `/bin` 目录 |
+| GOPATH | 工作目录，将来我们的 go 项目的工作路径 |
+
+看老师如何配置  
 步骤1：先打开环境变量配置的界面
 
 ![图 26](./images/ch02-026.jpg)
@@ -248,7 +288,10 @@ Windows 下：根据自己系统是32 位还是64 位进行下载：
 2) GOPATH：是一个新建的环境变量  
 •测试一下我们的环境变量是否配置ok
 
-![图 30](./images/ch02-030.jpg)
+```bash
+C:\Users\Administrator>go version
+go version go1.9.2 windows/amd64
+```
 
 注意：配置环境变量后，需要重新打开一次dos 的终端，这样环境变量才会生效。
 
@@ -262,7 +305,12 @@ Linux 下：根据系统是32 位还是64 位进行下载：
 64 位系统：go1.9.2.linux-amd64.tar.gz  
 如何确认你的linux 是多少位：
 
-![图 31](./images/ch02-031.jpg)
+```bash
+liguigu@ubuntu:~$ uname -a
+Linux ubuntu 4.13.0-38-generic #43~16.04.1-Ubuntu SMP Wed Mar
+18 18:54:48 x86_64 x86_64 x86_64 GNU/Linux
+liguigu@ubuntu:~$
+```
 
 2) 请注意：安装路径不要有中文或者特殊符号如空格等  
 3) SDK 安装目录建议：linux 放在/opt 目录下  
@@ -271,24 +319,38 @@ Linux 下：根据系统是32 位还是64 位进行下载：
 步骤1: 将go1.9.2.linux-amd64.tar.gz 传输到ubuntu  
 步骤2: 将go1.9.2.linux-amd64.tar.gz 拷贝到/opt 下
 
-![图 32](./images/ch02-032.jpg)
+```bash
+liguigu@ubuntu:~$ cp go1.9.2.linux-amd64.tar.gz /opt
+```
 
 步骤3: cd /opt  
 步骤4：tar -zxvfgo1.9.2.linux-amd64.tar.gz [解压后，就可以看到一个go 目录]  
 步骤5: cdgo/bin  
 步骤6：./go version
 
-![图 33](./images/ch02-033.jpg)
+```bash
+root@ubuntu:/opt/go/bin# ./go version
+go version go1.9.2 linux/amd64
+root@ubuntu:/opt/go/bin#
+```
 
 ### 2.6.2 Linux 下配置Golang 环境变量
 
 步骤1：使用root 的权限来编辑vim /etc/profile 文件
 
-![图 34](./images/ch02-034.jpg)
+```bash
+export GOROOT=/opt/go
+export PATH=$PATH:$GOROOT/bin
+export GOPATH=$HOME/goproject
+```
 
 步骤2: 如果需要生效的话，需要注销一下(重新登录)，再使用
 
-![图 35](./images/ch02-035.jpg)
+```bash
+atguigu@ubuntu:~$ go version
+go version go1.9.2 linux/amd64
+atguigu@ubuntu:~$ atguigu@ubuntu:~$
+```
 
 ## 2.7 Mac 下搭建Go 开发环境-安装和配置SDK
 
@@ -306,7 +368,11 @@ Mac OS 系统的安装包：go1.9.2.darwin-amd64.tar.gz
 步骤3：解压tar -zxvfgo1.9.2.darwin-amd64.tar.gz  
 步骤4: 解压后，我们会得到一个目录go，进入到go/bin 就是可以使用
 
-![图 36](./images/ch02-036.jpg)
+```bash
+atguiguMac:bin atguigu$ ./go version
+go version go1.9.2 darwin/amd64
+atguiguMac:bin atguigu$
+```
 
 这里还是有一个问题，就是如果我们不做bin 目录下，就使用不了go 程序。因此我们仍然需要配置go  
 的环境变量。
@@ -315,11 +381,20 @@ Mac OS 系统的安装包：go1.9.2.darwin-amd64.tar.gz
 
 步骤1：使用root 用户，修改/etc/profile 增加环境变量的配置
 
-![图 37](./images/ch02-037.jpg)
+```bash
+export GOROOT=$HOME/go_dev/go
+export PATH=$PATH:$GOROOT/bin
+export GOPATH=$HOME/goproject
+```
 
 步骤2: 配置完后，需要重新注销用户，配置才会生效.
-
-![图 38](./images/ch02-038.jpg)
+```bash
+atguigudeMac:~ atguigu$ pwd
+/Users/atguigu
+atguigudeMac:~ atguigu$ go version
+go version go1.9.2 darwin/amd64
+atguigudeMac:~ atguigu$
+```
 
 ## 2.8 Go 语言快速开发入门
 
@@ -331,13 +406,31 @@ Mac OS 系统的安装包：go1.9.2.darwin-amd64.tar.gz
 
 1) 开发这个程序/项目时，go 的目录结构怎么处理.
 
-![图 39](./images/ch02-039.jpg)
+```
+.
+├── gocode/
+├── goproject/
+│   └── src/
+│       └── go_code/
+│           ├── project01/
+│           │   ├── main/
+│           │   └── package/
+│           └── project02/
+```
 
 2) 代码如下：
 
-![图 40](./images/ch02-040.jpg)
+```go
+//要求开发一个hello.go 程序，可以输出"hello,world"
 
-对上图的说明  
+package main
+import "fmt"
+func main() {
+	fmt.Println("hello,world!")
+}
+```
+
+对上面代码的说明  
 (1) go 文件的后缀是.go
 
 (2) package main  
