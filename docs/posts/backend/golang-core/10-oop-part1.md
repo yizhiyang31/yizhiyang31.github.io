@@ -355,10 +355,9 @@ Golang 中的方法是作用在指定的数据类型上的(即：和指定的数
 
 ### 10.2.2 方法的声明和调用
 
+```go
 type A struct {  
 Num int
-
-```go
 }
 func (a A) test() {
 fmt.Println(a.Num)

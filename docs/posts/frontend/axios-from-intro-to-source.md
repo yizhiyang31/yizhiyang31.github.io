@@ -15,16 +15,29 @@ tag:
 
 # axios 从入门到源码分析
 
-
-![第 1 页图片](./images/axios_p1_1.png)
-
 ## 1. 第1 章：axios 的理解和使用
 
 ### 1.1. axios 是什么?
 
-1. 前端最流行的ajax 请求库  
-2. react/vue 官方都推荐使用axios 发ajax 请求  
-3. 文档: https://github.com/axios/axios  
+1. axios 是一个基于 promise 的 HTTP 客户端, 本质上是对浏览器原生 XMLHttpRequest 和 Node.js http 模块的封装, 让我们可以用统一、简洁的方式发送异步请求  
+2. 前端最流行的ajax 请求库  
+3. react/vue 官方都推荐使用axios 发ajax 请求  
+4. 它是同构的 (isomorphic): 同一套 API 既能运行在浏览器端, 也能运行在 Node 端, 因此可用于服务端渲染 (SSR) 场景  
+5. 文档: https://github.com/axios/axios  
+
+一个简单的使用示例:
+
+```js
+axios.get('/user?ID=12345')
+  .then(function (response) {
+    // 请求成功, response 是响应对象, 真正的数据在 response.data 中
+    console.log(response.data)
+  })
+  .catch(function (error) {
+    // 请求失败
+    console.log(error)
+  })
+```
 
 ### 1.2. axios 特点
 
