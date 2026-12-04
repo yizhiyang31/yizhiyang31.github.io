@@ -15,6 +15,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/go-zero/": "go-zero",
   "/posts/backend/goframe/": "GoFrame",
   "/posts/backend/dbx/": "DBX",
+  "/posts/backend/linux/": "Linux 课程",
   "/posts/python/": "Python 基础",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
@@ -221,6 +222,10 @@ const backendSeriesSidebar = [
   { text: "MySQL", prefix: "/posts/backend/mysql/", collapsible: true, children: mysqlArticles },
   { text: "go-zero", prefix: "/posts/backend/go-zero/", collapsible: true, children: goZeroArticles },
   { text: "DBX", prefix: "/posts/backend/dbx/", collapsible: true, children: dbxArticles },
+  {
+    text: "Linux 课程（完整版）",
+    link: "/posts/backend/linux/linux-course-full.html",
+  },
 ];
 
 const pythonArticles = [
