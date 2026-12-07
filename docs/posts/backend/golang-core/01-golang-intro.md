@@ -13,7 +13,8 @@ tag:
 ## 1.1 Golang 的学习方向
 
 - Go 语言通常简称 Golang，是 Google 开发并开源的一门静态类型、编译型编程语言。它语法简洁、原生支持并发，兼具开发效率与运行性能，常用于构建服务端、分布式系统和云原生应用。
-- 官网：[The Go Programming Language](https://go.dev/)；国内镜像：[golang.google.cn](https://golang.google.cn/)。
+- 官网：[The Go Programming Language](https://go.dev/)；
+- 国内镜像：[golang.google.cn](https://golang.google.cn/)。
 
 ![图 1](./images/ch01-001.jpg)
 
@@ -21,14 +22,12 @@ tag:
 
 ### 1.2.1 区块链的应用开发
 
-区块链技术，<sup>[1]</sup> 简称 BT（Blockchain technology），也被称之为分布式账本技术，是一种互联网数据库技术，其特点是去中心化、公开透明，让每个人均可参与数据库记录。
+- 区块链技术，<sup>[1]</sup> 简称 BT（Blockchain technology），也被称之为分布式账本技术，是一种互联网数据库技术，其特点是去中心化、公开透明，让每个人均可参与数据库记录。
 
 ### 1.2.2 后台的服务应用
 
 美团后台流量支撑程序
-- 支撑主站后台流量（排序，推荐，搜索等），提供负载均衡，cache，容错，按条件分流，统计运行指标（qps，latency）等功能。→Golang
-
-仙侠道
+- 支撑主站后台流量（排序，推荐，搜索等），提供负载均衡，cache，容错，按条件分流，统计运行指标（qps，latency）等功能
 - 产品网址：仙侠道官网 - 心动游戏  
 - 应用范围：游戏服务端（通讯、逻辑、数据存储）
 
