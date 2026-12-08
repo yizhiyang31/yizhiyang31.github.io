@@ -395,6 +395,13 @@ const deployArticles = [
   },
 ];
 
+const rdTrainingArticles = [
+  {
+    text: "研发部 2025 年培训（项目启动、执行与完结）",
+    link: "/posts/engineering/rd-training-full.html",
+  },
+];
+
 const gitArticles = [
   { text: "第 1 章 Git 操作", link: "/posts/engineering/git/01-git-operations.html" },
   { text: "第 2 章 代码风格", link: "/posts/engineering/git/02-code-style.html" },
@@ -417,6 +424,11 @@ const engineeringSidebar = [
     collapsible: true,
     children: deployArticles,
   },
+  {
+    text: "研发部培训",
+    collapsible: true,
+    children: rdTrainingArticles,
+  },
 ];
 
 const engineeringCategorySidebar = [
@@ -428,6 +440,10 @@ const engineeringCategorySidebar = [
   {
     text: "部署",
     children: deployArticles,
+  },
+  {
+    text: "研发部培训",
+    children: rdTrainingArticles,
   },
 ];
 
@@ -517,6 +533,7 @@ export default defineUserConfig({
       "/posts/frontend/react/": reactSidebar,
       "/posts/frontend/react-router6/": reactRouter6Sidebar,
       "/posts/engineering/git/": engineeringSidebar,
+      "/posts/engineering/rd-training-full.html": engineeringSidebar,
       "/posts/engineering/github-pages-deploy.html": engineeringSidebar,
       "/posts/engineering/vuepress-theme-hope-blog.html": engineeringSidebar,
       "/posts/": [
