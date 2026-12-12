@@ -15,6 +15,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/go-zero/": "go-zero",
   "/posts/backend/goframe/": "GoFrame",
   "/posts/backend/dbx/": "DBX",
+  "/posts/backend/java/": "Java 基础",
   "/posts/backend/linux/": "Linux 课程",
   "/posts/ai/": "人工智能",
   "/posts/ai/nlp/": "尚硅谷大模型技术之 NLP",
@@ -199,6 +200,38 @@ const dbxArticles = [
   },
 ];
 
+const javaArticles = [
+  { text: "第 1 章 Java 语言概述", link: "/posts/backend/java/01-java-overview.html" },
+  { text: "第 2 章 变量与运算符", link: "/posts/backend/java/02-variables-operators.html" },
+  { text: "第 3 章 流程控制语句", link: "/posts/backend/java/03-control-flow.html" },
+  { text: "第 4 章 IntelliJ IDEA 常用快捷键一览表", link: "/posts/backend/java/04-idea-shortcuts.html" },
+  { text: "第 4 章 IDEA 的安装与使用（上）", link: "/posts/backend/java/05-idea-setup-part1.html" },
+  { text: "第 4 章 IDEA 的安装与使用（下）", link: "/posts/backend/java/06-idea-setup-part2.html" },
+  { text: "第 5 章 数组", link: "/posts/backend/java/07-arrays.html" },
+  { text: "第 7 章 面向对象编程（进阶）", link: "/posts/backend/java/08-oop-advanced.html" },
+  { text: "第 8 章 面向对象编程（高级）", link: "/posts/backend/java/09-oop-advanced2.html" },
+  { text: "第 9 章 异常处理", link: "/posts/backend/java/10-exception-handling.html" },
+  { text: "第 10 章 多线程", link: "/posts/backend/java/11-multithreading.html" },
+  { text: "第 11 章 常用类和基础 API", link: "/posts/backend/java/12-common-classes-api.html" },
+  { text: "第 12 章 集合框架", link: "/posts/backend/java/13-collection-framework.html" },
+  { text: "第 13 章 泛型", link: "/posts/backend/java/14-generics.html" },
+  { text: "第 14 章 数据结构与集合源码", link: "/posts/backend/java/15-data-structures-collection-source.html" },
+  { text: "第 15 章 File 类与 IO 流", link: "/posts/backend/java/16-file-and-io.html" },
+  { text: "第 16 章 网络编程", link: "/posts/backend/java/17-network-programming.html" },
+  { text: "第 17 章 反射机制", link: "/posts/backend/java/18-reflection.html" },
+  { text: "第 18 章 JDK8-17 新特性（上）", link: "/posts/backend/java/19-jdk8-17-part1.html" },
+  { text: "第 18 章 JDK8-17 新特性（下）", link: "/posts/backend/java/20-jdk8-17-part2.html" },
+];
+
+const javaSidebar = [
+  {
+    text: "Java 基础",
+    prefix: "/posts/backend/java/",
+    collapsible: true,
+    children: javaArticles,
+  },
+];
+
 const linuxArticles = [
   { text: "第 1 章 Linux 开山篇", link: "/posts/backend/linux/01-linux-intro.html" },
   { text: "第 2 章 基础篇 Linux 入门", link: "/posts/backend/linux/02-linux-basics.html" },
@@ -257,6 +290,7 @@ const backendSeriesSidebar = [
   { text: "MySQL", prefix: "/posts/backend/mysql/", collapsible: true, children: mysqlArticles },
   { text: "go-zero", prefix: "/posts/backend/go-zero/", collapsible: true, children: goZeroArticles },
   { text: "DBX", prefix: "/posts/backend/dbx/", collapsible: true, children: dbxArticles },
+  ...javaSidebar,
   ...linuxSidebar,
 ];
 
