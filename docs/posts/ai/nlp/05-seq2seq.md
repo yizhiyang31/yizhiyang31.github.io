@@ -19,7 +19,6 @@ Seq2Seq 的模型结构、编码器、解码器与案例实现。
 
 <!-- PDF 第 98 页 -->
 
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 **第 5 章 Seq2Seq 模型**  
 
@@ -27,10 +26,6 @@ Seq2Seq 的模型结构、编码器、解码器与案例实现。
 
 <!-- PDF 第 99 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 传统的自然语言处理任务（如文本分类、序列标注）以​ ​ 静态输出​ ​ 为主，其目标  
 是预测固定类别或标签。然而，现实中的许多应用需要模型​ ​ 动态生成新的序列​ ​ ，例  
@@ -63,10 +58,6 @@ Seq2Seq 模型由一个编码器（Encoder）和一个解码器（Decoder）构�
 不断累积，最终会在最后一个时间步形成一个包含整句信息的隐藏状态。  
 <!-- PDF 第 100 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 这个最后的隐藏状态就会作为上下文向量（context vector），传递给解码器，用于指导  
 后续的序列生成。  
@@ -92,10 +83,6 @@ Seq2Seq 模型由一个编码器（Encoder）和一个解码器（Decoder）构�
 如何续写，以及何时结束，从而掌握完整的生成流程。  
 <!-- PDF 第 101 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ## 5.3 模型训练和推理机制
 
@@ -125,10 +112,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 如图下图所示  
 <!-- PDF 第 102 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ![第 102 页配图](./images/nlp_p102_img102.jpg)
 
@@ -149,10 +132,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 
 <!-- PDF 第 103 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 模型推理是 Seq2Seq 模型在实际任务中生成目标序列的过程，通常包括以下几个环节：  
 1）编码器处理  
@@ -189,10 +168,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 
 <!-- PDF 第 104 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 1）数据处理  
 本案例使用的数据集来自阿里云天池平台，共包含 29,155 对中英文平行语句。原始文  
@@ -224,10 +199,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 优化器：使用 Adam 优化器进行参数更新。  
 <!-- PDF 第 105 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 4）推理方案  
 推理阶段采用自回归生成策略（Autoregressive Generation）。  
@@ -249,10 +220,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 1）项目结构  
 <!-- PDF 第 106 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ![第 106 页配图](./images/nlp_p106_img105.jpg)
 
@@ -280,10 +247,6 @@ def process():
 
 <!-- PDF 第 107 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```
     )
@@ -327,10 +290,6 @@ add_sos_eos=True)
 
 <!-- PDF 第 108 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
         lambda x: zh_tokenizer.encode(x, seq_len=config.SEQ_LEN,
@@ -374,10 +333,6 @@ class BaseTokenizer:
 
 <!-- PDF 第 109 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
         解码抽象方法。
@@ -421,10 +376,6 @@ enumerate(vocab_list)}
 
 <!-- PDF 第 110 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
         """
@@ -465,10 +416,6 @@ class ChineseTokenizer(BaseTokenizer):
 
 <!-- PDF 第 111 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
 class EnglishTokenizer(BaseTokenizer):
@@ -511,10 +458,6 @@ if __name__ == '__main__':
 
 <!-- PDF 第 112 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     for inputs, targets in train_loader:
@@ -559,10 +502,6 @@ class TranslationEncoder(nn.Module):
 
 <!-- PDF 第 113 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     def forward(self, src):
@@ -607,10 +546,6 @@ class TranslationDecoder(nn.Module):
 
 <!-- PDF 第 114 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     def forward(self, tgt, hidden):
@@ -654,10 +589,6 @@ from dataset import get_dataloader
 
 <!-- PDF 第 115 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
 from tokenizer import ChineseTokenizer, EnglishTokenizer
@@ -696,10 +627,6 @@ def train_one_epoch(dataloader, encoder, decoder, loss_function, optimizer,devic
 
 <!-- PDF 第 116 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
             decoder_output, decoder_hidden = decoder(decoder_input,
@@ -738,10 +665,6 @@ def train():
 
 <!-- PDF 第 117 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     loss_function =
@@ -782,10 +705,6 @@ def predict_batch(input_tensor, encoder, decoder, en_tokenizer, device):
 
 <!-- PDF 第 118 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     :param input_tensor: 中文输入张量，形状 (batch_size, seq_len)。
@@ -828,10 +747,6 @@ decoder_hidden)
 
 <!-- PDF 第 119 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
             if all(finished):
@@ -869,10 +784,6 @@ def run_predict():
 
 <!-- PDF 第 120 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     encoder = TranslationEncoder(
@@ -916,10 +827,6 @@ from predict import predict_batch
 
 <!-- PDF 第 121 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
 def evaluate(dataloader, encoder, decoder, zh_tokenizer, en_tokenizer,device):
@@ -960,10 +867,6 @@ def run_evaluate():
 
 <!-- PDF 第 122 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
-> 更多 Java –大数据 –前端 –python 人工智能资料下载，可百度访问：尚硅谷官网  
 
 ```python
     zh_tokenizer = ChineseTokenizer.from_vocab(config.PROCESSED_DATA_DIR
@@ -1003,9 +906,6 @@ PROCESSED_DATA_DIR = BASE_DIR / 'data' / 'processed' # 处理后的数据保存�
 
 <!-- PDF 第 123 页 -->
 
-> 尚硅谷大模型技术之 NLP  
-> ———————————————————————————  
-> ——  
 
 ```
 RAW_DATA_DIR = BASE_DIR / 'data' / 'raw' # 原始数据保存路径
