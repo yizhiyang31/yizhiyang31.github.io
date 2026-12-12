@@ -36,54 +36,54 @@ Java 终于拥有了像Python 和 Scala 之类语言的REPL工具（交互式编
 - 调出jShell
 
 
- ![image-20220527205410620](images/image-20220527205410620.png)
+ ![image-20220527205410620](./images/image-20220527205410620.png)
 
 - 获取帮助
 
 
- ![image-20220527205418073](images/image-20220527205418073.png)
+ ![image-20220527205418073](./images/image-20220527205418073.png)
 
 - 基本使用
 
 
- ![image-20220527205429720](images/image-20220527205429720.png)
+ ![image-20220527205429720](./images/image-20220527205429720.png)
 
 - 导入指定的包
 
 
- ![image-20220527205440068](images/image-20220527205440068.png)
+ ![image-20220527205440068](./images/image-20220527205440068.png)
 
 - 默认已经导入如下的所有包：（包含java.lang包）
 
 
- ![image-20220527205445267](images/image-20220527205445267.png)
+ ![image-20220527205445267](./images/image-20220527205445267.png)
 
 - 只需按下 Tab 键，就能自动补全代码
 
 
- ![image-20220527205451352](images/image-20220527205451352.png)
+ ![image-20220527205451352](./images/image-20220527205451352.png)
 
 - 列出当前 session 里所有有效的代码片段
 
 
- ![image-20220527205458774](images/image-20220527205458774.png)
+ ![image-20220527205458774](./images/image-20220527205458774.png)
 
 - 查看当前 session 下所有创建过的变量
 
 
- ![image-20220527205506632](images/image-20220527205506632.png)
+ ![image-20220527205506632](./images/image-20220527205506632.png)
 
 - 查看当前 session 下所有创建过的方法
 
 
- ![image-20220527205513459](images/image-20220527205513459.png)
+ ![image-20220527205513459](./images/image-20220527205513459.png)
 
 > Tips：我们还可以重新定义相同方法名和参数列表的方法，即对现有方法的修改（或覆盖）。
 
 - 使用外部代码编辑器来编写 Java 代码
 
 
- ![image-20220527205519915](images/image-20220527205519915.png)
+ ![image-20220527205519915](./images/image-20220527205519915.png)
 
 从外部文件加载源代码【HelloWorld.java】
 
@@ -101,12 +101,12 @@ printHello();
 - 使用/open命令调用
 
 
- ![image-20220527205827712](images/image-20220527205827712.png)
+ ![image-20220527205827712](./images/image-20220527205827712.png)
 
 - 退出jShell
 
 
- ![image-20220527205904000](images/image-20220527205904000.png)
+ ![image-20220527205904000](./images/image-20220527205904000.png)
 
 ### 6.2 异常处理之try-catch资源关闭
 
@@ -288,39 +288,39 @@ var iterator = set.iterator();
 
 声明一个成员变量，并初始化值为null
 
- ![image-20220528155628337](images/image-20220528155628337.png)
+ ![image-20220528155628337](./images/image-20220528155628337.png)
 
 声明一个数组变量，并为数组静态初始化（省略new的情况下）
 
- ![image-20220528155436304](images/image-20220528155436304.png)
+ ![image-20220528155436304](./images/image-20220528155436304.png)
 
 没有初始化的方法内的局部变量声明
 
- ![image-20220528155525774](images/image-20220528155525774.png)
+ ![image-20220528155525774](./images/image-20220528155525774.png)
 
 方法的返回值类型
 
- ![image-20220528155537713](images/image-20220528155537713.png)
+ ![image-20220528155537713](./images/image-20220528155537713.png)
 
 方法的参数类型
 
- ![image-20220528155549303](images/image-20220528155549303.png)
+ ![image-20220528155549303](./images/image-20220528155549303.png)
 
 构造器的参数类型
 
- ![image-20220528155614708](images/image-20220528155614708.png)
+ ![image-20220528155614708](./images/image-20220528155614708.png)
 
 作为catch块中异常类型
 
- ![image-20220528155640498](images/image-20220528155640498.png)
+ ![image-20220528155640498](./images/image-20220528155640498.png)
 
 Lambda表达式中函数式接口的类型
 
- ![image-20220528155423180](images/image-20220528155423180.png)
+ ![image-20220528155423180](./images/image-20220528155423180.png)
 
 方法引用中函数式接口的类型
 
- ![image-20220528155429055](images/image-20220528155429055.png)
+ ![image-20220528155429055](./images/image-20220528155429055.png)
 
 **注意：**
 
@@ -1108,23 +1108,23 @@ public non-sealed class Square extends Shape {...} //non-sealed表示可以允�
 Optional提供很多有用的方法，这样我们就不用显式进行空值检测。
 
 - `创建Optional类对象的方法：`
-- static <T> Optional<T> empty() ：用来创建一个空的Optional实例
-  - static <T> Optional<T> of(T value) ：用来创建一个Optional实例，value必须非空
+- static &lt;T&gt; Optional&lt;T&gt; empty() ：用来创建一个空的Optional实例
+  - static &lt;T&gt; Optional&lt;T&gt; of(T value) ：用来创建一个Optional实例，value必须非空
   - `static <T> Optional<T> ofNullable(T value)` ：用来创建一个Optional实例，value可能是空，也可能非空
   
 - `判断Optional容器中是否包含对象：`
 
   - boolean isPresent() : 判断Optional容器中的值是否存在
-  - void ifPresent(Consumer<? super T> consumer) ：判断Optional容器中的值是否存在，如果存在，就对它进行Consumer指定的操作，如果不存在就不做
+  - void ifPresent(Consumer&lt;? super T&gt; consumer) ：判断Optional容器中的值是否存在，如果存在，就对它进行Consumer指定的操作，如果不存在就不做
 
 - `获取Optional容器的对象：`
 - T get(): 如果调用对象包含值，返回该值。否则抛异常。T get()与of(T value)配合使用
   
 - `T orElse(T other) `：orElse(T other) 与ofNullable(T value)配合使用，如果Optional容器中非空，就返回所包装值，如果为空，就用orElse(T other)other指定的默认值（备胎）代替
   
-- T orElseGet(Supplier<? extends T> other) ：如果Optional容器中非空，就返回所包装值，如果为空，就用Supplier接口的Lambda表达式提供的值代替
+- T orElseGet(Supplier&lt;? extends T&gt; other) ：如果Optional容器中非空，就返回所包装值，如果为空，就用Supplier接口的Lambda表达式提供的值代替
   
-- T orElseThrow(Supplier<? extends X> exceptionSupplier) ：如果Optional容器中非空，就返回所包装值，如果为空，就抛出你指定的异常类型代替原来的NoSuchElementException
+- T orElseThrow(Supplier&lt;? extends X&gt; exceptionSupplier) ：如果Optional容器中非空，就返回所包装值，如果为空，就抛出你指定的异常类型代替原来的NoSuchElementException
 
 举例：
 
@@ -1206,9 +1206,9 @@ public class TestOptional {
 | **新增方法**                                                 | **描述**                                                     | **新增的版本** |
 | ------------------------------------------------------------ | ------------------------------------------------------------ | -------------- |
 | boolean isEmpty()                                            | 判断value是否为空                                            | JDK  11        |
-| ifPresentOrElse(Consumer<? super T> action, Runnable emptyAction) | value非空，执行参数1功能；如果value为空，执行参数2功能       | JDK  9         |
-| Optional<T> or(Supplier<? extends Optional<? extends T>> supplier) | value非空，返回对应的Optional；value为空，返回形参封装的Optional | JDK  9         |
-| Stream<T> stream()                                           | value非空，返回仅包含此value的Stream；否则，返回一个空的Stream | JDK  9         |
+| ifPresentOrElse(Consumer&lt;? super T&gt; action, Runnable emptyAction) | value非空，执行参数1功能；如果value为空，执行参数2功能       | JDK  9         |
+| Optional&lt;T&gt; or(Supplier&lt;? extends Optional&lt;? extends T&gt;&gt; supplier) | value非空，返回对应的Optional；value为空，返回形参封装的Optional | JDK  9         |
+| Stream&lt;T&gt; stream()                                           | value非空，返回仅包含此value的Stream；否则，返回一个空的Stream | JDK  9         |
 | T orElseThrow()                                              | value非空，返回value；否则抛异常NoSuchElementException       | JDK  10        |
 
 ### 7.2 String存储结构和API变更
@@ -1403,7 +1403,7 @@ System.out.println(_);
 
 但是，在java 9 中规定“_”不再可以单独命名标识符了，如果使用，会报错：
 
-![image-20220527233322495](images/image-20220527233322495.png)
+![image-20220527233322495](./images/image-20220527233322495.png)
 
 
 
@@ -1454,7 +1454,7 @@ G1最大的亮点就是可以尽量的避免full gc。但毕竟是“尽量”�
 
 **JDK12：Shenandoah GC：低停顿时间的GC**
 
-![image-20220528212254705](images/image-20220528212254705.png)
+![image-20220528212254705](./images/image-20220528212254705.png)
 
 Shenandoah 垃圾回收器是 Red Hat 在 2014 年宣布进行的一项垃圾收集器研究项目 Pauseless GC 的实现，旨在**针对 JVM 上的内存收回实现低停顿的需求**。
 
@@ -1466,7 +1466,7 @@ Shenandoah GC 主要目标是 99.9% 的暂停小于 10ms，暂停与堆大小无
 
 Shenandoah开发团队在实际应用中的测试数据：
 
-![image-20220528212323729](images/image-20220528212323729.png)
+![image-20220528212323729](./images/image-20220528212323729.png)
 
 **JDK15：Shenandoah垃圾回收算法转正**
 
@@ -1497,9 +1497,9 @@ ZGC的设计目标是：支持TB级内存容量，暂停时间低（<10ms），�
 - ZGC与Shenandoah目标高度相似，在尽可能对吞吐量影响不大的前提下，实现在任意堆内存大小下都可以把垃圾收集的停顿时间限制在`十毫秒以内`的低延迟。
 
 
-![image-20220528212414676](images/image-20220528212414676.png)
+![image-20220528212414676](./images/image-20220528212414676.png)
 
-![image-20220528212421319](images/image-20220528212421319.png)
+![image-20220528212421319](./images/image-20220528212421319.png)
 
 **JDK15：ZGC 功能转正**
 

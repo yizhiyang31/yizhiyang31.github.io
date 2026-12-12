@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-![第3阶段：Java高级应用-第18章](images/第3阶段：Java高级应用-第18章.png)
+![第3阶段：Java高级应用-第18章](./images/第3阶段：Java高级应用-第18章.png)
 
 
 
@@ -91,11 +91,11 @@ LTS（Long-term Support）即长期支持。Oracle官网提供了对Oracle JDK�
 
 ### 1.3 各版本支持时间路线图
 
-![4428b288361296048](images/4428b288361296048.png)
+![4428b288361296048](./images/4428b288361296048.png)
 
 ### 1.4 各版本介绍
 
-![jdkxintexing](images/jdkxintexing.jpg)
+![jdkxintexing](./images/jdkxintexing.jpg)
 
 #### jdk 9
 
@@ -269,12 +269,12 @@ https://openjdk.java.net/projects/jdk/17/
 https://www.oracle.com/java/technologies/downloads/archive/
 ```
 
-<img src="images/image-20220525200441935.png" alt="image-20220525200441935" style="zoom:80%;" />
+<img src="./images/image-20220525200441935.png" alt="image-20220525200441935" style="zoom:80%;" />
 
 > 链接：https://pan.baidu.com/s/15QrBUOvfE9vjlTzN_EeVLg 
 > 提取码：yyds 
 
-![image-20221213235332866](images/image-20221213235332866.png)
+![image-20221213235332866](./images/image-20221213235332866.png)
 
 ### 1.6 如何学习新特性
 
@@ -307,7 +307,7 @@ https://www.oracle.com/java/technologies/downloads/archive/
 
 Java 8 (又称为 JDK 8或JDK1.8) 是 Java 语言开发的一个主要版本。 Java 8 是oracle公司于2014年3月发布，可以看成是自Java 5 以来最具革命性的版本。Java 8为Java语言、编译器、类库、开发工具与JVM带来了大量新特性。
 
-<img src="images/image-20220525201653599.png" alt="image-20220525201653599" style="zoom:80%;" />
+<img src="./images/image-20220525201653599.png" alt="image-20220525201653599" style="zoom:80%;" />
 
 - 速度更快
 
@@ -359,9 +359,9 @@ public class UseFunctionalProgramming {
 
 ### 2.3 好用的lambda表达式
 
-<img src="images/lambda表达式.jpg" alt="lambda表达式" style="zoom:67%;" />
+<img src="./images/lambda表达式.jpg" alt="lambda表达式" style="zoom:67%;" />
 
-![image-20221111213355625](images/image-20221111213355625.png)
+![image-20221111213355625](./images/image-20221111213355625.png)
 
 ### 2.4 Lambda 及其使用举例
 
@@ -369,11 +369,11 @@ Lambda 是一个**匿名函数**，我们可以把 Lambda 表达式理解为是*
 
 - 从匿名类到 Lambda 的转换举例1
 
-<img src="images/image-20220527101737072.png" alt="image-20220527101737072" style="zoom:67%;" />
+<img src="./images/image-20220527101737072.png" alt="image-20220527101737072" style="zoom:67%;" />
 
 - 从匿名类到 Lambda 的转换举例2
 
-<img src="images/image-20220527101814203.png" alt="image-20220527101814203" style="zoom:80%;" />
+<img src="./images/image-20220527101814203.png" alt="image-20220527101814203" style="zoom:80%;" />
 
 ### 2.5 语法
 
@@ -557,7 +557,7 @@ public void test7(){
 
 在语法格式三 Lambda 表达式中的参数类型都是由编译器推断得出的。Lambda 表达式中无需指定类型，程序依然可以编译，这是因为 javac 根据程序的上下文，在后台推断出了参数的类型。Lambda 表达式的类型依赖于上下文环境，是由编译器推断出来的。这就是所谓的“`类型推断`”。
 
-<img src="images/image-20220527103215741.png" alt="image-20220527103215741" style="zoom:67%;" />
+<img src="./images/image-20220527103215741.png" alt="image-20220527103215741" style="zoom:67%;" />
 
 举例：
 
@@ -585,7 +585,7 @@ public void test() {
 
 ### 3.2 如何理解函数式接口
 
-![](images/03-Overview.png)
+![](./images/03-Overview.png)
 
 - Java从诞生日起就是一直倡导“一切皆对象”，在Java里面面向对象(OOP)编程是一切。但是随着python、scala等语言的兴起和新技术的挑战，Java不得不做出调整以便支持更加广泛的技术要求，即Java不但可以支持OOP还可以支持OOF（面向函数编程）
   - Java8引入了Lambda表达式之后，Java也开始支持函数式编程。
@@ -601,15 +601,15 @@ public void test() {
 
 举例1：
 
-<img src="images/image-20220527111442115.png" alt="image-20220527111442115" style="zoom: 80%;" />
+<img src="./images/image-20220527111442115.png" alt="image-20220527111442115" style="zoom: 80%;" />
 
 举例2：
 
-<img src="images/image-20220527111621424.png" alt="image-20220527111621424" style="zoom:80%;" />
+<img src="./images/image-20220527111621424.png" alt="image-20220527111621424" style="zoom:80%;" />
 
 作为参数传递 Lambda 表达式：
 
-<img src="images/image-20220527111751485.png" alt="image-20220527111751485" style="zoom:80%;" />
+<img src="./images/image-20220527111751485.png" alt="image-20220527111751485" style="zoom:80%;" />
 
 > 作为参数传递 Lambda 表达式：为了将 Lambda 表达式作为参数传递，接收Lambda 表达式的参数类型必须是与该 Lambda 表达式兼容的函数式接口的类型。
 
@@ -621,11 +621,11 @@ public void test() {
 
 - java.lang.Runnable
   - public void run()
-- java.lang.Iterable<T>
-  - public Iterator<T> iterate()
-- java.lang.Comparable<T>
+- java.lang.Iterable&lt;T&gt;
+  - public Iterator&lt;T&gt; iterate()
+- java.lang.Comparable&lt;T&gt;
   - public int compareTo(T t)
-- java.util.Comparator<T>
+- java.util.Comparator&lt;T&gt;
   - public int compare(T t1, T t2)
 
 #### 3.4.2 四大核心函数式接口
@@ -645,13 +645,13 @@ public void test() {
 
 | 接口名               | 抽象方法                       | 描述                       |
 | -------------------- | ------------------------------ | -------------------------- |
-| BiConsumer<T,U>      | void accept(T t, U u)          | 接收两个对象用于完成功能   |
+| BiConsumer&lt;T,U&gt;      | void accept(T t, U u)          | 接收两个对象用于完成功能   |
 | DoubleConsumer       | void accept(double value)      | 接收一个double值           |
 | IntConsumer          | void accept(int value)         | 接收一个int值              |
 | LongConsumer         | void accept(long value)        | 接收一个long值             |
-| ObjDoubleConsumer<T> | void accept(T t, double value) | 接收一个对象和一个double值 |
-| ObjIntConsumer<T>    | void accept(T t, int value)    | 接收一个对象和一个int值    |
-| ObjLongConsumer<T>   | void accept(T t, long value)   | 接收一个对象和一个long值   |
+| ObjDoubleConsumer&lt;T&gt; | void accept(T t, double value) | 接收一个对象和一个double值 |
+| ObjIntConsumer&lt;T&gt;    | void accept(T t, int value)    | 接收一个对象和一个int值    |
+| ObjLongConsumer&lt;T&gt;   | void accept(T t, long value)   | 接收一个对象和一个long值   |
 
 **类型2：供给型接口**
 
@@ -670,13 +670,13 @@ public void test() {
 
 | 接口名                  | 抽象方法                                        | 描述                                                |
 | ----------------------- | ----------------------------------------------- | --------------------------------------------------- |
-| UnaryOperator<T>        | T apply(T t)                                    | 接收一个T类型对象，返回一个T类型对象结果            |
-| DoubleFunction<R>       | R apply(double value)                           | 接收一个double值，返回一个R类型对象                 |
-| IntFunction<R>          | R apply(int value)                              | 接收一个int值，返回一个R类型对象                    |
-| LongFunction<R>         | R apply(long value)                             | 接收一个long值，返回一个R类型对象                   |
-| ToDoubleFunction<T>     | double applyAsDouble(T value)                   | 接收一个T类型对象，返回一个double                   |
-| ToIntFunction<T>        | int applyAsInt(T value)                         | 接收一个T类型对象，返回一个int                      |
-| ToLongFunction<T>       | long applyAsLong(T value)                       | 接收一个T类型对象，返回一个long                     |
+| UnaryOperator&lt;T&gt;        | T apply(T t)                                    | 接收一个T类型对象，返回一个T类型对象结果            |
+| DoubleFunction&lt;R&gt;       | R apply(double value)                           | 接收一个double值，返回一个R类型对象                 |
+| IntFunction&lt;R&gt;          | R apply(int value)                              | 接收一个int值，返回一个R类型对象                    |
+| LongFunction&lt;R&gt;         | R apply(long value)                             | 接收一个long值，返回一个R类型对象                   |
+| ToDoubleFunction&lt;T&gt;     | double applyAsDouble(T value)                   | 接收一个T类型对象，返回一个double                   |
+| ToIntFunction&lt;T&gt;        | int applyAsInt(T value)                         | 接收一个T类型对象，返回一个int                      |
+| ToLongFunction&lt;T&gt;       | long applyAsLong(T value)                       | 接收一个T类型对象，返回一个long                     |
 | DoubleToIntFunction     | int applyAsInt(double value)                    | 接收一个double值，返回一个int结果                   |
 | DoubleToLongFunction    | long applyAsLong(double value)                  | 接收一个double值，返回一个long结果                  |
 | IntToDoubleFunction     | double applyAsDouble(int value)                 | 接收一个int值，返回一个double结果                   |
@@ -686,11 +686,11 @@ public void test() {
 | DoubleUnaryOperator     | double applyAsDouble(double operand)            | 接收一个double值，返回一个double                    |
 | IntUnaryOperator        | int applyAsInt(int operand)                     | 接收一个int值，返回一个int结果                      |
 | LongUnaryOperator       | long applyAsLong(long operand)                  | 接收一个long值，返回一个long结果                    |
-| BiFunction<T,U,R>       | R apply(T t, U u)                               | 接收一个T类型和一个U类型对象，返回一个R类型对象结果 |
-| BinaryOperator<T>       | T apply(T t, T u)                               | 接收两个T类型对象，返回一个T类型对象结果            |
-| ToDoubleBiFunction<T,U> | double applyAsDouble(T t, U u)                  | 接收一个T类型和一个U类型对象，返回一个double        |
-| ToIntBiFunction<T,U>    | int applyAsInt(T t, U u)                        | 接收一个T类型和一个U类型对象，返回一个int           |
-| ToLongBiFunction<T,U>   | long applyAsLong(T t, U u)                      | 接收一个T类型和一个U类型对象，返回一个long          |
+| BiFunction&lt;T,U,R&gt;       | R apply(T t, U u)                               | 接收一个T类型和一个U类型对象，返回一个R类型对象结果 |
+| BinaryOperator&lt;T&gt;       | T apply(T t, T u)                               | 接收两个T类型对象，返回一个T类型对象结果            |
+| ToDoubleBiFunction&lt;T,U&gt; | double applyAsDouble(T t, U u)                  | 接收一个T类型和一个U类型对象，返回一个double        |
+| ToIntBiFunction&lt;T,U&gt;    | int applyAsInt(T t, U u)                        | 接收一个T类型和一个U类型对象，返回一个int           |
+| ToLongBiFunction&lt;T,U&gt;   | long applyAsLong(T t, U u)                      | 接收一个T类型和一个U类型对象，返回一个long          |
 | DoubleBinaryOperator    | double applyAsDouble(double left, double right) | 接收两个double值，返回一个double结果                |
 | IntBinaryOperator       | int applyAsInt(int left, int right)             | 接收两个int值，返回一个int结果                      |
 | LongBinaryOperator      | long applyAsLong(long left, long right)         | 接收两个long值，返回一个long结果                    |
@@ -701,7 +701,7 @@ public void test() {
 
 | 接口名           | 抽象方法                   | 描述             |
 | ---------------- | -------------------------- | ---------------- |
-| BiPredicate<T,U> | boolean test(T t, U u)     | 接收两个对象     |
+| BiPredicate&lt;T,U&gt; | boolean test(T t, U u)     | 接收两个对象     |
 | DoublePredicate  | boolean test(double value) | 接收一个double值 |
 | IntPredicate     | boolean test(int value)    | 接收一个int值    |
 | LongPredicate    | boolean test(long value)   | 接收一个long值   |
@@ -827,7 +827,7 @@ interface Call {
 
 **练习2：消费型接口**
 
-代码示例：Consumer<T>接口
+代码示例：Consumer&lt;T&gt;接口
 
 在JDK1.8中Collection集合接口的父接口Iterable接口中增加了一个默认方法：
 
@@ -864,9 +864,9 @@ interface Call {
 
 **练习3：供给型接口**
 
-代码示例：Supplier<T>接口
+代码示例：Supplier&lt;T&gt;接口
 
-在JDK1.8中增加了StreamAPI，java.util.stream.Stream<T>是一个数据流。这个类型有一个静态方法：
+在JDK1.8中增加了StreamAPI，java.util.stream.Stream&lt;T&gt;是一个数据流。这个类型有一个静态方法：
 
 `public static <T> Stream<T> generate(Supplier<T> s)`可以创建Stream的对象。而又包含一个forEach方法可以遍历流中的元素：`public void forEach(Consumer<? super T> action)`。
 
@@ -883,7 +883,7 @@ interface Call {
 
 **练习4：功能型接口**
 
-代码示例：Function<T,R>接口
+代码示例：Function&lt;T,R&gt;接口
 
 在JDK1.8时Map接口增加了很多方法，例如：
 
@@ -895,7 +895,7 @@ interface Call {
 
 （1）声明一个Employee员工类型，包含编号、姓名、薪资。
 
-（2）添加n个员工对象到一个HashMap<Integer,Employee>集合中，其中员工编号为key，员工对象为value。
+（2）添加n个员工对象到一个HashMap&lt;Integer,Employee&gt;集合中，其中员工编号为key，员工对象为value。
 
 （3）调用Map的forEach遍历集合
 
@@ -981,9 +981,9 @@ public class TestLambda {
 
 **练习5：判断型接口**
 
-代码示例：Predicate<T>接口
+代码示例：Predicate&lt;T&gt;接口
 
-JDK1.8时，Collecton<E>接口增加了一下方法，其中一个如下：
+JDK1.8时，Collecton&lt;E&gt;接口增加了一下方法，其中一个如下：
 
 `public default boolean removeIf(Predicate<? super E> filter)` 用于删除集合中满足filter指定的条件判断的。
 
@@ -1026,9 +1026,9 @@ public class TestLambda {
 
 （1）声明一个Employee员工类型，包含编号、姓名、性别，年龄，薪资。
 
-（2）声明一个EmployeeSerice员工管理类，包含一个ArrayList<Employee>集合的属性all，在EmployeeSerice的构造器中，创建一些员工对象，为all集合初始化。
+（2）声明一个EmployeeSerice员工管理类，包含一个ArrayList&lt;Employee&gt;集合的属性all，在EmployeeSerice的构造器中，创建一些员工对象，为all集合初始化。
 
-（3）在EmployeeSerice员工管理类中，声明一个方法：ArrayList<Employee> get(Predicate<Employee> p)，即将满足p指定的条件的员工，添加到一个新的ArrayList<Employee> 集合中返回。
+（3）在EmployeeSerice员工管理类中，声明一个方法：ArrayList&lt;Employee&gt; get(Predicate&lt;Employee&gt; p)，即将满足p指定的条件的员工，添加到一个新的ArrayList&lt;Employee&gt; 集合中返回。
 
 （4）在测试类中创建EmployeeSerice员工管理类的对象，并调用get方法，分别获取：
 
@@ -1499,7 +1499,7 @@ Stream 和 Collection 集合的区别：**Collection 是一种静态的内存数
 **3- 终止操作(终端操作)**
 终止操作的方法返回值类型就不再是Stream了，因此一旦执行终止操作，就结束整个Stream操作了。一旦执行终止操作，就执行中间操作链，最终产生结果并结束Stream。
 
-<img src="images/image-20220514180803311.png" alt="image-20220514180803311" style="zoom: 50%;" />
+<img src="./images/image-20220514180803311.png" alt="image-20220514180803311" style="zoom: 50%;" />
 
 #### 5.4.1 创建Stream实例
 
@@ -1507,9 +1507,9 @@ Stream 和 Collection 集合的区别：**Collection 是一种静态的内存数
 
 Java8 中的 Collection 接口被扩展，提供了两个获取流的方法：
 
-- default Stream<E> stream() : 返回一个顺序流
+- default Stream&lt;E&gt; stream() : 返回一个顺序流
 
-- default Stream<E> parallelStream() : 返回一个并行流
+- default Stream&lt;E&gt; parallelStream() : 返回一个并行流
 
 ```java
 @Test
@@ -1527,7 +1527,7 @@ public void test01(){
 
 Java8 中的 Arrays 的静态方法 stream() 可以获取数组流：
 
-- static <T> Stream<T> stream(T[] array): 返回一个流
+- static &lt;T&gt; Stream&lt;T&gt; stream(T[] array): 返回一个流
 - public static IntStream stream(int[] array)
 - public static LongStream stream(long[] array)
 - public static DoubleStream stream(double[] array)
@@ -1552,7 +1552,7 @@ public void test03(){
 
 可以调用Stream类静态方法 of(), 通过显示值创建一个流。它可以接收任意数量的参数。
 
-- public static<T> Stream<T> of(T... values) : 返回一个流
+- public static&lt;T&gt; Stream&lt;T&gt; of(T... values) : 返回一个流
 
 ```java
 @Test
@@ -1569,10 +1569,10 @@ public void test04(){
 可以使用静态方法 Stream.iterate() 和 Stream.generate(), 创建无限流。
 
 - 迭代
-  public static<T> Stream<T> iterate(final T seed, final UnaryOperator<T> f) 
+  public static&lt;T&gt; Stream&lt;T&gt; iterate(final T seed, final UnaryOperator&lt;T&gt; f) 
 
 - 生成
-  public static<T> Stream<T> generate(Supplier<T> s) 
+  public static&lt;T&gt; Stream&lt;T&gt; generate(Supplier&lt;T&gt; s) 
 
 ```java
 // 方式四：创建无限流
@@ -1757,7 +1757,7 @@ public class StreamMiddleOperate {
 | **方法**                                  | **描述**                                                 |
 | ----------------------------------------- | -------------------------------------------------------- |
 | **reduce(T  identity, BinaryOperator b)** | 可以将流中元素反复结合起来，得到一个值。返回  T          |
-| **reduce(BinaryOperator  b)**             | 可以将流中元素反复结合起来，得到一个值。返回 Optional<T> |
+| **reduce(BinaryOperator  b)**             | 可以将流中元素反复结合起来，得到一个值。返回 Optional&lt;T&gt; |
 
 备注：map 和 reduce 的连接通常称为 map-reduce 模式，因 Google 用它来进行网络搜索而出名。
 
@@ -1773,7 +1773,7 @@ Collector 接口中方法的实现决定了如何对流执行收集的操作(如
 
 | **方法**   | **返回类型**             | **作用**             |
 | ---------- | ------------------------ | -------------------- |
-| **toList** | Collector<T, ?, List<T>> | 把流中元素收集到List |
+| **toList** | Collector&lt;T, ?, List&lt;T&gt;&gt; | 把流中元素收集到List |
 
 ```java
 List<Employee> emps= list.stream().collect(Collectors.toList());
@@ -1781,7 +1781,7 @@ List<Employee> emps= list.stream().collect(Collectors.toList());
 
 | **方法**  | **返回类型**            | **作用**            |
 | --------- | ----------------------- | ------------------- |
-| **toSet** | Collector<T, ?, Set<T>> | 把流中元素收集到Set |
+| **toSet** | Collector&lt;T, ?, Set&lt;T&gt;&gt; | 把流中元素收集到Set |
 
 ```java
 Set<Employee> emps= list.stream().collect(Collectors.toSet());
@@ -1789,7 +1789,7 @@ Set<Employee> emps= list.stream().collect(Collectors.toSet());
 
 | **方法**         | **返回类型**       | **作用**                   |
 | ---------------- | ------------------ | -------------------------- |
-| **toCollection** | Collector<T, ?, C> | 把流中元素收集到创建的集合 |
+| **toCollection** | Collector&lt;T, ?, C&gt; | 把流中元素收集到创建的集合 |
 
 ```java
 Collection<Employee> emps =list.stream().collect(Collectors.toCollection(ArrayList::new));
@@ -1797,7 +1797,7 @@ Collection<Employee> emps =list.stream().collect(Collectors.toCollection(ArrayLi
 
 | **方法**     | **返回类型**          | **作用**           |
 | ------------ | --------------------- | ------------------ |
-| **counting** | Collector<T, ?, Long> | 计算流中元素的个数 |
+| **counting** | Collector&lt;T, ?, Long&gt; | 计算流中元素的个数 |
 
 ```java
 long count = list.stream().collect(Collectors.counting());
@@ -1805,7 +1805,7 @@ long count = list.stream().collect(Collectors.counting());
 
 | **方法**       | **返回类型**             | **作用**                 |
 | -------------- | ------------------------ | ------------------------ |
-| **summingInt** | Collector<T, ?, Integer> | 对流中元素的整数属性求和 |
+| **summingInt** | Collector&lt;T, ?, Integer&gt; | 对流中元素的整数属性求和 |
 
 ```java
 int total=list.stream().collect(Collectors.summingInt(Employee::getSalary));
@@ -1813,7 +1813,7 @@ int total=list.stream().collect(Collectors.summingInt(Employee::getSalary));
 
 | **方法**         | **返回类型**            | **作用**                        |
 | ---------------- | ----------------------- | ------------------------------- |
-| **averagingInt** | Collector<T, ?, Double> | 计算流中元素Integer属性的平均值 |
+| **averagingInt** | Collector&lt;T, ?, Double&gt; | 计算流中元素Integer属性的平均值 |
 
 ```java
 double avg = list.stream().collect(Collectors.averagingInt(Employee::getSalary));
@@ -1821,7 +1821,7 @@ double avg = list.stream().collect(Collectors.averagingInt(Employee::getSalary))
 
 | **方法**           | **返回类型**                          | **作用**                                |
 | ------------------ | ------------------------------------- | --------------------------------------- |
-| **summarizingInt** | Collector<T, ?, IntSummaryStatistics> | 收集流中Integer属性的统计值。如：平均值 |
+| **summarizingInt** | Collector&lt;T, ?, IntSummaryStatistics&gt; | 收集流中Integer属性的统计值。如：平均值 |
 
 ```java
 int SummaryStatisticsiss= list.stream().collect(Collectors.summarizingInt(Employee::getSalary));
@@ -1829,7 +1829,7 @@ int SummaryStatisticsiss= list.stream().collect(Collectors.summarizingInt(Employ
 
 | **方法**    | **返回类型**                       | **作用**           |
 | ----------- | ---------------------------------- | ------------------ |
-| **joining** | Collector<CharSequence, ?, String> | 连接流中每个字符串 |
+| **joining** | Collector&lt;CharSequence, ?, String&gt; | 连接流中每个字符串 |
 
 ```java
 String str= list.stream().map(Employee::getName).collect(Collectors.joining());
@@ -1837,7 +1837,7 @@ String str= list.stream().map(Employee::getName).collect(Collectors.joining());
 
 | **方法**  | **返回类型**                 | **作用**             |
 | --------- | ---------------------------- | -------------------- |
-| **maxBy** | Collector<T, ?, Optional<T>> | 根据比较器选择最大值 |
+| **maxBy** | Collector&lt;T, ?, Optional&lt;T&gt;&gt; | 根据比较器选择最大值 |
 
 ```java
 Optional<Emp>max= list.stream().collect(Collectors.maxBy(comparingInt(Employee::getSalary)));
@@ -1845,7 +1845,7 @@ Optional<Emp>max= list.stream().collect(Collectors.maxBy(comparingInt(Employee::
 
 | **方法**  | **返回类型**                 | **作用**             |
 | --------- | ---------------------------- | -------------------- |
-| **minBy** | Collector<T, ?, Optional<T>> | 根据比较器选择最小值 |
+| **minBy** | Collector&lt;T, ?, Optional&lt;T&gt;&gt; | 根据比较器选择最小值 |
 
 ```java
 Optional<Emp> min = list.stream().collect(Collectors.minBy(comparingInt(Employee::getSalary)));
@@ -1853,7 +1853,7 @@ Optional<Emp> min = list.stream().collect(Collectors.minBy(comparingInt(Employee
 
 | **方法**     | **返回类型**                 | **作用**                                                     |
 | ------------ | ---------------------------- | ------------------------------------------------------------ |
-| **reducing** | Collector<T, ?, Optional<T>> | 从一个作为累加器的初始值开始，利用BinaryOperator与流中元素逐个结合，从而归约成单个值 |
+| **reducing** | Collector&lt;T, ?, Optional&lt;T&gt;&gt; | 从一个作为累加器的初始值开始，利用BinaryOperator与流中元素逐个结合，从而归约成单个值 |
 
 ```java
 int total=list.stream().collect(Collectors.reducing(0, Employee::getSalar, Integer::sum));
@@ -1861,7 +1861,7 @@ int total=list.stream().collect(Collectors.reducing(0, Employee::getSalar, Integ
 
 | **方法**              | **返回类型**      | **作用**                           |
 | --------------------- | ----------------- | ---------------------------------- |
-| **collectingAndThen** | Collector<T,A,RR> | 包裹另一个收集器，对其结果转换函数 |
+| **collectingAndThen** | Collector&lt;T,A,RR&gt; | 包裹另一个收集器，对其结果转换函数 |
 
 ```java
 int how= list.stream().collect(Collectors.collectingAndThen(Collectors.toList(), List::size));
@@ -1869,7 +1869,7 @@ int how= list.stream().collect(Collectors.collectingAndThen(Collectors.toList(),
 
 | **方法**       | **返回类型**                     | **作用**                               |
 | -------------- | -------------------------------- | -------------------------------------- |
-| **groupingBy** | Collector<T, ?, Map<K, List<T>>> | 根据某属性值对流分组，属性为K，结果为V |
+| **groupingBy** | Collector&lt;T, ?, Map&lt;K, List&lt;T&gt;&gt;&gt; | 根据某属性值对流分组，属性为K，结果为V |
 
 ```java
 Map<Emp.Status, List<Emp>> map= list.stream().collect(Collectors.groupingBy(Employee::getStatus));
@@ -1877,7 +1877,7 @@ Map<Emp.Status, List<Emp>> map= list.stream().collect(Collectors.groupingBy(Empl
 
 | **方法**           | **返回类型**                           | **作用**                |
 | ------------------ | -------------------------------------- | ----------------------- |
-| **partitioningBy** | Collector<T, ?, Map<Boolean, List<T>>> | 根据true或false进行分区 |
+| **partitioningBy** | Collector&lt;T, ?, Map&lt;Boolean, List&lt;T&gt;&gt;&gt; | 根据true或false进行分区 |
 
 ```java
 Map<Boolean,List<Emp>> vd = list.stream().collect(Collectors.partitioningBy(Employee::getManage));

@@ -21,13 +21,13 @@ tag:
 
 ## 本章专题与脉络
 
-![第3阶段：Java高级应用-第14章](images/第3阶段：Java高级应用-第14章.png)
+![第3阶段：Java高级应用-第14章](./images/第3阶段：Java高级应用-第14章.png)
 
 ## 1. 数据结构剖析
 
 我们举一个形象的例子来理解数据结构的作用：
 
-![image-20220412011531879](images/image-20220412011531879.png)
+![image-20220412011531879](./images/image-20220412011531879.png)
 
 > **战场：**程序运行所需的软件、硬件环境
 >
@@ -39,11 +39,11 @@ tag:
 >
 > **战术和策略：**数据结构
 
- ![image-20220412011555025](images/image-20220412011555025.png)
+ ![image-20220412011555025](./images/image-20220412011555025.png)
 
 上图：没有战术，打仗事倍功半
 
- ![image-20220412011600845](images/image-20220412011600845.png)
+ ![image-20220412011600845](./images/image-20220412011600845.png)
 
 上图：有战术，打仗事半功倍
 
@@ -60,7 +60,7 @@ tag:
 * **树形结构**：数据结构中的元素存在`一对多`的相互关系。比如：家谱、文件系统、组织架构
 * **图形结构**：数据结构中的元素存在`多对多`的相互关系。比如：全国铁路网、地铁图
 
-<img src="images/image-20220824011022664.png" alt="image-20220824011022664" style="zoom:67%;" />
+<img src="./images/image-20220824011022664.png" alt="image-20220824011022664" style="zoom:67%;" />
 
 ### 1.2 研究对象二：数据的存储结构（或物理结构）
 
@@ -73,7 +73,7 @@ tag:
 - 优点： 只需要申请存放数据本身的内存空间即可，支持下标访问，也可以实现随机访问。
 - 缺点： 必须静态分配连续空间，内存空间的利用率比较低。插入或删除可能需要移动大量元素，效率比较低
 
-![image-20220521100746910](images/image-20220521100746910.png)
+![image-20220521100746910](./images/image-20220521100746910.png)
 
 **结构2：链式结构**
 
@@ -81,7 +81,7 @@ tag:
 - 优点：不采用连续的存储空间导致内存空间利用率比较高，克服顺序存储结构中预知元素个数的缺点。插入或删除元素时，不需要移动大量的元素。
 - 缺点：需要额外的空间来表达数据之间的逻辑关系，不支持下标访问和随机访问。
 
-![image-20220521103734742](images/image-20220521103734742.png)
+![image-20220521103734742](./images/image-20220521103734742.png)
 
 **结构3：索引结构**
 
@@ -89,7 +89,7 @@ tag:
 - 优点：用节点的索引号来确定结点存储地址，检索速度快。
 - 缺点： 增加了附加的索引表，会占用较多的存储空间。在增加和删除数据时要修改索引表，因而会花费较多的时间。
 
-<img src="images/image-20220521115200921.png" alt="image-20220521115200921" style="zoom:67%;" />
+<img src="./images/image-20220521115200921.png" alt="image-20220521115200921" style="zoom:67%;" />
 
 **结构4：散列结构**
 
@@ -97,7 +97,7 @@ tag:
 - 优点：检索、增加和删除结点的操作都很快。
 - 缺点：不支持排序，一般比用线性表存储需要更多的空间，并且记录的关键字不能重复。
 
-<img src="images/image-20220521115734571.png" alt="image-20220521115734571" style="zoom:67%;" />
+<img src="./images/image-20220521115734571.png" alt="image-20220521115734571" style="zoom:67%;" />
 
 ### 1.3 研究对象三：运算结构
 
@@ -110,7 +110,7 @@ tag:
 
 ### 1.4 小结
 
-<img src="images/数据结构.png" alt="数据结构" style="zoom: 40%;" />
+<img src="./images/数据结构.png" alt="数据结构" style="zoom: 40%;" />
 
 ## 2. 一维数组
 
@@ -128,11 +128,11 @@ tag:
 
 例如：整型数组
 
-<img src="images/1563432676234.png" alt="1563432676234" style="zoom: 80%;" />
+<img src="./images/1563432676234.png" alt="1563432676234" style="zoom: 80%;" />
 
 例如：对象数组
 
-<img src="images/1563432696340.png" alt="1563432696340" style="zoom:80%;" />
+<img src="./images/1563432696340.png" alt="1563432696340" style="zoom:80%;" />
 
 - 物理结构特点：
   - 申请内存：一次申请一大段连续的空间，一旦申请到了，内存就固定了。
@@ -140,7 +140,7 @@ tag:
   - 存储特点：所有数据存储在这个连续的空间中，数组中的每一个元素都是一个具体的数据（或对象），所有数据都紧密排布，不能有间隔。
 - 具体的，如下图：
 
-<img src="images/数据结构-一维数组.png" alt="数据结构-一维数组" style="zoom: 50%;" />
+<img src="./images/数据结构-一维数组.png" alt="数据结构-一维数组" style="zoom: 50%;" />
 
 ### 2.2 自定义数组
 
@@ -269,20 +269,20 @@ public class ArrayTest {
 - 存储特点：链表由一系列结点node（链表中每一个元素称为结点）组成，结点可以在代码执行过程中动态创建。每个结点包括两个部分：一个是存储数据元素的`数据域`，另一个是存储下一个结点地址的`指针域`。
 
 
-![image-20220511113744772](images/image-20220511113744772-1661445988505.png)
+![image-20220511113744772](./images/image-20220511113744772-1661445988505.png)
 
 - 常见的链表结构有如下的形式：
 
 
-![1563448858180](images/1563448858180-1661445988506.png)
+![1563448858180](./images/1563448858180-1661445988506.png)
 
-<img src="images/数据结构-链表.png" alt="数据结构-链表" style="zoom:50%;" />
+<img src="./images/数据结构-链表.png" alt="数据结构-链表" style="zoom:50%;" />
 
 ### 3.2 自定义链表
 
 #### 3.2.1 自定义单向链表
 
-![image-20221028195106363](images/image-20221028195106363.png)
+![image-20221028195106363](./images/image-20221028195106363.png)
 
 ```java
 /*
@@ -380,7 +380,7 @@ public class Link<E> {
 
 #### 3.2.2 自定义双向链表
 
-![image-20220514165707977](images/image-20220514165707977-1661448081075.png)
+![image-20220514165707977](./images/image-20220514165707977-1661448081075.png)
 
 ```java
 /*
@@ -563,7 +563,7 @@ public class MyLinkedListTest {
 
 - 栈按照`先进后出(FILO,first in last out)`的原则存储数据，先进入的数据被压入栈底，最后的数据在栈顶。每次删除（退栈）的总是删除当前栈中最后插入（进栈）的元素，而最先插入的是被放在栈的底部，要到最后才能删除。
 
-   ![image-20221028192349993](images/image-20221028192349993.png)
+   ![image-20221028192349993](./images/image-20221028192349993.png)
 
 - 核心类库中的栈结构有Stack和LinkedList。
   - Stack就是顺序栈，它是Vector的子类。
@@ -583,9 +583,9 @@ public class MyLinkedListTest {
   
 - 图示：
 
-<img src="images/image-20220826010258638.png" alt="image-20220826010258638" style="zoom:80%;" />
+<img src="./images/image-20220826010258638.png" alt="image-20220826010258638" style="zoom:80%;" />
 
-<img src="images/数据结构-栈.png" alt="数据结构-栈" style="zoom:50%;" />
+<img src="./images/数据结构-栈.png" alt="数据结构-栈" style="zoom:50%;" />
 
 ### 4.2 Stack使用举例
 
@@ -750,15 +750,15 @@ public class MyStack {
 
 - 图示：
 
-![image-20220826010241172](images/image-20220826010241172.png)
+![image-20220826010241172](./images/image-20220826010241172.png)
 
-<img src="images/数据结构-队列.png" alt="数据结构-队列" style="zoom:50%;" />
+<img src="./images/数据结构-队列.png" alt="数据结构-队列" style="zoom:50%;" />
 
 ## 6. 树与二叉树
 
 ### 6.1 树的理解
 
-<img src="images/image-20220521111904272.png" alt="image-20220521111904272" style="zoom:67%;" />
+<img src="./images/image-20220521111904272.png" alt="image-20220521111904272" style="zoom:67%;" />
 
 **专有名词解释：**
 
@@ -789,7 +789,7 @@ public class MyStack {
 二叉树（Binary tree）是树形结构的一个重要类型。二叉树特点是每个结点最多只能有两棵子树，且有左右之分。许多实际问题抽象出来的数据结构往往是二叉树形式，二叉树的存储结构及其算法都较为简单，因此二叉树显得特别重要。
 
 
-![1563449427345](images/1563449427345-1661447692846.png)
+![1563449427345](./images/1563449427345-1661447692846.png)
 
 ### 6.3 二叉树的遍历
 
@@ -805,7 +805,7 @@ public class MyStack {
 
   即先后序遍历左子树，然后再后序遍历右子树，最后访问根 结点。后序遍历运算访问二叉树各结点是以左、右、根的顺序进行访问的。
 
-<img src="images/1574575739236-1661447692846.png" alt="1574575739236" style="zoom:80%;" />
+<img src="./images/1574575739236-1661447692846.png" alt="1574575739236" style="zoom:80%;" />
 
 前序遍历：ABDHIECFG
 
@@ -815,22 +815,22 @@ public class MyStack {
 
 ### 6.4 经典二叉树
 
-<img src="images/image-20220521153016348.png" alt="image-20220521153016348" style="zoom: 67%;" />
+<img src="./images/image-20220521153016348.png" alt="image-20220521153016348" style="zoom: 67%;" />
 
 1、`满二叉树`： 除最后一层无任何子节点外，每一层上的所有结点都有两个子结点的二叉树。 第n层的结点数是2的n-1次方，总的结点个数是2的n次方-1
 
-![1574575163883](images/1574575163883-1661447692846.png)
+![1574575163883](./images/1574575163883-1661447692846.png)
 
 2、`完全二叉树`： 叶结点只能出现在最底层的两层，且最底层叶结点均处于次底层叶结点的左侧。
 
-![1574575180247](images/1574575180247-1661447692846.png)
+![1574575180247](./images/1574575180247-1661447692846.png)
 
 3、`二叉排序/查找/搜索树`：即为BST  (binary search/sort tree)。满足如下性质：
 （1）若它的左子树不为空，则左子树上所有结点的值均小于它的根节点的值； 
 （2）若它的右子树上所有结点的值均大于它的根节点的值； 
 （3）它的左、右子树也分别为二叉排序/查找/搜索树。
 
-<img src="images/image-20220521145208018.png" alt="image-20220521145208018" style="zoom: 67%;" />
+<img src="./images/image-20220521145208018.png" alt="image-20220521145208018" style="zoom: 67%;" />
 
 > 对二叉查找树进行中序遍历，得到有序集合。便于检索。
 
@@ -841,7 +841,7 @@ public class MyStack {
 
 > 平衡二叉树的目的是为了减少二叉查找树的层次，提高查找速度。平衡二叉树的常用实现有红黑树、AVL、替罪羊树、Treap、伸展树等。
 
-<img src="images/image-20220521150151219.png" alt="image-20220521150151219" style="zoom: 50%;" />
+<img src="./images/image-20220521150151219.png" alt="image-20220521150151219" style="zoom: 50%;" />
 
 
 
@@ -860,7 +860,7 @@ public class MyStack {
 
 - 从任一节点到其每个叶子的所有路径都包含相同数目的黑色节点（确保没有一条路径会比其他路径长出2倍）
 
-![](images/红黑树-1661447692846.jpeg)
+![](./images/红黑树-1661447692846.jpeg)
 
 当我们插入或删除节点时，可能会破坏已有的红黑树，使得它不满足以上5个要求，那么此时就需要进行处理，使得它继续满足以上的5个要求：
 
@@ -868,7 +868,7 @@ public class MyStack {
 
 2、`rotation` ：将红黑树某些结点分支进行旋转（左旋或右旋）
 
- ![image-20221208212053079](images/image-20221208212053079.png)
+ ![image-20221208212053079](./images/image-20221208212053079.png)
 
 > 红黑树可以通过红色节点和黑色节点尽可能的保证二叉树的平衡。主要是用它来存储有序的数据，它的时间复杂度是O(logN)，效率非常之高。
 >
@@ -936,7 +936,7 @@ public class TreeMap<K,V> {
 - 它是一个`带有索引`的集合，通过索引就可以精确的操作集合中的元素（与数组的索引是一个道理）。
 - 集合中可以有`重复`的元素，通过元素的equals方法，来比较是否为重复的元素。
 
-![1563549818689](images/1563549818689-1661447917313.png)
+![1563549818689](./images/1563549818689-1661447917313.png)
 
 > 注意：
 >
@@ -1152,19 +1152,19 @@ private void grow(int minCapacity) {
 
 - **ArrayList采用数组作为底层实现**
 
-<img src="images/image-20221029112037297.png" alt="image-20221029112037297" style="zoom:80%;" />
+<img src="./images/image-20221029112037297.png" alt="image-20221029112037297" style="zoom:80%;" />
 
 - **ArrayList自动扩容过程**
 
-<img src="images/image-20221029112107691.png" alt="image-20221029112107691" style="zoom:80%;" />
+<img src="./images/image-20221029112107691.png" alt="image-20221029112107691" style="zoom:80%;" />
 
 - **ArrayList的add(E e)方法**
 
-<img src="images/image-20221029112129161.png" alt="image-20221029112129161" style="zoom:80%;" />
+<img src="./images/image-20221029112129161.png" alt="image-20221029112129161" style="zoom:80%;" />
 
 - **ArrayList的add(int index,E e)方法**
 
-<img src="images/image-20221029112157007.png" alt="image-20221029112157007" style="zoom:80%;" />
+<img src="./images/image-20221029112157007.png" alt="image-20221029112157007" style="zoom:80%;" />
 
 #### 7.2.4 Vector部分源码分析
 
@@ -1296,7 +1296,7 @@ Java中有双链表的实现：LinkedList，它是List接口的实现类。
 
 LinkedList是一个`双向链表`，如图所示：
 
-![image-20220514165707977](images/image-20220514165707977-1661448081075.png)
+![image-20220514165707977](./images/image-20220514165707977-1661448081075.png)
 
 #### 7.3.1 链表与动态数组的区别
 
@@ -1482,27 +1482,27 @@ public E remove(int index) { //index是要删除元素的索引位置
 
 - **只有1个元素的LinkedList**
 
-<img src="images/image-20221029134437888.png" alt="image-20221029134437888" style="zoom:80%;" />
+<img src="./images/image-20221029134437888.png" alt="image-20221029134437888" style="zoom:80%;" />
 
 - **包含4个元素的LinkedList**
 
-<img src="images/image-20221029134534198.png" alt="image-20221029134534198" style="zoom:80%;" />
+<img src="./images/image-20221029134534198.png" alt="image-20221029134534198" style="zoom:80%;" />
 
 - **add(E e)方法**
 
-<img src="images/image-20221029135013377.png" alt="image-20221029135013377" style="zoom:80%;" />
+<img src="./images/image-20221029135013377.png" alt="image-20221029135013377" style="zoom:80%;" />
 
 - **add(int index,E e)方法**
 
-<img src="images/image-20221029135045120.png" alt="image-20221029135045120" style="zoom:80%;" />
+<img src="./images/image-20221029135045120.png" alt="image-20221029135045120" style="zoom:80%;" />
 
 - **remove(Object obj)方法**
 
-<img src="images/image-20221029134721089.png" alt="image-20221029134721089" style="zoom:80%;" />
+<img src="./images/image-20221029134721089.png" alt="image-20221029134721089" style="zoom:80%;" />
 
 - **remove(int index)方法**
 
-<img src="images/image-20221029134807613.png" alt="image-20221029134807613" style="zoom:80%;" />
+<img src="./images/image-20221029134807613.png" alt="image-20221029134807613" style="zoom:80%;" />
 
 
 
@@ -1514,7 +1514,7 @@ HashMap和Hashtable底层都是哈希表（也称散列表），其中维护了�
 
 使用数组的目的是查询和添加的效率高，可以根据索引直接定位到某个table[index]。
 
-<img src="images/image-20221029144811305.png" alt="image-20221029144811305" style="zoom:80%;" />
+<img src="./images/image-20221029144811305.png" alt="image-20221029144811305" style="zoom:80%;" />
 
 ### 8.2 HashMap中数据添加过程
 
@@ -1605,7 +1605,7 @@ jdk7时底层的数据结构是：数组+单向链表。 而jdk8时，底层的�
 
 #### 8.3.1 JDK1.7.0_07中源码
 
-![image-20220514190849626](images/image-20220514190849626-1661448231966.png)
+![image-20220514190849626](./images/image-20220514190849626-1661448231966.png)
 
 ##### **1、Entry**
 
@@ -1808,7 +1808,7 @@ key-value被封装为HashMap.Node类型或HashMap.TreeNode类型，它俩都直�
 
 存储到table数组的可能是Node结点对象，也可能是TreeNode结点对象，它们也是Map.Entry接口的实现类。即table[index]下的映射关系可能串起来一个链表或一棵红黑树。
 
-![image-20220514190904009](images/image-20220514190904009-1661448231966.png)
+![image-20220514190904009](./images/image-20220514190904009-1661448231966.png)
 
 ```java
 public class HashMap<K,V>{
@@ -2108,7 +2108,7 @@ final void treeifyBin(Node<K,V>[] tab, int hash) {
 
 小结：
 
-![image-20220524142524796](images/image-20220524142524796-1661448231966.png)
+![image-20220524142524796](./images/image-20220524142524796-1661448231966.png)
 
 ### 8.4 LinkedHashMap源码剖析
 
@@ -2147,7 +2147,7 @@ TreeNode<K,V> newTreeNode(int hash, K key, V value, Node<K,V> next) {
 
 #### 8.4.2 图示
 
-<img src="images/image-20221029145708224.png" alt="image-20221029145708224" style="zoom:80%;" />
+<img src="./images/image-20221029145708224.png" alt="image-20221029145708224" style="zoom:80%;" />
 
 ## 9. Set接口分析
 
@@ -2234,13 +2234,13 @@ private static final Object PRESENT = new Object();
 
 hash算法是一种可以从任何数据中提取出其“指纹”的数据摘要算法，它将任意大小的数据映射到一个固定大小的序列上，这个序列被称为hash code、数据摘要或者指纹。比较出名的hash算法有MD5、SHA。hash是具有唯一性且不可逆的，唯一性是指相同的“对象”产生的hash code永远是一样的。
 
-![1563797150134](images/1563797150134-1661448231965.png)
+![1563797150134](./images/1563797150134-1661448231965.png)
 
 #### 2、Entry中的hash属性为什么不直接使用key的hashCode()返回值呢？
 
 不管是JDK1.7还是JDK1.8中，都不是直接用key的hashCode值直接与table.length-1计算求下标的，而是先对key的hashCode值进行了一个运算，JDK1.7和JDK1.8关于hash()的实现代码不一样，但是不管怎么样都是为了提高hash code值与 (table.length-1)的按位与完的结果，尽量的均匀分布。
 
-![image-20220514190454633](images/image-20220514190454633-1661448231965.png)
+![image-20220514190454633](./images/image-20220514190454633-1661448231965.png)
 
 JDK1.7：
 
@@ -2280,7 +2280,7 @@ JDK1.8：
 
 ②hash 值 & (table.length-1)，任何数 & (table.length-1)的结果也一定在[0, table.length-1]范围。
 
-![1563800372286](images/1563800372286-1661448231966.png)
+![1563800372286](./images/1563800372286-1661448231966.png)
 
 JDK1.7：
 
@@ -2350,11 +2350,11 @@ table.length-1是15
 
 JDK1.8之间使用：数组+链表的结构。
 
-![1563802656661](images/1563802656661-1661448231966.png)
+![1563802656661](./images/1563802656661-1661448231966.png)
 
 JDK1.8之后使用：数组+链表/红黑树的结构。
 
-![1563802665708](images/1563802665708-1661448231966.png)
+![1563802665708](./images/1563802665708-1661448231966.png)
 
 即hash相同或hash&(table.lengt-1)的值相同，那么就存入同一个“桶”table[index]中，使用链表或红黑树连接起来。
 
@@ -2479,7 +2479,7 @@ key-value存储到HashMap中会存储key的hash值，这样就不用在每次查
 
 #### 10、JDK1.7中HashMap的循环链表是怎么回事？如何解决？
 
-![HashMap的循环引用问题](images/HashMap的循环引用问题.jpg)
+![HashMap的循环引用问题](./images/HashMap的循环引用问题.jpg)
 
 避免HashMap发生死循环的常用解决方案：
 

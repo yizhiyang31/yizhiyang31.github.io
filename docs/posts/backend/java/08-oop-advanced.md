@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第2阶段：Java面向对象编程-第07章.png" alt="第2阶段：Java面向对象编程-第07章" style="zoom: 67%;" />
+<img src="./images/第2阶段：Java面向对象编程-第07章.png" alt="第2阶段：Java面向对象编程-第07章" style="zoom: 67%;" />
 
 ## 1. 关键字：this
 
@@ -41,7 +41,7 @@ tag:
 
 但是，当形参与成员变量同名时，如果在方法内或构造器内需要使用成员变量，必须添加this来表明该变量是类的成员变量。即：我们可以用this来区分`成员变量`和`局部变量`。比如：
 
-<img src="images/image-20220503102947013.png" alt="image-20220503102947013" style="zoom:67%;" />
+<img src="./images/image-20220503102947013.png" alt="image-20220503102947013" style="zoom:67%;" />
 
 另外，使用this访问属性和方法时，如果在本类中未找到，会从父类中查找。这个在继承中会讲到。
 
@@ -189,23 +189,23 @@ public class Student {
 
 **练习1：**添加必要的构造器，综合应用构造器的重载，this关键字。
 
-![image-20220808191154534](images/image-20220808191154534.png)
+![image-20220808191154534](./images/image-20220808191154534.png)
 
 **练习2：**
 
 （1）按照如下的UML类图，创建相应的类，提供必要的结构：
 
-<img src="images/image-20220323211412409.png" alt="image-20220323211412409" style="zoom:50%;" />
+<img src="./images/image-20220323211412409.png" alt="image-20220323211412409" style="zoom:50%;" />
 
 在提款方法withdraw()中，需要判断用户余额是否能够满足提款数额的要求，如果不能，应给出提示。deposit()方法表示存款。
 
 （2）按照如下的UML类图，创建相应的类，提供必要的结构
 
-<img src="images/image-20220323211454372.png" alt="image-20220323211454372" style="zoom:50%;" />
+<img src="./images/image-20220323211454372.png" alt="image-20220323211454372" style="zoom:50%;" />
 
 （3）按照如下的UML类图，创建相应的类，提供必要的结构
 
-<img src="images/image-20220323211521808.png" alt="image-20220323211521808" style="zoom:50%;" />
+<img src="./images/image-20220323211521808.png" alt="image-20220323211521808" style="zoom:50%;" />
 
 - addCustomer 方法必须依照参数（姓，名）构造一个新的 Customer对象，然后把它放到 customer 数组中。还必须把 numberOfCustomer 属性的值加 1。
 
@@ -217,7 +217,7 @@ public class Student {
 
 内存解析图：
 
-<img src="images/image-20220323211653907.png" alt="image-20220323211653907" style="zoom:80%;" />
+<img src="./images/image-20220323211653907.png" alt="image-20220323211653907" style="zoom:80%;" />
 
 ## 2. 面向对象特征二：继承(Inheritance)
 
@@ -227,21 +227,21 @@ public class Student {
 
 * 财产继承：
 
-<img src="images/image-20220323215921441.png" alt="image-20220323215921441" style="zoom: 50%;" />
+<img src="./images/image-20220323215921441.png" alt="image-20220323215921441" style="zoom: 50%;" />
 
 - 绿化：前人栽树，后人乘凉
 
-<img src="images/image-20220520171727778.png" alt="image-20220520171727778" style="zoom: 50%;" />
+<img src="./images/image-20220520171727778.png" alt="image-20220520171727778" style="zoom: 50%;" />
 
 “绿水青山，就是金山银山”
 
 * 样貌：
 
-  <img src="images/image-20220323220246746.png" alt="image-20220323220246746" style="zoom: 50%;" />
+  <img src="./images/image-20220323220246746.png" alt="image-20220323220246746" style="zoom: 50%;" />
 
 * 继承之外，是不是还可以"`进化`"：
 
-  <img src="images/image-20220323220537644.png" alt="image-20220323220537644" style="zoom: 50%;" />
+  <img src="./images/image-20220323220537644.png" alt="image-20220323220537644" style="zoom: 50%;" />
 
 > 继承有延续（下一代延续上一代的基因、财富）、扩展（下一代和上一代又有所不同）的意思。
 >
@@ -252,29 +252,29 @@ public class Student {
 
 为描述和处理**个人**信息，定义类Person：
 
- <img src="images/image-20220323220923386.png" alt="image-20220323220923386" style="zoom:67%;" />
+ <img src="./images/image-20220323220923386.png" alt="image-20220323220923386" style="zoom:67%;" />
 
 为描述和处理**学生**信息，定义类Student：
 
- <img src="images/image-20220323221001495.png" alt="image-20220323221001495" style="zoom:67%;" />
+ <img src="./images/image-20220323221001495.png" alt="image-20220323221001495" style="zoom:67%;" />
 
 通过继承，简化Student类的定义：
 
- <img src="images/image-20220323221050791.png" alt="image-20220323221050791" style="zoom:67%;" />
+ <img src="./images/image-20220323221050791.png" alt="image-20220323221050791" style="zoom:67%;" />
 
 > 说明：Student类继承了父类Person的所有属性和方法，并增加了一个属性school。Person中的属性和方法，Student都可以使用。
 
 **角度二：从下而上**
 
-![](images/猫狗继承1.jpg)
+![](./images/猫狗继承1.jpg)
 
 多个类中存在相同属性和行为时，将这些内容抽取到单独一个类中，那么多个类中无需再定义这些属性和行为，只需要和抽取出来的类构成`继承关系`。如图所示：
 
-<img src="images/猫狗继承2.jpg" style="zoom: 67%;" />
+<img src="./images/猫狗继承2.jpg" style="zoom: 67%;" />
 
 再举例：
 
-<img src="images/image-20220323221436571.png" alt="image-20220323221436571" style="zoom:67%;" />
+<img src="./images/image-20220323221436571.png" alt="image-20220323221436571" style="zoom:67%;" />
 
 #### 2.1.3 继承的好处
 
@@ -389,13 +389,13 @@ public class TestCat {
 
 所以继承意味着子类的对象除了看子类的类模板还要看父类的类模板。
 
-![image-20211230090255997](images/image-20211230090255997.png)
+![image-20211230090255997](./images/image-20211230090255997.png)
 
 **2、子类不能直接访问父类中私有的(private)的成员变量和方法**
 
 子类虽会继承父类私有(private)的成员变量，但子类不能对继承的私有成员变量直接进行访问，可通过继承的get/set方法进行访问。如图所示：
 
-![image-20220323224757212](images/image-20220323224757212.png)
+![image-20220323224757212](./images/image-20220323224757212.png)
 
 **3、在Java 中，继承的关键字用的是“extends”，即子类不是父类的子集，而是对父类的“扩展”**
 
@@ -403,7 +403,7 @@ public class TestCat {
 
 **4、Java支持多层继承(继承体系)**
 
-<img src="images/image-20220323225441417.png" alt="image-20220323225441417" style="zoom:67%;" />
+<img src="./images/image-20220323225441417.png" alt="image-20220323225441417" style="zoom:67%;" />
 
 ```java
 class A{}
@@ -428,9 +428,9 @@ class E extends A{}
 
 **6、Java只支持单继承，不支持多重继承**
 
-<img src="images/image-20220514162507692.png" alt="image-20220514162507692" style="zoom:67%;" />
+<img src="./images/image-20220514162507692.png" alt="image-20220514162507692" style="zoom:67%;" />
 
-<img src="images/image-20220523201405061.png" alt="image-20220523201405061" style="zoom:67%;" />
+<img src="./images/image-20220523201405061.png" alt="image-20220523201405061" style="zoom:67%;" />
 
 ```java
 public class A{}
@@ -445,7 +445,7 @@ class C extends A,B...	//error
 
 **练习1：**定义一个学生类Student，它继承自Person类
 
-<img src="images/image-20220323231804928.png" alt="image-20220323231804928" style="zoom:67%;" />
+<img src="./images/image-20220323231804928.png" alt="image-20220323231804928" style="zoom:67%;" />
 
 **练习2：**
 
@@ -464,7 +464,7 @@ class C extends A,B...	//error
 
 **练习3：**根据下图实现类。在CylinderTest类中创建Cylinder类的对象，设置圆柱的底面半径和高，并输出圆柱的体积。
 
-<img src="images/image-20220323231942361.png" alt="image-20220323231942361" style="zoom:67%;" />
+<img src="./images/image-20220323231942361.png" alt="image-20220323231942361" style="zoom:67%;" />
 
 ## 3. 方法的重写（override/overwrite）
 
@@ -635,25 +635,25 @@ class Daughter extends Father{
 
 （1）外部类的权限修饰符如果缺省，本包使用没问题
 
-![image-20211230093627763](images/image-20211230093627763.png)
+![image-20211230093627763](./images/image-20211230093627763.png)
 
 （2）外部类的权限修饰符如果缺省，跨包使用有问题
 
-![image-20211230094236974](images/image-20211230094236974.png)
+![image-20211230094236974](./images/image-20211230094236974.png)
 
 **2、成员的权限修饰符问题**
 
 （1）本包下使用：成员的权限修饰符可以是public、protected、缺省
 
-![image-20211230095320646](images/image-20211230095320646.png)
+![image-20211230095320646](./images/image-20211230095320646.png)
 
 （2）跨包下使用：要求严格
 
-![image-20211230095817784](images/image-20211230095817784.png)
+![image-20211230095817784](./images/image-20211230095817784.png)
 
 （3）跨包使用时，如果类的权限修饰符缺省，成员权限修饰符>类的权限修饰符也没有意义
 
-![image-20211230100219840](images/image-20211230100219840.png)
+![image-20211230100219840](./images/image-20211230100219840.png)
 
 ## 5. 关键字：super
 
@@ -787,7 +787,7 @@ class Test{
 
 在阿里的开发规范等文档中都做出明确说明：
 
-![image-20211230110411580](images/image-20211230110411580.png)
+![image-20211230110411580](./images/image-20211230110411580.png)
 
 #### 5.2.3 子类构造器中调用父类构造器
 
@@ -924,7 +924,7 @@ class Test05{
 }
 ```
 
-![image-20200227141228450](images/image-20200227141228450.png)
+![image-20200227141228450](./images/image-20200227141228450.png)
 
 情景举例6：
 
@@ -951,7 +951,7 @@ class Test06{
 }
 ```
 
-![image-20200303183542807](images/image-20200303183542807.png)
+![image-20200303183542807](./images/image-20200303183542807.png)
 
 情景举例7：
 
@@ -1045,7 +1045,7 @@ super：引用父类声明的成员
 
 1、写一个名为Account的类模拟账户。该类的属性和方法如下图所示。该类包括的属性：账号id，余额balance，年利率annualInterestRate；包含的方法：访问器方法（getter和setter方法），返回月利率的方法getMonthlyInterest()，取款方法withdraw()，存款方法deposit()。
 
-![image-20220324003430464](images/image-20220324003430464.png)
+![image-20220324003430464](./images/image-20220324003430464.png)
 
 写一个用户程序测试Account类。在用户程序中，创建一个账号为1122、余额为20000、年利率4.5%的Account对象。使用withdraw方法提款30000元，并打印余额。
 再使用withdraw方法提款2500元，使用deposit方法存款3000元，然后打印余额和月利率。
@@ -1053,7 +1053,7 @@ super：引用父类声明的成员
 提示：在提款方法withdraw中，需要判断用户余额是否能够满足提款数额的要求，如果不能，应给出提示。
 运行结果如图所示：
 
-![image-20220324003447242](images/image-20220324003447242.png)
+![image-20220324003447242](./images/image-20220324003447242.png)
 
 2、创建Account类的一个子类CheckAccount代表可透支的账户，该账户中定义一个属性overdraft代表可透支限额。在CheckAccount类中重写withdraw方法，其算法如下：
 
@@ -1086,19 +1086,19 @@ super：引用父类声明的成员
 
 运行结果如下图所示：
 
-![image-20220324003616767](images/image-20220324003616767.png)
+![image-20220324003616767](./images/image-20220324003616767.png)
 
 ## 6. 子类对象实例化全过程
 
-![image-20220324003713230](images/image-20220324003713230.png)
+![image-20220324003713230](./images/image-20220324003713230.png)
 
 ```java
 Dog dog = new Dog("小花","小红");
 ```
 
-<img src="images/image-20220324003735416.png" alt="image-20220324003735416" style="zoom:80%;" />
+<img src="./images/image-20220324003735416.png" alt="image-20220324003735416" style="zoom:80%;" />
 
-<img src="images/image-20220324003813163.png" alt="image-20220324003813163" style="zoom:67%;" />
+<img src="./images/image-20220324003813163.png" alt="image-20220324003813163" style="zoom:67%;" />
 
 举例：
 
@@ -1417,11 +1417,11 @@ e.getInfo();	//调用Student类的getInfo()方法
 
 举例：
 
-![image-20220324234208997](images/image-20220324234208997.png)
+![image-20220324234208997](./images/image-20220324234208997.png)
 
 前提：Person类中定义了welcome()方法，各个子类重写了welcome()。
 
-![image-20220324234214932](images/image-20220324234214932.png)
+![image-20220324234214932](./images/image-20220324234214932.png)
 
 执行：多态的情况下，调用对象的welcome()方法，实际执行的是子类重写的方法。
 
@@ -1469,7 +1469,7 @@ class Sub extends Base{
 
 但是，使用父类变量接收了子类对象之后，我们就`不能调用`子类拥有，而父类没有的方法了。这也是多态给我们带来的一点"小麻烦"。所以，想要调用子类特有的方法，必须做类型转换，使得`编译通过`。
 
-<img src="images/image-20220324235337563.png" alt="image-20220324235337563" style="zoom:80%;" />
+<img src="./images/image-20220324235337563.png" alt="image-20220324235337563" style="zoom:80%;" />
 
 * **向上转型**：当左边的变量的类型（父类） > 右边对象/变量的类型（子类），我们就称为向上转型
   * 此时，编译时按照左边变量的类型处理，就只能调用父类中有的变量和方法，不能调用子类特有的变量和方法了
@@ -1768,7 +1768,7 @@ class Graduate extends Student{
 
 **练习3**：定义三个类，父类GeometricObject代表几何形状，子类Circle代表圆形，MyRectangle代表矩形。定义一个测试类GeometricTest，编写equalsArea方法测试两个对象的面积是否相等（注意方法的参数类型，利用动态绑定技术），编写displayGeometricObject方法显示对象的面积（注意方法的参数类型，利用动态绑定技术）。
 
-<img src="images/image-20220325000034619.png" alt="image-20220325000034619" style="zoom:67%;" />
+<img src="./images/image-20220325000034619.png" alt="image-20220325000034619" style="zoom:67%;" />
 
 ## 8. Object 类的使用
 
@@ -1776,7 +1776,7 @@ class Graduate extends Student{
 
 类 `java.lang.Object`是类层次结构的根类，即所有其它类的父类。每个类都使用 `Object` 作为超类。
 
-<img src="images/image-20220503104750655.png" alt="image-20220503104750655" style="zoom:67%;" />
+<img src="./images/image-20220503104750655.png" alt="image-20220503104750655" style="zoom:67%;" />
 
 * Object类型的变量与除Object以外的任意引用数据类型的对象都存在多态引用
 
@@ -1831,7 +1831,7 @@ class Graduate extends Student{
 
 - 只能比较引用类型，Object类源码中equals()的作用与“==”相同：比较是否指向同一个对象。	 
 
-  <img src="images/image-20220226101655293.png" alt="image-20220503104750655" style="zoom:67%;" />
+  <img src="./images/image-20220226101655293.png" alt="image-20220503104750655" style="zoom:67%;" />
 
 - 格式:obj1.equals(obj2)
 
@@ -2027,9 +2027,9 @@ public class Person {
 
 **练习**：定义两个类，父类GeometricObject代表几何形状，子类Circle代表圆形。
 
-<img src="images/image-20220325002959156.png" alt="image-20220325002959156" style="zoom:67%;" />
+<img src="./images/image-20220325002959156.png" alt="image-20220325002959156" style="zoom:67%;" />
 
-<img src="images/image-20220325002932102.png" alt="image-20220325002932102" style="zoom:67%;" />
+<img src="./images/image-20220325002932102.png" alt="image-20220325002932102" style="zoom:67%;" />
 
 #### 3、clone()
 
@@ -2138,7 +2138,7 @@ class Person{
 
 #### 5、getClass()
 
-public final Class<?> getClass()：获取对象的运行时类型
+public final Class&lt;?&gt; getClass()：获取对象的运行时类型
 
 > 因为Java有多态现象，所以一个引用数据类型的变量的编译时类型与运行时类型可能不一致，因此如果需要查看这个变量实际指向的对象的类型，需要用getClass()方法
 

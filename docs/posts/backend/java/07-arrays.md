@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第1阶段：Java基本语法-第05章.png" alt="第1阶段：Java基本语法-第05章" style="zoom:45%;" />
+<img src="./images/第1阶段：Java基本语法-第05章.png" alt="第1阶段：Java基本语法-第05章" style="zoom:45%;" />
 
 ## 1. 数组的概述
 
@@ -33,7 +33,7 @@ tag:
 
 **需求分析2：**
 
-<img src="images/snipaste_20220317_000101.jpg" alt="snipaste_20220317_000101" style="zoom: 50%;" />
+<img src="./images/snipaste_20220317_000101.jpg" alt="snipaste_20220317_000101" style="zoom: 50%;" />
 
 容器的概念：
 
@@ -50,7 +50,7 @@ tag:
   - 元素
   - 数组的长度
 
-![image-20220317000952499](images/image-20220317000952499.png)
+![image-20220317000952499](./images/image-20220317000952499.png)
 
 **数组的特点：**
 
@@ -73,7 +73,7 @@ tag:
 - 一维数组：存储一组数据
 - 二维数组：存储多组数据，相当于二维表，一行代表一组数据，只是这里的二维表每一行长度不要求一样。
 
-![image-20211221164709624](images/image-20211221164709624.png)
+![image-20211221164709624](./images/image-20211221164709624.png)
 
 
 
@@ -371,7 +371,7 @@ public class ArrayTest6 {
 
 对于引用数据类型而言，默认初始化值为null（注意与0不同！)
 
-![](images/1561509460135.png)
+![](./images/1561509460135.png)
 
 ```java
 public class ArrayTest7 {
@@ -411,7 +411,7 @@ public class ArrayTest7 {
 
 为了提高运算效率，就对空间进行了不同区域的划分，因为每一片区域都有特定的处理数据方式和内存管理方式。
 
-![JVM架构-简图](images/JVM架构-简图.png)
+![JVM架构-简图](./images/JVM架构-简图.png)
 
 | 区域名称   | 作用                                                      |
 | ----------| ---------------------------------------------------------|
@@ -433,7 +433,7 @@ public static void main(String[] args) {
 
 ```
 
-![](images/数组内存图1.jpg)
+![](./images/数组内存图1.jpg)
 
 #### 2、数组下标为什么是0开始
 
@@ -453,7 +453,7 @@ public static void main(String[] args) {
 
 ```
 
-<img src="images/数组内存图2.jpg" style="zoom:67%;" />
+<img src="./images/数组内存图2.jpg" style="zoom:67%;" />
 
 #### 4、两个变量指向一个一维数组
 
@@ -478,7 +478,7 @@ public static void main(String[] args) {
 }
 ```
 
- <img src="images/数组内存图3.jpg" style="zoom:67%;" />
+ <img src="./images/数组内存图3.jpg" style="zoom:67%;" />
 
 ## 4. 一维数组的应用
 
@@ -549,7 +549,7 @@ public class WeekArrayTest {
 
 提示：先读入学生人数，根据人数创建int数组，存放学生成绩。
 
-<img src="images/image-20220317004637748.png" alt="image-20220317004637748" style="zoom:80%;" />
+<img src="./images/image-20220317004637748.png" alt="image-20220317004637748" style="zoom:80%;" />
 
 ```java
 /**
@@ -611,7 +611,7 @@ public class ScoreTest1 {
 
 - 如果说可以把一维数组当成几何中的`线性图形`，那么二维数组就相当于是`一个表格`，像Excel中的表格、围棋棋盘一样。
 
-  <img src="images/image-20220317004810263.png" alt="image-20220317004810263" style="zoom:80%;" />
+  <img src="./images/image-20220317004810263.png" alt="image-20220317004810263" style="zoom:80%;" />
 
 - **应用举例1：**
 
@@ -650,15 +650,15 @@ String[][] grade = new String[][]{{"段誉","令狐冲","任我行"},{"张三丰
 
   - **应用举例3：**
 
-  ![image-20220516095701345](images/image-20220516095701345.png)
+  ![image-20220516095701345](./images/image-20220516095701345.png)
 
 蓝框的几个元素，可以使用一维数组来存储。但现在发现每个元素下还有下拉框，其内部还有元素，那就需要使用二维数组来存储：
 
-  ![image-20220516095829526](images/image-20220516095829526.png)
+  ![image-20220516095829526](./images/image-20220516095829526.png)
 
 - 使用说明
 
-  ![1561524724397](images/1561524724397-1647707344971.png)
+  ![1561524724397](./images/1561524724397-1647707344971.png)
 
 > - 对于二维数组的理解，可以看成是一维数组array1又作为另一个一维数组array2的元素而存在。
 > - 其实，从数组底层的运行机制来看，其实没有多维数组。
@@ -964,7 +964,7 @@ int[][] arr = {
 };
 ```
 
-![1562112672215](images/1562112672215.png)
+![1562112672215](./images/1562112672215.png)
 
 ```java
 //1、声明二维数组，并确定行数和列数
@@ -978,7 +978,7 @@ for (int i = 0; i < arr.length; i++) {
 }
 ```
 
-![1562113179785](images/1562113179785.png)
+![1562113179785](./images/1562113179785.png)
 
 ```java
 //1、声明一个二维数组，并且确定行数
@@ -1005,7 +1005,7 @@ for(int i=0; i<arr.length; i++){
 }
 ```
 
-![1562113981079](images/1562113981079.png)
+![1562113981079](./images/1562113981079.png)
 
 ### 5.6 应用举例
 
@@ -1013,7 +1013,7 @@ for(int i=0; i<arr.length; i++){
 
 提示：使用for的嵌套循环即可。
 
-![image-20220317005436209](images/image-20220317005436209.png)
+![image-20220317005436209](./images/image-20220317005436209.png)
 
 **案例2：**声明：int[] x,y[]; 在给x,y变量赋值以后，以下选项允许通过编译的是： 
 
@@ -1046,7 +1046,7 @@ f)    x = y;                    //no
    yanghui[i][j] = yanghui[i-1][j-1] + yanghui[i-1][j];
    ```
 
-![image-20220317005549522](images/image-20220317005549522.png)
+![image-20220317005549522](./images/image-20220317005549522.png)
 
 ```java
 /**
@@ -1154,7 +1154,7 @@ public class TestArrayElementEvenCount {
 
 **举例4：**求数组元素的最大值
 
-![1574577970893](images/1574577970893.png)
+![1574577970893](./images/1574577970893.png)
 
 ```java
 public class TestArrayMax {
@@ -1344,7 +1344,7 @@ public class ArrayExer {
 >
 > **拓展：**修改题目，实现array2对array1数组的复制
 
-<img src="images/snipaste_20220317_225346.jpg" alt="snipaste_20220317_225346" style="zoom:80%;" />![snipaste_20220317_225359](images/snipaste_20220317_225359.jpg)
+<img src="./images/snipaste_20220317_225346.jpg" alt="snipaste_20220317_225346" style="zoom:80%;" />![snipaste_20220317_225359](./images/snipaste_20220317_225359.jpg)
 
 **举例3：**一个数组，让数组的每个元素去除第一个元素，得到的商作为被除数所在位置的新值。
 
@@ -1427,7 +1427,7 @@ public class Test4 {
 
 遍历扑克牌，效果如图所示：
 
-![1659199523932](images/1659199523932.png)
+![1659199523932](./images/1659199523932.png)
 
 提示：使用两个字符串数组，分别保存花色和点数，再用一个字符串数组保存最后的扑克牌。
 String[] hua = {"黑桃","红桃","梅花","方片"};
@@ -1613,7 +1613,7 @@ public class RectangleTest1 {
 
 **实现思想：**数组对称位置的元素互换。
 
-<img src="images/image-20221117195931777.png" alt="image-20221117195931777" style="zoom:67%;" />
+<img src="./images/image-20221117195931777.png" alt="image-20221117195931777" style="zoom:67%;" />
 
 ```java
 public class TestArrayReverse1 {
@@ -1653,7 +1653,7 @@ public class TestArrayReverse1 {
 
 或
 
-![1561469087319](images/1561469087319.png)
+![1561469087319](./images/1561469087319.png)
 
 ```java
 public class TestArrayReverse2 {
@@ -1788,11 +1788,11 @@ public class TestArrayOrderSearch {
 
 举例：
 
-![image-20220317230955644](images/image-20220317230955644.png)
+![image-20220317230955644](./images/image-20220317230955644.png)
 
 实现步骤：
 
-<img src="images/image-20220623210601915.png" alt="image-20220623210601915" style="zoom:67%;" />
+<img src="./images/image-20220623210601915.png" alt="image-20220623210601915" style="zoom:67%;" />
 
 ```java
 //二分法查找：要求此数组必须是有序的。
@@ -1843,7 +1843,7 @@ if(isFlag){
 
   - `稳定性`：若两个记录A和B的关键字值相等，但排序后A、B的先后次序保持不变，则称这种排序算法是稳定的。
 
-    ![image-20211222113701365](images/image-20211222113701365.png)
+    ![image-20211222113701365](./images/image-20211222113701365.png)
 
 
 #### 6.6.2 排序算法概述
@@ -1856,7 +1856,7 @@ if(isFlag){
 
 ​       数组的排序算法很多，实现方式各不相同，时间复杂度、空间复杂度、稳定性也各不相同：
 
-![image-20211222111142684](images/image-20211222111142684.png)
+![image-20211222111142684](./images/image-20211222111142684.png)
 
 常见时间复杂度所消耗的时间从小到大排序：
 
@@ -1864,11 +1864,11 @@ if(isFlag){
 
 注意，经常将以2为底n的对数简写成logn。
 
-![image-20220824003440106](images/image-20220824003440106.png)
+![image-20220824003440106](./images/image-20220824003440106.png)
 
 #### 6.6.3 冒泡排序（Bubble Sort）
 
-<img src="images/image-20220516094637228.png" alt="image-20220516094637228" style="zoom:67%;" />
+<img src="./images/image-20220516094637228.png" alt="image-20220516094637228" style="zoom:67%;" />
 
 **排序思想：**
 
@@ -1880,7 +1880,7 @@ if(isFlag){
 
 4. 持续每次对越来越少的元素重复上面的步骤，直到没有任何一对数字需要比较为止。
 
-![BubbleSort](images/BubbleSort.png)
+![BubbleSort](./images/BubbleSort.png)
 
 **动态演示：**https://visualgo.net/zh/sorting
 
@@ -2032,17 +2032,17 @@ class Test19BubbleSort2{
 
 图示1：
 
-![image-20220317235922776](images/image-20220317235922776.png)
+![image-20220317235922776](./images/image-20220317235922776.png)
 
 图示2：
 
 第一轮操作：
 
-![image-20221117205612230](images/image-20221117205612230.png)
+![image-20221117205612230](./images/image-20221117205612230.png)
 
 第二轮操作：
 
-![image-20221117205719427](images/image-20221117205719427.png)
+![image-20221117205719427](./images/image-20221117205719427.png)
 
 
 
@@ -2071,14 +2071,14 @@ java.util.Arrays类即为操作数组的工具类，包含了用来操作数组�
   * static void sort(int[] a) ：将a数组按照从小到大进行排序
   * static void sort(int[] a, int fromIndex, int toIndex) ：将a数组的[fromIndex, toIndex)部分按照升序排列
   * static void sort(Object[] a) ：根据元素的自然顺序对指定对象数组按升序进行排序。
-  * static <T> void sort(T[] a, Comparator<? super T> c) ：根据指定比较器产生的顺序对指定对象数组进行排序。
+  * static &lt;T&gt; void sort(T[] a, Comparator&lt;? super T&gt; c) ：根据指定比较器产生的顺序对指定对象数组进行排序。
 * `数组元素的二分查找`
   * static int binarySearch(int[] a, int key)  、static int binarySearch(Object[] a, Object key) ：要求数组有序，在数组中查找key是否存在，如果存在返回第一次找到的下标，不存在返回负数。
 * `数组的复制`
   * static int[] copyOf(int[] original, int newLength)  ：根据original原数组复制一个长度为newLength的新数组，并返回新数组
-  * static <T> T[] copyOf(T[] original,int newLength)：根据original原数组复制一个长度为newLength的新数组，并返回新数组
+  * static &lt;T&gt; T[] copyOf(T[] original,int newLength)：根据original原数组复制一个长度为newLength的新数组，并返回新数组
   * static int[] copyOfRange(int[] original, int from, int to) ：复制original原数组的[from,to)构成新数组，并返回新数组
-  * static <T> T[] copyOfRange(T[] original,int from,int to)：复制original原数组的[from,to)构成新数组，并返回新数组
+  * static &lt;T&gt; T[] copyOfRange(T[] original,int from,int to)：复制original原数组的[from,to)构成新数组，并返回新数组
 * `比较两个数组是否相等`
   * static boolean equals(int[] a, int[] a2) ：比较两个数组的长度、元素是否完全相同
   * static boolean equals(Object[] a,Object[] a2)：比较两个数组的长度、元素是否完全相同
@@ -2123,7 +2123,7 @@ public class TestArrayIndexOutOfBoundsException {
 
 创建数组，赋值3个元素，数组的索引就是0，1，2，没有3索引，因此我们不能访问数组中不存在的索引，程序运行后，将会抛出 `ArrayIndexOutOfBoundsException`  数组越界异常。在开发中，数组的越界异常是**不能出现**的，一旦出现了，就必须要修改我们编写的代码。
 
-![](images/数组越界异常.jpg)
+![](./images/数组越界异常.jpg)
 
 ### 8.2 空指针异常
 
@@ -2142,11 +2142,11 @@ public class TestNullPointerException {
 
 因为此时数组的每一行还未分配具体存储元素的空间，此时arr\[0\]是null，此时访问arr\[0\]\[0\]会抛出`NullPointerException` 空指针异常。
 
-![](images/空指针异常-1647708157677.jpg)
+![](./images/空指针异常-1647708157677.jpg)
 
 **空指针异常在内存图中的表现**
 
-![1572338767825](images/1572338767825-1647708157678.png)
+![1572338767825](./images/1572338767825-1647708157678.png)
 
 **小结：空指针异常情况**
 

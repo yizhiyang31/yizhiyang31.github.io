@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第3阶段：Java高级应用-第15章.png" alt="第3阶段：Java高级应用-第15章" style="zoom:67%;" />
+<img src="./images/第3阶段：Java高级应用-第15章.png" alt="第3阶段：Java高级应用-第15章" style="zoom:67%;" />
 
 ***
 
@@ -141,7 +141,7 @@ public class FileObjectTest {
 
 > 如果File对象代表的文件或目录存在，则File对象实例初始化时，就会用硬盘中对应文件或目录的属性信息（例如，时间、类型等）为File对象的属性赋值，否则除了路径和名称，File对象的其他属性将会保留默认值。
 
-<img src="images/image-20220412215446368.png" alt="image-20220412215446368" style="zoom:80%;" />
+<img src="./images/image-20220412215446368.png" alt="image-20220412215446368" style="zoom:80%;" />
 
 举例：
 
@@ -468,20 +468,20 @@ public class ListFilesTest {
 
 ## 2. IO流原理及流的分类
 
-![image-20220412224132724](images/image-20220412224132724.png)
+![image-20220412224132724](./images/image-20220412224132724.png)
 
 ### 2.1 Java IO原理
 
 - Java程序中，对于数据的输入/输出操作以“`流(stream)`” 的方式进行，可以看做是一种数据的流动。
 
-  <img src="images/image-20220503123117300.png" alt="image-20220503123117300" style="zoom: 80%;" />
+  <img src="./images/image-20220503123117300.png" alt="image-20220503123117300" style="zoom: 80%;" />
 
 - I/O流中的I/O是`Input/Output`的缩写， I/O技术是非常实用的技术，用于处理设备之间的数据传输。如读/写文件，网络通讯等。
   - `输入input`：读取外部数据（磁盘、光盘等存储设备的数据）到程序（内存）中。
   - `输出output`：将程序（内存）数据输出到磁盘、光盘等存储设备中。
   
 
-![image-20220412224700133](images/image-20220412224700133.png)
+![image-20220412224700133](./images/image-20220412224700133.png)
 
 ### 2.2 流的分类
 
@@ -502,15 +502,15 @@ public class ListFilesTest {
 - 根据IO流的角色不同分为：**节点流**和**处理流**。
   - **节点流**：直接从数据源或目的地读写数据
 
-    ![image-20220412230745170](images/image-20220412230745170.png)
+    ![image-20220412230745170](./images/image-20220412230745170.png)
 
   - **处理流**：不直接连接到数据源或目的地，而是“连接”在已存在的流（节点流或处理流）之上，通过对数据的处理为程序提供更为强大的读写功能。
 
-    ![image-20220412230751461](images/image-20220412230751461.png)
+    ![image-20220412230751461](./images/image-20220412230751461.png)
 
 小结：图解
 
-<img src="images/image-20220412225253349.png" alt="image-20220412225253349" style="zoom:67%;" />
+<img src="./images/image-20220412225253349.png" alt="image-20220412225253349" style="zoom:67%;" />
 
 ### 2.3 流的API
 
@@ -523,7 +523,7 @@ public class ListFilesTest {
 
 - 由这四个类派生出来的子类名称都是以其父类名作为子类名后缀。
 
-![image-20220412230501953](images/image-20220412230501953.png)
+![image-20220412230501953](./images/image-20220412230501953.png)
 
 **常用的节点流：** 　
 
@@ -704,7 +704,7 @@ public class FileReaderWriterTest {
 
 不同实现方式的类比：
 
-![image-20220518095907714](images/image-20220518095907714.png)
+![image-20220518095907714](./images/image-20220518095907714.png)
 
 #### 3.2.2 FileWriter
 
@@ -1104,7 +1104,7 @@ public class FOSWrite {
 
 提示：
 
- ![image-20220413002723838](images/image-20220413002723838.png)
+ ![image-20220413002723838](./images/image-20220413002723838.png)
 
 ```java
 /**
@@ -1224,11 +1224,11 @@ public class FileSecretTest {
 - 缓冲流的基本原理：在创建流对象时，内部会创建一个缓冲区数组（缺省使用`8192个字节(8Kb)`的缓冲区），通过缓冲区读写，减少系统IO次数，从而提高读写的效率。
 
 
-![image-20220413002314063](images/image-20220413002314063.png)
+![image-20220413002314063](./images/image-20220413002314063.png)
 
 
 
-<img src="images/image-20220514183413011.png" alt="image-20220514183413011" style="zoom:80%;" />
+<img src="./images/image-20220514183413011.png" alt="image-20220514183413011" style="zoom:80%;" />
 
 ### 5.1 构造器
 
@@ -1521,11 +1521,11 @@ public class Problem {
 
 **作用：转换流是字节与字符间的桥梁！**
 
-<img src="images/2_zhuanhuan.jpg" style="zoom: 67%;" />
+<img src="./images/2_zhuanhuan.jpg" style="zoom: 67%;" />
 
 具体来说：
 
-<img src="images/image-20220412231533768.png" alt="image-20220412231533768" style="zoom:85%;" />
+<img src="./images/image-20220412231533768.png" alt="image-20220412231533768" style="zoom:85%;" />
 
 ### 6.3 InputStreamReader 与 OutputStreamWriter
 
@@ -1710,11 +1710,11 @@ Unicode符号范围  | UTF-8编码方式
 0001 0000-0010 FFFF | 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
 ```
 
-![image-20220525164636164](images/image-20220525164636164.png)
+![image-20220525164636164](./images/image-20220525164636164.png)
 
 - 小结
 
-![字符集](images/字符集.jpg)
+![字符集](./images/字符集.jpg)
 
 > 注意：在中文操作系统上，ANSI（美国国家标准学会、AMERICAN NATIONAL STANDARDS INSTITUTE: ANSI）编码即为GBK；在英文操作系统上，ANSI编码即为ISO-8859-1。
 
@@ -1883,7 +1883,7 @@ ObjectInputStream ois = new ObjectInputStream(fis);
 
 - 反序列化过程：该字节序列还可以从文件中读取回来，重构对象，对它进行`反序列化`。`对象的数据`、`对象的类型`和`对象中存储的数据`信息，都可以用来在内存中创建对象。
 
-<img src="images/image-20220503123328452.png" alt="image-20220503123328452" style="zoom:67%;" />
+<img src="./images/image-20220503123328452.png" alt="image-20220503123328452" style="zoom:67%;" />
 
 **2、序列化机制的重要性**
 
@@ -1899,7 +1899,7 @@ ObjectInputStream ois = new ObjectInputStream(fis);
 - 反序列化：用ObjectInputStream类读取基本类型数据或对象的机制。方法为：
   - `public final Object readObject ()` : 读取一个对象。
 
-<img src="images/3_xuliehua.jpg" style="zoom:70%;" />
+<img src="./images/3_xuliehua.jpg" style="zoom:70%;" />
 
 ### 7.4 如何实现序列化机制
 
@@ -2157,7 +2157,7 @@ public class Employee implements Serializable {
   - 编写Save()方法保存对象到“save.bin”
   - 编写Load()方法获得对象，计算客户所需付款
 
-<img src="images/image-20220503123603551.png" alt="image-20220503123603551" style="zoom:80%;" />
+<img src="./images/image-20220503123603551.png" alt="image-20220503123603551" style="zoom:80%;" />
 
 ##  8. 其他流的使用
 
@@ -2254,7 +2254,7 @@ private static native void setErr0(PrintStream err);
 
 Create a program named MyInput.java: Contain the methods for reading int, double, float, boolean, short, byte and String values from the keyboard.
 
-<img src="images/image-20220412232254819.png" alt="image-20220412232254819" style="zoom:80%;" />
+<img src="./images/image-20220412232254819.png" alt="image-20220412232254819" style="zoom:80%;" />
 
 ```java
 package com.atguigu.java;
@@ -2324,9 +2324,9 @@ public class MyInput {
 - 打印流：`PrintStream`和`PrintWriter`
   - 提供了一系列重载的print()和println()方法，用于多种数据类型的输出
 
-    ![image-20220131021502089](images/image-20220131021502089.png)
+    ![image-20220131021502089](./images/image-20220131021502089.png)
 
-    ![image-20220131021528397](images/image-20220131021528397.png)
+    ![image-20220131021528397](./images/image-20220131021528397.png)
 
   - PrintStream和PrintWriter的输出不会抛出IOException异常
 
@@ -2498,7 +2498,7 @@ Apahce软件基金会属于第三方，（Oracle公司第一方，我们自己�
 - 在导入commons-io-2.5.jar包之后，内部的API都可以使用。
 
 
- ![image-20220416004246436](images/image-20220416004246436.png)
+ ![image-20220416004246436](./images/image-20220416004246436.png)
 
 - IOUtils类的使用
 

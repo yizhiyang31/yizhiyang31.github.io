@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第2阶段：Java面向对象编程-第08章.png" alt="第2阶段：Java面向对象编程-第08章" style="zoom: 40%;" />
+<img src="./images/第2阶段：Java面向对象编程-第08章.png" alt="第2阶段：Java面向对象编程-第08章" style="zoom: 40%;" />
 
 ## 1. 关键字：static
 
@@ -54,7 +54,7 @@ Circle类中的变量radius是一个实例变量(instance variable)，它属于�
 
 当我们编写一个类时，其实就是在描述其对象的属性和行为，而并没有产生实质上的对象，只有通过new关键字才会产出对象，这时系统才会分配内存空间给对象，其方法才可以供外部调用。我们有时候希望无论是否产生了对象或无论产生了多少对象的情况下，`某些特定的数据在内存空间里只有一份`。例如，所有的中国人都有个国家名称，每一个中国人都共享这个国家名称，不必在每一个中国人的实例对象中都单独分配一个用于代表国家名称的变量。
 
-![image-20220325213629311](images/image-20220325213629311.png)
+![image-20220325213629311](./images/image-20220325213629311.png)
 
 
 
@@ -140,7 +140,7 @@ public class StaticTest {
 
 对应的内存结构：（以经典的JDK6内存解析为例，此时静态变量存储在方法区）
 
-<img src="images/image-20220514183814514.png" alt="image-20220514183814514" style="zoom:67%;" />
+<img src="./images/image-20220514183814514.png" alt="image-20220514183814514" style="zoom:67%;" />
 
 举例2：
 
@@ -223,7 +223,7 @@ public class TestStaticVariable {
 
 #### 1.3.4 内存解析
 
-![image-20220104100145059](images/image-20220104100145059.png)
+![image-20220104100145059](./images/image-20220104100145059.png)
 
 ### 1.4 静态方法
 
@@ -328,7 +328,7 @@ class Demo{
 
 经典的设计模式共有23种。每个设计模式均是特定环境下特定问题的处理方法。
 
-<img src="images/image-20220520174508815.png" alt="image-20220520174508815" style="zoom: 80%;" />
+<img src="./images/image-20220520174508815.png" alt="image-20220520174508815" style="zoom: 80%;" />
 
 > 简单工厂模式并不是23中经典模式的一种，是其中工厂方法模式的简化版
 
@@ -406,7 +406,7 @@ class Singleton {
 
 举例：
 
-<img src="images/image-20220325222541203.png" alt="image-20220325222541203" style="zoom:67%;" />
+<img src="./images/image-20220325222541203.png" alt="image-20220325222541203" style="zoom:67%;" />
 
 **应用场景**
 
@@ -451,19 +451,19 @@ args[2] = Shkstart
 
 ```
 
-![image-20220325223215924](images/image-20220325223215924.png)
+![image-20220325223215924](./images/image-20220325223215924.png)
 
 IDEA工具：
 
 （1）配置运行参数
 
-<img src="images/image-20211228101828718.png" alt="image-20211228101828718" style="zoom: 80%;" />
+<img src="./images/image-20211228101828718.png" alt="image-20211228101828718" style="zoom: 80%;" />
 
-<img src="images/image-20211228102022216.png" alt="image-20211228102022216" style="zoom:67%;" />
+<img src="./images/image-20211228102022216.png" alt="image-20211228102022216" style="zoom:67%;" />
 
 （2）运行程序
 
-<img src="images/image-20211228102059327.png" alt="image-20211228102059327" style="zoom: 80%;" />
+<img src="./images/image-20211228102059327.png" alt="image-20211228102059327" style="zoom: 80%;" />
 
 笔试题：
 
@@ -759,7 +759,7 @@ static{
 
 ### 4.4 小结：实例变量赋值顺序
 
-<img src="images/image-20220325230208941.png" alt="image-20220325230208941" style="zoom:67%;" />
+<img src="./images/image-20220325230208941.png" alt="image-20220325230208941" style="zoom:67%;" />
 
 ### 4.5 练习
 
@@ -1054,7 +1054,7 @@ class Other {
 
 随着继承层次中一个个新子类的定义，类变得越来越具体，而父类则更一般，更通用。类的设计应该保证父类和子类能够共享特征。有时将一个父类设计得非常抽象，以至于它没有具体的实例，这样的类叫做抽象类。
 
-![image-20220325231608838](images/image-20220325231608838.png)
+![image-20220325231608838](./images/image-20220325231608838.png)
 
 举例2：
 
@@ -1084,7 +1084,7 @@ class Other {
 
 > 注意：抽象方法没有方法体
 
-![image-20220517204707255](images/image-20220517204707255.png)
+![image-20220517204707255](./images/image-20220517204707255.png)
 
 代码举例：
 
@@ -1144,7 +1144,7 @@ public class CatTest {
 
 ### 6.5 应用举例1
 
-![image-20220325232847872](images/image-20220325232847872.png)
+![image-20220325232847872](./images/image-20220325232847872.png)
 
 在航运公司系统中，Vehicle类需要定义两个方法分别`计算运输工具的燃料效率`和`行驶距离`。
 
@@ -1181,11 +1181,11 @@ public class RiverBarge extends Vehicle{
 
 **类比举例：**英语六级模板
 
-<img src="images/image-20220503145003315.png" alt="image-20220503145003315" style="zoom: 80%;" />
+<img src="./images/image-20220503145003315.png" alt="image-20220503145003315" style="zoom: 80%;" />
 
 制作月饼的模板：
 
-<img src="images/image-20220517205013997.png" alt="image-20220517205013997" style="zoom: 50%;" />
+<img src="./images/image-20220517205013997.png" alt="image-20220517205013997" style="zoom: 50%;" />
 
 举例1：
 
@@ -1296,7 +1296,7 @@ class ManageMoney extends BankTemplateMethod {
 
 有一家软件外包公司，可以外派开发人员，该公司有两个角色：普通开发人员Developer和项目经理Manager。他们的关系如下图：
 
-![image-20220504164925878](images/image-20220504164925878.png)
+![image-20220504164925878](./images/image-20220504164925878.png)
 
 普通开发人员的工作内容是“开发项目”，项目经理的工作内容是“项目管理”。对外的报价是普通开发人员每天500,元，超过60天每天400元。项目经理每天800元，超过60天每天700元。
 
@@ -1376,7 +1376,7 @@ c1[1]=new Officer("Bob","0002",19,90.5);
 
 其实，不管是电脑上的USB插口，还是其他设备上的USB插口都只是`遵循了USB规范`的一种具体设备而已。
 
-![bbcc80f541000c71b81650cfaa770c86](images/bbcc80f541000c71b81650cfaa770c86.png)
+![bbcc80f541000c71b81650cfaa770c86](./images/bbcc80f541000c71b81650cfaa770c86.png)
 
 只要设备遵循USB规范的，那么就可以与电脑互联，并正常通信。至于这个设备、电脑是哪个厂家制造的，内部是如何实现的，我们都无需关心。
 
@@ -1388,11 +1388,11 @@ Java的软件系统会有很多模块组成，那么各个模块之间也应该�
 
 * 例如：电脑都预留了可以插入USB设备的USB接口，USB接口具备基本的数据传输的开启功能和关闭功能。你能不能用USB进行连接，或是否具备USB通信功能，就看你能否遵循USB接口规范
 
-<img src="images/image-20220517211517846.png" alt="image-20220517211517846" style="zoom:67%;" />
+<img src="./images/image-20220517211517846.png" alt="image-20220517211517846" style="zoom:67%;" />
 
 - 例如：Java程序是否能够连接使用某种数据库产品，那么要看该数据库产品能否实现Java设计的JDBC规范
 
-<img src="images/image-20220325235434103.png" alt="image-20220325235434103" style="zoom:67%;" />
+<img src="./images/image-20220325235434103.png" alt="image-20220325235434103" style="zoom:67%;" />
 
 
 
@@ -1489,7 +1489,7 @@ public interface USB3{
 }
 ```
 
-<img src="images/image-20220514163212312.png" alt="image-20220514163212312" style="zoom:80%;" />
+<img src="./images/image-20220514163212312.png" alt="image-20220514163212312" style="zoom:80%;" />
 
 注意：
 
@@ -1570,11 +1570,11 @@ public class InterfaceDemo{
 
 举例：
 
-<img src="images/image-20220514163311418.png" alt="image-20220514163311418" style="zoom:80%;" />
+<img src="./images/image-20220514163311418.png" alt="image-20220514163311418" style="zoom:80%;" />
 
-<img src="images/image-20220325235321778.png" alt="image-20220325235321778" style="zoom:67%;" />
+<img src="./images/image-20220325235321778.png" alt="image-20220325235321778" style="zoom:67%;" />
 
-![1562216188519](images/1562216188519.png)
+![1562216188519](./images/1562216188519.png)
 
 定义多个接口：
 
@@ -1871,7 +1871,7 @@ public class TestSon {
 
 - 当一个类同时实现了多个父接口，而多个父接口中包含方法签名相同的默认方法时，怎么办呢？
 
-![](images/选择困难.jpg)
+![](./images/选择困难.jpg)
 
 无论你多难抉择，最终都是要做出选择的。
 
@@ -2062,7 +2062,7 @@ public class SubClass extends SuperClass implements SuperInterface,MotherInterfa
 
 ### 7.7 接口与抽象类之间的对比
 
-![image-20220328002053452](images/image-20220328002053452.png)
+![image-20220328002053452](./images/image-20220328002053452.png)
 
 > 在开发中，常看到一个类不是去继承一个已经实现好的类，而是要么继承抽象类，要么实现接口。
 
@@ -2146,11 +2146,11 @@ interface CompareObject{
 
 阿里的一个工程师，声明的属性和方法如下：
 
-![image-20220504172547709](images/image-20220504172547709.png)
+![image-20220504172547709](./images/image-20220504172547709.png)
 
 其中，有一个乘坐交通工具的方法takingVehicle()，在此方法中调用交通工具的run()。为了出行方便，他买了一辆捷安特自行车、一辆雅迪电动车和一辆奔驰轿车。这里涉及到的相关类及接口关系如下：
 
-![image-20220504172918861](images/image-20220504172918861.png)
+![image-20220504172918861](./images/image-20220504172918861.png)
 
 其中，电动车增加动力的方式是充电，轿车增加动力的方式是加油。在具体交通工具的run()中调用其所在类的相关属性信息。
 
@@ -2176,7 +2176,7 @@ interface CompareObject{
 
 根据内部类声明的位置（如同变量的分类），我们可以分为：
 
-![image-20221124223912529](images/image-20221124223912529.png)
+![image-20221124223912529](./images/image-20221124223912529.png)
 
 ### 8.2 成员内部类
 
@@ -3245,9 +3245,9 @@ public class Student {
 
 **白盒测试：**需要写代码的。关注程序具体的执行流程。
 
-<img src="images/image-20220511181800694.png" alt="image-20220511181800694" style="zoom: 50%;" />
+<img src="./images/image-20220511181800694.png" alt="image-20220511181800694" style="zoom: 50%;" />
 
-![image-20220524102038600](images/image-20220524102038600.png)
+![image-20220524102038600](./images/image-20220524102038600.png)
 
 #### 10.6.2 JUnit单元测试介绍
 
@@ -3261,33 +3261,33 @@ JUnit 是由 Erich Gamma 和 Kent Beck 编写的一个测试框架（regression 
 
 第1步：在项目中File-Project Structure中操作：添加Libraries库
 
-<img src="images/image-20211228180938922.png" alt="image-20211228180938922" style="zoom:80%;" />
+<img src="./images/image-20211228180938922.png" alt="image-20211228180938922" style="zoom:80%;" />
 
-![image-20221002195547325](images/image-20221002195547325.png)
+![image-20221002195547325](./images/image-20221002195547325.png)
 
 其中，junit-libs包内容如下：
 
-![image-20220813005206452](images/image-20220813005206452.png)
+![image-20220813005206452](./images/image-20220813005206452.png)
 
 第2步：选择要在哪些module中应用JUnit库
 
-![image-20220813005511062](images/image-20220813005511062.png)
+![image-20220813005511062](./images/image-20220813005511062.png)
 
 第3步：检查是否应用成功
 
-![image-20220813005729233](images/image-20220813005729233.png)
+![image-20220813005729233](./images/image-20220813005729233.png)
 
 **注意Scope：选择Compile，否则编译时，无法使用JUnit。**
 
 第4步：下次如果有新的模块要使用该libs库，这样操作即可
 
-![image-20220813005944022](images/image-20220813005944022.png)
+![image-20220813005944022](./images/image-20220813005944022.png)
 
-![image-20220813010018152](images/image-20220813010018152.png)
+![image-20220813010018152](./images/image-20220813010018152.png)
 
-![image-20220813010055217](images/image-20220813010055217.png)
+![image-20220813010055217](./images/image-20220813010055217.png)
 
-![image-20220813010124381](images/image-20220813010124381.png)
+![image-20220813010124381](./images/image-20220813010124381.png)
 
 #### 10.6.4 编写和运行@Test单元测试方法
 
@@ -3319,7 +3319,7 @@ public class TestJUnit {
 }
 ```
 
-![image-20220106152412245](images/image-20220106152412245.png)
+![image-20220106152412245](./images/image-20220106152412245.png)
 
 #### 10.6.5 设置执行JUnit用例时支持控制台输入
 
@@ -3335,9 +3335,9 @@ public class TestJUnit {
 
 **2. 配置文件位置：**
 
-![image-20220813011625546](images/image-20220813011625546.png)
+![image-20220813011625546](./images/image-20220813011625546.png)
 
-![image-20220813011642180](images/image-20220813011642180.png)
+![image-20220813011642180](./images/image-20220813011642180.png)
 
 添加完成之后，重启IDEA即可。
 
@@ -3351,7 +3351,7 @@ public class TestJUnit {
 
 选中自定义的模板组，点击”+”（1.Live Template）来定义模板。
 
-![image-20211229100040505](images/image-20211229100040505.png)
+![image-20211229100040505](./images/image-20211229100040505.png)
 
 ## 11. 包装类
 
@@ -3381,7 +3381,7 @@ Map<K,V>
 
 Java针对八种基本数据类型定义了相应的引用类型：包装类（封装类）。有了类的特点，就可以调用类中的方法，Java才是真正的面向对象。
 
-<img src="images/image-20220329001912486.png" alt="image-20220329001912486" style="zoom:80%;" />
+<img src="./images/image-20220329001912486.png" alt="image-20220329001912486" style="zoom:80%;" />
 
 封装以后的，内存结构对比：
 
@@ -3392,7 +3392,7 @@ public static void main(String[] args){
 }
 ```
 
-<img src="images/image-20220514163725830.png" alt="image-20220514163725830" style="zoom:80%;" />
+<img src="./images/image-20220514163725830.png" alt="image-20220514163725830" style="zoom:80%;" />
 
 ### 11.3 自定义包装类
 
@@ -3517,7 +3517,7 @@ int i = new Integer(“12”);
 
 其他方式小结：
 
-![image-20220813012801907](images/image-20220813012801907.png)
+![image-20220813012801907](./images/image-20220813012801907.png)
 
 ### 11.6 包装类的其它API
 

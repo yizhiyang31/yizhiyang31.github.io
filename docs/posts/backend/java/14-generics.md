@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第3阶段：Java高级应用-第13章.png" alt="第3阶段：Java高级应用-第13章" style="zoom: 67%;" />
+<img src="./images/第3阶段：Java高级应用-第13章.png" alt="第3阶段：Java高级应用-第13章" style="zoom: 67%;" />
 
 ***
 
@@ -31,15 +31,15 @@ tag:
 
 - 举例1：中药店，每个抽屉外面贴着标签
 
-![image-20220411000757577](images/image-20220411000757577.png)
+![image-20220411000757577](./images/image-20220411000757577.png)
 
 - 举例2：超市购物架上很多瓶子，每个瓶子装的是什么，有标签
 
-<img src="images/image-20220918230534965.png" alt="image-20220918230534965" style="zoom:67%;" />
+<img src="./images/image-20220918230534965.png" alt="image-20220918230534965" style="zoom:67%;" />
 
 - 举例3：家庭厨房中：
 
-<img src="images/image-20220514191533296.png" alt="image-20220514191533296" style="zoom:67%;" />
+<img src="./images/image-20220514191533296.png" alt="image-20220514191533296" style="zoom:67%;" />
 
 > Java中的泛型，就类似于上述场景中的`标签`。
 >
@@ -48,7 +48,7 @@ tag:
 
 在Java中，我们在声明方法时，当在完成方法功能时如果有`未知的数据`需要参与，这些未知的数据需要在调用方法时才能确定，那么我们把这样的数据通过`形参`表示。在方法体中，用这个形参名来代表那个未知的数据，而调用者在调用时，对应的传入`实参`就可以了。
 
-![1563414367674](images/1563414367674.png)
+![1563414367674](./images/1563414367674.png)
 
 受以上启发，JDK1.5设计了泛型的概念。泛型即为“`类型参数`”，这个类型参数在声明它的类、接口或方法中，代表未知的某种通用类型。
 
@@ -62,9 +62,9 @@ tag:
 
 `java.lang.Comparable`接口和`java.util.Comparator`接口，是用于比较对象大小的接口。这两个接口只是限定了当一个对象大于另一个对象时返回正整数，小于返回负整数，等于返回0，但是并不确定是什么类型的对象比较大小。JDK5.0之前只能用Object类型表示，使用时既麻烦又不安全，因此 JDK5.0 给它们增加了泛型。
 
-![image-20220923154058074](images/image-20220923154058074.png)
+![image-20220923154058074](./images/image-20220923154058074.png)
 
-![image-20220923154426871](images/image-20220923154426871.png)
+![image-20220923154426871](./images/image-20220923154426871.png)
 
 其中`<T>`就是类型参数，即泛型。
 
@@ -82,11 +82,11 @@ tag:
 
 **集合中没有使用泛型时：**
 
-<img src="images/image-20220411001522636.png" alt="image-20220411001522636" style="zoom:80%;" />
+<img src="./images/image-20220411001522636.png" alt="image-20220411001522636" style="zoom:80%;" />
 
 **集合中使用泛型时：**
 
-<img src="images/image-20220411001549747.png" alt="image-20220411001549747" style="zoom:80%;" />
+<img src="./images/image-20220411001549747.png" alt="image-20220411001549747" style="zoom:80%;" />
 
 > Java泛型可以保证如果程序在编译时没有发出警告，运行时就不会产生ClassCastException异常。即，把不安全的因素在编译期间就排除了，而不是运行期；既然通过了编译，那么类型一定是符合要求的，就避免了类型转换。
 >
@@ -239,7 +239,7 @@ public class TestNumber {
 
 分析：
 
-- 使用HashMap<K,V>存储同学信息，使用同学姓名做key，同学对象做value。
+- 使用HashMap&lt;K,V&gt;存储同学信息，使用同学姓名做key，同学对象做value。
 - 同学对象包含的属性有：姓名、年龄、住址、爱好等。
 
 ### 2.2 比较器中使用泛型
@@ -333,7 +333,7 @@ public class TestHasGeneric {
 
 （1）声明矩形类Rectangle，包含属性长和宽，属性私有化，提供有参构造、get/set方法、重写toString方法，提供求面积和周长的方法。
 
-（2）矩形类Rectangle实现java.lang.Comparable<T>接口，并指定泛型为<Rectangle>，重写int compareTo(T t)方法，按照矩形面积比较大小，面积相等的，按照周长比较大小。
+（2）矩形类Rectangle实现java.lang.Comparable&lt;T&gt;接口，并指定泛型为&lt;Rectangle&gt;，重写int compareTo(T t)方法，按照矩形面积比较大小，面积相等的，按照周长比较大小。
 
 （3）在测试类中，创建Rectangle数组，并创建5个矩形对象
 
@@ -427,11 +427,11 @@ public class TestRectangle {
 
 - 在创建集合对象的时候，可以指明泛型的类型。
 
-  具体格式为：List<Integer> list = new ArrayList<Integer>();
+  具体格式为：List&lt;Integer&gt; list = new ArrayList&lt;Integer&gt;();
 
 - JDK7.0时，有新特性，可以简写为：
 
-  List<Integer> list = new ArrayList<>(); //类型推断
+  List&lt;Integer&gt; list = new ArrayList&lt;&gt;(); //类型推断
 
 - 泛型，也称为泛型参数，即参数的类型，只能使用引用数据类型进行赋值。（不能使用基本数据类型，可以使用包装类替换）
 
@@ -441,16 +441,16 @@ public class TestRectangle {
 
 ### 3.1 泛型的基础说明
 
-**1、<类型>这种语法形式就叫泛型。**
+**1、&lt;类型&gt;这种语法形式就叫泛型。**
 
-- <类型>的形式我们称为类型参数，这里的"类型"习惯上使用T表示，是Type的缩写。即：<T>。
-- <T>：代表未知的数据类型，我们可以指定为<String>，<Integer>，<Circle>等。
-  - 类比方法的参数的概念，我们把<T>，称为类型形参，将<Circle>称为类型实参，有助于我们理解泛型
+- &lt;类型&gt;的形式我们称为类型参数，这里的"类型"习惯上使用T表示，是Type的缩写。即：&lt;T&gt;。
+- &lt;T&gt;：代表未知的数据类型，我们可以指定为&lt;String&gt;，&lt;Integer&gt;，&lt;Circle&gt;等。
+  - 类比方法的参数的概念，我们把&lt;T&gt;，称为类型形参，将&lt;Circle&gt;称为类型实参，有助于我们理解泛型
 
 - 这里的T，可以替换成K，V等任意字母。
   
 
-**2、在哪里可以声明类型变量\<T>**
+**2、在哪里可以声明类型变量\&lt;T&gt;**
 
 - 声明类或接口时，在类名或接口名后面声明泛型类型，我们把这样的类或接口称为`泛型类`或`泛型接口`。
 
@@ -506,9 +506,9 @@ public static <T> List<T> asList(T... a){
 
 #### 3.2.2 注意
 
-① 泛型类可能有多个参数，此时应将多个参数一起放在尖括号内。比如：<E1,E2,E3>
+① 泛型类可能有多个参数，此时应将多个参数一起放在尖括号内。比如：&lt;E1,E2,E3&gt;
 
-② JDK7.0 开始，泛型的简化操作：ArrayList<Fruit> flist = new ArrayList<>();
+② JDK7.0 开始，泛型的简化操作：ArrayList&lt;Fruit&gt; flist = new ArrayList&lt;&gt;();
 
 ③ 如果泛型结构是一个接口或抽象类，则不可创建泛型类的对象。
 
@@ -838,7 +838,7 @@ public class DAOTest {
 
 ### 3.3 自定义泛型方法
 
-如果我们定义类、接口时没有使用<泛型参数>，但是某个方法形参类型不确定时，这个方法可以单独定义<泛型参数>。
+如果我们定义类、接口时没有使用&lt;泛型参数&gt;，但是某个方法形参类型不确定时，这个方法可以单独定义&lt;泛型参数&gt;。
 
 #### 3.3.1 说明
 
@@ -936,7 +936,7 @@ public class MyArraysTest {
 
 编写一个泛型方法，实现任意引用类型数组指定位置元素交换。
 
-public static <E> void method1( E[] e,int a,int b)
+public static &lt;E&gt; void method1( E[] e,int a,int b)
 
 ```java
 /**
@@ -968,7 +968,7 @@ public class Exer01 {
 
 编写一个泛型方法，接收一个任意引用类型的数组，并反转数组中的所有元素
 
-public static <E> void method2( E[] e)
+public static &lt;E&gt; void method2( E[] e)
 
 ```java
 /**
@@ -999,11 +999,11 @@ public class Exer01 {
 
 ## 4. 泛型在继承上的体现
 
-如果B是A的一个子类型（子类或者子接口），而G是具有泛型声明的类或接口，G<B>并不是G<A>的子类型！
+如果B是A的一个子类型（子类或者子接口），而G是具有泛型声明的类或接口，G&lt;B&gt;并不是G&lt;A&gt;的子类型！
 
-比如：String是Object的子类，但是List<String>并不是List<Object>的子类。
+比如：String是Object的子类，但是List&lt;String&gt;并不是List&lt;Object&gt;的子类。
 
-<img src="images/image-20220411003422259.png" alt="image-20220411003422259" style="zoom:67%;" />
+<img src="./images/image-20220411003422259.png" alt="image-20220411003422259" style="zoom:67%;" />
 
 ```java
 public void testGenericAndSubClass() {
@@ -1046,7 +1046,7 @@ public void printCollection(Collection<Object> c) {
 
 ## 5. 通配符的使用
 
-当我们声明一个变量/形参时，这个变量/形参的类型是一个泛型类或泛型接口，例如：Comparator<T>类型，但是我们仍然无法确定这个泛型类或泛型接口的类型变量<T>的具体类型，此时我们考虑使用类型通配符 ? 。
+当我们声明一个变量/形参时，这个变量/形参的类型是一个泛型类或泛型接口，例如：Comparator&lt;T&gt;类型，但是我们仍然无法确定这个泛型类或泛型接口的类型变量&lt;T&gt;的具体类型，此时我们考虑使用类型通配符 ? 。
 
 ### 5.1 通配符的理解
 
@@ -1074,7 +1074,7 @@ c.add(new Object()); // 编译时错误
 
 **读操作：**
 
-另一方面，读取List<?>的对象list中的元素时，永远是安全的，因为不管 list 的真实类型是什么，它包含的都是Object。
+另一方面，读取List&lt;?&gt;的对象list中的元素时，永远是安全的，因为不管 list 的真实类型是什么，它包含的都是Object。
 
 举例1：
 
@@ -1116,7 +1116,7 @@ public static void read(List<?> list) {
 
 ### 5.3 使用注意点
 
-注意点1：编译错误：不能用在泛型方法声明上，返回值类型前面<>不能使用?
+注意点1：编译错误：不能用在泛型方法声明上，返回值类型前面&lt;&gt;不能使用?
 
 ```java
 public static <?> void test(ArrayList<?> list){
@@ -1310,7 +1310,7 @@ public static void main(String[] args) {
 
 用户在设计类的时候往往会使用类的关联关系，例如，一个人中可以定义一个信息的属性，但是一个人可能有各种各样的信息（如联系方式、基本信息等），所以此信息属性的类型就可以通过泛型进行声明，然后只要设计相应的信息类即可。
 
-<img src="images/image-20220411004301224.png" alt="image-20220411004301224" style="zoom:67%;" />
+<img src="./images/image-20220411004301224.png" alt="image-20220411004301224" style="zoom:67%;" />
 
 ```java
 interface Info{		// 只有此接口的子类才是表示人的信息

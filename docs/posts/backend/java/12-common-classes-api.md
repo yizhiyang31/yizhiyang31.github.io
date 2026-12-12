@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第3阶段：Java高级应用-第11章.png" alt="第3阶段：Java高级应用-第11章" style="zoom:50%;" />
+<img src="./images/第3阶段：Java高级应用-第11章.png" alt="第3阶段：Java高级应用-第11章" style="zoom:50%;" />
 
 ## 1. 字符串相关类之不可变字符序列：String
 
@@ -35,7 +35,7 @@ tag:
 
 - String对象的字符内容是存储在一个字符数组value[]中的。`"abc"` 等效于 `char[] data={'h','e','l','l','o'}`。
 
-  <img src="images/image-20220514184404024.png" alt="image-20220514184404024" style="zoom:80%;" />
+  <img src="./images/image-20220514184404024.png" alt="image-20220514184404024" style="zoom:80%;" />
 
   ```java
   //jdk8中的String源码：
@@ -80,7 +80,7 @@ JDK6中，字符串常量池在方法区。JDK7开始，就移到堆空间，直
 
 举例内存结构分配：
 
-![image-20220405160036240](images/1562945799274.png)
+![image-20220405160036240](./images/1562945799274.png)
 
 #### 1.2.2 练习类型1：拼接
 
@@ -93,11 +93,11 @@ System.out.println(s1 == s2);
 
 对应内存结构为：（以下内存结构以`JDK6为例`绘制）：
 
-<img src="images/image-20220405152839525.png" alt="image-20220405152839525" style="zoom:67%;" />
+<img src="./images/image-20220405152839525.png" alt="image-20220405152839525" style="zoom:67%;" />
 
 进一步：
 
-<img src="images/image-20220405152941599.png" alt="image-20220405152941599" style="zoom:67%;" />
+<img src="./images/image-20220405152941599.png" alt="image-20220405152941599" style="zoom:67%;" />
 
 ```java
 Person p1 = new Person();
@@ -111,13 +111,13 @@ System.out.println(p1.name == p2.name); //
 System.out.println(p1.name == "Tom"); //
 ```
 
-<img src="images/image-20220405153027693.png" alt="image-20220405153027693" style="zoom:67%;" />
+<img src="./images/image-20220405153027693.png" alt="image-20220405153027693" style="zoom:67%;" />
 
 #### 1.2.3 练习类型2：new
 
 String str1 = “abc”; 与 String str2 = new String(“abc”);的区别？
 
-<img src="images/image-20220405160149200.png" alt="image-20220405160149200" style="zoom:67%;" />
+<img src="./images/image-20220405160149200.png" alt="image-20220405160149200" style="zoom:67%;" />
 
 str2 首先指向堆中的一个字符串对象，然后堆中字符串的value数组指向常量池中常量对象的value数组。
 
@@ -139,7 +139,7 @@ System.out.println(s1 == s4);//false
 System.out.println(s3 == s4);//false
 ```
 
-<img src="images/image-20220405160321172.png" alt="image-20220405160321172" style="zoom:67%;" />
+<img src="./images/image-20220405160321172.png" alt="image-20220405160321172" style="zoom:67%;" />
 
 练习：String str2 = new String("hello"); 在内存中创建了几个对象？
 
@@ -843,17 +843,17 @@ public void test1(){
   buffer.append("数学"); 
   ```
 
-  ![image-20220405221714261](images/image-20220405221714261.png)
+  ![image-20220405221714261](./images/image-20220405221714261.png)
 
-<img src="images/image-20220228153030902.png" alt="image-20220228153030902" style="zoom:80%;" />
+<img src="./images/image-20220228153030902.png" alt="image-20220228153030902" style="zoom:80%;" />
 
 
 - 继承结构：
 
 
- ![image-20220405174233055](images/image-20220405174233055.png)
+ ![image-20220405174233055](./images/image-20220405174233055.png)
 
- <img src="images/image-20220405174414780.png" alt="image-20220405174414780" style="zoom:67%;" />
+ <img src="./images/image-20220405174414780.png" alt="image-20220405174414780" style="zoom:67%;" />
 
 - StringBuilder 和 StringBuffer 非常类似，均代表可变的字符序列，而且提供相关功能的方法也一样。
 - 区分String、StringBuffer、StringBuilder
@@ -881,7 +881,7 @@ StringBuilder、StringBuffer的API是完全一致的，并且很多方法与Stri
 >
 > - 如上(1)(2)(3)(4)(9)这些方法支持`方法链操作`。原理：
 >
->    ![image-20220405223542750](images/image-20220405223542750.png)
+>    ![image-20220405223542750](./images/image-20220405223542750.png)
 
 **2、其它API**
 
@@ -1069,7 +1069,7 @@ public void test5(){
 - **解析：**
   - public Date parse(String source)：从给定字符串的开始解析文本，以生成一个日期。
 
-![1572599023197](images/1572599023197.png)
+![1572599023197](./images/1572599023197.png)
 
 ```java
 //格式化
@@ -1094,7 +1094,7 @@ public void test2() throws ParseException{
 
 ### 3.4 java.util.Calendar(日历)
 
-<img src="images/image-20220511105252261.png" alt="image-20220511105252261" style="zoom:67%;" />
+<img src="./images/image-20220511105252261.png" alt="image-20220511105252261" style="zoom:67%;" />
 
 - Date类的API大部分被废弃了，替换为Calendar。
 
@@ -1104,11 +1104,11 @@ public void test2() throws ParseException{
 
   - 使用`Calendar.getInstance()`方法
 
-    ![image-20220123184906903](images/image-20220123184906903.png)
+    ![image-20220123184906903](./images/image-20220123184906903.png)
 
   - 调用它的子类GregorianCalendar（公历）的构造器。
 
-    ![image-20220405225828816](images/image-20220405225828816.png)
+    ![image-20220405225828816](./images/image-20220405225828816.png)
 
 - 一个Calendar的实例是系统时间的抽象表示，可以修改或获取 YEAR、MONTH、DAY_OF_WEEK、HOUR_OF_DAY 、MINUTE、SECOND等 `日历字段`对应的时间值。
   - public int get(int field)：返回给定日历字段的值
@@ -1119,7 +1119,7 @@ public void test2() throws ParseException{
   
 - 常用字段
 
-  ![1620277709044](images/1620277709044.png)
+  ![1620277709044](./images/1620277709044.png)
 
 - 注意：
   - 获取月份时：一月是0，二月是1，以此类推，12月是11
@@ -1189,7 +1189,7 @@ public class TestCalendar {
 
 闰年计算公式：年份可以被4整除但不能被100整除，或者可以被400整除。
 
-<img src="images/image-20220503120722810.png" alt="image-20220503120722810" style="zoom:67%;" />
+<img src="./images/image-20220503120722810.png" alt="image-20220503120722810" style="zoom:67%;" />
 
 ## 4. JDK8：新的日期时间API
 
@@ -1309,7 +1309,7 @@ public class TestLocalDateTime {
 >
 > instant.atOffset(ZoneOffset.ofHours(8));
 
-![image-20220406000442908](images/image-20220406000442908.png)
+![image-20220406000442908](./images/image-20220406000442908.png)
 
 > 整个地球分为二十四时区，每个时区都有自己的本地时间。北京时区是东八区，领先UTC八个小时，在电子邮件信头的Date域记为+0800。如果在电子邮件的信头中有这么一行： 
 >
@@ -1588,7 +1588,7 @@ public void test1(){
 
 我们知道基本数据类型的数据（除boolean类型外）需要比较大小的话，之间使用比较运算符即可，但是引用数据类型是不能直接使用比较运算符来比较大小的。那么，如何解决这个问题呢？
 
-![image-20220406001726285](images/image-20220406001726285.png)
+![image-20220406001726285](./images/image-20220406001726285.png)
 
 - 在Java中经常会涉及到对象数组的排序问题，那么就涉及到对象之间的比较问题。
 
@@ -1985,7 +1985,7 @@ System.out.println(Arrays.toString(all));
   - `String getProperty(String key)`：
     该方法的作用是获得系统中属性名为key的属性对应的值。系统中常见的属性名以及属性的作用如下表所示：
 
-    ![image-20220406003340258](images/image-20220406003340258.png)
+    ![image-20220406003340258](./images/image-20220406003340258.png)
 
 - 举例
 

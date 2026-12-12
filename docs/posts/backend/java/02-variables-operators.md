@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第1阶段：Java基本语法-第02章.png" alt="第1阶段：Java基本语法-第02章" style="zoom:40%;" />
+<img src="./images/第1阶段：Java基本语法-第02章.png" alt="第1阶段：Java基本语法-第02章" style="zoom:40%;" />
 
 ## 1. 关键字（keyword）
 
@@ -31,16 +31,16 @@ tag:
 - 关键字比较多，不需要死记硬背，学到哪里记到哪里即可。
 - 官方地址： https://docs.oracle.com/javase/tutorial/java/nutsandbolts/_keywords.html
 
-![image-20220310234414849](images/image-20220310234414849.png)
+![image-20220310234414849](./images/image-20220310234414849.png)
 
 >  说明：
 >
 >  1. 关键字一共`50个`，其中`const`和`goto`是`保留字`(reserved word)。
 >  2. `true`，`false`，`null`不在其中，它们看起来像关键字，其实是字面量，表示特殊的布尔值和空值。
 
-<img src="images/image-20220310234557454.png" alt="image-20220310234557454" style="zoom: 67%;" />
+<img src="./images/image-20220310234557454.png" alt="image-20220310234557454" style="zoom: 67%;" />
 
-<img src="images/image-20220801143635356.png" alt="image-20220801143635356" style="zoom:66%;" />
+<img src="./images/image-20220801143635356.png" alt="image-20220801143635356" style="zoom:66%;" />
 
 ## 2. 标识符( identifier)
 
@@ -86,11 +86,11 @@ Java中变量、方法、类等要素命名时使用的字符序列，称为标�
 
 ### 3.1 为什么需要变量
 
-![image-20220513235020527](images/image-20220513235020527.png)
+![image-20220513235020527](./images/image-20220513235020527.png)
 
 一花一世界，如果把一个程序看做一个世界或一个社会的话，那么变量就是程序世界的花花草草、万事万物。即，**变量是程序中不可或缺的组成单位，最基本的存储单元**。
 
-![image-20220513235828042](images/image-20220513235828042.png)
+![image-20220513235828042](./images/image-20220513235828042.png)
 
 ### 3.2 初识变量
 
@@ -102,7 +102,7 @@ Java中变量、方法、类等要素命名时使用的字符序列，称为标�
 
   - Java中变量声明的格式：`数据类型 变量名 = 变量值`
 
-    <img src="images/image-20220311000744867.png" alt="image-20220311000744867" style="zoom:67%;" />
+    <img src="./images/image-20220311000744867.png" alt="image-20220311000744867" style="zoom:67%;" />
 
 - 变量的作用：用于在内存中保存数据。
 
@@ -122,7 +122,7 @@ Java中变量的数据类型分为两大类：
 
 - **引用数据类型**：包括`数组`、 `类`、`接口`、`枚举`、`注解`、`记录`。 
 
-  ![Java的数据类型](images/Java的数据类型.png)
+  ![Java的数据类型](./images/Java的数据类型.png)
 
 ### 3.4 变量的使用
 
@@ -205,7 +205,7 @@ String name = "迪丽热巴";
 
 内存结构如图：
 
-<img src="images/image-20220514152216148.png" alt="image-20220514152216148" style="zoom: 80%;" />
+<img src="./images/image-20220514152216148.png" alt="image-20220514152216148" style="zoom: 80%;" />
 
 
 
@@ -213,11 +213,11 @@ String name = "迪丽热巴";
 
 ### 4.1 整数类型：byte、short、int、long
 
-<img src="images/image-20220520111756274.png" alt="image-20220520111756274" style="zoom: 50%;" />
+<img src="./images/image-20220520111756274.png" alt="image-20220520111756274" style="zoom: 50%;" />
 
 - Java各整数类型有固定的表数范围和字段长度，不受具体操作系统的影响，以保证Java程序的可移植性。
 
-<img src="images/image-20220311001553945.png" alt="image-20220311001553945" style="zoom:80%;" />
+<img src="./images/image-20220311001553945.png" alt="image-20220311001553945" style="zoom:80%;" />
 
 - 定义long类型的变量，赋值时需要以"`l`"或"`L`"作为后缀。
 
@@ -243,7 +243,7 @@ String name = "迪丽热巴";
 
 - 与整数类型类似，Java 浮点类型也有固定的表数范围和字段长度，不受具体操作系统的影响。
 
-<img src="images/image-20220311001749699.png" alt="image-20220311001749699" style="zoom:80%;" />
+<img src="./images/image-20220311001749699.png" alt="image-20220311001749699" style="zoom:80%;" />
 
 - 浮点型常量有两种表示形式：
   - 十进制数形式。如：5.12       512.0f        .512   (必须有小数点）
@@ -388,11 +388,11 @@ if(isFlag){
 
 **规则：将取值范围小（或容量小）的类型自动提升为取值范围大（或容量大）的类型 。**
 
-<img src="images/image-20220523162200891.png" alt="image-20220523162200891" style="zoom:67%;" />
+<img src="./images/image-20220523162200891.png" alt="image-20220523162200891" style="zoom:67%;" />
 
 基本数据类型的转换规则如图所示：
 
-![image-20220311002543688](images/image-20220311002543688.png)
+![image-20220311002543688](./images/image-20220311002543688.png)
 
 （1）当把存储范围小的值（常量值、变量的值、表达式计算的结果值）赋值给了存储范围大的变量时
 
@@ -447,7 +447,7 @@ int i = 3.14; // 编译报错
 
 想要赋值成功，只有通过`强制类型转换`，将`double` 类型强制转换成`int` 类型才能赋值。
 
-<img src="images/image-20220523162407722.png" alt="image-20220523162407722" style="zoom:67%;" />
+<img src="./images/image-20220523162407722.png" alt="image-20220523162407722" style="zoom:67%;" />
 
 **规则：将取值范围大（或容量大）的类型强制转换成取值范围小（或容量小）的类型。**
 
@@ -622,7 +622,7 @@ System.out.println('*' + '\t' + '*');		//输出：
 
 计算机世界中只有二进制，所以计算机中存储和运算的`所有数据`都要转为`二进制`。包括数字、字符、图片、声音、视频等。
 
-<img src="images/010101.jpg" alt="010101" style="zoom: 33%;" />
+<img src="./images/010101.jpg" alt="010101" style="zoom: 33%;" />
 
 **世界上有10种人 ，认识和不认识二进制的。**
 
@@ -694,15 +694,15 @@ class BinaryTest {
 
 二进制广泛应用于我们生活的方方面面。比如，广泛使用的摩尔斯电码（Morse Code），它由两种基本信号组成：短促的点信号“`·`”，读“`滴`”；保持一定时间的长信号“`—`”，读“`嗒`”。然后，组成了26个字母，从而拼写出相应的单词。
 
-<img src="images/image-20220520105721126.png" alt="image-20220520105721126" style="zoom:67%;" />
+<img src="./images/image-20220520105721126.png" alt="image-20220520105721126" style="zoom:67%;" />
 
 记忆技巧：
 
-<img src="images/morsecode.jpg" alt="morsecode" style="zoom:50%;" />
+<img src="./images/morsecode.jpg" alt="morsecode" style="zoom:50%;" />
 
 我们偶尔会看到的：SOS，即为：
 
-![image-20220520110206899](images/image-20220520110206899.png)
+![image-20220520110206899](./images/image-20220520110206899.png)
 
 
 ### 6.4 二进制转十进制
@@ -725,7 +725,7 @@ class BinaryTest {
 
 针对于byte数据举例来说：
 
-![image-20220523114701881](images/image-20220523114701881.png)
+![image-20220523114701881](./images/image-20220523114701881.png)
 
 
 - 例如：byte类型（1个字节，8位）
@@ -763,25 +763,25 @@ class BinaryTest {
 
 十进制转二进制：`除2取余的逆`
 
-<img src="images/image-20220312000042595.png" alt="image-20220312000042595" style="zoom:67%;" />
+<img src="./images/image-20220312000042595.png" alt="image-20220312000042595" style="zoom:67%;" />
 
 ### 6.6 二进制与八进制、十六进制间的转换
 
 **二进制转八进制**
 
-<img src="images/image-20220312000233863.png" alt="image-20220312000233863" style="zoom:80%;" />
+<img src="./images/image-20220312000233863.png" alt="image-20220312000233863" style="zoom:80%;" />
 
 **二进制转十六进制**
 
-<img src="images/image-20220312000251113.png" alt="image-20220312000251113" style="zoom:80%;" />
+<img src="./images/image-20220312000251113.png" alt="image-20220312000251113" style="zoom:80%;" />
 
 **八进制、十六进制转二进制**
 
-<img src="images/image-20220312000341297.png" alt="image-20220312000341297" style="zoom: 67%;" />
+<img src="./images/image-20220312000341297.png" alt="image-20220312000341297" style="zoom: 67%;" />
 
 ### 6.7 各进制间的转换
 
-<img src="images/image-20220312000143438.png" alt="image-20220312000143438" style="zoom:80%;" />
+<img src="./images/image-20220312000143438.png" alt="image-20220312000143438" style="zoom:80%;" />
 
 **练习：**
 
@@ -824,7 +824,7 @@ class BinaryTest {
 
 #### 7.1.1 基本语法
 
-![image-20220312000848332](images/image-20220312000848332.png)
+![image-20220312000848332](./images/image-20220312000848332.png)
 
 举例1：加减乘除模
 
@@ -1225,7 +1225,7 @@ public class MinusTest {
 
 ### 7.3 比较(关系)运算符
 
-![image-20220312001742263](images/image-20220312001742263.png)
+![image-20220312001742263](./images/image-20220312001742263.png)
 
 - 比较运算符的结果都是boolean型，也就是要么是true，要么是false。
 
@@ -1277,7 +1277,7 @@ else
 
 #### 7.4.1 基本语法
 
-<img src="images/image-20220312001943403.png" alt="image-20220312001943403" style="zoom: 67%;" />
+<img src="./images/image-20220312001943403.png" alt="image-20220312001943403" style="zoom: 67%;" />
 
 - 逻辑运算符，操作的都是boolean类型的变量或常量，而且运算得结果也是boolean类型的值。
 
@@ -1472,9 +1472,9 @@ class  Test  {
 
 #### 7.5.1 基本语法
 
-<img src="images/image-20220313174721111.png" alt="image-20220313174721111" style="zoom:75%;" />
+<img src="./images/image-20220313174721111.png" alt="image-20220313174721111" style="zoom:75%;" />
 
-<img src="images/image-20220312002506339.png" alt="image-20220312002506339" style="zoom:67%;" />
+<img src="./images/image-20220312002506339.png" alt="image-20220312002506339" style="zoom:67%;" />
 
 - 位运算符的运算过程都是基于二进制的补码运算
 
@@ -1488,13 +1488,13 @@ class  Test  {
 3<<4  类似于  3*2的4次幂 => 3*16 => 48
 ```
 
-![image-20200225113651675](images/image-20200225113651675.png)
+![image-20200225113651675](./images/image-20200225113651675.png)
 
 ```java
 -3<<4  类似于  -3*2的4次幂 => -3*16 => -48
 ```
 
-![image-20200225114707524](images/image-20200225114707524.png)
+![image-20200225114707524](./images/image-20200225114707524.png)
 
 **（2）右移：>>**
 
@@ -1506,13 +1506,13 @@ class  Test  {
 69>>4  类似于  69/2的4次 = 69/16 =4
 ```
 
-![image-20200225115636844](images/image-20200225115636844.png)
+![image-20200225115636844](./images/image-20200225115636844.png)
 
 ```
 -69>>4  类似于  -69/2的4次 = -69/16 = -5
 ```
 
-![image-20200225120112188](images/image-20200225120112188.png)
+![image-20200225120112188](./images/image-20200225120112188.png)
 
 **（3）无符号右移：>>>**
 
@@ -1522,13 +1522,13 @@ class  Test  {
 69>>>4  类似于  69/2的4次 = 69/16 =4
 ```
 
-![image-20200225121104734](images/image-20200225121104734.png)
+![image-20200225121104734](./images/image-20200225121104734.png)
 
 ```
 -69>>>4   结果：268435451
 ```
 
-![image-20200225121244290](images/image-20200225121244290.png)
+![image-20200225121244290](./images/image-20200225121244290.png)
 
 **（4）按位与：&**
 
@@ -1548,13 +1548,13 @@ class  Test  {
 9 & 7 = 1
 ```
 
-![image-20200225122440953](images/image-20200225122440953.png)
+![image-20200225122440953](./images/image-20200225122440953.png)
 
 ```java
 -9 & 7 = 7
 ```
 
-![image-20200225122221616](images/image-20200225122221616.png)
+![image-20200225122221616](./images/image-20200225122221616.png)
 
 **（5）按位或：|**
 
@@ -1573,13 +1573,13 @@ class  Test  {
 9 | 7  //结果： 15
 ```
 
-![image-20200225122758851](images/image-20200225122758851.png)
+![image-20200225122758851](./images/image-20200225122758851.png)
 
 ```java
 -9 | 7 //结果： -9
 ```
 
-![image-20200225123409130](images/image-20200225123409130.png)
+![image-20200225123409130](./images/image-20200225123409130.png)
 
 **（6）按位异或：^**
 
@@ -1599,13 +1599,13 @@ class  Test  {
 9 ^ 7  //结果为14
 ```
 
-![image-20200225123445305](images/image-20200225123445305.png)
+![image-20200225123445305](./images/image-20200225123445305.png)
 
 ```java
 -9 ^ 7 //结果为-16
 ```
 
-![image-20200225133145727](images/image-20200225133145727.png)
+![image-20200225133145727](./images/image-20200225133145727.png)
 
 **（7）按位取反：~**
 
@@ -1619,23 +1619,23 @@ class  Test  {
 ~9  //结果：-10
 ```
 
-![image-20200225124112662](images/image-20200225124112662.png)
+![image-20200225124112662](./images/image-20200225124112662.png)
 
 ```java
 ~-9  //结果：8
 ```
 
-![image-20200225124156862](images/image-20200225124156862.png)
+![image-20200225124156862](./images/image-20200225124156862.png)
 
 #### 7.5.2 举例
 
 **举例1：**
 
-<img src="images/snipaste_20220312_002549.jpg" alt="snipaste_20220312_002549" style="zoom: 67%;" />
+<img src="./images/snipaste_20220312_002549.jpg" alt="snipaste_20220312_002549" style="zoom: 67%;" />
 
 **举例2：体会 m = k ^ n = (m ^ n) ^ n**
 
-<img src="images/image-20220312002736157.png" alt="image-20220312002736157" style="zoom:67%;" />
+<img src="./images/image-20220312002736157.png" alt="image-20220312002736157" style="zoom:67%;" />
 
 #### 7.5.3 案例
 
@@ -1691,7 +1691,7 @@ public class BitExer {
 
 - 说明：条件表达式是boolean类型的结果，根据boolean的值选择表达式1或表达式2
 
-  <img src="images/image-20220312002841945.png" alt="image-20220312002841945" style="zoom:67%;" />
+  <img src="./images/image-20220312002841945.png" alt="image-20220312002841945" style="zoom:67%;" />
 
 - 如果运算后的结果赋给新的变量，要求表达式1和表达式2为同种或兼容的类型
 
@@ -1853,7 +1853,7 @@ System.out.println(max);
 - 基本的ASCII字符集，使用7位（bits）表示一个字符（最前面的1位统一规定为0），共`128个`字符。比如：空格“SPACE”是32（二进制00100000），大写的字母A是65（二进制01000001）。
 - 缺点：不能表示所有字符。
 
-![image-20220513095907601](images/image-20220513095907601.png)
+![image-20220513095907601](./images/image-20220513095907601.png)
 
 ### 8.3 ISO-8859-1字符集
 
@@ -1905,10 +1905,10 @@ Unicode符号范围  | UTF-8编码方式
 0001 0000-0010 FFFF | 11110xxx 10xxxxxx 10xxxxxx 10xxxxxx
 ```
 
-![image-20220525164636164](images/image-20220525164636164.png)
+![image-20220525164636164](./images/image-20220525164636164.png)
 
 ### 8.7 小结
 
-![字符集](images/字符集.jpg)
+![字符集](./images/字符集.jpg)
 
 > 注意：在中文操作系统上，ANSI（美国国家标准学会、AMERICAN NATIONAL STANDARDS INSTITUTE: ANSI）编码即为GBK；在英文操作系统上，ANSI编码即为ISO-8859-1。

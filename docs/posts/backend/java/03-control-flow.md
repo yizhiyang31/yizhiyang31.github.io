@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第1阶段：Java基本语法-第03章.png" alt="第1阶段：Java基本语法-第03章" style="zoom:45%;" />
+<img src="./images/第1阶段：Java基本语法-第03章.png" alt="第1阶段：Java基本语法-第03章" style="zoom:45%;" />
 
 ***
 
@@ -39,13 +39,13 @@ tag:
     - 补充：JDK5.0 提供了`foreach`循环，方便的遍历集合、数组元素。（第12章集合中讲解）
 - 生活中、工业生产中流程控制举例
 
-<img src="images/洗衣流程.jpg" alt="洗衣流程" style="zoom:100%;" />
+<img src="./images/洗衣流程.jpg" alt="洗衣流程" style="zoom:100%;" />
 
 ## 1. 顺序结构
 
 顺序结构就是程序`从上到下逐行`地执行。表达式语句都是顺序执行的。并且上一行对某个变量的修改对下一行会产生影响。
 
-![image-20211218093256771](images/image-20211218093256771.png )
+![image-20211218093256771](./images/image-20211218093256771.png )
 
 ```java
 public class StatementTest{
@@ -106,7 +106,7 @@ if(条件表达式)｛
 2. 如果是true就执行语句块
 3. 如果是false就不执行语句块
 
-![image-20220514160139926](images/image-20220514160139926.png)
+![image-20220514160139926](./images/image-20220514160139926.png)
 
 **结构2：双分支条件判断：if...else**
 
@@ -126,7 +126,7 @@ if(条件表达式) {
 2. 如果是true就执行语句块1
 3. 如果是false就执行语句块2
 
-![image-20220514160243421](images/image-20220514160243421.png)
+![image-20220514160243421](./images/image-20220514160243421.png)
 
 **结构3：多分支条件判断：if...else if...else**
 
@@ -160,7 +160,7 @@ if (条件表达式1) {
 
    n.  如果没有任何关系表达式为true，就执行语句块n+1，然后结束当前多分支。
 
-![image-20220514160538651](images/image-20220514160538651.png)
+![image-20220514160538651](./images/image-20220514160538651.png)
 
 #### 2.1.2 应用举例
 
@@ -242,9 +242,9 @@ public class IfElseTest3 {
 }
 ```
 
-![image-20221027185234087](images/image-20221027185234087.png)
+![image-20221027185234087](./images/image-20221027185234087.png)
 
-![image-20221027185500389](images/image-20221027185500389.png)
+![image-20221027185500389](./images/image-20221027185500389.png)
 
 > 当条件表达式之间是“`互斥`”关系时（即彼此没有交集），条件判断语句及执行语句间顺序无所谓。
 >
@@ -505,7 +505,7 @@ switch(表达式){
 
 **执行流程图：**
 
-![image-20220514101841710](images/image-20220514101841710.png)
+![image-20220514101841710](./images/image-20220514101841710.png)
 
 **执行过程：**
 
@@ -1153,7 +1153,7 @@ public class SwitchCaseExer3 {
 
 ```
 
-![image-20220314005350344](images/image-20220314005350344.png)
+![image-20220314005350344](./images/image-20220314005350344.png)
 
 ```java
 /**
@@ -1222,7 +1222,7 @@ public class SwitchCaseExer4 {
      如何获取[a,b]范围内的随机整数呢？(int)(Math.random() * (b - a + 1)) + a
 ```
 
-![1659112038716](images/1659112038716.png)
+![1659112038716](./images/1659112038716.png)
 
 ```java
 import java.util.Scanner;
@@ -1327,7 +1327,7 @@ for (①初始化部分; ②循环条件部分; ④迭代部分)｛
 
 **图示：**
 
-<img src="images/image-20220315013023236.png" alt="image-20220315013023236" style="zoom:80%;" />
+<img src="./images/image-20220315013023236.png" alt="image-20220315013023236" style="zoom:80%;" />
 
 **说明：**
 
@@ -1543,7 +1543,7 @@ public class ForExer2 {
 
 编写程序从1循环到150，并在每行打印一个值，另外在每个3的倍数行上打印出“foo”,在每个5的倍数行上打印“biz”,在每个7的倍数行上打印输出“baz”。
 
-<img src="images/image-20220315013722962.png" alt="image-20220315013722962" style="zoom:67%;" />
+<img src="./images/image-20220315013722962.png" alt="image-20220315013722962" style="zoom:67%;" />
 
 ```java
 public class ForExer3 {
@@ -1586,7 +1586,7 @@ while(②循环条件部分)｛
 
 **图示：**
 
-<img src="images/image-20220315013023236.png" alt="image-20220315013023236" style="zoom:80%;" />
+<img src="./images/image-20220315013023236.png" alt="image-20220315013023236" style="zoom:80%;" />
 
 **说明：**
 
@@ -1776,7 +1776,7 @@ do{
 
 **图示：**
 
-<img src="images/image-20220512165558698.png" alt="image-20220512165558698" style="zoom:80%;" />
+<img src="./images/image-20220512165558698.png" alt="image-20220512165558698" style="zoom:80%;" />
 
 **说明：**
 
@@ -1985,7 +1985,7 @@ public class DoWhileExer {
 
 ### 3.5 "无限"循环
 
-![类似：死循环](images/类似：死循环.jpg)
+![类似：死循环](./images/类似：死循环.jpg)
 
 #### 3.5.1 基本语法
 
@@ -2245,7 +2245,7 @@ public class ForForTest4 {
 
 **案例5：九九乘法表**
 
-![image-20221113193013204](images/image-20221113193013204.png)
+![image-20221113193013204](./images/image-20221113193013204.png)
 
 ```java
 public class ForForTest5 {

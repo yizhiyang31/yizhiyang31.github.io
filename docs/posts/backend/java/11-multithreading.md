@@ -21,13 +21,13 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第3阶段：Java高级应用-第10章.png" alt="第3阶段：Java高级应用-第10章" style="zoom: 50%;" />
+<img src="./images/第3阶段：Java高级应用-第10章.png" alt="第3阶段：Java高级应用-第10章" style="zoom: 50%;" />
 
 ***
 
 我们之前学习的程序在没有跳转语句的情况下，都是由上至下沿着一条路径依次执行。现在想要设计一个程序，可以同时有多条执行路径同时执行。比如，`一边游戏，一边qq聊天，一边听歌`，怎么设计？
 
-<img src="images/c3dcb61e3b.png" alt="c3dcb61e3b" style="zoom:50%;" />
+<img src="./images/c3dcb61e3b.png" alt="c3dcb61e3b" style="zoom:50%;" />
 
 要解决上述问题，需要使用`多进程`或者`多线程`来解决。
 
@@ -46,14 +46,14 @@ tag:
 
   - 一个进程同一时间若`并行`执行多个线程，就是支持多线程的。
 
-    <img src="images/image-20220331233204504.png" alt="image-20220331233204504" style="zoom:67%;" />
+    <img src="./images/image-20220331233204504.png" alt="image-20220331233204504" style="zoom:67%;" />
 
   - 线程作为`CPU调度和执行的最小单位`。
 
   - 一个进程中的多个线程共享相同的内存单元，它们从同一个堆中分配对象，可以访问相同的变量和对象。这就使得线程间通信更简便、高效。但多个线程操作共享的系统资源可能就会带来`安全的隐患`。
   - 下图中，红框的蓝色区域为线程独享，黄色区域为线程共享。
 
-  <img src="images/image-20220514175737426.png" alt="image-20220514175737426" style="zoom:80%;" />
+  <img src="./images/image-20220514175737426.png" alt="image-20220514175737426" style="zoom:80%;" />
 
   > 注意：
   >
@@ -66,15 +66,15 @@ tag:
 
 1、每个应用程序的运行都是一个进程
 
-<img src="images/进程概念.png" style="zoom:80%;" />
+<img src="./images/进程概念.png" style="zoom:80%;" />
 
 2、一个应用程序的多次运行，就是多个进程
 
-<img src="images/1563267431480.png" alt="1563267431480" style="zoom:80%;" />
+<img src="./images/1563267431480.png" alt="1563267431480" style="zoom:80%;" />
 
 3、一个进程中包含多个线程
 
-<img src="images/1563270525077.png" alt="1563270525077" style="zoom:80%;" />
+<img src="./images/1563270525077.png" alt="1563270525077" style="zoom:80%;" />
 
 ### 1.3 线程调度
 
@@ -86,7 +86,7 @@ tag:
 
   让`优先级高`的线程以`较大的概率`优先使用 CPU。如果线程的优先级相同，那么会随机选择一个(线程随机性)，Java使用的为抢占式调度。
 
-  ![抢占式调度](images/抢占式调度.bmp)
+  ![抢占式调度](./images/抢占式调度.bmp)
 
 ### 1.4 多线程程序的优点
 
@@ -117,15 +117,15 @@ tag:
 
 * **并行（parallel）**：指两个或多个事件在`同一时刻`发生（同时发生）。指在同一时刻，有`多条指令`在`多个CPU`上`同时`执行。比如：多个人同时做不同的事。
 
-  ![image-20220401000804242](images/image-20220401000804242.png)
+  ![image-20220401000804242](./images/image-20220401000804242.png)
 
-  <img src="images/image-20220513181758585.png" alt="image-20220513181758585" style="zoom: 50%;" />
+  <img src="./images/image-20220513181758585.png" alt="image-20220513181758585" style="zoom: 50%;" />
 
 * **并发（concurrency）**：指两个或多个事件在`同一个时间段内`发生。即在一段时间内，有`多条指令`在`单个CPU`上`快速轮换、交替`执行，使得在宏观上具有多个进程同时执行的效果。
 
-  ![image-20220401000515678](images/image-20220401000515678.png)
+  ![image-20220401000515678](./images/image-20220401000515678.png)
   
-  <img src="images/image-20220513181815978.png" alt="image-20220513181815978" style="zoom:50%;" />
+  <img src="./images/image-20220513181815978.png" alt="image-20220513181815978" style="zoom:50%;" />
 
 
 在操作系统中，启动了多个程序，`并发`指的是在一段时间内宏观上有多个程序同时运行，这在单核 CPU 系统中，每一时刻只能有一个程序执行，即微观上这些程序是分时的交替运行，只不过是给人的感觉是同时运行，那是因为分时交替运行的时间是非常短的。
@@ -200,7 +200,7 @@ public class TestMyThread {
 
 ~~~
 
-<img src="images/image-20220401221215860.png" alt="image-20220401221215860" style="zoom:67%;" />
+<img src="./images/image-20220401221215860.png" alt="image-20220401221215860" style="zoom:67%;" />
 
 > 注意：
 >
@@ -268,7 +268,7 @@ Runnable接口来实现多线程，最终还是通过Thread的对象的API来控
 说明：Runnable对象仅仅作为Thread对象的target，Runnable实现类里包含的run()方法仅作为线程执行体。
 而实际的线程对象依然是Thread实例，只是该Thread线程负责执行其target的run()方法。
 
-<img src="images/image-20220401222212377.png" alt="image-20220401222212377"  />
+<img src="./images/image-20220401222212377.png" alt="image-20220401222212377"  />
 
 ### 2.4 变形写法
 
@@ -439,7 +439,7 @@ public class TestThreadStateChange {
 
 生产实践中的趣事：
 
-![](images/这是要闹哪样.jpg)
+![](./images/这是要闹哪样.jpg)
 
 ### 3.5 守护线程（了解）
 
@@ -486,7 +486,7 @@ Java语言使用Thread类及其子类的对象来表示线程，在它的一个�
 
 线程的生命周期有五种状态：新建（New）、就绪（Runnable）、运行（Running）、阻塞（Blocked）、死亡（Dead）。CPU需要在多条线程之间切换，于是线程状态会多次在运行、阻塞、就绪之间切换。
 
-<img src="images/image-20220401002307038.png" alt="image-20220401002307038" style="zoom: 67%;" />
+<img src="./images/image-20220401002307038.png" alt="image-20220401002307038" style="zoom: 67%;" />
 
 
 
@@ -572,11 +572,11 @@ public enum State {
 
 说明：当从WAITING或TIMED_WAITING恢复到Runnable状态时，如果发现当前线程没有得到监视器锁，那么会立刻转入BLOCKED状态。
 
-![image-20220524203355448](images/image-20220524203355448.png)
+![image-20220524203355448](./images/image-20220524203355448.png)
 
 或
 
-![线程的生命周期Thread.State](images/线程的生命周期Thread.State.jpg)
+![线程的生命周期Thread.State](./images/线程的生命周期Thread.State.jpg)
 
 > 我们在翻阅API的时候会发现Timed Waiting（计时等待） 与 Waiting（无限等待） 状态联系还是很紧密的，
 > 比如Waiting（无限等待） 状态中wait方法是空参的，而timed waiting（计时等待） 中wait方法是带参的。
@@ -627,7 +627,7 @@ class SubThread extends Thread {
 
 命令行演示：
 
-![image-20220524195035355](images/image-20220524195035355.png)
+![image-20220524195035355](./images/image-20220524195035355.png)
 
 ## 5. 线程安全问题及解决
 
@@ -635,13 +635,13 @@ class SubThread extends Thread {
 
 举例：
 
-<img src="images/image-20220401233218326.png" alt="image-20220401233218326" style="zoom:67%;" />
+<img src="./images/image-20220401233218326.png" alt="image-20220401233218326" style="zoom:67%;" />
 
 
 
 类比：
 
-![](images/当我以为我的代码很安全时，等等.gif)
+![](./images/当我以为我的代码很安全时，等等.gif)
 
 ### 5.1 同一个资源问题和线程安全问题
 
@@ -1002,7 +1002,7 @@ public class SaleTicketDemo5 {
 要解决上述多线程并发访问一个资源的安全性问题:也就是解决重复票与不存在票问题，Java中提供了同步机制
 (synchronized)来解决。
 
-![1563372934332](images/1563372934332.png)
+![1563372934332](./images/1563372934332.png)
 
 根据案例简述：
 
@@ -1492,7 +1492,7 @@ public class TestLazy {
 
 不同的线程分别占用对方需要的同步资源不放弃，都在等待对方放弃自己需要的同步资源，就形成了线程的死锁。
 
-![thread-lock](images/thread-lock.png)
+![thread-lock](./images/thread-lock.png)
 
 > 【小故事】
 >
@@ -2106,7 +2106,7 @@ public class CallableTest {
 
 **思路：**提前创建好多个线程，放入线程池中，使用时直接获取，使用完放回池中。可以避免频繁创建销毁、实现重复利用。类似生活中的公共交通工具。
 
-![线程池的理解](images/线程池的理解.jpg)
+![线程池的理解](./images/线程池的理解.jpg)
 
 **好处：**
 

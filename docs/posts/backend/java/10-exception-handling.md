@@ -21,7 +21,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="images/第3阶段：Java高级应用-第09章.png" alt="第3阶段：Java高级应用-第09章" style="zoom: 50%;" />
+<img src="./images/第3阶段：Java高级应用-第09章.png" alt="第3阶段：Java高级应用-第09章" style="zoom: 50%;" />
 
 ## 1. 异常概述
 
@@ -29,11 +29,11 @@ tag:
 
 男主角小明每天开车上班，正常车程1小时。但是，不出意外的话，可能会出现意外。
 
-![image-20220814203918560](images/image-20220814203918560.png)
+![image-20220814203918560](./images/image-20220814203918560.png)
 
 出现意外，即为异常情况。我们会做相应的处理。如果不处理，到不了公司。处理完了，就可以正常开车去公司。
 
-<img src="images/image-20220520210320301.png" alt="image-20220520210320301" style="zoom:70%;" />
+<img src="./images/image-20220520210320301.png" alt="image-20220520210320301" style="zoom:70%;" />
 
 ### 1.2 什么是程序的异常
 
@@ -80,7 +80,7 @@ public class ExceptionDemo {
 
 上述程序执行过程图解：
 
-![](images/异常产生过程.png)
+![](./images/异常产生过程.png)
 
 ### 1.4 如何对待异常
 
@@ -120,13 +120,13 @@ Throwable可分为两类：Error和Exception。分别对应着`java.lang.Error`�
 > 1. 无论是Error还是Exception，还有很多子类，异常的类型非常丰富。当代码运行出现异常时，特别是我们不熟悉的异常时，不要紧张，把异常的简单类名，拷贝到API中去查去认识它即可。
 > 2. 我们本章讲的异常处理，其实针对的就是Exception。
 
-<img src="images/image-20220511161910951.png" alt="image-20220511161910951" style="zoom:67%;" />
+<img src="./images/image-20220511161910951.png" alt="image-20220511161910951" style="zoom:67%;" />
 
 ### 2.3 编译时异常和运行时异常
 
 Java程序的执行分为编译时过程和运行时过程。有的错误只有在`运行时`才会发生。比如：除数为0，数组下标越界等。
 
-<img src="images/image-20220330002449526.png" alt="image-20220330002449526" style="zoom:80%;" />
+<img src="./images/image-20220330002449526.png" alt="image-20220330002449526" style="zoom:80%;" />
 
 因此，根据异常可能出现的阶段，可以将异常分为：
 
@@ -134,7 +134,7 @@ Java程序的执行分为编译时过程和运行时过程。有的错误只有�
 * **运行时期异常**（即runtime异常、unchecked异常、非受检异常）：在代码编译阶段，编译器完全不做任何检查，无论该异常是否会发生，编译器都不给出任何提示。只有等代码运行起来并确实发生了xx异常，它才能被发现。通常，这类异常是由程序员的代码编写不当引起的，只要稍加判断，或者细心检查就可以避免。
   * **java.lang.RuntimeException**类及它的子类都是运行时异常。比如：ArrayIndexOutOfBoundsException数组下标越界异常，ClassCastException类型转换异常。
 
-![1562771528807](images/1562771528807.png)
+![1562771528807](./images/1562771528807.png)
 
 ## 3. 常见的错误和异常
 
@@ -302,7 +302,7 @@ Java采用的异常处理机制，是`将异常处理的程序代码集中在一
 
 方式二：throws + 异常类型
 
-![image-20220331111051496](images/image-20220331111051496.png)
+![image-20220331111051496](./images/image-20220331111051496.png)
 
 ### 4.2 方式1：捕获异常（try-catch-finally）
 
@@ -340,7 +340,7 @@ finally{
 - 如果在程序运行时，try块中的代码发生了异常，根据异常对象的类型，将从上到下选择第一个匹配的catch分支执行。此时try中发生异常的语句下面的代码将不执行，而整个try...catch之后的代码可以继续运行。
 - 如果在程序运行时，try块中的代码发生了异常，但是所有catch分支都无法匹配（捕获）这个异常，那么JVM将会终止当前方法的执行，并把异常对象“抛”给调用者。如果调用者不处理，程序就挂了。
 
-<img src="images/image-20220503122722605.png" alt="image-20220503122722605" style="zoom:67%;" />
+<img src="./images/image-20220503122722605.png" alt="image-20220503122722605" style="zoom:67%;" />
 
 **2、try**
 
@@ -364,7 +364,7 @@ finally{
 
   - `public void printStackTrace()`：打印异常的跟踪栈信息并输出到控制台。包含了异常的类型、异常的原因、还包括异常出现的位置，在开发和调试阶段，都得使用printStackTrace()。
 
-  <img src="images/image-20220331180736381.png" alt="image-20220331180736381" style="zoom:80%;" />
+  <img src="./images/image-20220331180736381.png" alt="image-20220331180736381" style="zoom:80%;" />
 
 #### 4.2.2 使用举例
 
@@ -438,7 +438,7 @@ public void test1(){
 
 #### 4.2.3 finally使用及举例
 
-<img src="images/image-20220331215517077.png" alt="image-20220331215517077" style="zoom: 80%;" />
+<img src="./images/image-20220331215517077.png" alt="image-20220331215517077" style="zoom: 80%;" />
 
 - 因为异常会引发程序跳转，从而会导致有些语句执行不到。而程序中有一些特定的代码无论异常是否发生，都`需要执行`。例如，数据库连接、输入流输出流、Socket连接、Lock锁的关闭等，这样的代码通常就会放到finally块中。所以，我们通常将一定要被执行的代码声明在finally中。
 
@@ -620,7 +620,7 @@ public class ExceptionTest {
 
 - 如果在编写方法体的代码时，某句代码可能发生某个`编译时异常`，不处理编译不通过，但是在当前方法体中可能`不适合处理`或`无法给出合理的处理方式`，则此方法应`显示地`声明抛出异常，表明该方法将不对这些异常进行处理，而由该方法的调用者负责处理。
 
-  <img src="images/image-20220331112000671.png" alt="image-20220331112000671" style="zoom:67%;" />
+  <img src="./images/image-20220331112000671.png" alt="image-20220331112000671" style="zoom:67%;" />
 
 - 具体方式：在方法声明中用`throws语句`可以声明抛出异常的列表，throws后面的异常类型可以是方法中产生的异常类型，也可以是它的父类。
 
@@ -1081,7 +1081,7 @@ public class ReturnExceptionDemo {
 
 ### 8.1 小结：异常处理5个关键字
 
-<img src="images/image-20220330003738109.png" alt="image-20220330003738109" style="zoom: 67%;" />
+<img src="./images/image-20220330003738109.png" alt="image-20220330003738109" style="zoom: 67%;" />
 
 > 类比：上游排污，下游治污
 >
@@ -1098,6 +1098,6 @@ public class ReturnExceptionDemo {
 
 **歌词：**
 
-<img src="images/image-20220511163035280.png" alt="image-20220511163035280" style="zoom:67%;" />
+<img src="./images/image-20220511163035280.png" alt="image-20220511163035280" style="zoom:67%;" />
 
-![try](images/try.png)
+![try](./images/try.png)
