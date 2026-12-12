@@ -16,7 +16,8 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/goframe/": "GoFrame",
   "/posts/backend/dbx/": "DBX",
   "/posts/backend/linux/": "Linux 课程",
-  "/posts/python/": "Python 基础",
+  "/posts/ai/": "人工智能",
+  "/posts/ai/nlp/": "尚硅谷大模型技术之 NLP",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
@@ -67,6 +68,9 @@ const slugMap: Record<string, string> = {
   "泛型": "generics",
   webpack: "webpack",
   "前端工程化": "frontend-engineering",
+  人工智能: "ai",
+  大模型: "llm",
+  NLP: "nlp",
 };
 
 const slugify = (name: string): string =>
@@ -229,23 +233,121 @@ const backendSeriesSidebar = [
 ];
 
 const pythonArticles = [
-  { text: "第 1 章 必备基础知识", link: "/posts/python/01-fundamentals.html" },
-  { text: "第 2 章 初识 Python", link: "/posts/python/02-first-python.html" },
-  { text: "第 3 章 Python 核心基础", link: "/posts/python/03-core-basics.html" },
-  { text: "第 4 章 流程控制语句", link: "/posts/python/04-control-flow.html" },
-  { text: "第 5 章 函数入门", link: "/posts/python/05-functions.html" },
-  { text: "第 6 章 数据容器", link: "/posts/python/06-data-containers.html" },
-  { text: "第 7 章 面向对象", link: "/posts/python/07-oop.html" },
-  { text: "第 8 章 函数进阶", link: "/posts/python/08-advanced-functions.html" },
-  { text: "第 9 章 错误与异常", link: "/posts/python/09-errors.html" },
-  { text: "第 10 章 模块与包", link: "/posts/python/10-modules.html" },
-  { text: "第 11 章 迭代器 vs 生成器", link: "/posts/python/11-iterators-generators.html" },
-  { text: "第 12 章 文件操作", link: "/posts/python/12-file-io.html" },
-  { text: "第 13 章 进程与线程", link: "/posts/python/13-process-thread.html" },
-  { text: "第 14 章 协程", link: "/posts/python/14-coroutine.html" },
+  { text: "第 1 章 必备基础知识", link: "/posts/ai/01-fundamentals.html" },
+  { text: "第 2 章 初识 Python", link: "/posts/ai/02-first-python.html" },
+  { text: "第 3 章 Python 核心基础", link: "/posts/ai/03-core-basics.html" },
+  { text: "第 4 章 流程控制语句", link: "/posts/ai/04-control-flow.html" },
+  { text: "第 5 章 函数入门", link: "/posts/ai/05-functions.html" },
+  { text: "第 6 章 数据容器", link: "/posts/ai/06-data-containers.html" },
+  { text: "第 7 章 面向对象", link: "/posts/ai/07-oop.html" },
+  { text: "第 8 章 函数进阶", link: "/posts/ai/08-advanced-functions.html" },
+  { text: "第 9 章 错误与异常", link: "/posts/ai/09-errors.html" },
+  { text: "第 10 章 模块与包", link: "/posts/ai/10-modules.html" },
+  { text: "第 11 章 迭代器 vs 生成器", link: "/posts/ai/11-iterators-generators.html" },
+  { text: "第 12 章 文件操作", link: "/posts/ai/12-file-io.html" },
+  { text: "第 13 章 进程与线程", link: "/posts/ai/13-process-thread.html" },
+  { text: "第 14 章 协程", link: "/posts/ai/14-coroutine.html" },
 ];
 
-const pythonSidebar = [{ text: "Python 基础", prefix: "/posts/python/", children: pythonArticles }];
+// 同目录文章共享 /posts/ai/，这里用独立前缀避免所有分组同时被判定为 active
+const pythonSidebar = [
+  {
+    text: "Python 基础",
+    prefix: "/posts/ai/python-group/",
+    collapsible: true,
+    expanded: false,
+    children: pythonArticles,
+  },
+];
+
+const nlpArticles = [
+  { text: "第 1 章 NLP 导论", link: "/posts/ai/nlp/01-nlp-intro.html" },
+  { text: "第 2 章 环境准备", link: "/posts/ai/nlp/02-environment-setup.html" },
+  { text: "第 3 章 文本表示", link: "/posts/ai/nlp/03-text-representation.html" },
+  { text: "第 4 章 传统序列模型", link: "/posts/ai/nlp/04-sequential-models.html" },
+  { text: "第 5 章 Seq2Seq 模型", link: "/posts/ai/nlp/05-seq2seq.html" },
+  { text: "第 6 章 Attention 机制", link: "/posts/ai/nlp/06-attention.html" },
+  { text: "第 7 章 Transformer 模型", link: "/posts/ai/nlp/07-transformer.html" },
+  { text: "第 8 章 预训练模型", link: "/posts/ai/nlp/08-pretrained-models.html" },
+  { text: "第 9 章 附录", link: "/posts/ai/nlp/09-appendix.html" },
+];
+
+const nlpSidebar = [
+  {
+    text: "尚硅谷大模型技术之 NLP",
+    prefix: "/posts/ai/nlp/",
+    collapsible: true,
+    expanded: false,
+    children: nlpArticles,
+  },
+];
+
+const mathArticles = [
+  { text: "第 1 章 高等数学", link: "/posts/ai/01-calculus.html" },
+  { text: "第 2 章 线性代数", link: "/posts/ai/02-linear-algebra.html" },
+  { text: "第 3 章 概率论", link: "/posts/ai/03-probability.html" },
+];
+
+const mathSidebar = [
+  {
+    text: "尚硅谷大模型技术之数学基础",
+    prefix: "/posts/ai/math-group/",
+    collapsible: true,
+    expanded: false,
+    children: mathArticles,
+  },
+];
+
+const dlArticles = [
+  { text: "第 1 章 深度学习概述", link: "/posts/ai/01-deep-learning-overview.html" },
+  { text: "第 2 章 神经网络基础", link: "/posts/ai/02-neural-network-basics.html" },
+  { text: "第 3 章 神经网络的学习", link: "/posts/ai/03-neural-network-learning.html" },
+  { text: "第 4 章 反向传播算法", link: "/posts/ai/04-backpropagation.html" },
+  { text: "第 5 章 学习的技巧", link: "/posts/ai/05-learning-tricks.html" },
+  { text: "第 6 章 PyTorch 简介", link: "/posts/ai/06-pytorch-intro.html" },
+  { text: "第 7 章 用 PyTorch 进行深度学习", link: "/posts/ai/07-deep-learning-with-pytorch.html" },
+  { text: "第 8 章 卷积神经网络", link: "/posts/ai/08-convolutional-neural-network.html" },
+  { text: "第 9 章 循环神经网络", link: "/posts/ai/09-recurrent-neural-network.html" },
+];
+
+const dlSidebar = [
+  {
+    text: "尚硅谷大模型技术之深度学习",
+    prefix: "/posts/ai/dl-group/",
+    collapsible: true,
+    expanded: false,
+    children: dlArticles,
+  },
+];
+
+const mlArticles = [
+  { text: "第 1 章 机器学习概述", link: "/posts/ai/01-machine-learning-overview.html" },
+  { text: "第 2 章 机器学习基本理论", link: "/posts/ai/02-machine-learning-foundations.html" },
+  { text: "第 3 章 KNN 算法", link: "/posts/ai/03-knn.html" },
+  { text: "第 4 章 线性回归", link: "/posts/ai/04-linear-regression.html" },
+  { text: "第 5 章 逻辑回归", link: "/posts/ai/05-logistic-regression.html" },
+  { text: "第 6 章 感知机", link: "/posts/ai/06-perceptron.html" },
+  { text: "第 7 章 其他监督学习算法（了解）", link: "/posts/ai/07-other-supervised-learning.html" },
+  { text: "第 8 章 无监督学习", link: "/posts/ai/08-unsupervised-learning.html" },
+];
+
+const mlSidebar = [
+  {
+    text: "尚硅谷大模型技术之机器学习",
+    prefix: "/posts/ai/ml-group/",
+    collapsible: true,
+    expanded: false,
+    children: mlArticles,
+  },
+];
+
+const aiSidebar = [
+  ...pythonSidebar,
+  ...nlpSidebar,
+  ...mathSidebar,
+  ...dlSidebar,
+  ...mlSidebar,
+];
 
 const vue3Articles = [
   { text: "1. Vue3 简介", link: "/posts/frontend/vue3/01-vue3-intro.html" },
@@ -377,7 +479,6 @@ const frontendSidebar = [
 ];
 
 const backendCategorySidebar = [
-  { text: "Python 基础", prefix: "/posts/python/", children: pythonArticles },
   ...backendSeriesSidebar,
 ];
 
@@ -508,6 +609,7 @@ export default defineUserConfig({
       "/category/backend/": backendCategorySidebar,
       "/category/frontend/": frontendSidebar,
       "/category/engineering/": engineeringCategorySidebar,
+      "/category/ai/": aiSidebar,
       "/category/vuepress/": [
         {
           text: "VuePress",
@@ -526,7 +628,8 @@ export default defineUserConfig({
       "/star/": false,
       "/timeline/": false,
       "/posts/backend/": backendSeriesSidebar,
-      "/posts/python/": pythonSidebar,
+      "/posts/ai/": aiSidebar,
+      "/posts/ai/nlp/": aiSidebar,
       "/posts/frontend/": frontendSidebar,
       "/posts/frontend/javascript-modularization/": jsModuleSidebar,
       "/posts/frontend/promise/": promiseSidebar,
@@ -553,9 +656,15 @@ export default defineUserConfig({
           children: backendSeriesSidebar,
         },
         {
-          text: "Python 基础",
-          link: "/posts/python/01-fundamentals.html",
-          children: pythonArticles,
+          text: "人工智能",
+          link: "/posts/ai/nlp/01-nlp-intro.html",
+          children: [
+            ...pythonArticles,
+            ...nlpArticles,
+            ...mathArticles,
+            ...dlArticles,
+            ...mlArticles,
+          ],
         },
       ],
     },
@@ -572,9 +681,9 @@ export default defineUserConfig({
         activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql|go-zero|goframe|dbx)/)",
       },
       {
-        text: "Python",
-        link: "/posts/python/01-fundamentals.html",
-        activeMatch: "^/posts/python/",
+        text: "AI",
+        link: "/posts/ai/nlp/01-nlp-intro.html",
+        activeMatch: "^/(category/ai/|posts/ai/)",
       },
       {
         text: "工程化",
