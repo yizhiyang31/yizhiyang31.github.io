@@ -107,21 +107,23 @@ func getSumAndSub(n1 int, n2 int) (int, int) {
 
 ### 2.4.3 VSCode 的安装和使用
 
-1) 先到下载地址去选择适合自己系统的VSCode 安装软件  
+**1. 先到下载地址去选择适合自己系统的VSCode 安装软件**  
 https://code.visualstudio.com/download
 
-![图 8](./images/ch02-008.jpg)
+![图 2](./images/ch02-002.png)
 
-2) 演示如何在windows 下安装vscode 并使用  
+**2. 演示如何在windows 下安装vscode 并使用**
+
 步骤1: 把vscode 安装文件准备好
 
-![图 9](./images/ch02-009.jpg)
+![图 3](./images/ch02-003.png)
 
-![图 10](./images/ch02-010.jpg)
+![图 4](./images/ch02-004.png)
 
 步骤2：双击安装文件，就可以一步一步安装，我个人的习惯是安装到`d:/programs` 目录.  
 当看到如下界面时，就表示安装成功!
-![图 11](./images/ch02-011.jpg)
+
+![图 5](./images/ch02-005.jpg)
 
 步骤3: 简单的使用一下vscode在d 盘创建了一个文件夹gocode.
 
@@ -141,11 +143,11 @@ func main() {
 }
 ```
 
-3) 演示如何在Linux(ubuntu /centos)下安装vscode 并使用  
+**3. 演示如何在Linux(ubuntu /centos)下安装vscode 并使用**
 这里，我们介绍一下我的linux 的环境:  
 步骤1: 先下载linux 版本的vscode 安装软件.
 
-![图 13](./images/ch02-013.jpg)
+![图 6](./images/ch02-006.png)
 
 步骤2: 因为我这里使用的是虚拟机的ubuntu, 因此我们需要先将vscode 安装软件传输到ubuntu下,使用的xftp5 软件上传。  
 步骤3: 如果你是在ubuntu 下做go 开发，我们建议将vscode 安装到`/opt` 目录..  
@@ -159,35 +161,45 @@ root@ubuntu:/opt# tar -zxvf code-stable-code_1.22.2-1523551015_amd64.tar.gz
 ```bash
 root@ubuntu:/opt/VSCode-linux-x64# ./code
 ```
-![图 16](./images/ch02-016.jpg)
+```go
+package main
+import "fmt"
+func main() {
+	fmt.Println("hello")
+}
+```
 
-4) 演示如何在Mac 下安装vscode 并使用  
-如果你使用的就是mac 系统，也可以在该系统下进行go 开发.  
+**4.演示如何在Mac 下安装vscode 并使用** 
+
+如果你使用的就是mac 系统，也可以在该系统下进行go 开发. 
+
 步骤1：下载mac 版本的vscode 安装软件
-![图 17](./images/ch02-017.jpg)
-步骤2：把vscode 安装软件，传输到mac 系统  
-细节: 在，默认情况下mac 没有启动ssh 服务，所以需要我们启动一下，才能远程传输文件.  
-mac 本身安装了ssh 服务，默认情况下不会开机自启 
 
-1.启动sshd 服务：  
+![图 7](./images/ch02-007.jpg)
+
+步骤2：把vscode 安装软件，传输到mac 系统  
+- 细节: 在，默认情况下mac 没有启动ssh 服务，所以需要我们启动一下，才能远程传输文件.  
+- mac 本身安装了ssh 服务，默认情况下不会开机自启 
+
+- 启动sshd 服务：  
 
 ```bash
 sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
-2.停止sshd 服务：  
+- 停止sshd 服务：  
 
 ```bash
 sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
 ```
 
-3 查看是否启动：  
+- 查看是否启动：  
 
 ```bash
 sudo launchctl list | grep ssh
 ```
 
-如果看到下面的输出表示成功启动了：  
+- 如果看到下面的输出表示成功启动了：  
 
 ```bash
 －－－－－－－－－－－－－－  
@@ -199,12 +211,21 @@ sudo launchctl list | grep ssh
 ```bash
 Mac:~ atguigu$ unzip VSCode-darwin-stable.zip
 ```
-
 进入到这个解压后的文件夹(图形界面)，双击即可  
-步骤4：编写解简单测试.  
-在用户所在的目录，创建了gocode,然后将test.go 写到这个文件夹下..
 
-![图 19](./images/ch02-019.jpg)
+步骤4：编写解简单测试.  
+
+- 在用户所在的目录，创建了gocode,然后将test.go 写到这个文件夹下..
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("hello,world")
+}
+```
 
 ### 2.4.4 小结
 
@@ -223,23 +244,23 @@ Mac:~ atguigu$ unzip VSCode-darwin-stable.zip
 2) SDK 下载地址：Golang 中国 `https://www.golangtc.com/download`  
 3) 如何选择对应的sdk 版本
 
-![图 20](./images/ch02-020.jpg)
+![图 8](./images/ch02-008.png)
 
 ### 2.5.3 windows 下安装sdk
 
 1) Windows 下SDK 的各个版本说明：  
-Windows 下：根据自己系统是32 位还是64 位进行下载：  
-32 位系统：`go1.9.2.windows-386.zip`  
-64 位系统：`go1.9.2.windows-amd64.zip`  
+	- Windows 下：根据自己系统是32 位还是64 位进行下载：  
+	- 32 位系统：`go1.9.2.windows-386.zip`  
+	- 64 位系统：`go1.9.2.windows-amd64.zip`  
 2) 请注意：安装路径不要有中文或者特殊符号如空格等  
 3) SDK 安装目录建议：windows 一般我安装在`d:/programs`  
 4) 安装时，基本上是傻瓜式安装，解压就可以使用  
 5) 安装看老师的演示：  
 6) 解压后，我们会看到`d:/go` 目录，这个是sdk
 
-![图 21](./images/ch02-021.jpg)
+![图 9](./images/ch02-009.png)
 
-![图 22](./images/ch02-022.jpg)
+![图 10](./images/ch02-010.png)
 
 如何测试我们的go 的sdk 安装成功。
 
@@ -250,7 +271,7 @@ go version go1.9.2 windows/amd64
 
 ### 2.5.4 windows 下配置Golang 环境变量：
 
-为什么需要配置环境变量
+**为什么需要配置环境变量**
 
 1) 看一个现象：在 dos 命令行中敲入 `go`，出现错误提示
 
@@ -263,7 +284,7 @@ C:\Users\Administrator>go
 
 - 错误原因：当前执行的程序在当前目录下如果不存在，windows 系统会在系统中已有的一个名为 `path` 的环境变量指定的目录中查找。如果仍未找到，会出现以上的错误提示。所以进入到 go 安装路径 `\bin` 目录下，执行 go，会看到 go 参数提示信息。
 
-配置环境变量介绍  
+**配置环境变量介绍**  
 - 根据windows 系统在查找可执行程序的原理，可以将Go 所在路径定义到环境变量中，让系统帮我们去找运行执行的程序，这样在任何目录下都可以执行go 指令。  
 在Go 开发中，需要配置哪些环境变量
 
@@ -273,27 +294,16 @@ C:\Users\Administrator>go
 | Path | 添加 SDK 的 `/bin` 目录 |
 | GOPATH | 工作目录，将来我们的 go 项目的工作路径 |
 
-看老师如何配置  
+**看老师如何配置** 
 步骤1：先打开环境变量配置的界面
 
-![图 26](./images/ch02-026.jpg)
+![图 11](./images/ch02-011.png)
 
 步骤2: 配置我们的环境变量
 
-![图 27](./images/ch02-027.jpg)
+![图 12](./images/ch02-012.png)
 
-![图 28](./images/ch02-028.jpg)
-
-对上图的一个说明：  
-1) Path 这个环境变量不需要在创建，因为系统本身就有，你后面增加即可  
-2) 增加Go 的bin :;`%GOROOT%\bin`
-
-![图 29](./images/ch02-029.jpg)
-
-对上图的一个说明  
-1) GOPATH ：就是你以后go 项目存放的路径，即工作目录  
-2) GOPATH：是一个新建的环境变量  
-- 测试一下我们的环境变量是否配置ok
+![图 13](./images/ch02-013.png)
 
 ```bash
 C:\Users\Administrator>go version
@@ -307,11 +317,11 @@ go version go1.9.2 windows/amd64
 ### 2.6.1 Linux 下安装SDK：
 
 1) Linux 下SDK 的各个版本说明：  
-Linux 下：根据系统是32 位还是64 位进行下载：  
-32 位系统：`go1.9.2.linux-386.tar.gz`  
-64 位系统：`go1.9.2.linux-amd64.tar.gz`  
-如何确认你的linux 是多少位：
+- Linux 下：根据系统是32 位还是64 位进行下载：  
+- 32 位系统：`go1.9.2.linux-386.tar.gz`  
+- v64 位系统：`go1.9.2.linux-amd64.tar.gz`  
 
+如何确认你的linux 是多少位：
 ```bash
 liguigu@ubuntu:~$ uname -a
 Linux ubuntu 4.13.0-38-generic #43~16.04.1-Ubuntu SMP Wed Mar
@@ -322,18 +332,19 @@ liguigu@ubuntu:~$
 2) 请注意：安装路径不要有中文或者特殊符号如空格等  
 3) SDK 安装目录建议：linux 放在`/opt` 目录下  
 4) 安装时，解压即可，我们使用的是tar.gz  
-5) 看老师演示  
-步骤1: 将go1.9.2.linux-amd64.tar.gz 传输到ubuntu  
-步骤2: 将go1.9.2.linux-amd64.tar.gz 拷贝到/opt 下
+5) 看老师演示
+
+- 步骤1: 将go1.9.2.linux-amd64.tar.gz 传输到ubuntu  
+- 步骤2: 将go1.9.2.linux-amd64.tar.gz 拷贝到/opt 下
 
 ```bash
 liguigu@ubuntu:~$ cp go1.9.2.linux-amd64.tar.gz /opt
 ```
 
-步骤3: `cd /opt`  
-步骤4：`tar -zxvf go1.9.2.linux-amd64.tar.gz` [解压后，就可以看到一个 go 目录]  
-步骤5: `cd go/bin`  
-步骤6：./go version
+- 步骤3: `cd /opt`  
+- 步骤4：`tar -zxvf go1.9.2.linux-amd64.tar.gz` [解压后，就可以看到一个 go 目录]  
+- 步骤5: `cd go/bin`  
+- 步骤6：./go version
 
 ```bash
 root@ubuntu:/opt/go/bin# ./go version
@@ -381,8 +392,7 @@ go version go1.9.2 darwin/amd64
 atguiguMac:bin atguigu$
 ```
 
-这里还是有一个问题，就是如果我们不做bin 目录下，就使用不了go 程序。因此我们仍然需要配置go  
-的环境变量。
+这里还是有一个问题，就是如果我们不做bin 目录下，就使用不了go 程序。因此我们仍然需要配置go的环境变量。
 
 ### 2.7.2 Mac 下配置Golang 环境变量：
 
@@ -438,51 +448,84 @@ func main() {
 ```
 
 对上面代码的说明  
-(1) go 文件的后缀是`.go`
 
-(2) `package main`  
-表示该hello.go 文件所在的包是main, 在go 中，每个文件都必须归属于一个包。
+- go 文件的后缀是`.go`
+- `package main`  表示该hello.go 文件所在的包是main, 在go 中，每个文件都必须归属于一个包。
+- `import "fmt"`  表示：引入一个包，包名fmt, 引入该包后，就可以使用fmt 包的函数，比如：`fmt.Println`
+- `func main() { ... } `:`func` 是一个关键字，表示一个函数。`main` 是函数名，是一个主函数，即我们程序的入口。
+- `fmt.Println("hello")`:表示调用`fmt` 包的函数`Println` 输出“hello,world” 
 
-(3) `import "fmt"`  
-表示：引入一个包，包名fmt, 引入该包后，就可以使用fmt 包的函数，比如：`fmt.Println`
-
-(4) func main() {  
-}  
-`func` 是一个关键字，表示一个函数。
-
-`main` 是函数名，是一个主函数，即我们程序的入口。
-
-(5) `fmt.Println("hello")`  
-表示调用`fmt` 包的函数`Println` 输出“hello,world”  
 3) 通过`go build` 命令对该 go 文件进行编译，生成`.exe` 文件.
 
-![图 41](./images/ch02-041.jpg)
+```bash
+D:\goproject\src\go_code\project01\main>go build hello.go
+
+D:\goproject\src\go_code\project01\main>dir
+ 驱动器 D 中的卷是 新加卷
+ 卷的序列号是 D2BD-BC9F
+
+ D:\goproject\src\go_code\project01\main 的目录
+
+05/05  16:01    <DIR>          .
+05/05  16:01    <DIR>          ..
+05/05  16:01            1,940,480 hello.exe
+05/05  15:53              146 hello.go
+               2 个文件         1,940,626 字节
+               2 个目录 23,630,262,272 可用字节
+
+D:\goproject\src\go_code\project01\main>
+```
 
 4) 运行hello.exe 文件即可
 
-![图 42](./images/ch02-042.jpg)
+```bash
+D:\goproject\src\go_code\project01\main>hello.exe
+hello,world!
+```
 
 5) 注意：通过`go run` 命令可以直接运行`hello.go` 程序[类似执行一个脚本文件的形式]
 
-![图 43](./images/ch02-043.jpg)
+```bash
+D:\goproject\src\go_code\project01\main>go run hello.go
+hello,world!
+```
 
 ### 2.8.3 linux 下如何开发Go 程序
 
-说明：linux 下开发go 和windows 开发基本是一样的。只是在运行可执行的程序时，  
-是以`./文件名`方式  
+说明：linux 下开发go 和windows 开发基本是一样的。只是在运行可执行的程序时，是以`./文件名`方式  
 演示: 在linux 下开发Go 程序。
 
-![图 44](./images/ch02-044.jpg)
+```go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("hello,go")
+}
+```
 
 编译和运行hello.go
 
-![图 45](./images/ch02-045.jpg)
+```
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$ go build hello.go
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$ ls
+hello  hello.go
+```
 
-![图 46](./images/ch02-046.jpg)
+```
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$ ./hello
+hello,go
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$
+```
 
 也可以直接使用`go run hello.go` 方式运行
 
-![图 47](./images/ch02-047.jpg)
+```bash
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$ go run hello.go
+hello,go
+atguigu@ubuntu:~/goproject/src/go_code/project01/main$
+```
 
 ### 2.8.4 Mac 下如何开发Go 程序
 
@@ -490,15 +533,50 @@ func main() {
 - 演示一下：如何在mac 下开发一个hello.go 程序  
 - 源代码的编写：hello.go
 
-![图 48](./images/ch02-048.jpg)
+目录结构：
+
+```
+goproject
+└── src
+    └── go_code
+        └── project01
+            └── main
+                └── hello.go
+```
+
+代码：hello.go
+
+```go
+package main
+import "fmt"
+
+func main() {
+	fmt.Println("hello,atguigu")
+}
+```
 
 - 编译再运行，直接`go run` 来运行
 
-![图 49](./images/ch02-049.jpg)
+```
+atguiguideMac:~ atguigu$ cd goproject/src/go_code/project01/main/
+atguiguideMac:main atguigu$ ls
+hello.go
+atguiguideMac:main atguigu$
+atguiguideMac:main atguigu$ go build hello.go
+atguiguideMac:main atguigu$ ls
+hello		hello.go
+atguiguideMac:main atguigu$ ./hello
+hello,atguigu
+atguiguideMac:main atguigu$
+```
 
 - 直接`go run` 来运行
 
-![图 50](./images/ch02-050.jpg)
+```
+atguiguideMac:main atguigu$ go run hello.go
+hello,atguigu
+atguiguideMac:main atguigu$
+```
 
 ### 2.8.5 go 语言的快速入门的课堂练习
 要求 Windows 下开发一个 `hi.go` 程序，可以输出 `"hello,world!"`（5min）。
@@ -507,11 +585,11 @@ func main() {
 
 - 如果是对源码编译后，再执行，Go 的执行流程如下图
 
-![图 52](./images/ch02-052.jpg)
+![图 14](./images/ch02-014.jpg)
 
 - 如果我们是对源码直接执行go run 源码，Go 的执行流程如下图
 
-![图 53](./images/ch02-053.jpg)
+![图 15](./images/ch02-015.jpg)
 
 - 两种执行流程的方式区别  
 1) 如果我们先编译生成了可执行文件，那么我们可以将该可执行文件拷贝到没有go 开发环境的机器上，仍然可以运行  
@@ -539,7 +617,25 @@ D:\goproject\src\go_code\project01\main>go build hello.go
 
 5) 运行有两种形式
 
-![图 56](./images/ch02-056.jpg)
+Linux 下运行生成的可执行文件：
+
+```text
+atguigu@ubuntu:~/gocode$
+atguigu@ubuntu:~/gocode$ ./hello
+hello,world!
+atguigu@ubuntu:~/gocode$
+```
+
+Windows 下运行生成的可执行文件：
+
+```text
+D:\programfiles\gocode>hello.exe
+hello,world!
+D:\programfiles\gocode>
+```
+
+- 直接运行生成的可执行Go程序，比如hello.exe
+- 通过运行工具`go run` 对源代码文件进行运行。
 
 ### 2.8.8 Go 程序开发的注意事项
 
@@ -622,7 +718,6 @@ func main() {
 john    12      河北    北京
 ```
 
-
 ```go
 package main
 
@@ -637,7 +732,23 @@ func main() {
 
 ### 2.10.1 文件名或者路径错误
 
-![图 62](./images/ch02-062.jpg)
+```text
+D:\programfiles\gocode>go build hello100.go
+CreateFile hello100.go: The system cannot find the file specified.
+```
+
+```text
+D:\programfiles\gocode>go run hello100.go
+CreateFile hello100.go: The system cannot find the file specified.
+```
+
+```text
+D:\programfiles\gocode>hello02.exe
+'hello02.exe' 不是内部或外部命令，也不是可运行的程序
+或批处理文件。
+```
+
+- 解决方法：源文件名不存在或者写错，或者当前路径错误
 
 ### 2.10.2 小结和提示
 
@@ -661,8 +772,8 @@ D:\goproject\src\go_code\chapter02\escapechar\pkg>
 
 ### 2.11.1 介绍注释
 
-用于注解说明解释程序的文字就是注释，注释提高了代码的阅读性；  
-注释是一个程序员必须要具有的良好编程习惯。将自己的思想通过注释先整理出来，再用代码去体现。
+- 用于注解说明解释程序的文字就是注释，注释提高了代码的阅读性；  
+- 注释是一个程序员必须要具有的良好编程习惯。将自己的思想通过注释先整理出来，再用代码去体现。
 
 ### 2.11.2 在Golang 中注释有两种形式
 
@@ -715,16 +826,40 @@ fmt.Println("tom说\"i love you\"")
 
 ### 2.12.1 正确的注释和注释风格：
 
-1) Go 官方推荐使用行注释来注释整个方法和语句。  
-2) 带看Go 源码
-
 ### 2.12.2 正确的缩进和空白
 
 1) 使用一次 `Tab` 操作，实现缩进,默认整体向右边移动，时候用 `Shift+Tab` 整体向左移  
-看老师的演示：  
+
 2) 或者使用 `gofmt` 来进行格式化[演示]
 
-![图 66](./images/ch02-066.jpg)
+```text
+D:\goproject\src\go_code\chapter02\escapechar>gofmt main.go
+package main
+
+import "fmt" //fmt包中提供格式化，输出，输入的函数.
+
+//这是一个main函数，是程序入口
+func main() {
+	//演示转义字符的使用 \t
+	fmt.Println("tom\tjack")
+
+	// 如果希望一次性注释 ctrl + / 第一次表示注释，第二次表示取消注释
+	fmt.Println("hello\nworld")
+	fmt.Println("C:\\Users\\Administrator\\Desktop\\Go语言核心编程课程\\资料")
+	fmt.Println("tom说\"i love you\"")
+
+	// \r 回车,从当前行的最前面开始输出，覆盖掉以前内容
+	fmt.Println("天龙八部雪山飞狐\r张飞厉害")
+}
+```
+
+加上 `-w` 参数将格式化后的内容写回文件：
+
+```text
+D:\goproject\src\go_code\chapter02\escapechar>gofmt -w main.go
+```
+
+说明：`gofmt -w main.go` 这条指令可以将格式化后的内容重新写入到文件。当程序重新启动打开该文件时，就会看到新的格式化后的文件。
 
 3) 运算符两边习惯性各加一个空格。比如：2 + 4 * 5。
 
@@ -744,19 +879,20 @@ func main() {
 }
 ```
 
-上面的写法是正确的.
+- 上面的写法是正确的.
 
 ```go
 package main
 import "fmt"
-func main()
+func main() ❌
 {
 fmt.Println("hello,world!")
 }
 ```
 
-上面的写法不是正确，Go 语言不允许这样编写。【Go 语言不允许这样写，是错误的！】  
-Go 设计者思想: 一个问题尽量只有一个解决方法  
+- 上面的写法不是正确，Go 语言不允许这样编写。【Go 语言不允许这样写，是错误的！】  
+- Go 设计者思想: 一个问题尽量只有一个解决方法  
+
 5) 一行最长不超过80 个字符，超过的请使用换行展示，尽量保持格式优雅  
 - 举例说明
 
@@ -776,29 +912,28 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 - 说明：Golang 官方网站 `https://golang.org`
 
-![图 69](./images/ch02-069.jpg)
+![图 16](./images/ch02-016.jpg)
 
 - 点击上图的 `tour` -> 选择简体中文就可以进入中文版的Go 编程指南。
 
-![图 70](./images/ch02-070.jpg)
+![图 17](./images/ch02-017.png)
 
 - Golang 官方标准库API 文档，`https://golang.org/pkg` 可以查看Golang 所有包下的函数和使用
 
-![图 71](./images/ch02-071.jpg)
+![图 18](./images/ch02-018.png)
 
 - 解释术语：`API`  
-`api`：application program interface :应用程序编程接口。  
-就是我们Go 的各个包的各个函数。
+
+`api`：application program interface :应用程序编程接口。就是我们Go的各个包的各个函数。
 
 ## 2.14 Golang 标准库API 文档
 
 1) `API`（Application Programming Interface，应用程序编程接口）是Golang 提供的基本编程接口。  
-2) Go 语言提供了大量的标准库，因此google 公司也为这些标准库提供了相应的API 文档，用于告  
-诉开发者如何使用这些标准库，以及标准库包含的方法。  
+2) Go 语言提供了大量的标准库，因此google 公司也为这些标准库提供了相应的API 文档，用于告诉开发者如何使用这些标准库，以及标准库包含的方法。  
 3) Golang 中文网在线标准库文档：`https://studygolang.com/pkgdoc`  
 4) Golang 的包和源文件和函数的关系简图
 
-![图 72](./images/ch02-072.jpg)
+![图 19](./images/ch02-019.jpg)
 
 5) 有一个离线版的 `Golang_Manual_By_AstaXie_20120522.chm`
 
@@ -990,7 +1125,7 @@ func main() {
 
 3) 在终端打印出如下图所示的效果
 
-![图 93](./images/ch02-093.jpg)
+![图 20](./images/ch02-020.jpg)
 
 ## 2.17 本章的知识回顾
 
