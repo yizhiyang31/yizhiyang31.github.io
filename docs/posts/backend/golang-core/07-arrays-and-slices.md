@@ -12,10 +12,9 @@ tag:
 
 ## 7.1 为什么需要数组
 
-•看一个问题  
-一个养鸡场有6 只鸡，它们的体重分别是3kg,5kg,1kg,3.4kg,2kg,50kg 。请问这六只鸡的总体重是  
-多少?平均体重是多少? 请你编一个程序。=》数组  
-•使用传统的方法来解决
+- 看一个问题  
+一个养鸡场有6 只鸡，它们的体重分别是3kg,5kg,1kg,3.4kg,2kg,50kg 。请问这六只鸡的总体重是多少?平均体重是多少? 请你编一个程序。=》数组  
+- 使用传统的方法来解决
 
 ```go
 func main() {
@@ -83,12 +82,12 @@ fmt.Printf("totalWeight2=%v avgWeight2=%v", totalWeight2, avgWeight2)
 
 ## 7.4 数组定义和内存布局
 
-•数组的定义  
+- 数组的定义  
 var数组名[数组大小]数据类型
 
 var a [5]int  
 赋初值a[0] = 1 a[1] = 30 ....  
-•数组在内存布局(重要)
+- 数组在内存布局(重要)
 
 ![图 3](./images/ch07-003.jpg)
 
@@ -101,9 +100,9 @@ var a [5]int
 
 ## 7.5 数组的使用
 
-•访问数组元素  
+- 访问数组元素  
 数组名[下标] 比如：你要使用a 数组的第三个元素a[2]  
-•快速入门案例  
+- 快速入门案例  
 从终端循环输入5 个成绩，保存到float64 数组,并输出.
 
 ```go
@@ -121,7 +120,7 @@ for i := 0; i < len(score); i++ {
 }
 ```
 
-•四种初始化数组的方式
+- 四种初始化数组的方式
 
 ```go
 //四种初始化数组的方式
@@ -151,11 +150,22 @@ fmt.Println("strArr05=", strArr05)
 ### 7.6.2 方式2-for-range 结构遍历
 
 这是Go 语言一种独有的结构，可以用来遍历访问数组的元素。  
-•for--range 的基本语法
+- for--range 的基本语法
 
-![图 7](./images/ch07-007.jpg)
+```go
+for index, value := range array01 {
+	// ...
+}
+```
 
-•for-range 的案例
+说明：
+1) 第一个返回值 index 是数组的下标
+2) 第二个 value 是在该下标位置的值
+3) 他们都是仅在 for 循环内部可见的局部变量
+4) 遍历数组元素的时候，如果不想使用下标 index，可以直接把下标 index 标为下划线 `_`
+5) index 和 value 的名称不是固定的，即程序员可以自行指定，一般命名为 index 和 value
+
+- for-range 的案例
 
 ```go
 package main
@@ -186,14 +196,35 @@ func main() {
 
 1) 数组是多个相同类型数据的组合,一个数组一旦声明/定义了,其长度是固定的, 不能动态变化
 
-![图 9](./images/ch07-009.jpg)
+```go
+package main
+import (
+	"fmt"
+)
+
+func main() {
+
+	//数组是多个相同类型数据的组合,一个数组一旦声明/定义了,其长度是固定的，不能动态变化。
+	var arr01 [3]int
+	arr01[0] = 1
+	arr01[1] = 30
+	//❌这里会报错 因为数组的类型是int, 就不能给 1.1
+	arr01[2] = 1.1
+	//其长度是固定的，不能动态变化, 否则报越界
+	//数组不能动态增长
+	arr01[3] = 890
+
+	fmt.Println(arr01)
+
+}
+```
 
 2) var arr []int这时arr 就是一个slice 切片，切片后面专门讲解，不急哈.  
 3) 数组中的元素可以是任何数据类型，包括值类型和引用类型，但是不能混用。  
 4) 数组创建后，如果没有赋值，有默认值(零值)  
-数值类型数组：默认值为0  
-字符串数组：默认值为""  
-bool 数组：默认值为false
+		数值类型数组：默认值为0  
+		字符串数组：默认值为""  
+		bool 数组：默认值为false
 
 ```go
 //数组创建后，如果没有赋值，有默认值(零值)
@@ -231,12 +262,54 @@ var arr [5]int则有效下标为0-4
 
 10) 长度是数组类型的一部分，在传递函数参数时需要考虑数组的长度，看下面案例
 
-![图 14](./images/ch07-014.jpg)
+题1：编译错误，因为不能把 `[3]int` 传递给 `[]int`
+
+```go
+//默认值拷贝
+func modify(arr []int) {
+	arr[0] = 100
+	fmt.Println("modify 的 arr ", arr)
+}
+
+func main() {
+	var arr = [...]int{1, 2, 3}
+	modify(arr)
+}
+```
+
+题2：编译错误，因为不能把 `[3]int` 传递给 `[4]int`
+
+```go
+//默认值拷贝
+func modify(arr [4]int) {
+	arr[0] = 100
+	fmt.Println("modify 的 arr ", arr)
+}
+
+func main() {
+	var arr = [...]int{1, 2, 3}
+	modify(arr)
+}
+```
+
+题3：这个正确
+
+```go
+//默认值拷贝
+func modify(arr [3]int) {
+	arr[0] = 100
+	fmt.Println("modify 的 arr ", arr)
+}
+
+func main() {
+	var arr = [...]int{1, 2, 3}
+	modify(arr)
+}
+```
 
 ## 7.8 数组的应用案例
 
-1) 创建一个byte 类型的26 个元素的数组，分别放置'A'-'Z‘。使用for 循环访问所有元素并打印  
-出来。提示：字符数据运算'A'+1 -> 'B'
+1) 创建一个byte 类型的26 个元素的数组，分别放置'A'-'Z‘。使用for 循环访问所有元素并打印出来。提示：字符数据运算'A'+1 -> 'B'
 
 ```go
 func main() {
@@ -335,8 +408,7 @@ fmt.Println("交换后~=", intArr3)
 
 ## 7.9 为什么需要切片
 
-先看一个需求：我们需要一个数组用于保存学生的成绩，但是学生的个数是不确定的，请问怎么  
-办？解决方案：-》使用切片。
+先看一个需求：我们需要一个数组用于保存学生的成绩，但是学生的个数是不确定的，请问怎么办？解决方案：-》使用切片。
 
 ## 7.10 切片的基本介绍
 
@@ -346,8 +418,10 @@ fmt.Println("交换后~=", intArr3)
 4) 切片的长度是可以变化的，因此切片是一个可以动态变化数组。  
 5) 切片定义的基本语法:
 
+```text
 var 切片名[]类型  
 比如：var a [] int
+```
 
 ## 7.11 快速入门
 
@@ -373,31 +447,36 @@ func main() {
 
 运行结果是：
 
-![图 20](./images/ch07-020.jpg)
+```text
+intArr= [1 22 33 66 99]
+slice 的元素是= [22 33]
+slice 的元素个数 = 2
+slice 的容量 = 4
+```
 
 ## 7.12 切片在内存中形式(重要)
 
-•基本的介绍：  
-为了让大家更加深入的理解切片，我们画图分析一下切片在内存中是如何布局的，这个是一个非  
-常重要的知识点：(以前面的案例来分析)  
-•画出前面的切片内存布局
+- 基本的介绍：  
+为了让大家更加深入的理解切片，我们画图分析一下切片在内存中是如何布局的，这个是一个非常重要的知识点：(以前面的案例来分析)  
+- 画出前面的切片内存布局
 
 ![图 21](./images/ch07-021.jpg)
 
-•对上面的分析图总结  
+- 对上面的分析图总结  
 1. slice 的确是一个引用类型  
 2. slice 从底层来说，其实就是一个数据结构(struct 结构体)
 
-type slice struct {  
-ptr*[2]int  
-lenint  
-capint
-
+```go
+type slice struct {
+	ptr *[2]int
+	len int
+	cap int
 }
+```
 
 ## 7.13 切片的使用
 
-•方式1  
+- 方式1  
 第一种方式：定义一个切片，然后让切片去引用一个已经创建好的数组，比如前面的案例就是这  
 样的。
 
@@ -412,12 +491,11 @@ func main() {
 }
 ```
 
-•方式2  
+- 方式2  
 第二种方式：通过make 来创建切片.
 
 基本语法：var 切片名[]type = make([]type, len, [cap])  
-参数说明: type: 就是数据类型len : 大小cap ：指定切片容量，可选，如果你分配了cap,则要  
-求cap>=len.  
+参数说明: type: 就是数据类型len : 大小cap ：指定切片容量，可选，如果你分配了cap,则要求cap>=len.  
 案例演示：
 
 ![图 23](./images/ch07-023.jpg)
@@ -428,7 +506,7 @@ func main() {
 false]  
 3) 通过make 方式创建的切片对应的数组是由make 底层维护，对外不可见，即只能通过slice 去  
 访问各个元素.  
-•方式3  
+- 方式3  
 第3 种方式：定义一个切片，直接就指定具体数组，使用原理类似make 的方式  
 案例演示：
 
@@ -442,15 +520,15 @@ fmt.Println("strSlice size=", len(strSlice)) //3
 fmt.Println("strSlice cap=", cap(strSlice))  // ?
 ```
 
-•方式1 和方式2 的区别(面试)
+- 方式1 和方式2 的区别(面试)
 
 ![图 25](./images/ch07-025.jpg)
 
 ## 7.14 切片的遍历
 
 切片的遍历和数组一样，也有两种方式  
-•for 循环常规方式遍历  
-•for-range 结构遍历切片
+- for 循环常规方式遍历  
+- for-range 结构遍历切片
 
 ```go
 func main() {
@@ -483,11 +561,31 @@ var slice = arr[0:len(arr)] 可以简写: var slice = arr[:]
 ```
 
 3) cap 是一个内置函数，用于统计切片的容量，即最大可以存放多少个元素。  
-4) 切片定义完后，还不能使用，因为本身是一个空的，需要让其引用到一个数组，或者make 一  
-个空间供切片来使用  
+4) 切片定义完后，还不能使用，因为本身是一个空的，需要让其引用到一个数组，或者make 一 个空间供切片来使用  
 5) 切片可以继续切片[案例演示]
 
-![图 27](./images/ch07-027.jpg)
+```go
+//使用常规的for循环遍历切片
+var arr [5]int = [...]int{10, 20, 30, 40, 50}
+//slice := arr[1:4] // 20, 30, 40
+slice := arr[1:4]
+for i := 0; i < len(slice); i++ {
+	fmt.Printf("slice[%v]=%v ", i, slice[i])
+}
+
+fmt.Println()
+//使用for--range 方式遍历切片
+for i, v := range slice {
+	fmt.Printf("i=%v v=%v \n", i, v)
+}
+
+slice2 := slice[1:2] // slice [20, 30, 40] => [30]
+slice2[0] = 100      // 因为arr, slice 和slice2 指向的数据空间是同一个，因此slice2[0]=100,
+
+fmt.Println("slice2=", slice2)
+fmt.Println("slice=", slice)
+fmt.Println("arr=", arr)
+```
 
 6) 用append 内置函数，可以对切片进行动态追加
 
@@ -508,12 +606,12 @@ fmt.Println("slice3", slice3)
 ![图 29](./images/ch07-029.jpg)
 
 切片append 操作的底层原理分析:  
-切片append 操作的本质就是对数组扩容
+	切片append 操作的本质就是对数组扩容
+	go 底层会创建一下新的数组newArr(安装扩容后大小)  
+	将slice 原来包含的元素拷贝到新的数组newArr  
+	slice 重新引用到newArr  
+	注意newArr 是在底层来维护的，程序员不可见.  
 
-go 底层会创建一下新的数组newArr(安装扩容后大小)  
-将slice 原来包含的元素拷贝到新的数组newArr  
-slice 重新引用到newArr  
-注意newArr 是在底层来维护的，程序员不可见.  
 7) 切片的拷贝操作  
 切片使用copy 内置函数完成拷贝，举例说明
 
@@ -530,16 +628,53 @@ fmt.Println("slice5=", slice5) // 1, 2, 3, 4, 5, 0 , 0 ,0,0,0
 
 对上面代码的说明:  
 (1) copy(para1, para2) 参数的数据类型是切片  
-(2) 按照上面的代码来看, slice4 和slice5 的数据空间是独立，相互不影响，也就是说slice4[0]= 999,  
-slice5[0] 仍然是1  
+(2) 按照上面的代码来看, slice4 和slice5 的数据空间是独立，相互不影响，也就是说slice4[0]= 999,  lice5[0] 仍然是1  
+
 8) 关于拷贝的注意事项
 
-![图 31](./images/ch07-031.jpg)
+思考题，下面的代码有没有错误：
+
+```go
+var a []int = []int{1, 2, 3, 4, 5}
+var slice = make([]int, 1)
+fmt.Println(slice) // [0]
+copy(slice, a)
+fmt.Println(slice) // [1]
+```
 
 说明: 上面的代码没有问题，可以运行, 最后输出的是[1]  
 9) 切片是引用类型，所以在传递时，遵守引用传递机制。看两段代码，并分析底层原理
 
-![图 32](./images/ch07-032.jpg)
+题1：
+
+```go
+func main() {
+	var slice []int
+	var arr [5]int = [...]int{1, 2, 3, 4, 5}
+	slice = arr[:]
+	var slice2 = slice
+	slice2[0] = 10
+
+	fmt.Println("slice2", slice2) // [10 2 3 4 5]
+	fmt.Println("slice", slice)   // [10 2 3 4 5]
+	fmt.Println("arr", arr)       // [10 2 3 4 5]
+}
+```
+
+题2：
+
+```go
+func test(slice []int) {
+	slice[0] = 100 //这里修改slice[0],会改变实参
+}
+
+func main() {
+	var slice = []int{1, 2, 3, 4}
+	fmt.Println("slice=", slice) // [1 2 3 4]
+	test(slice)
+	fmt.Println("slice=", slice) // [100 2 3 4]
+}
+```
 
 ## 7.16 string 和slice
 
@@ -562,11 +697,29 @@ func main() {
 
 3) string 是不可变的，也就说不能通过str[0] = 'z' 方式来修改字符串
 
-![图 35](./images/ch07-035.jpg)
+```go
+// string是不可变的，也就是说不能通过 str[0] = 'z' 方式来修改字符串
+str[0] = 'z' // 编译不会通过，报错，原因是string是不可变
+```
 
 4) 如果需要修改字符串，可以先将string -> []byte / 或者[]rune -> 修改-> 重写转成string
 
-![图 36](./images/ch07-036.jpg)
+```go
+// 如果需要修改字符串，可以先将 string -> []byte / 或者 []rune -> 修改 -> 重写转成 string
+// "hello@atguigu" => 改成 "zello@atguigu"
+arr1 := []byte(str)
+arr1[0] = 'z'
+str = string(arr1)
+fmt.Println("str=", str)
+
+// 细节，我们转成 []byte 后，可以处理英文和数字，但是不能处理中文
+// 原因是 []byte 字节来处理，而一个汉字，是3个字节，因此就会出现乱码
+// 解决方法是 将 string 转成 []rune 即可，因为 []rune 是按字符处理，兼容汉字
+arr1 := []rune(str)
+arr1[0] = '北'
+str = string(arr1)
+fmt.Println("str=", str)
+```
 
 ## 7.17 切片的课堂练习题
 
