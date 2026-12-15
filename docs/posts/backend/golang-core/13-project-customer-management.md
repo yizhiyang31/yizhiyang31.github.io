@@ -17,25 +17,73 @@ tag:
 
 ## 13.2 项目的界面设计
 
-•主菜单界面
+- 主菜单界面
 
-![图 1](./images/ch13-001.jpg)
+```text
+-----------------客户信息管理软件-----------------
 
-•添加客户界面
+                 1 添 加 客 户
+                 2 修 改 客 户
+                 3 删 除 客 户
+                 4 客 户 列 表
+                 5 退      出
 
-![图 2](./images/ch13-002.jpg)
+                 请选择(1-5)：_
+```
 
-•修改客户界面
+- 添加客户界面
 
-![图 3](./images/ch13-003.jpg)
+```text
+......
+请选择(1-5)：1
 
-•删除客户界面
+---------------------添加客户---------------------
+姓名：张三
+性别：男
+年龄：30
+电话：010-56253825
+邮箱：zhang@abc.com
+---------------------添加完成---------------------
+```
 
-![图 4](./images/ch13-004.jpg)
+- 修改客户界面
 
-•客户列表界面
+```text
+... ...
+请选择(1-5)：2
+---------------------修改客户---------------------
+请选择待修改客户编号(-1退出)：1
+姓名(张三)：<直接回车表示不修改>
+性别(男)：
+年龄(30)：
+电话(010-56253825)：
+邮箱(zhang@abc.com)：zsan@abc.com
+---------------------修改完成---------------------
+```
 
-![图 5](./images/ch13-005.jpg)
+- 删除客户界面
+
+```text
+... ...
+请选择(1-5)：3
+-----------------删除客户-----------------
+请选择待删除客户编号(-1退出)：1
+确认是否删除(Y/N)：y
+-----------------删除完成-----------------
+```
+
+- 客户列表界面
+
+```text
+请选择(1-5)：4
+
+---------------------------客户列表---------------------------
+编号	姓名	性别	年龄	电话		邮箱
+1	张三	男	30	010-56253825	abc@email.com
+2	李四	女	23	010-56253825	lisi@ibm.com
+3	王芳	女	26	010-56253825	wang@163.com
+-------------------------客户列表完成-------------------------
+```
 
 ## 13.3 客户关系管理系统的程序框架图
 
@@ -43,43 +91,37 @@ tag:
 
 ## 13.4 项目功能实现-显示主菜单和完成退出软件功能
 
-•功能的说明  
+- 功能的说明  
 当用户运行程序时，可以看到主菜单，当输入5 时，可以退出该软件.  
-•思路分析  
+- 思路分析  
 编写customerView.go ,另外可以把customer.go 和customerService.go 写上.  
-•代码实现  
+- 代码实现  
 customerManage/model/customer.go
 
 ```go
 package model
-//声明一个Customer 结构体，表示一个客户信息
+
+// 声明一个Customer 结构体，表示一个客户信息
 type Customer struct {
-```
-
-Id int  
-Name string  
-Gender string  
-Age int  
-Phone string  
-Email string
-
-```go
+	Id     int
+	Name   string
+	Gender string
+	Age    int
+	Phone  string
+	Email  string
 }
-//使用工厂模式，返回一个Customer 的实例
+
+// 使用工厂模式，返回一个Customer 的实例
 func NewCustomer(id int, name string, gender string,
-age int, phone string, email string ) Customer {
-return Customer{
-```
-
-Id : id,  
-Name : name,  
-Gender : gender,  
-Age : age,  
-Phone : phone,  
-Email : email,
-
-```go
-}
+	age int, phone string, email string) Customer {
+	return Customer{
+		Id:     id,
+		Name:   name,
+		Gender: gender,
+		Age:    age,
+		Phone:  phone,
+		Email:  email,
+	}
 }
 ```
 
@@ -87,101 +129,101 @@ customerManage/service/customerService.go
 
 ```go
 package service
+
 import (
-"go_code/customerManage/model"
+	"go_code/customerManage/model"
 )
-//该CustomerService，完成对Customer 的操作,包括
-//增删改查
+
+// 该CustomerService，完成对Customer 的操作,包括
+// 增删改查
 type CustomerService struct {
+	customers []model.Customer
+	// 声明一个字段，表示当前切片含有多少个客户
+	// 该字段后面，还可以作为新客户的id+1
+	customerNum int
+}
 ```
 
-customers []model.Customer
-
-```go
-//声明一个字段，表示当前切片含有多少个客户
-//该字段后面，还可以作为新客户的id+1
-```
-
-customerNum int
-
-}  
 customerManage/view/customerView.go
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
+
 type customerView struct {
-//定义必要字段
-```
-
-key string //接收用户输入...  
-loop bool//表示是否循环的显示主菜单
-
-```go
+	// 定义必要字段
+	key  string // 接收用户输入...
+	loop bool   // 表示是否循环的显示主菜单
 }
-//显示主菜单
+
+// 显示主菜单
 func (this *customerView) mainMenu() {
-for {
-fmt.Println("-----------------客户信息管理软件-----------------")
-fmt.Println("1 添加客户")
-fmt.Println("2 修改客户")
-fmt.Println("3 删除客户")
-fmt.Println("4 客户列表")
-fmt.Println("5 退出")
-fmt.Print("请选择(1-5)：")
-fmt.Scanln(&this.key)
-switch this.key {
-case "1" :
-fmt.Println("添加客户")
-case "2" :
-fmt.Println("修改客户")
-case "3" :
-fmt.Println("删除客户")
-case "4" :
-fmt.Println("客户列表")
-case "5" :
-this.loop = false
-default :
-fmt.Println("你的输入有误，请重新输入...")
+	for {
+		fmt.Println("-----------------客户信息管理软件-----------------")
+		fmt.Println("                 1 添加客户")
+		fmt.Println("                 2 修改客户")
+		fmt.Println("                 3 删除客户")
+		fmt.Println("                 4 客户列表")
+		fmt.Println("                 5 退    出")
+		fmt.Print("请选择(1-5)：")
+		fmt.Scanln(&this.key)
+		switch this.key {
+		case "1":
+			fmt.Println("添加客户")
+		case "2":
+			fmt.Println("修改客户")
+		case "3":
+			fmt.Println("删除客户")
+		case "4":
+			fmt.Println("客户列表")
+		case "5":
+			this.loop = false
+		default:
+			fmt.Println("你的输入有误，请重新输入...")
+		}
+		if !this.loop {
+			break
+		}
+	}
+	fmt.Println("你退出了客户关系管理系统...")
 }
-if !this.loop {
-break
-}
-}
-fmt.Println("你退出了客户关系管理系统...")
-}
+
 func main() {
-//在main 函数中，创建一个customerView,并运行显示主菜单..
-customerView := customerView{
-```
-
-key : "",  
-loop : true,
-
-```go
-}
-//显示主菜单..
-customerView.mainMenu()
+	// 在main 函数中，创建一个customerView,并运行显示主菜单..
+	customerView := customerView{
+		key:  "",
+		loop: true,
+	}
+	// 显示主菜单..
+	customerView.mainMenu()
 }
 ```
 
 ## 13.5 项目功能实现-完成显示客户列表的功能
 
-•功能说明
+- 功能说明
 
-![图 7](./images/ch13-007.jpg)
+```text
+---------------------------客户列表---------------------------
+编号	姓名	性别	年龄	电话		邮箱
+1	张三	男	30	010-56253825	abc@email.com
+2	李四	女	23	010-56253825	lisi@ibm.com
+3	王芳	女	26	010-56253825	wang@163.com
+-------------------------客户列表完成-------------------------
+```
 
-•思路分析
+- 思路分析
 
 ![图 8](./images/ch13-008.jpg)
 
-•代码实现  
+- 代码实现  
 customerManage/model/customer.go
 
 ```go
-//返回用户的信息,格式化的字符串
+// 返回用户的信息,格式化的字符串
 func (this Customer) GetInfo() string {
 	info := fmt.Sprintf("%v\t%v\t%v\t%v\t%v\t%v\t", this.Id,
 		this.Name, this.Gender, this.Age, this.Phone, this.Email)
@@ -192,9 +234,9 @@ func (this Customer) GetInfo() string {
 customerManage/service/customerService.go[增加了两个方法]
 
 ```go
-//编写一个方法，可以返回 *CustomerService
+// 编写一个方法，可以返回 *CustomerService
 func NewCustomerService() *CustomerService {
-	//为了能够看到有客户在切片中，我们初始化一个客户
+	// 为了能够看到有客户在切片中，我们初始化一个客户
 	customerService := &CustomerService{}
 	customerService.customerNum = 1
 	customer := model.NewCustomer(1, "张三", "男", 20, "112", "zs@sohu.com")
@@ -212,98 +254,102 @@ customerManage/view/customerView.go
 
 ```go
 package main
+
 import (
-"fmt"
-"go_code/customerManage/service"
+	"fmt"
+	"go_code/customerManage/service"
 )
+
 type customerView struct {
-//定义必要字段
-```
-
-key string //接收用户输入...  
-loop bool//表示是否循环的显示主菜单
-
-//增加一个字段customerService  
-customerService *service.CustomerService
-
-```go
+	// 定义必要字段
+	key  string // 接收用户输入...
+	loop bool   // 表示是否循环的显示主菜单
+	// 增加一个字段customerService
+	customerService *service.CustomerService
 }
-//显示所有的客户信息
+
+// 显示所有的客户信息
 func (this *customerView) list() {
-//首先，获取到当前所有的客户信息(在切片中)
-customers := this.customerService.List()
-//显示
-fmt.Println("---------------------------客户列表---------------------------")
-fmt.Println("编号\t 姓名\t 性别\t 年龄\t 电话\t 邮箱")
-for i := 0; i < len(customers); i++ {
-//fmt.Println(customers[i].Id,"\t", customers[i].Name...)
-fmt.Println(customers[i].GetInfo())
+	// 首先，获取到当前所有的客户信息(在切片中)
+	customers := this.customerService.List()
+	// 显示
+	fmt.Println("---------------------------客户列表---------------------------")
+	fmt.Println("编号\t姓名\t性别\t年龄\t电话\t邮箱")
+	for i := 0; i < len(customers); i++ {
+		// fmt.Println(customers[i].Id,"\t", customers[i].Name...)
+		fmt.Println(customers[i].GetInfo())
+	}
+	fmt.Printf("\n-------------------------客户列表完成-------------------------\n\n")
 }
-fmt.Printf("\n-------------------------客户列表完成-------------------------\n\n")
-}
-//显示主菜单
+
+// 显示主菜单
 func (this *customerView) mainMenu() {
-for {
-fmt.Println("-----------------客户信息管理软件-----------------")
-fmt.Println("1 添加客户")
-fmt.Println("2 修改客户")
-fmt.Println("3 删除客户")
-fmt.Println("4 客户列表")
-fmt.Println("5 退出")
-fmt.Print("请选择(1-5)：")
-fmt.Scanln(&this.key)
-switch this.key {
-case "1" :
-fmt.Println("添加客户")
-case "2" :
-fmt.Println("修改客户")
-case "3" :
-fmt.Println("删除客户")
-case "4" :
-this.list()
-case "5" :
-this.loop = false
-default :
-fmt.Println("你的输入有误，请重新输入...")
+	for {
+		fmt.Println("-----------------客户信息管理软件-----------------")
+		fmt.Println("                 1 添加客户")
+		fmt.Println("                 2 修改客户")
+		fmt.Println("                 3 删除客户")
+		fmt.Println("                 4 客户列表")
+		fmt.Println("                 5 退    出")
+		fmt.Print("请选择(1-5)：")
+		fmt.Scanln(&this.key)
+		switch this.key {
+		case "1":
+			fmt.Println("添加客户")
+		case "2":
+			fmt.Println("修改客户")
+		case "3":
+			fmt.Println("删除客户")
+		case "4":
+			this.list()
+		case "5":
+			this.loop = false
+		default:
+			fmt.Println("你的输入有误，请重新输入...")
+		}
+		if !this.loop {
+			break
+		}
+	}
+	fmt.Println("你退出了客户关系管理系统...")
 }
-if !this.loop {
-break
-}
-}
-fmt.Println("你退出了客户关系管理系统...")
-}
+
 func main() {
-//在main 函数中，创建一个customerView,并运行显示主菜单..
-customerView := customerView{
-```
-
-key : "",  
-loop : true,
-
-```go
-}
-//这里完成对customerView 结构体的customerService 字段的初始化
-customerView.customerService = service.NewCustomerService()
-//显示主菜单..
-customerView.mainMenu()
+	// 在main 函数中，创建一个customerView,并运行显示主菜单..
+	customerView := customerView{
+		key:  "",
+		loop: true,
+	}
+	// 这里完成对customerView 结构体的customerService 字段的初始化
+	customerView.customerService = service.NewCustomerService()
+	// 显示主菜单..
+	customerView.mainMenu()
 }
 ```
 
 ## 13.6 项目功能实现-添加客户的功能
 
-•功能说明
+- 功能说明
 
-![图 11](./images/ch13-011.jpg)
+```text
+---------------------------添加客户---------------------------
+姓名：张三
+性别：男
+年龄：30
+电话：010-56253825
+邮箱：zhang@abc.com
+---------------------------添加完成---------------------------
+```
 
-•思路分析
+- 思路分析
 
 ![图 12](./images/ch13-012.jpg)
 
-•代码实现  
+- 代码实现  
 customerManage/model/customer.go
 
 ```go
-//第二种创建Customer实例方法，不带id
+// 第二种创建Customer实例方法，不带id
 func NewCustomer2(name string, gender string,
 	age int, phone string, email string) Customer {
 	return Customer{
@@ -318,12 +364,22 @@ func NewCustomer2(name string, gender string,
 
 customerManage/service/customerService.go
 
-![图 14](./images/ch13-014.jpg)
+```go
+// 添加客户到customers切片
+// !!!
+func (this *CustomerService) Add(customer model.Customer) bool {
+	// 我们确定一个分配id的规则,就是添加的顺序
+	this.customerNum++
+	customer.Id = this.customerNum
+	this.customers = append(this.customers, customer)
+	return true
+}
+```
 
-customerManage/service/customerView.go
+customerManage/view/customerView.go
 
 ```go
-//得到用户的输入，信息构建新的客户，并完成添加
+// 得到用户的输入，信息构建新的客户，并完成添加
 func (this *customerView) add() {
 	fmt.Println("---------------------添加客户---------------------")
 	fmt.Println("姓名:")
@@ -353,19 +409,28 @@ func (this *customerView) add() {
 }
 ```
 
-![图 15](./images/ch13-015.jpg)
+在 `mainMenu` 的 `case "1"` 处调用 `add` 方法：
+
+```go
+		switch this.key {
+		case "1":
+			this.add() // 调用add方法
+		case "2":
+			fmt.Println("修改客户")
+		// ...
+```
 
 ## 13.7 项目功能实现-完成删除客户的功能
 
-•功能说明
+- 功能说明
 
 ![图 16](./images/ch13-016.jpg)
 
-•思路分析
+- 思路分析
 
 ![图 17](./images/ch13-017.jpg)
 
-•代码实现  
+- 代码实现  
 customerManage/model/customer.go [没有变化]  
 customerManage/service/customerService.go
 
@@ -377,11 +442,11 @@ customerManage/view/customerView.go
 
 ## 13.8 项目功能实现-完善退出确认功能（课后作业）
 
-•功能说明：  
+- 功能说明：  
 要求用户在退出时提示" 确认是否退出(Y/N)："，用户必须输入y/n, 否则循环提示。  
-•思路分析：  
+- 思路分析：  
 需要编写customerView.go  
-•代码实现：
+- 代码实现：
 
 ```go
 //退出软件
