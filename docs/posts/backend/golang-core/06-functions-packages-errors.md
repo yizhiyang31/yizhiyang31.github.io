@@ -18,7 +18,7 @@ tag:
 
 ### 6.1.2 使用传统的方法解决
 
-•走代码
+- **走代码**
 
 ```go
 func main() {
@@ -47,25 +47,33 @@ func main() {
 }
 ```
 
-•分析一下上面代码问题  
+- **分析一下上面代码问题**  
+
 1) 上面的写法是可以完成功能, 但是代码冗余  
 2) 同时不利于代码维护  
 3) 函数可以解决这个问题
 
 ## 6.2 函数的基本概念
 
-为完成某一功能的程序指令(语句)的集合,称为函数。  
-在Go 中,函数分为: 自定义函数、系统函数(查看Go 编程手册)
+- 为完成某一功能的程序指令(语句)的集合,称为函数。  
+- 在Go 中,函数分为: 自定义函数、系统函数(查看Go 编程手册)
 
 ## 6.3 函数的基本语法
 
-![图 2](./images/ch06-002.jpg)
+```go
+func 函数名(形参列表)(返回值列表){
+    执行语句...
+    return 返回值列表
+}
+```
+
+1. 形参列表：表示函数的输入
+2. 函数中的语句：表示为了实现某一功能代码块
+3. 函数可以有返回值，也可以没有
 
 ## 6.4 快速入门案例
 
 使用函数解决前面的计算问题。  
-走代码:
-
 ```go
 //将计算的功能，放到一个函数中，然后在需要使用，调用即可
 func cal(n1 float64, n2 float64, operator byte) float64 {
@@ -87,68 +95,169 @@ func cal(n1 float64, n2 float64, operator byte) float64 {
 }
 ```
 
-![图 4](./images/ch06-004.jpg)
+```go
+func main() {
+
+	//请大家完成这样一个需求：
+	//输入两个数,再输入一个运算符(+,-,*,/)，得到结果.。
+	//分析思路....
+	var n1 float64 = 1.2
+	var n2 float64 = 2.3
+	var operator byte = '+'
+	result := cal(n1, n2, operator)
+	fmt.Println("result=", result)
+}
+```
 
 ## 6.5 包的引出
 
-1) 在实际的开发中，我们往往需要在不同的文件中，去调用其它文件的定义的函数，比如main.go  
-中，去使用utils.go 文件中的函数，如何实现？-》包  
-2) 现在有两个程序员共同开发一个Go 项目,程序员xiaoming 希望定义函数Cal ,程序员xiaoqiang  
-也想定义函数也叫Cal。两个程序员为此还吵了起来,怎么办? -》包
+1) 在实际的开发中，我们往往需要在不同的文件中，去调用其它文件的定义的函数，比如main.go 中，去使用utils.go 文件中的函数，如何实现？-》包  
+2) 现在有两个程序员共同开发一个Go 项目,程序员xiaoming 希望定义函数Cal ,程序员xiaoqiang 也想定义函数也叫Cal。两个程序员为此还吵了起来,怎么办? -》包
 
 ## 6.6 包的原理图
 
 包的本质实际上就是创建不同的文件夹，来存放程序文件。  
 画图说明一下包的原理
 
-![图 5](./images/ch06-005.jpg)
+```
+src/
+└── go_code/
+    ├── oa/
+    │   ├── db/
+    │   ├── main/
+    │   │   └── main.go
+    │   └── utils/
+```
 
-![图 6](./images/ch06-006.jpg)
+```
+main.go
+├── 引入 utils.go 的 cal 函数
+├── 引入 db.go 的 addData函数
+│
+└── func main(){
+        //调用了 cal 函数 。。
+        //调用 addData函数
+    }
+```
+
+```
+将 utils.go 放在 utils 包
+utils.go // 专门用于定义常用函数，
+          // 让其它文件来调用
+func cal()......
+func sayHello()...
+```
+
+```
+将 db.go 放在 db包
+db.go // 专门定义对数据库操作函数
+addData() 函数
+getConnect() 函数
+func cal() ...
+```
+
+调用关系说明：
+
+```
+main.go ──引入──> utils 包 (utils.go)
+   │                    │
+   │                    └─ 提供 cal()、sayHello()
+   │
+   └──引入──> db 包 (db.go)
+                    │
+                    └─ 提供 addData()、getConnect()
+```
+
+即 main.go 通过 import 引入 utils 包和 db 包，然后分别以 `utils.cal()`、`db.addData()` 的形式调用它们提供的函数。
 
 ## 6.7 包的基本概念
 
-说明：go 的每一个文件都是属于一个包的，也就是说go 是以包的形式来管理文件和项目目录结构  
-的
+说明：go 的每一个文件都是属于一个包的，也就是说go 是以包的形式来管理文件和项目目录结构的
 
 ## 6.8 包的三大作用
 
-区分相同名字的函数、变量等标识符  
-当程序文件很多时,可以很好的管理项目  
-控制函数、变量等访问范围，即作用域
+- 区分相同名字的函数、变量等标识符  
+- 当程序文件很多时,可以很好的管理项目  
+- 控制函数、变量等访问范围，即作用域
 
 ## 6.9 包的相关说明
 
-•打包基本语法
-
+- 打包基本语法
 package 包名  
-•引入包的基本语法
 
+- 引入包的基本语法
 import "包的路径"
 
 ## 6.10 包使用的快速入门
 
-包快速入门-Go 相互调用函数，我们将func Cal 定义到文件utils.go , 将utils.go 放到一个包中，当  
-其它文件需要使用到utils.go 的方法时，可以import 该包，就可以使用了. 【为演示：新建项目目录结  
-构】  
+包快速入门-Go 相互调用函数，我们将func Cal 定义到文件utils.go , 将utils.go 放到一个包中，当其它文件需要使用到utils.go 的方法时，可以import 该包，就可以使用了. 【为演示：新建项目目录结构】  
 代码演示：
 
-![图 7](./images/ch06-007.jpg)
+```
+chapter06/
+└── fundemo01/
+    ├── main/
+    │   └── main.go
+    └── utils/
+        └── utils.go
+```
 
 utils.go 文件
 
-![图 8](./images/ch06-008.jpg)
+```go
+package utils
+import (
+	"fmt"
+)
+
+//将计算的功能，放到一个函数中，然后在需要使用，调用即可
+//为了让其它包的文件使用Cal函数，需要将c大小写类似其它语言的public
+func Cal(n1 float64, n2 float64, operator byte) float64 {
+
+	var res float64
+	switch operator {
+		case '+':
+			res = n1 + n2
+		case '-':
+			res = n1 - n2
+		case '*':
+			res = n1 * n2
+		case '/':
+			res = n1 / n2
+		default:
+			fmt.Println("操作符号错误...")
+	}
+	return res
+}
+```
 
 main.go 文件
 
-![图 9](./images/ch06-009.jpg)
+```go
+package main
+import (
+	"fmt"
+	"go_code/chapter06/fundemo01/utils" //导入包
+)
+
+func main() {
+	//请大家完成这样一个需求:
+	//输入两个数,再输入一个运算符(+,-,*,/), 得到结果..
+	//分析思路....
+	var n1 float64 = 1.2
+	var n2 float64 = 2.3
+	var operator byte = '+'
+	result := utils.Cal(n1, n2, operator) //调用函数 包名.函数名()
+	fmt.Println("result=", result)
+}
+```
 
 ## 6.11 包使用的注意事项和细节讨论
 
-1) 在给一个文件打包时，该包对应一个文件夹，比如这里的utils 文件夹对应的包名就是utils,  
-文件的包名通常和文件所在的文件夹名一致，一般为小写字母。  
+1) 在给一个文件打包时，该包对应一个文件夹，比如这里的utils 文件夹对应的包名就是utils, 文件的包名通常和文件所在的文件夹名一致，一般为小写字母。  
 2) 当一个文件要使用其它包函数或变量时，需要先引入对应的包  
-•引入方式1：import"包名"  
-•引入方式2：
+	- 引入方式1：import"包名"  
+	- 引入方式2：
 
 ```go
 import (
@@ -156,12 +265,22 @@ import (
 )
 ```
 
-•package 指令在文件第一行，然后是import 指令。  
-•在import 包时，路径从$GOPATH 的src 下开始，不用带src , 编译器会自动从src 下开始引入  
-3) 为了让其它包的文件，可以访问到本包的函数，则该函数名的首字母需要大写，类似其它语言  
-的public ,这样才能跨包访问。比如utils.go 的
+- package 指令在文件第一行，然后是import 指令。  
+- 在import 包时，路径从$GOPATH 的src 下开始，不用带src , 编译器会自动从src 下开始引入
 
-![图 10](./images/ch06-010.jpg)
+3) 为了让其它包的文件，可以访问到本包的函数，则该函数名的首字母需要大写，类似其它语言的public ,这样才能跨包访问。比如utils.go 的
+
+```go
+func Cal(n1 int, n2 int, operator string) { // Cal大写
+	result := 0
+	switch operator {
+		case "+":
+			result = n1 + n2
+		case "-":
+			// ...
+	}
+}
+```
 
 4) 在访问其它包函数，变量时，其语法是包名.函数名，比如这里的main.go 文件中
 
@@ -180,32 +299,110 @@ import (
 	util "go_code/chapter06/fundemo01/utils"
 )
 ```
-
 说明: 如果给包取了别名，则需要使用别名来访问该包的函数和变量。  
-6) 在同一包下，不能有相同的函数名（也不能有相同的全局变量名），否则报重复定义  
-7) 如果你要编译成一个可执行程序文件，就需要将这个包声明为main , 即package main .这个就  
-是一个语法规范，如果你是写一个库，包名可以自定义
 
-![图 13](./images/ch06-013.jpg)
+6) 在同一包下，不能有相同的函数名（也不能有相同的全局变量名），否则报重复定义  
+7) 如果你要编译成一个可执行程序文件，就需要将这个包声明为main , 即package main .这个就是一个语法规范，如果你是写一个库，包名可以自定义
+
+**目录结构**
+
+```
+PROJECT/
+├── src/
+│   ├── github.com/
+│   └── go_code/
+│       ├── day01/
+│       └── project/
+│           ├── main/
+│           │   └── testmain.go
+│           ├── pkg/
+│           │   ├── test01.go
+│           │   └── test02.go
+│           ├── test/
+│           │   └── mytest.go
+│           └── utils/
+│               ├── myutils.go
+│               └── mytool2.go
+└── bin/
+```
+
+说明：  
+1) 演示一个案例，项目的目录如上图  
+2) 编译的指令，在项目目录下，编译路径不需要带 src，编译器会自动带
+
+```
+D:\goproject>go build go_code/project/main
+```
+
+3) 编译时需编译 main 包所在的文件夹  
+4) 项目的目录结构最好按照规范来组织  
+5) 编译后生成一个有默认名的可执行文件，在 $GOPATH 目录下，可以指定名字和目录，比如：放在 bin 目录下
+
+```
+D:\goproject>go build -o bin/my.exe go_code/project/main
+```
 
 ## 6.12 函数的调用机制
 
 ### 6.12.1 通俗易懂的方式的理解
 
-![图 14](./images/ch06-014.jpg)
+拉登同志给特工小组下达命令：去炸美国白宫，特工小组返回结果。  
+程序员调用方法：给方法必要的输入，方法返回结果。
+
+```
+程序员 ──调用方法──> 方法
+程序员 <──返回结果── 方法
+```
 
 ### 6.12.2 函数-调用过程
 
 介绍：为了让大家更好的理解函数调用过程, 看两个案例，并画出示意图，这个很重要  
 1) 传入一个数+1
 
-![图 15](./images/ch06-015.jpg)
+```go
+//一个函数 test
+func test(n1 int) {
+
+	n1 = n1 + 1
+	fmt.Println("test() n1=", n1) //输出结果= ?
+}
+
+func main() {
+
+	n1 := 10
+	//调用test
+	test(n1)
+	fmt.Println("main() n1=", n1) //输出结果= ?
+}
+```
+
+内存示意图（栈区与代码区）：
+
+```
+栈区（基本数据类型一般分配到栈区，编译器存在一个逃逸分析）
+├── test 栈区
+│   └── n1 = {11}
+└── main 栈区
+    └── n1 = {10}
+
+堆区（引用数据类型一般分配到堆区，编译器存在一个逃逸分析）
+（此案例中未使用到堆区）
+
+代码区（代码存放到这）
+```
 
 对上图说明  
-(1) 在调用一个函数时，会给该函数分配一个新的空间，编译器会通过自身的处理让这个新的空间  
-和其它的栈的空间区分开来  
-(2) 在每个函数对应的栈中，数据空间是独立的，不会混淆  
-(3) 当一个函数调用完毕(执行完毕)后，程序会销毁这个函数对应的栈空间。  
+	(1) 在调用一个函数时，会给该函数分配一个新的空间，编译器会通过自身的处理让这个新的空间和其它的栈的空间区分开来  
+	(2) 在每个函数对应的栈中，数据空间是独立的，不会混淆  
+	(3) 当一个函数调用完毕(执行完毕)后，程序会销毁这个函数对应的栈空间。  
+
+终端输出界面：
+
+```
+test() n1= 11
+main() n1= 10
+```
+
 2) 计算两个数,并返回
 
 ```go
@@ -245,14 +442,39 @@ func main() {
 
 ### 6.12.3 return 语句
 
-•基本语法和说明
+- **基本语法和说明**
 
-![图 18](./images/ch06-018.jpg)
+Go 函数支持返回多个值，这一点是其它编程语言没有的。[案例演示]
 
-•案例演示1  
+```go
+func 函数名(形参列表) (返回值类型列表) {
+	语句...
+	return 返回值列表
+}
+```
+
+1) 如果返回多个值时，在接收时，希望忽略某个返回值，则使用 _ 符号表示占位忽略  
+2) 如果返回值只有一个，(返回值类型列表) 可以不写 ()
+
+- **案例演示1** 
 请编写要给函数，可以计算两个数的和和差，并返回结果。
 
-![图 19](./images/ch06-019.jpg)
+```go
+func main() {
+
+	n1 := 10
+	//调用test
+	test(n1)
+	fmt.Println("main() n1=", n1) //输出结果= ?
+
+	sum := getSum(10, 20)
+	fmt.Println("main sum = ", sum) // 30
+
+	//调用getSumAndSub
+	res1, res2 := getSumAndSub(1, 2) //res1 = 3 res2 = -1
+	fmt.Printf("res1=%v res2=%v\n", res1, res2)
+}
+```
 
 ```go
 //请编写要给函数，可以计算两个数的和与差，并返回结果
@@ -263,7 +485,7 @@ func getSumAndSub(n1 int, n2 int) (int, int) {
 }
 ```
 
-•案例演示2  
+- **案例演示2**  
 一个细节说明: 希望忽略某个返回值，则使用_ 符号表示占位忽略
 
 ```go
@@ -280,7 +502,7 @@ fmt.Println("res3=", res3)
 
 ### 6.13.2 递归调用快速入门
 
-•代码1
+- 代码1
 
 ```go
 package main
@@ -305,9 +527,32 @@ func main() {
 
 上面代码的分析图:
 
-![图 23](./images/ch06-023.jpg)
+递归调用时，每次调用都会压入一个新的 test 栈，栈帧从下到上依次为：
 
-•代码2
+```
+main 栈
+└── test(4)
+
+test 栈（最上层，最先创建）
+├── n = {4}
+├── if n > 2 { }
+└── fmt...
+
+test 栈
+├── n = {3}
+├── if n > 2 {
+│       n---  test(3)
+└── fmt...
+
+test 栈
+├── n = {2}
+├── if n > 2 { }
+└── fmt...
+```
+
+说明：递归调用 `test(4)` 时，`n` 依次为 4 → 3 → 2，每层递归各自拥有独立的栈空间；当最内层 `test(2)` 满足 `n > 2` 不成立时不再递归，随后各层依次执行 `fmt.Println("n=", n)` 退出，输出为 `n= 2`、`n= 3`、`n= 4`。
+
+- 代码2
 
 ```go
 func test2(n int) {
@@ -329,7 +574,31 @@ func main() {
 
 对上面代码分析的示意图：
 
-![图 25](./images/ch06-025.jpg)
+递归调用时，各层栈帧与 `else` 分支的执行情况如下：
+
+```
+main 栈
+└── test2(4)
+
+test 栈
+├── n = {3}
+├── if n > 2 {
+│       n---  test2(3)
+└── else { fmt...... }        没有输出
+
+test 栈
+├── n = {3}
+├── if n > 2 {
+│       n---  test2(2)  }
+└── else { fmt...... }        没有输出
+
+test 栈
+├── n = {2}
+├── if n > 2 { }
+└── else { fmt...... }        这个栈输出 2
+```
+
+说明：只有最内层 `test2(2)` 满足 `n > 2` 不成立，会进入 `else` 分支输出 `n= 2`；上面两层栈的 `else` 分支都没有输出。
 
 ### 6.13.3 递归调用的总结
 
@@ -342,13 +611,12 @@ func main() {
 
 ### 6.13.4 递归课堂练习题
 
-•题1：斐波那契数  
-请使用递归的方式，求出斐波那契数1,1,2,3,5,8,13...  
-给你一个整数n，求出它的斐波那契数是多少？  
+- 题1：斐波那契数  
+请使用递归的方式，求出斐波那契数1,1,2,3,5,8,13... 给你一个整数n，求出它的斐波那契数是多少？  
+
 思路:  
 1) 当n == 1 || n ==2 , 返回1  
 2) 当n >= 2, 返回前面两个数的和f(n-1) + f(n-2)  
-代码:
 
 ```go
 /*
@@ -373,11 +641,10 @@ func main() {
 }
 ```
 
-•题2：求函数值  
-已知f(1)=3; f(n) = 2*f(n-1)+1;  
-请使用递归的思想编程，求出f(n)的值?  
-思路:  
-直接使用给出的表达式即可完成  
+- 题2：求函数值  
+已知f(1)=3; f(n) = 2*f(n-1)+1; 请使用递归的思想编程，求出f(n)的值?  
+思路:直接使用给出的表达式即可完成  
+
 代码：
 
 ```go
@@ -406,15 +673,14 @@ func main() {
 }
 ```
 
-•练习题3  
+- 练习题3  
 题3：猴子吃桃子问题  
-有一堆桃子，猴子第一天吃了其中的一半，并再多吃了一个！以后每天猴子都吃其中的一半，然后  
-再多吃一个。当到第十天时，想再吃时（还没吃），发现只有1 个桃子了。问题：最初共多少个桃子？  
+有一堆桃子，猴子第一天吃了其中的一半，并再多吃了一个！以后每天猴子都吃其中的一半，然后再多吃一个。当到第十天时，想再吃时（还没吃），发现只有1 个桃子了。问题：最初共多少个桃子？  
+
 思路分析：  
 1) 第10 天只有一个桃子  
 2) 第9 天有几个桃子=(第10 天桃子数量+ 1) * 2  
 3) 规律: 第n 天的桃子数据peach(n) = (peach(n+1) + 1) * 2  
-代码:
 
 ```go
 package main
@@ -458,8 +724,7 @@ func main() {
 
 1) 函数的形参列表可以是多个，返回值列表也可以是多个。  
 2) 形参列表和返回值列表的数据类型可以是值类型和引用类型。  
-3) 函数的命名遵循标识符命名规范，首字母不能是数字，首字母大写该函数可以被本包文件和其  
-它包文件使用，类似public , 首字母小写，只能被本包文件使用，其它包文件不能使用，类似privat  
+3) 函数的命名遵循标识符命名规范，首字母不能是数字，首字母大写该函数可以被本包文件和其它包文件使用，类似public , 首字母小写，只能被本包文件使用，其它包文件不能使用，类似privat  
 4) 函数中的变量是局部的，函数外不生效【案例说明】
 
 ```go
@@ -491,17 +756,64 @@ func main() {
 }
 ```
 
-6) 如果希望函数内的变量能修改函数外的变量(指的是默认以值传递的方式的数据类型)，可以传  
-入变量的地址&，函数内以指针的方式操作变量。从效果上看类似引用。
+6) 如果希望函数内的变量能修改函数外的变量(指的是默认以值传递的方式的数据类型)，可以传入变量的地址&，函数内以指针的方式操作变量。从效果上看类似引用。
 
-![图 32](./images/ch06-032.jpg)
+```go
+// n1 就是 *int 类型
+func test03(n1 *int) {
+
+	*n1 = *n1 + 10
+	fmt.Println("test03() n1= ", *n1) // 30
+}
+
+func main() {
+	// num := 20
+	// test02(num)
+	// fmt.Println("main() num= ", num)
+
+	num := 20
+	test03(&num)
+	fmt.Println("main() num= ", num) // 30
+}
+```
+
+内存示意图：
+
+```
+内存
+├── test03栈
+│   ├── 0xc042004030
+│   ├── n1 ---> [ 0xc042010098 ]
+│   └── fm.....
+│                │
+│                ▼
+└── main栈
+    ├── 0xc042010098
+    └── num  [ 30 ]
+```
+
+终端输出：
+
+```
+test03() n1= 30
+main() num= 30
+```
 
 7) Go 函数不支持函数重载
 
-![图 33](./images/ch06-033.jpg)
+```go
+func test02(n1 int) {
+	n1 = n1 + 10
+	fmt.Println("test02() n1= ", n1)
+}
 
-8) 在Go 中，函数也是一种数据类型，可以赋值给一个变量，则该变量就是一个函数类型的变量  
-了。通过该变量可以对函数调用
+func test02(n1 int, n2 int) {
+}
+```
+
+说明：Golang 不支持传统的函数重载，会报函数重复定义。上面定义了两个同名 `test02` 函数（参数不同），第二个 `func test02(n1 int, n2 int)` 会导致编译错误。
+
+8) 在Go 中，函数也是一种数据类型，可以赋值给一个变量，则该变量就是一个函数类型的变量了。通过该变量可以对函数调用
 
 ```go
 //在Go中，函数也是一种数据类型，
@@ -536,13 +848,23 @@ func myFun(funvar func(int, int) int, num1 int, num2 int ) int {
 10) 为了简化数据类型定义，Go 支持自定义数据类型  
 基本语法：type 自定义数据类型名数据类型//理解: 相当于一个别名  
 案例：type myInt int// 这时myInt 就等价int 来使用了.  
-案例：type mySumfunc (int, int) int// 这时mySum 就等价一个函数类型func (int, int)  
-int  
+案例：type mySumfunc (int, int) int// 这时mySum 就等价一个函数类型func (int, int) int  
+
 举例说明自定义数据类型的使用:
 
-![图 37](./images/ch06-037.jpg)
+```go
+// 给int取了别名，在go中 myInt 和 int 虽然都是int类型，但是go认为myInt和int两个类型
+type myInt int
 
-----------------------------------------------------------------------------------------------
+var num1 myInt //
+var num2 int
+num1 = 40
+num2 = int(num1) //各位，注意这里依然需要显示转换，go认为myInt和int两个类型
+fmt.Println("num1=", num1, "num2=", num2)
+```
+
+说明：`myInt` 与 `int` 在 go 中被视为两个不同的类型，赋值时需要显式转换（`int(num1)`）。
+
 
 ```go
 //再添加一个案例
@@ -590,7 +912,19 @@ func main() {
 
 13) Go 支持可变参数
 
-![图 43](./images/ch06-043.jpg)
+```go
+//支持0到多个参数
+func sum(args... int) sum int {
+}
+
+//支持1到多个参数
+func sum(n1 int, args... int) sum int {
+}
+```
+
+说明：  
+(1) args 是 slice 切片，通过 args[index] 可以访问到各个值。  
+(2) 案例演示：编写一个函数 sum , 可以求出 1到多个 int 的和
 
 (3) 如果一个函数的形参列表中有可变参数，则可变参数需要放在形参列表最后。  
 代码演示：
@@ -614,7 +948,7 @@ fmt.Println("res4=", res4)
 
 ## 6.15 函数的课堂练习
 
-•题1
+- 题1
 
 ```go
 func sum(n1, n2 float32) float32 {
@@ -629,11 +963,36 @@ func main() {
 }
 ```
 
-•题2
+- 题2
 
-![图 47](./images/ch06-047.jpg)
+```go
+type mySum func (int, int) int
 
-•题3:请编写一个函数swap(n1 *int, n2 *int) 可以交换n1 和n2 的值
+func sum(n1 int, n2 int) int {
+	return n1 + n2
+}
+
+func sum2(n1, n2, n3 int) int {
+	return n1 + n2
+}
+
+//使用type 自定义数据类型来简化定义
+func myFunc(funcVar mySum, num1 int, num2 int) int {
+	return funcVar(num1, num2)
+}
+
+func main() {
+	a := sum
+	b := sum2
+	fmt.Println(myFunc(a, 1, 2))  //ok
+	fmt.Println(myFunc(b, 1, 2))  //error
+}
+```
+
+//题2：代码有无错误，为什么？  
+`fmt.Println(myFunc(b, 1, 2))` 错误，原因是类型不匹配，因为不能把 `func sum2(n1, n2, n3 int) int` 赋给 `func (int, int) int`
+
+- 题3:请编写一个函数swap(n1 *int, n2 *int) 可以交换n1 和n2 的值
 
 ```go
 //请编写一个函数 swap(n1 *int, n2 *int) 可以交换 n1 和 n2 的值
@@ -681,7 +1040,10 @@ func main() {
 
 输出的结果是:
 
-![图 50](./images/ch06-050.jpg)
+```
+init()...
+main()...
+```
 
 ### 6.16.3 inti 函数的注意事项和细节
 
@@ -715,7 +1077,24 @@ func main() {
 
 2) init 函数最主要的作用，就是完成一些初始化的工作，比如下面的案例
 
-![图 52](./images/ch06-052.jpg)
+utils.go 文件：
+
+```go
+package utils
+import "fmt"
+
+//Age 和 Name 全局变量，我们需要在main.go 使用
+//但是我们需要初始化Age 和 Name
+
+//init 函数完成初始化工作
+func init() {
+	fmt.Println("utils 包的 init()...")
+	Age = 100
+	Name = "tom~"
+}
+```
+
+说明：`init` 函数在 `main` 函数执行前被调用，因此可以利用它给包内的全局变量赋值完成初始化。
 
 ```go
 package main
@@ -745,17 +1124,35 @@ func main() {
 }
 ```
 
-3) 细节说明: 面试题：案例如果main.go 和utils.go 都含有变量定义，init 函数时，执行的流程  
-又是怎么样的呢？
+3) 细节说明: 面试题：案例如果main.go 和utils.go 都含有变量定义，init 函数时，执行的流程又是怎么样的呢？
 
-![图 54](./images/ch06-054.jpg)
+```
+main.go                          utils.go
+┌──────────────────────┐        ┌──────────────────────┐
+│ import(...)          │        │ 变量定义 【执行1】    │
+│                      │◀──────▶│                      │
+│ 变量定义 【执行3】    │        │ init函数 【执行2】    │
+│                      │        │                      │
+│ init函数 【执行4】    │        │                      │
+│                      │        │                      │
+│ main函数 【执行5】    │        │                      │
+└──────────────────────┘        └──────────────────────┘
+```
+
+执行流程说明：  
+1) utils.go 的变量定义 【执行1】  
+2) utils.go 的 init函数 【执行2】  
+3) main.go 的变量定义 【执行3】  
+4) main.go 的 init函数 【执行4】  
+5) main.go 的 main函数 【执行5】
+
+即：被导入的包（utils.go）先完成变量定义和 init 函数，被导入方先执行；然后才是导入方（main.go）的变量定义、init 函数，最后才是 main 函数。
 
 ## 6.17 匿名函数
 
 ### 6.17.1 介绍
 
-Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们某个函数只是希望使用一次，可以考  
-虑使用匿名函数，匿名函数也可以实现多次调用。
+Go 支持匿名函数，匿名函数就是没有名字的函数，如果我们某个函数只是希望使用一次，可以考虑使用匿名函数，匿名函数也可以实现多次调用。
 
 ### 6.17.2 匿名函数使用方式1
 
@@ -841,7 +1238,7 @@ func main() {
 }
 ```
 
-•对上面代码的说明和总结  
+- 对上面代码的说明和总结  
 1) AddUpper 是一个函数，返回的数据类型是fun (int) int  
 2) 闭包的说明
 
@@ -887,7 +1284,7 @@ func main() {
 
 ### 6.18.3 闭包的最佳实践
 
-•请编写一个程序，具体要求如下  
+- 请编写一个程序，具体要求如下  
 1) 编写一个函数makeSuffix(suffix string)可以接收一个文件后缀名(比如.jpg)，并返回一个闭包  
 2) 调用闭包，可以传入一个文件名，如果该文件名没有指定的后缀(比如.jpg) ,则返回文件名.jpg , 如  
 果已经有.jpg 后缀，则返回原文件名。  
@@ -923,7 +1320,7 @@ fmt.Println("文件名处理后=", f2("winter"))   // winter.jpg
 fmt.Println("文件名处理后=", f2("bird.jpg")) // bird.jpg
 ```
 
-•上面代码的总结和说明:  
+- 上面代码的总结和说明:  
 1) 返回的匿名函数和makeSuffix (suffix string) 的suffix 变量组合成一个闭包,因为返回的函数引用  
 到suffix 这个变量  
 2) 我们体会一下闭包的好处，如果使用传统的方法，也可以轻松实现这个功能，但是传统方法需要每  
@@ -939,11 +1336,37 @@ fmt.Println("文件名处理后=", f2("bird.jpg")) // bird.jpg
 
 ### 6.19.2 快速入门案例
 
-![图 64](./images/ch06-064.jpg)
+```go
+func sum(n1 int, n2 int) int {
+
+	//当执行到defer时，暂时不执行，会将defer后面的语句压入到独立的栈(defer栈)
+	//当函数执行完毕后，再从defer栈，按照先入后出的方式出栈，执行
+	defer fmt.Println("ok1 n1=", n1) //defer 3. ok1 n1 = 10
+	defer fmt.Println("ok2 n2=", n2) //defer 2. ok2 n2= 20
+	//增加一句话
+	n1++                         // n1 = 11
+	n2++                         // n2 = 21
+	res := n1 + n2               // res = 32
+	fmt.Println("ok3 res=", res) // 1. ok3 res= 32
+	return res
+
+}
+
+func main() {
+	res := sum(10, 20)
+	fmt.Println("res=", res) // 4. res= 32
+}
+```
 
 执行后，输出的结果:
 
-![图 65](./images/ch06-065.jpg)
+```
+D:\goproject\src\go_code\chapter06\funcdefer>go run main.go
+ok3 res= 32
+ok2 n2= 20
+ok1 n1= 10
+res= 32
+```
 
 ### 6.19.3 defer 的注意事项和细节
 
@@ -977,7 +1400,12 @@ func main() {
 
 上面代码输出的结果如下：
 
-![图 67](./images/ch06-067.jpg)
+```
+ok3 res= 32
+ok2 n2= 20
+ok1 n1= 10
+res= 32
+```
 
 ### 6.19.4 defer 的最佳实践
 
@@ -1028,18 +1456,90 @@ func test() {
 
 ### 6.20.4 值传递和引用传递使用特点
 
-![图 69](./images/ch06-069.jpg)
+1) 值传递特点：值类型（基本数据类型、数组、结构体）传递时复制一份副本，函数内修改不影响原值
+
+```
+调用函数前：
+n1 = 10          n2 = 20
+
+调用函数后（值传递，函数内修改的是副本）：
+函数内 n1 = 20     函数内 n2 = 40
+外部 n1 = 10       外部 n2 = 20     ← 值未改变
+```
+
+2) 引用传递特点：指针类型传递时复制的是地址，函数内通过指针修改会影响原值
+
+```
+调用函数前：
+n1 = 10          n2 = 20
+
+调用函数后（引用传递，通过地址修改）：
+函数内 n1 = 20     函数内 n2 = 40
+外部 n1 = 20       外部 n2 = 40     ← 值已改变
+```
 
 3) 如果希望函数内的变量能修改函数外的变量，可以传入变量的地址&，函数内以指针的方式操  
 作变量。从效果上看类似引用。这个案例在前面详解函数使用注意事项的
 
-![图 70](./images/ch06-032.jpg)
+```go
+// n1 就是 *int 类型
+func test03(n1 *int) {
+
+	*n1 = *n1 + 10
+	fmt.Println("test03() n1= ", *n1) // 30
+}
+
+func main() {
+	// num := 20
+	// test02(num)
+	// fmt.Println("main() num= ", num)
+
+	num := 20
+	test03(&num)
+	fmt.Println("main() num= ", num) // 30
+}
+```
+
+内存示意图：
+
+```
+内存
+├── test03栈
+│   ├── 0xc042004030
+│   ├── n1 ---> [ 0xc042010098 ]
+│   └── fm.....
+│                │
+│                ▼
+└── main栈
+    ├── 0xc042010098
+    └── num  [ 30 ]
+```
+
+终端输出：
+
+```
+test03() n1= 30
+main() num= 30
+```
 
 ## 6.21 变量作用域
 
 1) 函数内部声明/定义的变量叫局部变量，作用域仅限于函数内部
 
-![图 71](./images/ch06-071.jpg)
+```go
+//函数
+func test() {
+	//age 和 Name的作用域就只在test函数内部
+	age := 10
+	Name := "tom~"
+}
+
+func main() {
+
+}
+```
+
+说明：`age` 和 `Name` 在 `test` 函数内部声明，作用域仅限 `test` 函数内部，函数外部无法访问。
 
 2) 函数外部声明/定义的变量叫全局变量，作用域在整个包都有效，如果其首字母为大写，则作用  
 域在整个程序有效
@@ -1076,7 +1576,21 @@ func main() {
 
 3) 如果变量是在一个代码块，比如for / if 中，那么这个变量的的作用域就在该代码块
 
-![图 73](./images/ch06-073.jpg)
+```go
+//如果变量是在一个代码块，比如 for / if 中，那么这个变量的的作用域就在该代码块
+for i := 0; i <= 10; i++ {
+	fmt.Println("i=", i)
+}
+
+var i int //局部变量
+for i = 0; i <= 10; i++ {
+	fmt.Println("i=", i)
+}
+
+fmt.Println("i=", i)
+```
+
+说明：`for i := 0; ...` 中的 `i` 是块级（局部）变量，作用域仅限于该 for 块内；而先用 `var i int` 声明的 `i` 是外层变量，for 块内对其赋值后，块外仍可访问。
 
 ### 6.21.1 变量作用域的课堂练习
 
@@ -1099,7 +1613,18 @@ func main() {
 
 输出的结果是: tom tom jack tom
 
-![图 75](./images/ch06-075.jpg)
+思考：下面的代码输出什么内容？
+
+```go
+var Age int = 20 //ok
+Name := "tom" // var Name string    Name = "tom"
+func main() {
+	fmt.Println("name", Name)
+}
+```
+
+错误的原因，因为：  
+`Name := "tom" 等价 var Name string`，而 `Name = "tom"` 赋值语句不能在函数体外，所以错
 
 ## 6.22 函数课堂练习(综合)
 
@@ -1168,7 +1693,12 @@ func main() {
 
 3) 编写函数,对给定的一个二维数组(3×3)转置，这个题讲数组的时候再完成
 
-![图 78](./images/ch06-078.jpg)
+```
+原数组        转置后
+1 2 3        1 4 7
+4 5 6   ──►  2 5 8
+7 8 9        3 6 9
+```
 
 ## 6.23 字符串常用的系统函数
 
@@ -1369,7 +1899,22 @@ fmt.Printf("b=%v\n", b)
 等。  
 1) 时间和日期相关函数，需要导入time 包
 
-![图 97](./images/ch06-097.jpg)
+```go
+import "time"
+```
+
+time 包中常用的常量（文档：https://studygolang.com/pkgdoc -> time）：
+
+```
+const (
+	Nanosecond  = 1
+	Microsecond = 1000 * Nanosecond
+	Millisecond = 1000 * Microsecond
+	Second      = 1000 * Millisecond
+	Minute      = 60 * Second
+	Hour        = 60 * Minute
+)
+```
 
 2) time.Time 类型，用于表示时间
 
@@ -1382,7 +1927,11 @@ func main() {
 }
 ```
 
-![图 99](./images/ch06-099.jpg)
+输出的结果:
+
+```
+now=2020-12-16 15:57:23.531915 +0800 CST now type=time.Time
+```
 
 3) 如何获取到其它的日期信息
 
@@ -1414,7 +1963,16 @@ func main() {
 4) 格式化日期时间  
 方式1: 就是使用Printf 或者SPrintf
 
-![图 101](./images/ch06-101.jpg)
+```go
+//Printf 和 SPrintf 的区别
+fmt.Printf("now=%v now type=%T\n", now, now)
+nowMonth, nowDay, nowYear := now.Date()
+nowHour, nowMinute, nowSecond := now.Clock()
+fmt.Printf("now=%v nowMonth=%v nowDay=%v nowYear=%v nowHour=%v nowMinute=%v nowSecond=%v\n",
+	now, nowMonth, nowDay, nowYear, nowHour, nowMinute, nowSecond)
+```
+
+说明：`Printf` 直接输出到控制台，`SPrintf` 会返回格式化后的字符串。
 
 方式二: 使用time.Format() 方法完成:
 
@@ -1449,11 +2007,32 @@ const (
 100 * time. Millisecond  
 6) 结合Sleep 来使用一下时间常量
 
-![图 103](./images/ch06-103.jpg)
+```go
+//演示: 使用 time.Sleep
+func main() {
+	//让goroutine阻塞1秒
+	time.Sleep(time.Second)
+	fmt.Println("我休眠了一秒")
+}
+```
 
 7) time 的Unix 和UnixNano 的方法
 
-![图 104](./images/ch06-104.jpg)
+**func (Time) Unix**
+
+```go
+func (t Time) Unix() int64
+```
+
+Unix 标表示为 Unix 时间，即从时间点 January 1, 1970 UTC 到时间点所经过的时间（单位秒）。
+
+**func (Time) UnixNano**
+
+```go
+func (t Time) UnixNano() int64
+```
+
+UnixNano 将表示为 Unix 时间，即从时间点 January 1, 1970 UTC 到时间点所经过的时间（单位纳秒）。如果纳秒为单位的时间超出了 int64 表示的范围， 结果是未定义的。注意这就意味着 UnixNano 方法的 结果是未定义的。
 
 ```go
 //Unix和UnixNano的使用
@@ -1462,7 +2041,10 @@ fmt.Printf("unix时间戳=%v unixnano时间戳=%v\n", now.Unix(), now.UnixNano()
 
 得到的结果是：
 
-![图 106](./images/ch06-106.jpg)
+```
+2018
+unix时间戳=1527584269 unixnano时间戳=1527584269975756200
+```
 
 ### 6.24.2 时间和日期的课堂练习
 
@@ -1523,7 +2105,22 @@ func main() {
 
 上面代码对应的内存分析图：
 
-![图 109](./images/ch06-109.jpg)
+```
+内存图
+├── num1 ──> 0xc04204c080
+│            ┌─────────┐
+│            │   100   │
+│            └─────────┘
+│            地址 0xc0420100e0
+│
+└── num2 ──> 0xc042004030
+             ┌─────────┐
+             │ 0xc0420100e0 │ ──> ┌─────────┐
+             └─────────┘      │   100   │
+                              └─────────┘
+```
+
+说明：`num1` 是普通整型变量，其值 `100` 直接存放在 `0xc04204c080` 指向的内存中；`num2` 是 `*int` 指针，它自身的值是地址 `0xc042004030`，该地址处存放的内容才是指向 `100` 的地址 `0xc0420100e0`（即二级指针）。
 
 3) make：用来分配内存，主要用来分配引用类型，比如channel、map、slice。这个我们后面讲解。
 
@@ -1606,7 +2203,23 @@ func main() {
 进行错误处理后，程序不会轻易挂掉，如果加入预警代码，就可以让程序更加的健壮。看一个  
 案例演示：
 
-![图 113](./images/ch06-113.jpg)
+```go
+func test() {
+	//使用defer + recover 来捕获和处理异常
+	defer func() {
+		err := recover() // recover()内置函数，可以捕获到异常
+		if err != nil {  // 说明捕获到错误
+			fmt.Println("err=", err)
+			//这里就可以将错误信息发送给管理员...
+			fmt.Println("发送邮件给admin@sohu.com~")
+		}
+	}()
+	num1 := 10
+	num2 := 0
+	res := num1 / num2
+	fmt.Println("res=", res)
+}
+```
 
 ### 6.26.5 自定义错误
 
@@ -1619,6 +2232,43 @@ Go 程序中，也支持自定义错误，使用errors.New 和panic 内置函数
 
 ### 6.26.7 案例说明
 
-![图 114](./images/ch06-114.jpg)
+```go
+//函数去读取以配置文件init.conf的信息
+//如果文件名传入不正确，我们就返回一个自定义的错误
+func readConf(name string) (err error) {
+	if name == "config.ini" {
+		//读取...
+		return nil
+	} else {
+		//返回一个自定义错误
+		return errors.New("读取文件错误...")
+	}
+}
 
-![图 115](./images/ch06-115.jpg)
+func test02() {
+
+	err := readConf("config2.ini")
+	if err != nil {
+		//如果读取文件发送错误，就输出这个错误，并终止程序
+		panic(err)
+	}
+
+	fmt.Println("test02()继续执行....")
+}
+```
+
+```go
+func main() {
+
+	//测试
+	// test()
+	// for {
+	// 	fmt.Println("main()下面的代码...")
+	// 	time.Sleep(time.Second)
+	// }
+
+	//测试自定义错误的使用
+	test02()
+	fmt.Println("main()下面的代码...")
+}
+```
