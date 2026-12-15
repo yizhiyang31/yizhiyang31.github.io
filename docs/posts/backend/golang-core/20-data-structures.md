@@ -34,13 +34,13 @@ tag:
 
 ![图 1](./images/ch20-001.jpg)
 
-![图 2](./images/ch20-002.jpg)
+![图 2](./images/ch20-002.png)
 
 ![图 3](./images/ch20-003.jpg)
 
-![图 4](./images/ch20-004.jpg)
+![图 4](./images/ch20-004.png)
 
-![图 5](./images/ch20-005.jpg)
+![图 5](./images/ch20-005.png)
 
 ## 20.4 稀疏sparsearray 数组
 
@@ -62,7 +62,7 @@ tag:
 
 ### 20.4.3 稀疏数组举例说明
 
-![图 7](./images/ch20-007.jpg)
+![图 7](./images/ch20-007.png)
 
 ### 20.4.4 应用实例
 
@@ -76,93 +76,83 @@ tag:
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
+
 type ValNode struct {
-```
-
-row int  
-col int  
-val int
-
-```go
+	row int
+	col int
+	val int
 }
+
 func main() {
-// 1. 先创建一个原始数组
-var chessMap [11][11]int
-```
+	// 1. 先创建一个原始数组
+	var chessMap [11][11]int
+	chessMap[1][2] = 1 // 黑子
+	chessMap[2][3] = 2 // 蓝子
 
-chessMap[1][2] = 1 //黑子  
-chessMap[2][3] = 2 //蓝子
+	// 2. 输出看看原始的数组
+	for _, v := range chessMap {
+		for _, v2 := range v {
+			fmt.Printf("%d\t", v2)
+		}
+		fmt.Println()
+	}
 
-```go
-//2. 输出看看原始的数组
-for _, v := range chessMap {
-for _, v2 := range v {
-fmt.Printf("%d\t", v2)
-}
-fmt.Println()
-}
-//3. 转成稀疏数组。想-> 算法
-// 思路
-//(1). 遍历chessMap, 如果我们发现有一个元素的值不为0，创建一个node 结构体
-//(2). 将其放入到对应的切片即可
-var sparseArr []ValNode
-//标准的一个稀疏数组应该还有一个记录元素的二维数组的规模(行和列，默认值)
-//创建一个ValNode 值结点
-valNode := ValNode{
-```
+	// 3. 转成稀疏数组
+	// 思路:
+	// (1). 遍历 chessMap，如果发现有一个元素的值不为 0，创建一个 node 结构体
+	// (2). 将其放入到对应的切片即可
+	var sparseArr []ValNode
 
-row : 11,  
-col : 11,  
-val : 0,
+	// 标准的稀疏数组第一行记录二维数组的规模(行和列)以及默认值
+	valNode := ValNode{
+		row: 11,
+		col: 11,
+		val: 0,
+	}
+	sparseArr = append(sparseArr, valNode)
 
-```go
-}
-sparseArr = append(sparseArr, valNode)
-for i, v := range chessMap {
-for j, v2 := range v {
-if v2 != 0 {
-//创建一个ValNode 值结点
-valNode := ValNode{
-```
+	for i, v := range chessMap {
+		for j, v2 := range v {
+			if v2 != 0 {
+				valNode := ValNode{
+					row: i,
+					col: j,
+					val: v2,
+				}
+				sparseArr = append(sparseArr, valNode)
+			}
+		}
+	}
 
-row : i,  
-col : j,  
-val : v2,
+	// 输出稀疏数组
+	fmt.Println("当前的稀疏数组是:::::")
+	for i, valNode := range sparseArr {
+		fmt.Printf("%d: %d %d %d\n", i, valNode.row, valNode.col, valNode.val)
+	}
 
-```go
-}
-sparseArr = append(sparseArr, valNode)
-}
-}
-}
-//输出稀疏数组
-fmt.Println("当前的稀疏数组是:::::")
-for i, valNode := range sparseArr {
-fmt.Printf("%d: %d %d %d\n", i, valNode.row, valNode.col, valNode.val)
-}
-//将这个稀疏数组，存盘d:/chessmap.data
-//如何恢复原始的数组
-//1. 打开这个d:/chessmap.data => 恢复原始数组.
-//2. 这里使用稀疏数组恢复
-// 先创建一个原始数组
-var chessMap2 [11][11]int
-// 遍历sparseArr [遍历文件每一行]
-for i, valNode := range sparseArr {
-if i != 0 { //跳过第一行记录值
-chessMap2[valNode.row][valNode.col] = valNode.val
-}
-}
-// 看看chessMap2 是不是恢复.
-fmt.Println("恢复后的原始数据......")
-for _, v := range chessMap2 {
-for _, v2 := range v {
-fmt.Printf("%d\t", v2)
-}
-fmt.Println()
-}
+	// 将这个稀疏数组存盘 d:/chessmap.data
+	// 如何恢复原始的数组:
+	// 1. 打开这个 d:/chessmap.data => 恢复原始数组
+	// 2. 这里使用稀疏数组恢复
+	var chessMap2 [11][11]int
+	for i, valNode := range sparseArr {
+		if i != 0 { // 跳过第一行记录值
+			chessMap2[valNode.row][valNode.col] = valNode.val
+		}
+	}
+
+	// 看看 chessMap2 是不是恢复
+	fmt.Println("恢复后的原始数据......")
+	for _, v := range chessMap2 {
+		for _, v2 := range v {
+			fmt.Printf("%d\t", v2)
+		}
+		fmt.Println()
+	}
 }
 ```
 
@@ -200,105 +190,93 @@ fmt.Println()
 
 ```go
 package main
+
 import (
-"fmt"
-"os"
-"errors"
+	"errors"
+	"fmt"
+	"os"
 )
-//使用一个结构体管理队列
+
+// 使用一个结构体管理队列
 type Queue struct {
-```
-
-maxSize int  
-array [5]int // 数组=>模拟队列  
-front int // 表示指向队列首  
-rear int // 表示指向队列的尾部
-
-```go
+	maxSize int
+	array   [5]int // 数组=>模拟队列
+	front   int    // 表示指向队列首
+	rear    int    // 表示指向队列的尾部
 }
 
 // 添加数据到队列
 func (this *Queue) AddQueue(val int) (err error) {
-// 先判断队列是否已满
-if this.rear == this.maxSize-1 { //重要重要的提示; rear 是队列尾部(含最后元素)
-	return errors.New("queue full")
-}
-```
-
-this.rear++ //rear 后移
-
-```go
-this.array[this.rear] = val
-return
+	// 先判断队列是否已满
+	// 重要提示: rear 是队列尾部(含最后元素)
+	if this.rear == this.maxSize-1 {
+		return errors.New("queue full")
+	}
+	this.rear++ // rear 后移
+	this.array[this.rear] = val
+	return
 }
 
 // 从队列中取出数据
 func (this *Queue) GetQueue() (val int, err error) {
-// 先判断队列是否为空
-if this.rear == this.front { //队空
-	return -1, errors.New("queue empty")
+	// 先判断队列是否为空
+	if this.rear == this.front { // 队空
+		return -1, errors.New("queue empty")
+	}
+	this.front++
+	val = this.array[this.front]
+	return val, err
 }
-```
 
-this.front++
-
-```go
-val = this.array[this.front]
-return val ,err
-}
-//显示队列, 找到队首，然后到遍历到队尾
-//
+// 显示队列, 找到队首，然后遍历到队尾
 func (this *Queue) ShowQueue() {
-fmt.Println("队列当前的情况是:")
-//this.front 不包含队首的元素
-for i := this.front + 1; i <= this.rear; i++ {
-fmt.Printf("array[%d]=%d\t", i, this.array[i])
+	fmt.Println("队列当前的情况是:")
+	// this.front 不包含队首的元素
+	for i := this.front + 1; i <= this.rear; i++ {
+		fmt.Printf("array[%d]=%d\t", i, this.array[i])
+	}
+	fmt.Println()
 }
-fmt.Println()
-}
-//编写一个主函数测试，测试
+
+// 编写一个主函数测试
 func main() {
-//先创建一个队列
-queue := &Queue{
-```
-
-maxSize : 5,  
-front : -1,  
-rear : -1,
-
-```go
-}
-var key string
-var val int
-for {
-fmt.Println("1. 输入add 表示添加数据到队列")
-fmt.Println("2. 输入get 表示从队列获取数据")
-fmt.Println("3. 输入show 表示显示队列")
-fmt.Println("4. 输入exit 表示显示队列")
-fmt.Scanln(&key)
-switch key {
-case "add":
-fmt.Println("输入你要入队列数")
-fmt.Scanln(&val)
-err := queue.AddQueue(val)
-if err != nil {
-fmt.Println(err.Error())
-} else {
-fmt.Println("加入队列ok")
-}
-case "get":
-val, err := queue.GetQueue()
-if err != nil {
-fmt.Println(err.Error())
-} else {
-fmt.Println("从队列中取出了一个数=", val)
-}
-case "show":
-queue.ShowQueue()
-case "exit":
-os.Exit(0)
-}
-}
+	// 先创建一个队列
+	queue := &Queue{
+		maxSize: 5,
+		front:   -1,
+		rear:    -1,
+	}
+	var key string
+	var val int
+	for {
+		fmt.Println("1. 输入add 表示添加数据到队列")
+		fmt.Println("2. 输入get 表示从队列获取数据")
+		fmt.Println("3. 输入show 表示显示队列")
+		fmt.Println("4. 输入exit 表示退出")
+		fmt.Scanln(&key)
+		switch key {
+		case "add":
+			fmt.Println("输入你要入队列数")
+			fmt.Scanln(&val)
+			err := queue.AddQueue(val)
+			if err != nil {
+				fmt.Println(err.Error())
+			} else {
+				fmt.Println("加入队列ok")
+			}
+		case "get":
+			val, err := queue.GetQueue()
+			if err != nil {
+				fmt.Println(err.Error())
+			} else {
+				fmt.Println("从队列中取出了一个数=", val)
+			}
+		case "show":
+			queue.ShowQueue()
+		case "exit":
+			os.Exit(0)
+		}
+	}
 }
 ```
 
@@ -319,119 +297,113 @@ os.Exit(0)
 
 ```go
 package main
+
 import (
-"fmt"
-"errors"
-"os"
+	"errors"
+	"fmt"
+	"os"
 )
-//使用一个结构体管理环形队列
+
+// 使用一个结构体管理环形队列
 type CircleQueue struct {
-```
-
-maxSize int // 4  
-array [5]int // 数组  
-headint //指向队列队首0  
-tail int//指向队尾0
-
-```go
+	maxSize int    // 4
+	array   [5]int // 数组
+	head    int    // 指向队列队首
+	tail    int    // 指向队尾
 }
 
-// 如队列AddQueue(push)GetQueue(pop)
-// 入队列
+// 入队列 Push / 出队列 Pop
 func (this *CircleQueue) Push(val int) (err error) {
-if this.IsFull() {
-	return errors.New("queue full")
+	if this.IsFull() {
+		return errors.New("queue full")
+	}
+	// this.tail 在队列尾部，但是不包含最后的元素
+	this.array[this.tail] = val // 把值给尾部
+	this.tail = (this.tail + 1) % this.maxSize
+	return
 }
-//分析出this.tail 在队列尾部，但是包含最后的元素
-```
 
-this.array[this.tail] = val //把值给尾部
-
-```go
-this.tail = (this.tail + 1) % this.maxSize
-return
-}
-//出队列
+// 出队列
 func (this *CircleQueue) Pop() (val int, err error) {
-if this.IsEmpty() {
-return 0, errors.New("queue empty")
+	if this.IsEmpty() {
+		return 0, errors.New("queue empty")
+	}
+	// head 指向队首，并且含队首元素
+	val = this.array[this.head]
+	this.head = (this.head + 1) % this.maxSize
+	return
 }
-//取出,head 是指向队首，并且含队首元素
-val = this.array[this.head]
-this.head = (this.head + 1) % this.maxSize
-return
-}
-//显示队列
+
+// 显示队列
 func (this *CircleQueue) ListQueue() {
-fmt.Println("环形队列情况如下：")
-//取出当前队列有多少个元素
-size := this.Size()
-if size == 0 {
-fmt.Println("队列为空")
+	fmt.Println("环形队列情况如下：")
+	size := this.Size()
+	if size == 0 {
+		fmt.Println("队列为空")
+	}
+	// 设计一个辅助变量，指向 head
+	tempHead := this.head
+	for i := 0; i < size; i++ {
+		fmt.Printf("arr[%d]=%d\t", tempHead, this.array[tempHead])
+		tempHead = (tempHead + 1) % this.maxSize
+	}
+	fmt.Println()
 }
-//设计一个辅助的变量，指向head
-tempHead := this.head
-for i := 0; i < size; i++ {
-fmt.Printf("arr[%d]=%d\t", tempHead, this.array[tempHead])
-tempHead = (tempHead + 1) % this.maxSize
-}
-fmt.Println()
-}
-//判断环形队列为满
+
+// 判断环形队列是否满
 func (this *CircleQueue) IsFull() bool {
-return (this.tail + 1) % this.maxSize == this.head
+	return (this.tail+1)%this.maxSize == this.head
 }
-//判断环形队列是空
+
+// 判断环形队列是否空
 func (this *CircleQueue) IsEmpty() bool {
-return this.tail == this.head
+	return this.tail == this.head
 }
-//取出环形队列有多少个元素
+
+// 取出环形队列有多少个元素
 func (this *CircleQueue) Size() int {
-//这是一个关键的算法.
-return (this.tail + this.maxSize - this.head ) % this.maxSize
+	// 这是一个关键的算法
+	return (this.tail + this.maxSize - this.head) % this.maxSize
 }
+
 func main() {
-//初始化一个环形队列
-queue := &CircleQueue{
-```
-
-maxSize : 5,  
-head : 0,  
-tail : 0,
-
-```go
-}
-var key string
-var val int
-for {
-fmt.Println("1. 输入add 表示添加数据到队列")
-fmt.Println("2. 输入get 表示从队列获取数据")
-fmt.Println("3. 输入show 表示显示队列")
-fmt.Println("4. 输入exit 表示显示队列")
-fmt.Scanln(&key)
-switch key {
-case "add":
-fmt.Println("输入你要入队列数")
-fmt.Scanln(&val)
-err := queue.Push(val)
-if err != nil {
-fmt.Println(err.Error())
-} else {
-fmt.Println("加入队列ok")
-}
-case "get":
-val, err := queue.Pop()
-if err != nil {
-fmt.Println(err.Error())
-} else {
-fmt.Println("从队列中取出了一个数=", val)
-}
-case "show":
-queue.ListQueue()
-case "exit":
-os.Exit(0)
-}
-}
+	// 初始化一个环形队列
+	queue := &CircleQueue{
+		maxSize: 5,
+		head:    0,
+		tail:    0,
+	}
+	var key string
+	var val int
+	for {
+		fmt.Println("1. 输入add 表示添加数据到队列")
+		fmt.Println("2. 输入get 表示从队列获取数据")
+		fmt.Println("3. 输入show 表示显示队列")
+		fmt.Println("4. 输入exit 表示退出")
+		fmt.Scanln(&key)
+		switch key {
+		case "add":
+			fmt.Println("输入你要入队列数")
+			fmt.Scanln(&val)
+			err := queue.Push(val)
+			if err != nil {
+				fmt.Println(err.Error())
+			} else {
+				fmt.Println("加入队列ok")
+			}
+		case "get":
+			val, err := queue.Pop()
+			if err != nil {
+				fmt.Println(err.Error())
+			} else {
+				fmt.Println("从队列中取出了一个数=", val)
+			}
+		case "show":
+			queue.ListQueue()
+		case "exit":
+			os.Exit(0)
+		}
+	}
 }
 ```
 
@@ -462,133 +434,113 @@ os.Exit(0)
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//定义一个HeroNode
+
+// 定义一个 HeroNode
 type HeroNode struct {
-```
-
-noint  
-namestring  
-nickname string  
-next*HeroNode //这个表示指向下一个结点
-
-```go
+	no       int
+	name     string
+	nickname string
+	next     *HeroNode // 指向下一个结点
 }
-//给链表插入一个结点
-//编写第一种插入方法，在单链表的最后加入.[简单]
+
+// 第一种插入方法：在单链表的最后加入
 func InsertHeroNode(head *HeroNode, newHeroNode *HeroNode) {
-//思路
-//1. 先找到该链表的最后这个结点
-//2. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-for {
-if temp.next == nil { //表示找到最后
-break
+	// 1. 先找到该链表的最后一个结点
+	// 2. 创建一个辅助结点
+	temp := head
+	for {
+		if temp.next == nil { // 表示找到最后
+			break
+		}
+		temp = temp.next // 让 temp 不断指向下一个结点
+	}
+	// 3. 将 newHeroNode 加入到链表的最后
+	temp.next = newHeroNode
 }
-temp = temp.next // 让temp 不断的指向下一个结点
-}
-//3. 将newHeroNode 加入到链表的最后
-temp.next = newHeroNode
-}
-//给链表插入一个结点
-//编写第2 种插入方法，根据no 的编号从小到大插入..【实用】
+
+// 第二种插入方法：根据 no 的编号从小到大插入
 func InsertHeroNode2(head *HeroNode, newHeroNode *HeroNode) {
-//思路
-//1. 找到适当的结点
-//2. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-flag := true
-//让插入的结点的no，和temp 的下一个结点的no 比较
-for {
-if temp.next == nil {//说明到链表的最后
-break
-} else if temp.next.no >= newHeroNode.no {
-//说明newHeroNode 就应该插入到temp 后面
-break
-} else if temp.next.no == newHeroNode.no {
-//说明我们额链表中已经有这个no,就不然插入.
-flag = false
-break
+	// 1. 找到适当的结点
+	// 2. 创建一个辅助结点
+	temp := head
+	flag := true
+	// 让插入结点的 no，和 temp 的下一个结点的 no 比较
+	for {
+		if temp.next == nil { // 说明到链表的最后
+			break
+		} else if temp.next.no > newHeroNode.no {
+			// 说明 newHeroNode 就应该插入到 temp 后面
+			break
+		} else if temp.next.no == newHeroNode.no {
+			// 说明链表中已经有这个 no，就不能插入
+			flag = false
+			break
+		}
+		temp = temp.next
+	}
+	if !flag {
+		fmt.Println("对不起，已经存在no=", newHeroNode.no)
+		return
+	}
+	newHeroNode.next = temp.next
+	temp.next = newHeroNode
 }
-temp = temp.next
-}
-if !flag {
-fmt.Println("对不起，已经存在no=", newHeroNode.no)
-return
-} else {
-newHeroNode.next = temp.next
-temp.next = newHeroNode
-}
-}
-//显示链表的所有结点信息
+
+// 显示链表的所有结点信息
 func ListHeroNode(head *HeroNode) {
-//1. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-// 先判断该链表是不是一个空的链表
-if temp.next == nil {
-fmt.Println("空空如也。。。。")
-return
+	temp := head
+	if temp.next == nil {
+		fmt.Println("空空如也。。。。")
+		return
+	}
+	for {
+		fmt.Printf("[%d , %s , %s]==>", temp.next.no,
+			temp.next.name, temp.next.nickname)
+		temp = temp.next
+		if temp.next == nil {
+			break
+		}
+	}
 }
-//2. 遍历这个链表
-for {
-fmt.Printf("[%d , %s , %s]==>", temp.next.no,
-temp.next.name, temp.next.nickname)
-//判断是否链表后
-temp = temp.next
-if temp.next == nil {
-break
-}
-}
-}
+
 func main() {
-//1. 先创建一个头结点,
-head := &HeroNode{}
-//2. 创建一个新的HeroNode
-hero1 := &HeroNode{
-```
+	// 1. 先创建一个头结点
+	head := &HeroNode{}
 
-no : 1,  
-name : "宋江",  
-nickname : "及时雨",
+	// 2. 创建新的 HeroNode
+	hero1 := &HeroNode{
+		no:       1,
+		name:     "宋江",
+		nickname: "及时雨",
+	}
+	hero2 := &HeroNode{
+		no:       2,
+		name:     "卢俊义",
+		nickname: "玉麒麟",
+	}
+	hero3 := &HeroNode{
+		no:       3,
+		name:     "林冲",
+		nickname: "豹子头",
+	}
+	hero4 := &HeroNode{
+		no:       3,
+		name:     "吴用",
+		nickname: "智多星",
+	}
 
-```go
-}
-hero2 := &HeroNode{
-```
+	// 3. 加入
+	InsertHeroNode2(head, hero3)
+	InsertHeroNode2(head, hero1)
+	InsertHeroNode2(head, hero2)
+	InsertHeroNode2(head, hero4)
 
-no : 2,  
-name : "卢俊义",  
-nickname : "玉麒麟",
-
-```go
-}
-hero3 := &HeroNode{
-```
-
-no : 3,  
-name : "林冲",  
-nickname : "豹子头",
-
-```go
-}
-hero4 := &HeroNode{
-```
-
-no : 3,  
-name : "吴用",  
-nickname : "智多星",
-
-```go
-}
-//3. 加入
-InsertHeroNode2(head, hero3)
-InsertHeroNode2(head, hero1)
-InsertHeroNode2(head, hero2)
-InsertHeroNode2(head, hero4)
-// 4. 显示
-ListHeroNode(head)
+	// 4. 显示
+	ListHeroNode(head)
 }
 ```
 
@@ -631,180 +583,162 @@ func DelHerNode(head *HeroNode, id int) {
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//定义一个HeroNode
+
+// 定义一个 HeroNode
 type HeroNode struct {
-```
-
-noint  
-namestring  
-nickname string  
-pre*HeroNode //这个表示指向前一个结点  
-next*HeroNode //这个表示指向下一个结点
-
-```go
+	no       int
+	name     string
+	nickname string
+	pre      *HeroNode // 指向前一个结点
+	next     *HeroNode // 指向下一个结点
 }
-//给双向链表插入一个结点
-//编写第一种插入方法，在单链表的最后加入.[简单]
+
+// 第一种插入方法：在双向链表的最后加入
 func InsertHeroNode(head *HeroNode, newHeroNode *HeroNode) {
-//思路
-//1. 先找到该链表的最后这个结点
-//2. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-for {
-if temp.next == nil { //表示找到最后
-break
+	// 1. 先找到该链表的最后一个结点
+	// 2. 创建一个辅助结点
+	temp := head
+	for {
+		if temp.next == nil { // 表示找到最后
+			break
+		}
+		temp = temp.next // 让 temp 不断指向下一个结点
+	}
+	// 3. 将 newHeroNode 加入到链表的最后
+	temp.next = newHeroNode
+	newHeroNode.pre = temp
 }
-temp = temp.next // 让temp 不断的指向下一个结点
-}
-//3. 将newHeroNode 加入到链表的最后
-temp.next = newHeroNode
-newHeroNode.pre = temp
-}
-//给双向链表插入一个结点
-//编写第2 种插入方法，根据no 的编号从小到大插入..【实用】
+
+// 第二种插入方法：根据 no 的编号从小到大插入
 func InsertHeroNode2(head *HeroNode, newHeroNode *HeroNode) {
-//思路
-//1. 找到适当的结点
-//2. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-flag := true
-//让插入的结点的no，和temp 的下一个结点的no 比较
-for {
-if temp.next == nil {//说明到链表的最后
-break
-} else if temp.next.no >= newHeroNode.no {
-//说明newHeroNode 就应该插入到temp 后面
-break
-} else if temp.next.no == newHeroNode.no {
-//说明我们额链表中已经有这个no,就不然插入.
-flag = false
-break
+	// 1. 找到适当的结点
+	// 2. 创建一个辅助结点
+	temp := head
+	flag := true
+	// 让插入结点的 no，和 temp 的下一个结点的 no 比较
+	for {
+		if temp.next == nil { // 说明到链表的最后
+			break
+		} else if temp.next.no > newHeroNode.no {
+			// 说明 newHeroNode 就应该插入到 temp 后面
+			break
+		} else if temp.next.no == newHeroNode.no {
+			// 说明链表中已经有这个 no，就不能插入
+			flag = false
+			break
+		}
+		temp = temp.next
+	}
+	if !flag {
+		fmt.Println("对不起，已经存在no=", newHeroNode.no)
+		return
+	}
+	newHeroNode.next = temp.next
+	newHeroNode.pre = temp
+	if temp.next != nil {
+		temp.next.pre = newHeroNode
+	}
+	temp.next = newHeroNode
 }
-temp = temp.next
-}
-if !flag {
-fmt.Println("对不起，已经存在no=", newHeroNode.no)
-return
-} else {
-newHeroNode.next = temp.next //ok
-newHeroNode.pre = temp//ok
-if temp.next != nil {
-temp.next.pre = newHeroNode //ok
-}
-temp.next = newHeroNode //ok
-}
-}
-//删除一个结点[双向链表删除一个结点]
+
+// 双向链表删除一个结点
 func DelHerNode(head *HeroNode, id int) {
-temp := head
-flag := false
-//找到要删除结点的no，和temp 的下一个结点的no 比较
-for {
-if temp.next == nil {//说明到链表的最后
-break
-} else if temp.next.no == id {
-//说明我们找到了.
-flag = true
-break
+	temp := head
+	flag := false
+	// 找到要删除结点的 no，和 temp 的下一个结点的 no 比较
+	for {
+		if temp.next == nil { // 说明到链表的最后
+			break
+		} else if temp.next.no == id {
+			// 说明我们找到了
+			flag = true
+			break
+		}
+		temp = temp.next
+	}
+	if flag { // 找到，删除
+		temp.next = temp.next.next
+		if temp.next != nil {
+			temp.next.pre = temp
+		}
+	} else {
+		fmt.Println("sorry, 要删除的id 不存在")
+	}
 }
-temp = temp.next
-}
-if flag {//找到, 删除
-temp.next = temp.next.next //ok
-if temp.next != nil {
-temp.next.pre = temp
-}
-} else {
-fmt.Println("sorry, 要删除的id 不存在")
-}
-}
-//显示链表的所有结点信息
-//这里仍然使用单向的链表显示方式
+
+// 正向显示链表的所有结点信息
 func ListHeroNode(head *HeroNode) {
-//1. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-// 先判断该链表是不是一个空的链表
-if temp.next == nil {
-fmt.Println("空空如也。。。。")
-return
+	temp := head
+	if temp.next == nil {
+		fmt.Println("空空如也。。。。")
+		return
+	}
+	for {
+		fmt.Printf("[%d , %s , %s]==>", temp.next.no,
+			temp.next.name, temp.next.nickname)
+		temp = temp.next
+		if temp.next == nil {
+			break
+		}
+	}
 }
-//2. 遍历这个链表
-for {
-fmt.Printf("[%d , %s , %s]==>", temp.next.no,
-temp.next.name, temp.next.nickname)
-//判断是否链表后
-temp = temp.next
-if temp.next == nil {
-break
-}
-}
-}
+
+// 逆向显示链表
 func ListHeroNode2(head *HeroNode) {
-//1. 创建一个辅助结点[跑龙套, 帮忙]
-temp := head
-// 先判断该链表是不是一个空的链表
-if temp.next == nil {
-fmt.Println("空空如也。。。。")
-return
+	temp := head
+	if temp.next == nil {
+		fmt.Println("空空如也。。。。")
+		return
+	}
+	// 让 temp 定位到双向链表的最后结点
+	for {
+		if temp.next == nil {
+			break
+		}
+		temp = temp.next
+	}
+	// 逆序遍历这个链表
+	for {
+		fmt.Printf("[%d , %s , %s]==>", temp.no,
+			temp.name, temp.nickname)
+		temp = temp.pre
+		if temp.pre == nil {
+			break
+		}
+	}
 }
-//2. 让temp 定位到双向链表的最后结点
-for {
-if temp.next == nil {
-break
-}
-temp = temp.next
-}
-//2. 遍历这个链表
-for {
-fmt.Printf("[%d , %s , %s]==>", temp.no,
-temp.name, temp.nickname)
-//判断是否链表头
-temp = temp.pre
-if temp.pre == nil {
-break
-}
-}
-}
+
 func main() {
-//1. 先创建一个头结点,
-head := &HeroNode{}
-//2. 创建一个新的HeroNode
-hero1 := &HeroNode{
-```
+	// 1. 先创建一个头结点
+	head := &HeroNode{}
 
-no : 1,  
-name : "宋江",  
-nickname : "及时雨",
+	// 2. 创建新的 HeroNode
+	hero1 := &HeroNode{
+		no:       1,
+		name:     "宋江",
+		nickname: "及时雨",
+	}
+	hero2 := &HeroNode{
+		no:       2,
+		name:     "卢俊义",
+		nickname: "玉麒麟",
+	}
+	hero3 := &HeroNode{
+		no:       3,
+		name:     "林冲",
+		nickname: "豹子头",
+	}
 
-```go
-}
-hero2 := &HeroNode{
-```
-
-no : 2,  
-name : "卢俊义",  
-nickname : "玉麒麟",
-
-```go
-}
-hero3 := &HeroNode{
-```
-
-no : 3,  
-name : "林冲",  
-nickname : "豹子头",
-
-```go
-}
-InsertHeroNode(head, hero1)
-InsertHeroNode(head, hero2)
-InsertHeroNode(head, hero3)
-ListHeroNode(head)
-fmt.Println("逆序打印")
-ListHeroNode2(head)
+	InsertHeroNode(head, hero1)
+	InsertHeroNode(head, hero2)
+	InsertHeroNode(head, hero3)
+	ListHeroNode(head)
+	fmt.Println("逆序打印")
+	ListHeroNode2(head)
 }
 ```
 
@@ -822,146 +756,138 @@ ListHeroNode2(head)
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//定义猫的结构体结点
+
+// 定义猫的结构体结点
 type CatNode struct {
-```
-
-no int //猫猫的编号  
-name string  
-next *CatNode
-
-```go
+	no   int // 猫猫的编号
+	name string
+	next *CatNode
 }
+
 func InsertCatNode(head *CatNode, newCatNode *CatNode) {
-//判断是不是添加第一只猫
-if head.next == nil {
-head.no = newCatNode.no
-head.name = newCatNode.name
-head.next = head //构成一个环形
-fmt.Println(newCatNode, "加入到环形的链表")
-return
+	// 判断是不是添加第一只猫
+	if head.next == nil {
+		head.no = newCatNode.no
+		head.name = newCatNode.name
+		head.next = head // 构成一个环形
+		fmt.Println(newCatNode, "加入到环形的链表")
+		return
+	}
+	// 定义一个临时变量，找到环形的最后结点
+	temp := head
+	for {
+		if temp.next == head {
+			break
+		}
+		temp = temp.next
+	}
+	// 加入到链表中
+	temp.next = newCatNode
+	newCatNode.next = head
 }
-//定义一个临时变量，帮忙,找到环形的最后结点
-temp := head
-for {
-if temp.next == head {
-break
-}
-temp = temp.next
-}
-//加入到链表中
-temp.next = newCatNode
-newCatNode.next = head
-}
-//输出这个环形的链表
+
+// 输出这个环形的链表
 func ListCircleLink(head *CatNode) {
-fmt.Println("环形链表的情况如下：")
-temp := head
-if temp.next == nil {
-fmt.Println("空空如也的环形链表...")
-return
+	fmt.Println("环形链表的情况如下：")
+	temp := head
+	if temp.next == nil {
+		fmt.Println("空空如也的环形链表...")
+		return
+	}
+	for {
+		fmt.Printf("猫的信息为=[id=%d name=%s] ->\n", temp.no, temp.name)
+		if temp.next == head {
+			break
+		}
+		temp = temp.next
+	}
 }
-for {
-fmt.Printf("猫的信息为=[id=%d name=%s] ->\n", temp.no, temp.name)
-if temp.next == head {
-break
-}
-temp = temp.next
-}
-}
-//删除一只猫
+
+// 删除一只猫
 func DelCatNode(head *CatNode, id int) *CatNode {
-temp := head
-helper := head
-//空链表
-if temp.next == nil {
-fmt.Println("这是一个空的环形链表，不能删除")
-return head
+	temp := head
+	helper := head
+	// 空链表
+	if temp.next == nil {
+		fmt.Println("这是一个空的环形链表，不能删除")
+		return head
+	}
+	// 如果只有一个结点
+	if temp.next == head {
+		if temp.no == id {
+			temp.next = nil
+		}
+		return head
+	}
+	// 将 helper 定位到链表最后
+	for {
+		if helper.next == head {
+			break
+		}
+		helper = helper.next
+	}
+	// 如果有两个及以上结点
+	flag := true
+	for {
+		if temp.next == head { // 比较到最后一个（最后一个还没比较）
+			break
+		}
+		if temp.no == id {
+			if temp == head { // 说明删除的是头结点
+				head = head.next
+			}
+			helper.next = temp.next
+			fmt.Printf("猫猫=%d\n", id)
+			flag = false
+			break
+		}
+		temp = temp.next     // 移动【比较】
+		helper = helper.next // 移动【找到要删除的结点 helper】
+	}
+	// 这里还要再比较一次
+	if flag { // 如果 flag 为真，则上面没有删除
+		if temp.no == id {
+			helper.next = temp.next
+			fmt.Printf("猫猫=%d\n", id)
+		} else {
+			fmt.Printf("对不起，没有no=%d\n", id)
+		}
+	}
+	return head
 }
-//如果只有一个结点
-if temp.next == head { //只有一个结点
-if temp.no == id {
-temp.next = nil
-}
-return head
-}
-//将helper 定位到链表最后
-for {
-if helper.next == head {
-break
-}
-helper = helper.next
-}
-//如果有两个包含两个以上结点
-flag := true
-for {
-if temp.next == head { //如果到这来，说明我比较到最后一个【最后一个还没比较】
-break
-}
-if temp.no ==id {
-if temp == head { //说明删除的是头结点
-head = head.next
-}
-//恭喜找到., 我们也可以在直接删除
-helper.next = temp.next
-fmt.Printf("猫猫=%d\n", id)
-flag = false
-break
-}
-temp = temp.next //移动【比较】
-helper = helper.next //移动【一旦找到要删除的结点helper】
-}
-//这里还有比较一次
-if flag { //如果flag 为真，则我们上面没有删除
-if temp.no == id {
-helper.next = temp.next
-fmt.Printf("猫猫=%d\n", id)
-}else {
-fmt.Printf("对不起，没有no=%d\n", id)
-}
-}
-return head
-}
+
 func main() {
-//这里我们初始化一个环形链表的头结点
-head := &CatNode{}
-//创建一只猫
-cat1 := &CatNode{
-```
+	// 初始化一个环形链表的头结点
+	head := &CatNode{}
 
-no : 1,  
-name : "tom",
+	// 创建猫
+	cat1 := &CatNode{
+		no:   1,
+		name: "tom",
+	}
+	cat2 := &CatNode{
+		no:   2,
+		name: "tom2",
+	}
+	cat3 := &CatNode{
+		no:   3,
+		name: "tom3",
+	}
 
-```go
-}
-cat2 := &CatNode{
-```
+	InsertCatNode(head, cat1)
+	InsertCatNode(head, cat2)
+	InsertCatNode(head, cat3)
+	ListCircleLink(head)
 
-no : 2,  
-name : "tom2",
-
-```go
-}
-cat3 := &CatNode{
-```
-
-no : 3,  
-name : "tom3",
-
-```go
-}
-InsertCatNode(head, cat1)
-InsertCatNode(head, cat2)
-InsertCatNode(head, cat3)
-ListCircleLink(head)
-head = DelCatNode(head, 30)
-fmt.Println()
-fmt.Println()
-fmt.Println()
-ListCircleLink(head)
+	head = DelCatNode(head, 30)
+	fmt.Println()
+	fmt.Println()
+	fmt.Println()
+	ListCircleLink(head)
 }
 ```
 
@@ -985,129 +911,117 @@ Josephu问题为：设编号为1，2，… n 的n 个人围坐一圈，约定编
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//小孩的结构体
+
+// 小孩的结构体
 type Boy struct {
-```
-
-No int // 编号  
-Next *Boy // 指向下一个小孩的指针[默认值是nil]
-
-```go
+	No   int  // 编号
+	Next *Boy // 指向下一个小孩的指针[默认值是nil]
 }
-// 编写一个函数，构成单向的环形链表
+
+// 构成单向的环形链表
 // num ：表示小孩的个数
-// *Boy : 返回该环形的链表的第一个小孩的指针
+// *Boy : 返回该环形链表的第一个小孩的指针
 func AddBoy(num int) *Boy {
-first := &Boy{} //空结点
-curBoy := &Boy{} //空结点
-//判断
-if num < 1{
-fmt.Println("num 的值不对")
-return first
+	first := &Boy{}  // 空结点
+	curBoy := &Boy{} // 空结点
+	if num < 1 {
+		fmt.Println("num 的值不对")
+		return first
+	}
+	// 循环构建这个环形链表
+	for i := 1; i <= num; i++ {
+		boy := &Boy{
+			No: i,
+		}
+		// 构成循环链表需要一个辅助指针
+		// 第一个小孩比较特殊
+		if i == 1 {
+			first = boy // 不要动
+			curBoy = boy
+			curBoy.Next = first
+		} else {
+			curBoy.Next = boy
+			curBoy = boy
+			curBoy.Next = first // 构造环形链表
+		}
+	}
+	return first
 }
-//循环的构建这个环形链表
-for i := 1; i <= num; i++ {
-boy := &Boy{
-```
 
-No : i,
-
-```go
-}
-//分析构成循环链表，需要一个辅助指针[帮忙的]
-//1. 因为第一个小孩比较特殊
-if i == 1 { //第一个小孩
-first = boy //不要动
-curBoy = boy
-curBoy.Next = first //
-} else {
-curBoy.Next = boy
-curBoy = boy
-curBoy.Next = first //构造环形链表
-}
-}
-return first
-}
-//显示单向的环形链表[遍历]
+// 显示单向的环形链表[遍历]
 func ShowBoy(first *Boy) {
-//处理一下如果环形链表为空
-if first.Next == nil {
-fmt.Println("链表为空，没有小孩...")
-return
+	if first.Next == nil {
+		fmt.Println("链表为空，没有小孩...")
+		return
+	}
+	// 创建一个指针帮助遍历（至少有一个小孩）
+	curBoy := first
+	for {
+		fmt.Printf("小孩编号=%d ->", curBoy.No)
+		if curBoy.Next == first {
+			break
+		}
+		curBoy = curBoy.Next
+	}
 }
-//创建一个指针，帮助遍历.[说明至少有一个小孩]
-curBoy := first
-for {
-fmt.Printf("小孩编号=%d ->", curBoy.No)
-//退出的条件?curBoy.Next == first
-if curBoy.Next == first {
-break
-}
-//curBoy 移动到下一个
-curBoy = curBoy.Next
-}
-}
+
 /*
-```
-
-设编号为1，2，… n 的n 个人围坐一圈，约定编号为k（1<=k<=n）  
-的人从1 开始报数，数到m 的那个人出列，它的下一位又从1 开始报数，  
+设编号为1，2，… n 的n 个人围坐一圈，约定编号为k（1<=k<=n）
+的人从1 开始报数，数到m 的那个人出列，它的下一位又从1 开始报数，
 数到m 的那个人又出列，依次类推，直到所有人出列为止，由此产生一个出队编号的序列
-
-```go
 */
-//分析思路
-//1. 编写一个函数，PlayGame(first *Boy, startNo int, countNum int)
-//2. 最后我们使用一个算法，按照要求，在环形链表中留下最后一个人
+
+// 分析思路
+// 1. 编写一个函数 PlayGame(first *Boy, startNo int, countNum int)
+// 2. 使用算法，按照要求在环形链表中留下最后一个人
 func PlayGame(first *Boy, startNo int, countNum int) {
-//1. 空的链表我们单独的处理
-if first.Next == nil {
-fmt.Println("空的链表，没有小孩")
-return
+	// 1. 空链表单独处理
+	if first.Next == nil {
+		fmt.Println("空的链表，没有小孩")
+		return
+	}
+	// 2. 定义辅助指针，帮助删除小孩
+	tail := first
+	// 3. 让 tail 指向环形链表的最后一个小孩（删除时需要用到）
+	for {
+		if tail.Next == first {
+			break
+		}
+		tail = tail.Next
+	}
+	// 4. 让 first 移动到 startNo（后面删除小孩以 first 为准）
+	for i := 1; i <= startNo-1; i++ {
+		first = first.Next
+		tail = tail.Next
+	}
+	fmt.Println()
+	// 5. 开始数 countNum，然后删除 first 指向的小孩
+	for {
+		// 数 countNum-1 次
+		for i := 1; i <= countNum-1; i++ {
+			first = first.Next
+			tail = tail.Next
+		}
+		fmt.Printf("小孩编号为%d 出圈\n", first.No)
+		// 删除 first 指向的小孩
+		first = first.Next
+		tail.Next = first
+		// 如果 tail == first，圈子中只有一个小孩
+		if tail == first {
+			break
+		}
+	}
+	fmt.Printf("小孩编号为%d 出圈\n", first.No)
 }
-//留一个，判断startNO <= 小孩的总数
-//2. 需要定义辅助指针，帮助我们删除小孩
-tail := first
-//3. 让tail 执行环形链表的最后一个小孩,这个非常的重要
-//因为tail 在删除小孩时需要使用到.
-for {
-if tail.Next == first { //说明tail 到了最后的小孩
-break
-}
-tail = tail.Next
-}
-//4. 让first 移动到startNo [后面我们删除小孩，就以first 为准]
-for i := 1; i <= startNo - 1; i++ {
-first = first.Next
-tail = tail.Next
-}
-fmt.Println()
-//5. 开始数countNum, 然后就删除first 指向的小孩
-for {
-//开始数countNum-1 次
-for i := 1; i <= countNum -1; i++ {
-first = first.Next
-tail = tail.Next
-}
-fmt.Printf("小孩编号为%d 出圈\n", first.No)
-//删除first 执行的小孩
-first = first.Next
-tail.Next = first
-//判断如果tail == first, 圈子中只有一个小孩.
-if tail == first {
-break
-}
-}
-fmt.Printf("小孩小孩编号为%d 出圈\n", first.No)
-}
+
 func main() {
-first := AddBoy(500)
-//显示
-ShowBoy(first)
-PlayGame(first, 20, 31)
+	first := AddBoy(500)
+	ShowBoy(first)
+	PlayGame(first, 20, 31)
 }
 ```
 
@@ -1238,88 +1152,71 @@ func InsertSort(arr *[7]int) {
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//快速排序
-//说明
-//1. left 表示数组左边的下标
-//2. right 表示数组右边的下标
-//3array 表示要排序的数组
+
+// 快速排序
+// 说明
+// 1. left 表示数组左边的下标
+// 2. right 表示数组右边的下标
+// 3. array 表示要排序的数组
 func QuickSort(left int, right int, array *[9]int) {
-l := left
-r := right
-// pivot 是中轴，支点
-pivot := array[(left + right) / 2]
-temp := 0
-//for 循环的目标是将比pivot 小的数放到左边
-//比pivot 大的数放到右边
-for ; l < r; {
-//从pivot 的左边找到大于等于pivot 的值
-for ; array[l] < pivot; {
-```
-
-l++
-
-```go
+	l := left
+	r := right
+	// pivot 是中轴，支点
+	pivot := array[(left+right)/2]
+	temp := 0
+	// for 循环的目标是将比 pivot 小的数放到左边
+	// 比 pivot 大的数放到右边
+	for l < r {
+		// 从 pivot 的左边找到大于等于 pivot 的值
+		for array[l] < pivot {
+			l++
+		}
+		// 从 pivot 的右边找到小于等于 pivot 的值
+		for array[r] > pivot {
+			r--
+		}
+		// l >= r 表明本次分解任务完成
+		if l >= r {
+			break
+		}
+		// 交换
+		temp = array[l]
+		array[l] = array[r]
+		array[r] = temp
+		// 优化
+		if array[l] == pivot {
+			r--
+		}
+		if array[r] == pivot {
+			l++
+		}
+	}
+	// 如果 l == r，再移动下
+	if l == r {
+		l++
+		r--
+	}
+	// 向左递归
+	if left < r {
+		QuickSort(left, r, array)
+	}
+	// 向右递归
+	if right > l {
+		QuickSort(l, right, array)
+	}
 }
-//从pivot 的右边边找到小于等于pivot 的值
-for ; array[r] > pivot; {
-```
 
-r--
-
-```go
-}
-// 1 >= r 表明本次分解任务完成, break
-if l >= r {
-break
-}
-//交换
-temp = array[l]
-array[l] = array[r]
-array[r] = temp
-//优化
-if array[l]== pivot{
-```
-
-r--
-
-```go
-}
-if array[r]== pivot {
-```
-
-l++
-
-```go
-}
-}
-// 如果1== r, 再移动下
-if l == r {
-```
-
-l++  
-r--
-
-```go
-}
-// 向左递归
-if left < r {
-QuickSort(left, r, array)
-}
-// 向右递归
-if right > l {
-QuickSort(l, right, array)
-}
-}
 func main() {
-arr := [9]int {-9,78,0,23,-567,70, 123, 90, -23}
-fmt.Println("初始", arr)
-//调用快速排序
-QuickSort(0, len(arr) - 1, &arr)
-fmt.Println("main..")
-fmt.Println(arr)
+	arr := [9]int{-9, 78, 0, 23, -567, 70, 123, 90, -23}
+	fmt.Println("初始", arr)
+	// 调用快速排序
+	QuickSort(0, len(arr)-1, &arr)
+	fmt.Println("main..")
+	fmt.Println(arr)
 }
 ```
 
@@ -1431,208 +1328,170 @@ func (this *Stack) List() {
 
 ```go
 package main
+
 import (
-"fmt"
-"errors"
-"strconv"
+	"errors"
+	"fmt"
+	"strconv"
 )
-//使用数组来模拟一个栈的使用
+
+// 使用数组来模拟一个栈的使用
 type Stack struct {
-```
-
-MaxTop int// 表示我们栈最大可以存放数个数  
-Top int // 表示栈顶, 因为栈顶固定，因此我们直接使用Top  
-arr [20]int // 数组模拟栈
-
-```go
+	MaxTop int     // 表示栈最大可以存放数的个数
+	Top    int     // 表示栈顶
+	arr    [20]int // 数组模拟栈
 }
 
 // 入栈
 func (this *Stack) Push(val int) (err error) {
-// 先判断栈是否满了
-if this.Top == this.MaxTop-1 {
-	fmt.Println("stack full")
-	return errors.New("stack full")
-}
-```
-
-this.Top++
-
-```go
-//放入数据
-this.arr[this.Top] = val
-return
+	if this.Top == this.MaxTop-1 {
+		fmt.Println("stack full")
+		return errors.New("stack full")
+	}
+	this.Top++
+	this.arr[this.Top] = val
+	return
 }
 
 // 出栈
 func (this *Stack) Pop() (val int, err error) {
-// 判断栈是否空
-if this.Top == -1 {
-	fmt.Println("stack empty!")
-	return 0, errors.New("stack empty")
+	if this.Top == -1 {
+		fmt.Println("stack empty!")
+		return 0, errors.New("stack empty")
+	}
+	val = this.arr[this.Top]
+	this.Top--
+	return val, nil
 }
-// 先取值，再this.Top--
-val = this.arr[this.Top]
-```
 
-this.Top--
-
-```go
-return val, nil
-}
-//遍历栈，注意需要从栈顶开始遍历
+// 遍历栈，注意需要从栈顶开始遍历
 func (this *Stack) List() {
-//先判断栈是否为空
-if this.Top == -1 {
-fmt.Println("stack empty")
-return
+	if this.Top == -1 {
+		fmt.Println("stack empty")
+		return
+	}
+	fmt.Println("栈的情况如下：")
+	for i := this.Top; i >= 0; i-- {
+		fmt.Printf("arr[%d]=%d\n", i, this.arr[i])
+	}
 }
-fmt.Println("栈的情况如下：")
-for i := this.Top; i >= 0; i-- {
-fmt.Printf("arr[%d]=%d\n", i, this.arr[i])
-}
-}
-//判断一个字符是不是一个运算符[+, - , * , /]
+
+// 判断一个字符是不是运算符 [+, -, *, /]
 func (this *Stack) IsOper(val int) bool {
-if val == 42 || val == 43 || val == 45 || val == 47 {
-return true
-} else {
-return false
+	if val == 42 || val == 43 || val == 45 || val == 47 {
+		return true
+	}
+	return false
 }
+
+// 运算方法
+func (this *Stack) Cal(num1 int, num2 int, oper int) int {
+	res := 0
+	switch oper {
+	case 42:
+		res = num2 * num1
+	case 43:
+		res = num2 + num1
+	case 45:
+		res = num2 - num1
+	case 47:
+		res = num2 / num1
+	default:
+		fmt.Println("运算符错误.")
+	}
+	return res
 }
-//运算的方法
-func (this *Stack) Cal(num1 int, num2 int, oper int) int{
-res := 0
-switch oper {
-case 42 :
-res = num2 * num1
-case 43 :
-res = num2 + num1
-case 45 :
-res = num2 - num1
-case 47 :
-res = num2 / num1
-default :
-fmt.Println("运算符错误.")
-}
-return res
-}
-//编写一个方法，返回某个运算符的优先级[程序员定义]
-//[* / => 1 + - => 0]
+
+// 返回某个运算符的优先级 [* / => 1, + - => 0]
 func (this *Stack) Priority(oper int) int {
-res := 0
-if oper == 42 || oper == 47 {
-res = 1
-} else if oper == 43 || oper == 45 {
-res = 0
+	res := 0
+	if oper == 42 || oper == 47 {
+		res = 1
+	} else if oper == 43 || oper == 45 {
+		res = 0
+	}
+	return res
 }
-return res
-}
+
 func main() {
-//数栈
-numStack := &Stack{
-```
+	// 数栈
+	numStack := &Stack{
+		MaxTop: 20,
+		Top:    -1,
+	}
+	// 符号栈
+	operStack := &Stack{
+		MaxTop: 20,
+		Top:    -1,
+	}
+	exp := "30+30*6-4-6"
+	index := 0
+	num1 := 0
+	num2 := 0
+	oper := 0
+	result := 0
+	keepNum := ""
 
-MaxTop : 20,  
-Top : -1,
+	for {
+		// 处理多位数
+		ch := exp[index : index+1]
+		temp := int([]byte(ch)[0]) // 字符对应的 ASCII 码
+		if operStack.IsOper(temp) { // 说明是符号
+			if operStack.Top == -1 { // 空栈，直接入栈
+				operStack.Push(temp)
+			} else {
+				// 如果符号栈栈顶运算符优先级 >= 当前运算符，
+				// 就从符号栈 pop，并从数栈 pop 两个数运算，
+				// 结果再入数栈，当前符号再入符号栈
+				if operStack.Priority(operStack.arr[operStack.Top]) >=
+					operStack.Priority(temp) {
+					num1, _ = numStack.Pop()
+					num2, _ = numStack.Pop()
+					oper, _ = operStack.Pop()
+					result = operStack.Cal(num1, num2, oper)
+					numStack.Push(result)
+					operStack.Push(temp)
+				} else {
+					operStack.Push(temp)
+				}
+			}
+		} else { // 说明是数
+			keepNum += ch
+			// 如果已经到表达式最后，直接将 keepNum 入栈
+			if index == len(exp)-1 {
+				val, _ := strconv.ParseInt(keepNum, 10, 64)
+				numStack.Push(int(val))
+			} else {
+				// 向 index 后面测试看看是不是运算符
+				if operStack.IsOper(int([]byte(exp[index+1 : index+2])[0])) {
+					val, _ := strconv.ParseInt(keepNum, 10, 64)
+					numStack.Push(int(val))
+					keepNum = ""
+				}
+			}
+		}
+		// 判断 index 是否已经扫描到表达式最后
+		if index+1 == len(exp) {
+			break
+		}
+		index++
+	}
 
-```go
-}
-//符号栈
-operStack := &Stack{
-```
+	// 扫描完毕后，依次从符号栈取符号、从数栈取两个数运算，
+	// 结果入数栈，直到符号栈为空
+	for {
+		if operStack.Top == -1 {
+			break
+		}
+		num1, _ = numStack.Pop()
+		num2, _ = numStack.Pop()
+		oper, _ = operStack.Pop()
+		result = operStack.Cal(num1, num2, oper)
+		numStack.Push(result)
+	}
 
-MaxTop : 20,  
-Top : -1,
-
-```go
-}
-exp := "30+30*6-4-6"
-//定义一个index ，帮助扫描exp
-index := 0
-//为了配合运算，我们定义需要的变量
-num1 := 0
-num2 := 0
-oper := 0
-result := 0
-keepNum := ""
-for {
-//这里我们需要增加一个逻辑，
-//处理多位数的问题
-ch := exp[index:index+1] // 字符串.
-//ch ==>"+" ===> 43
-temp := int([]byte(ch)[0]) // 就是字符对应的ASCiI 码
-if operStack.IsOper(temp) { // 说明是符号
-//如果operStack是一个空栈，直接入栈
-if operStack.Top == -1 { //空栈
-operStack.Push(temp)
-}else {
-//如果发现opertStack 栈顶的运算符的优先级大于等于当前准备入栈的运算符的优先级
-//，就从符号栈pop 出，并从数栈也pop 两个数，进行运算，运算后的结果再重新入栈
-//到数栈，当前符号再入符号栈
-if operStack.Priority(operStack.arr[operStack.Top]) >=
-operStack.Priority(temp) {
-num1, _ = numStack.Pop()
-num2, _ = numStack.Pop()
-oper, _ = operStack.Pop()
-result = operStack.Cal(num1,num2, oper)
-//将计算结果重新入数栈
-numStack.Push(result)
-//当前的符号压入符号栈
-operStack.Push(temp)
-}else {
-operStack.Push(temp)
-}
-}
-```
-
-} else { //说明是数
-
-```go
-//处理多位数的思路
-//1.定义一个变量keepNum string, 做拼接
-keepNum += ch
-//2.每次要向index 的后面字符测试一下，看看是不是运算符，然后处理
-//如果已经到表达最后，直接将keepNum
-if index == len(exp) - 1 {
-val, _ := strconv.ParseInt(keepNum, 10, 64)
-numStack.Push(int(val))
-} else {
-//向index 后面测试看看是不是运算符[index]
-if operStack.IsOper(int([]byte(exp[index+1:index+2])[0])) {
-val, _ := strconv.ParseInt(keepNum, 10, 64)
-numStack.Push(int(val))
-keepNum = ""
-}
-}
-}
-//继续扫描
-//先判断index 是否已经扫描到计算表达式的最后
-if index + 1 == len(exp) {
-break
-}
-```
-
-index++
-
-```go
-}
-//如果扫描表达式完毕，依次从符号栈取出符号，然后从数栈取出两个数，
-//运算后的结果，入数栈，直到符号栈为空
-for {
-if operStack.Top == -1 {
-break //退出条件
-}
-num1, _ = numStack.Pop()
-num2, _ = numStack.Pop()
-oper, _ = operStack.Pop()
-result = operStack.Cal(num1,num2, oper)
-//将计算结果重新入数栈
-numStack.Push(result)
-}
-//如果我们的算法没有问题，表达式也是正确的，则结果就是numStack 最后数
-res, _ := numStack.Pop()
-fmt.Printf("表达式%s = %v", exp, res)
+	res, _ := numStack.Pop()
+	fmt.Printf("表达式%s = %v\n", exp, res)
 }
 ```
 
@@ -1679,90 +1538,85 @@ fmt.Printf("表达式%s = %v", exp, res)
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//编写一个函数，完成老鼠找路
-//myMap *[8][7]int:地图，保证是同一个地图，使用引用
-//i,j 表示对地图的哪个点进行测试
+
+// 编写一个函数，完成老鼠找路
+// myMap *[8][7]int: 地图，保证是同一个地图，使用引用
+// i, j 表示对地图的哪个点进行测试
 func SetWay(myMap *[8][7]int, i int, j int) bool {
-//分析出什么情况下，就找到出路
-//myMap[6][5] == 2
-if myMap[6][5] == 2 {
-return true
-} else {
-//说明要继续找
-if myMap[i][j] == 0 { //如果这个点是可以探测
-//假设这个点是可以通, 但是需要探测上下左右
-//换一个策略下右上左
-myMap[i][j] = 2
-if SetWay(myMap, i + 1, j) { //下
-return true
-```
-
-} else if SetWay(myMap, i , j + 1) { //右
-
-return true  
-} else if SetWay(myMap, i - 1, j) { //上
-
-return true  
-} else if SetWay(myMap, i , j - 1) { //左
-
-return true  
-} else { // 死路
-
-```go
-myMap[i][j] = 3
-return false
+	// 分析出什么情况下就找到出路
+	// myMap[6][5] == 2
+	if myMap[6][5] == 2 {
+		return true
+	}
+	// 说明要继续找
+	if myMap[i][j] == 0 { // 如果这个点是可以探测
+		// 假设这个点是可以通，但是需要探测上下左右
+		// 策略：下右上左
+		myMap[i][j] = 2
+		if SetWay(myMap, i+1, j) { // 下
+			return true
+		} else if SetWay(myMap, i, j+1) { // 右
+			return true
+		} else if SetWay(myMap, i-1, j) { // 上
+			return true
+		} else if SetWay(myMap, i, j-1) { // 左
+			return true
+		}
+		// 死路
+		myMap[i][j] = 3
+		return false
+	}
+	// 说明这个点不能探测，为1，是墙
+	return false
 }
-```
 
-} else { // 说明这个点不能探测，为1，是强
-
-```go
-return false
-}
-}
-}
 func main() {
-//先创建一个二维数组，模拟迷宫
-//规则
-//1. 如果元素的值为1 ，就是墙
-//2. 如果元素的值为0, 是没有走过的点
-//3. 如果元素的值为2, 是一个通路
-//4. 如果元素的值为3，是走过的点，但是走不通
-var myMap [8][7]int
-//先把地图的最上和最下设置为1
-for i := 0 ; i < 7 ; i++ {
-myMap[0][i] = 1
-myMap[7][i] = 1
-}
-//先把地图的最左和最右设置为1
-for i := 0 ; i < 8 ; i++ {
-myMap[i][0] = 1
-myMap[i][6] = 1
-}
-myMap[3][1] = 1
-myMap[3][2] = 1
-myMap[1][2] = 1
-myMap[2][2] = 1
-//输出地图
-for i := 0; i < 8; i++ {
-for j := 0; j < 7; j++ {
-fmt.Print(myMap[i][j], " ")
-}
-fmt.Println()
-}
-//使用测试
-SetWay(&myMap, 1, 1)
-fmt.Println("探测完毕....")
-//输出地图
-for i := 0; i < 8; i++ {
-for j := 0; j < 7; j++ {
-fmt.Print(myMap[i][j], " ")
-}
-fmt.Println()
-}
+	// 先创建一个二维数组，模拟迷宫
+	// 规则
+	// 1. 如果元素的值为1，就是墙
+	// 2. 如果元素的值为0，是没有走过的点
+	// 3. 如果元素的值为2，是一个通路
+	// 4. 如果元素的值为3，是走过的点，但是走不通
+	var myMap [8][7]int
+
+	// 先把地图的最上和最下设置为1
+	for i := 0; i < 7; i++ {
+		myMap[0][i] = 1
+		myMap[7][i] = 1
+	}
+	// 先把地图的最左和最右设置为1
+	for i := 0; i < 8; i++ {
+		myMap[i][0] = 1
+		myMap[i][6] = 1
+	}
+	myMap[3][1] = 1
+	myMap[3][2] = 1
+	myMap[1][2] = 1
+	myMap[2][2] = 1
+
+	// 输出地图
+	for i := 0; i < 8; i++ {
+		for j := 0; j < 7; j++ {
+			fmt.Print(myMap[i][j], " ")
+		}
+		fmt.Println()
+	}
+
+	// 使用测试
+	SetWay(&myMap, 1, 1)
+	fmt.Println("探测完毕....")
+
+	// 输出地图
+	for i := 0; i < 8; i++ {
+		for j := 0; j < 7; j++ {
+			fmt.Print(myMap[i][j], " ")
+		}
+		fmt.Println()
+	}
 }
 ```
 
@@ -1805,139 +1659,132 @@ google 公司的一个上机题:
 
 ```go
 package main
+
 import (
-"fmt"
+	"fmt"
 )
-//定义emp
+
+// 定义 emp
 type Emp struct {
-```
-
-Id int  
-Name string  
-Next *Emp
-
-```go
+	Id   int
+	Name string
+	Next *Emp
 }
 
-// 方法待定..
-// 定义EmpLink
-// 我们这里的EmpLink 不带表头,即第一个结点就存放雇员
+// 定义 EmpLink
+// EmpLink 不带表头，即第一个结点就存放雇员
 type EmpLink struct {
-```
-
-Head *Emp
-
-```go
+	Head *Emp
 }
 
-// 方法待定..
-// 1. 添加员工的方法, 保证添加时，编号从小到大
+// 添加员工，保证添加时编号从小到大
 func (this *EmpLink) Insert(emp *Emp) {
-cur := this.Head   // 这是辅助指针
-var pre *Emp = nil // 这是一个辅助指针pre 在cur 前面
-// 如果当前的EmpLink 就是一个空链表
-if cur == nil {
-	this.Head = emp //完成
-	return
-}
-// 如果不是一个空链表,给emp 找到对应的位置并插入
-// 思路是让cur 和emp 比较，然后让pre 保持在cur 前面
-for {
-	if cur != nil {
-		// 比较
-		if cur.Id > emp.Id {
-			// 找到位置
+	cur := this.Head   // 辅助指针
+	var pre *Emp = nil // 辅助指针，在 cur 前面
+	// 如果当前 EmpLink 是空链表
+	if cur == nil {
+		this.Head = emp
+		return
+	}
+	// 不是空链表，给 emp 找到对应位置并插入
+	// 思路：让 cur 和 emp 比较，让 pre 保持在 cur 前面
+	for {
+		if cur != nil {
+			if cur.Id > emp.Id {
+				// 找到位置
+				break
+			}
+			pre = cur // 保证同步
+			cur = cur.Next
+		} else {
 			break
 		}
-		pre = cur //保证同步
-		cur = cur.Next
-	} else {
-		break
 	}
-}
-// 退出时，我们看下是否将emp 添加到链表最后
-pre.Next = emp
-emp.Next = cur
+	// 退出时，看下是否将 emp 添加到链表最后或中间
+	if pre == nil {
+		// 插入到表头
+		this.Head = emp
+		emp.Next = cur
+		return
+	}
+	pre.Next = emp
+	emp.Next = cur
 }
 
 // 显示链表的信息
 func (this *EmpLink) ShowLink(no int) {
-if this.Head == nil {
-	fmt.Printf("链表%d 为空\n", no)
-	return
+	if this.Head == nil {
+		fmt.Printf("链表%d 为空\n", no)
+		return
+	}
+	cur := this.Head // 辅助指针
+	for {
+		if cur != nil {
+			fmt.Printf("链表%d 雇员id=%d 名字=%s ->", no, cur.Id, cur.Name)
+			cur = cur.Next
+		} else {
+			break
+		}
+	}
+	fmt.Println() // 换行处理
 }
-// 变量当前的链表，并显示数据
-cur := this.Head // 辅助的指针
-for {
-	if cur != nil {
-		fmt.Printf("链表%d 雇员id=%d 名字=%s ->", no, cur.Id, cur.Name)
-		cur = cur.Next
-	} else {
-		break
+
+// 定义 hashtable，含有一个链表数组
+type HashTable struct {
+	LinkArr [7]EmpLink
+}
+
+// 给 HashTable 编写 Insert 雇员的方法
+func (this *HashTable) Insert(emp *Emp) {
+	// 使用散列函数，确定将该雇员添加到哪个链表
+	linkNo := this.HashFun(emp.Id)
+	// 使用对应的链表添加
+	this.LinkArr[linkNo].Insert(emp)
+}
+
+// 显示 hashtable 的所有雇员
+func (this *HashTable) ShowAll() {
+	for i := 0; i < len(this.LinkArr); i++ {
+		this.LinkArr[i].ShowLink(i)
 	}
 }
-fmt.Println() //换行处理
-}
 
-// 定义hashtable ,含有一个链表数组
-type HashTable struct {
-```
-
-LinkArr [7]EmpLink
-
-```go
-}
-//给HashTable 编写Insert 雇员的方法.
-func (this *HashTable) Insert(emp *Emp) {
-//使用散列函数，确定将该雇员添加到哪个链表
-linkNo := this.HashFun(emp.Id)
-//使用对应的链表添加
-this.LinkArr[linkNo].Insert(emp) //
-}
-//编写方法，显示hashtable 的所有雇员
-func (this *HashTable) ShowAll() {
-for i := 0; i < len(this.LinkArr); i++ {
-this.LinkArr[i].ShowLink(i)
-}
-}
-//编写一个散列方法
+// 编写一个散列方法
 func (this *HashTable) HashFun(id int) int {
-return id % 7 //得到一个值，就是对于的链表的下标
+	return id % 7 // 得到一个值，就是对应的链表下标
 }
+
 func main() {
-key := ""
-id := 0
-name := ""
-var hashtable HashTable
-for {
-fmt.Println("===============雇员系统菜单============")
-fmt.Println("input 表示添加雇员")
-fmt.Println("show表示显示雇员")
-fmt.Println("find表示查找雇员")
-fmt.Println("exit表示退出系统")
-fmt.Println("请输入你的选择")
-fmt.Scanln(&key)
-switch key {
-case "input":
-fmt.Println("输入雇员id")
-fmt.Scanln(&id)
-fmt.Println("输入雇员name")
-fmt.Scanln(&name)
-emp := &Emp{
-```
-
-Id : id,  
-Name : name,
-
-```go
-}
-hashtable.Insert(emp)
-case "show":
-hashtable.ShowAll()
-case "exit":
-default :
-fmt.Println("输入错误")
-}
-}
+	key := ""
+	id := 0
+	name := ""
+	var hashtable HashTable
+	for {
+		fmt.Println("===============雇员系统菜单============")
+		fmt.Println("input 表示添加雇员")
+		fmt.Println("show表示显示雇员")
+		fmt.Println("find表示查找雇员")
+		fmt.Println("exit表示退出系统")
+		fmt.Println("请输入你的选择")
+		fmt.Scanln(&key)
+		switch key {
+		case "input":
+			fmt.Println("输入雇员id")
+			fmt.Scanln(&id)
+			fmt.Println("输入雇员name")
+			fmt.Scanln(&name)
+			emp := &Emp{
+				Id:   id,
+				Name: name,
+			}
+			hashtable.Insert(emp)
+		case "show":
+			hashtable.ShowAll()
+		case "exit":
+			return
+		default:
+			fmt.Println("输入错误")
+		}
+	}
 }
 ```
