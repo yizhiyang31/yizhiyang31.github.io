@@ -9,6 +9,8 @@ const catalogTitles: Record<string, string> = {
   "/posts/": "文章",
   "/posts/backend/": "后端",
   "/posts/embedded/": "嵌入式",
+  "/posts/embedded/c/": "C 语言基础",
+  "/posts/embedded/electronics/": "电子元器件",
   "/posts/backend/golang/": "Golang基础",
   "/posts/backend/golang-core/": "Go语言核心编程",
   "/posts/backend/gin/": "Gin 框架",
@@ -85,38 +87,40 @@ Object.entries(slugMap).forEach(([name, slug]) => {
   displayNames[slug] = name;
 });
 
-const electronicsSidebar = [
-  {
-    text: "电子元器件零基础入门",
-    link: "/posts/embedded/electronics-basics.html",
-  },
-];
-
 const cArticles = [
   {
     text: "C 语言课程",
-    link: "/posts/embedded/",
+    link: "/posts/embedded/c/",
   },
-  { text: "第 1 章 C 语言入门", link: "/posts/embedded/01-c-intro.html" },
-  { text: "附录 CLion 的使用", link: "/posts/embedded/02-clion.html" },
-  { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/03-mingw.html" },
-  { text: "第 2 章 变量与进制", link: "/posts/embedded/04-variables-and-radix.html" },
-  { text: "第 3 章 运算符与流程控制", link: "/posts/embedded/05-operators-and-flow.html" },
-  { text: "第 4 章 数组", link: "/posts/embedded/06-arrays.html" },
-  { text: "第 5 章 指针", link: "/posts/embedded/07-pointers.html" },
-  { text: "第 6 章 函数", link: "/posts/embedded/08-functions.html" },
-  { text: "第 7 章 结构体与共用体", link: "/posts/embedded/09-structs-and-unions.html" },
-  { text: "第 8 章 C 语言常用函数", link: "/posts/embedded/10-common-functions.html" },
-  { text: "第 9 章 文件操作", link: "/posts/embedded/11-file-operations.html" },
+  { text: "第 1 章 C 语言入门", link: "/posts/embedded/c/01-c-intro.html" },
+  { text: "附录 CLion 的使用", link: "/posts/embedded/c/02-clion.html" },
+  { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/c/03-mingw.html" },
+  { text: "第 2 章 变量与进制", link: "/posts/embedded/c/04-variables-and-radix.html" },
+  { text: "第 3 章 运算符与流程控制", link: "/posts/embedded/c/05-operators-and-flow.html" },
+  { text: "第 4 章 数组", link: "/posts/embedded/c/06-arrays.html" },
+  { text: "第 5 章 指针", link: "/posts/embedded/c/07-pointers.html" },
+  { text: "第 6 章 函数", link: "/posts/embedded/c/08-functions.html" },
+  { text: "第 7 章 结构体与共用体", link: "/posts/embedded/c/09-structs-and-unions.html" },
+  { text: "第 8 章 C 语言常用函数", link: "/posts/embedded/c/10-common-functions.html" },
+  { text: "第 9 章 文件操作", link: "/posts/embedded/c/11-file-operations.html" },
 ];
 
 const cSidebar = [
   {
     text: "C 语言基础",
-    prefix: "/posts/embedded/",
+    prefix: "/posts/embedded/c/",
     collapsible: true,
     children: cArticles,
   },
+];
+
+// 嵌入式栏目的统一侧边栏：电子元器件与 C 语言基础两个平级分组
+const embeddedSidebar = [
+  {
+    text: "电子元器件零基础入门",
+    link: "/posts/embedded/electronics/electronics-basics.html",
+  },
+  ...cSidebar,
 ];
 
 const golangArticles = [
@@ -726,8 +730,9 @@ export default defineUserConfig({
       "/star/": false,
       "/timeline/": false,
       "/posts/backend/": backendSeriesSidebar,
-      "/posts/embedded/": cSidebar,
-      "/posts/embedded/electronics-basics.html": electronicsSidebar,
+      "/posts/embedded/": embeddedSidebar,
+      "/posts/embedded/c/": embeddedSidebar,
+      "/posts/embedded/electronics/": embeddedSidebar,
       "/posts/ai/": aiSidebar,
       "/posts/ai/nlp/": aiSidebar,
       "/posts/frontend/": frontendSidebar,
@@ -782,16 +787,7 @@ export default defineUserConfig({
       },
       {
         text: "嵌入式",
-        children: [
-          {
-            text: "电子元器件零基础入门",
-            link: "/posts/embedded/electronics-basics.html",
-          },
-          {
-            text: "C 语言课程",
-            link: "/posts/embedded/",
-          },
-        ],
+        link: "/posts/embedded/electronics/electronics-basics.html",
         activeMatch: "^/posts/embedded/",
       },
       {
