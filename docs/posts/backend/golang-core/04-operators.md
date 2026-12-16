@@ -1,6 +1,6 @@
 ---
 title: 第 4 章 运算符
-excerpt: 完整转换自《尚硅谷 Go 语言核心编程》第 4 章，保留原文章节与代码，配图已转为 Markdown 表格和文字。
+excerpt: 第 4 章，保留原文章节与代码，配图已转为 Markdown 表格和文字。
 author: yizhiyang
 date: 2026-12-01
 category:

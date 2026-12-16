@@ -13,10 +13,6 @@ tag:
 
 # 第 14 章 数据结构与集合源码
 
-讲师：尚硅谷-宋红康（江湖人称：康师傅）
-
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 本章专题与脉络

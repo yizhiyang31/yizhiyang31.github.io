@@ -13,10 +13,6 @@ tag:
 
 # 第 16 章 网络编程
 
-讲师：尚硅谷-宋红康（江湖人称：康师傅）
-
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 本章专题与脉络

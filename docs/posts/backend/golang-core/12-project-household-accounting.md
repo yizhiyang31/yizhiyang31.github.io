@@ -1,6 +1,6 @@
 ---
 title: 第 12 章 项目1-家庭收支记账软件项目
-excerpt: 完整转换自《尚硅谷 Go 语言核心编程》第 12 章，保留原文章节、文字、代码与配图。
+excerpt: 第 12 章，保留原文章节、文字、代码与配图。
 author: yizhiyang
 date: 2026-12-01
 category:

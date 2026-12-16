@@ -13,10 +13,6 @@ tag:
 
 # 第 4 章 IDEA 的安装与使用（上）
 
-讲师：尚硅谷-宋红康（江湖人称：康师傅）
-
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 本章专题与脉络

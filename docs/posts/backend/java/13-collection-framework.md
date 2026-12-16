@@ -13,10 +13,6 @@ tag:
 
 # 第 12 章 集合框架
 
-讲师：尚硅谷-宋红康（江湖人称：康师傅）
-
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 本章专题与脉络

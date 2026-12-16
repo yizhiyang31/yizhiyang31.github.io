@@ -1,6 +1,6 @@
 ---
 title: 第 6 章 函数、包和错误处理
-excerpt: 完整转换自《尚硅谷 Go 语言核心编程》第 6 章，保留原文章节、文字、代码与配图。
+excerpt: 第 6 章，保留原文章节、文字、代码与配图。
 author: yizhiyang
 date: 2026-12-01
 category:

@@ -13,10 +13,6 @@ tag:
 
 # 第 18 章 JDK8-17 新特性（下）
 
-讲师：尚硅谷-宋红康（江湖人称：康师傅）
-
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 6. 新语法结构

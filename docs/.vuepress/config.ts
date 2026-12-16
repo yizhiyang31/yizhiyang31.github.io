@@ -8,6 +8,7 @@ const catalogTitles: Record<string, string> = {
   "/books/": "书籍",
   "/posts/": "文章",
   "/posts/backend/": "后端",
+  "/posts/embedded/": "嵌入式",
   "/posts/backend/golang/": "Golang基础",
   "/posts/backend/golang-core/": "Go语言核心编程",
   "/posts/backend/gin/": "Gin 框架",
@@ -72,6 +73,7 @@ const slugMap: Record<string, string> = {
   人工智能: "ai",
   大模型: "llm",
   NLP: "nlp",
+  "C语言": "c",
 };
 
 const slugify = (name: string): string =>
@@ -82,6 +84,40 @@ Object.entries(slugMap).forEach(([name, slug]) => {
   displayNames[name] = name;
   displayNames[slug] = name;
 });
+
+const electronicsSidebar = [
+  {
+    text: "电子元器件零基础入门",
+    link: "/posts/embedded/electronics-basics.html",
+  },
+];
+
+const cArticles = [
+  {
+    text: "C 语言课程",
+    link: "/posts/embedded/",
+  },
+  { text: "第 1 章 C 语言入门", link: "/posts/embedded/01-c-intro.html" },
+  { text: "附录 CLion 的使用", link: "/posts/embedded/02-clion.html" },
+  { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/03-mingw.html" },
+  { text: "第 2 章 变量与进制", link: "/posts/embedded/04-variables-and-radix.html" },
+  { text: "第 3 章 运算符与流程控制", link: "/posts/embedded/05-operators-and-flow.html" },
+  { text: "第 4 章 数组", link: "/posts/embedded/06-arrays.html" },
+  { text: "第 5 章 指针", link: "/posts/embedded/07-pointers.html" },
+  { text: "第 6 章 函数", link: "/posts/embedded/08-functions.html" },
+  { text: "第 7 章 结构体与共用体", link: "/posts/embedded/09-structs-and-unions.html" },
+  { text: "第 8 章 C 语言常用函数", link: "/posts/embedded/10-common-functions.html" },
+  { text: "第 9 章 文件操作", link: "/posts/embedded/11-file-operations.html" },
+];
+
+const cSidebar = [
+  {
+    text: "C 语言基础",
+    prefix: "/posts/embedded/",
+    collapsible: true,
+    children: cArticles,
+  },
+];
 
 const golangArticles = [
   { text: "Go 语言介绍与环境搭建", link: "/posts/backend/golang/01-go-intro-and-setup.html" },
@@ -690,6 +726,8 @@ export default defineUserConfig({
       "/star/": false,
       "/timeline/": false,
       "/posts/backend/": backendSeriesSidebar,
+      "/posts/embedded/": cSidebar,
+      "/posts/embedded/electronics-basics.html": electronicsSidebar,
       "/posts/ai/": aiSidebar,
       "/posts/ai/nlp/": aiSidebar,
       "/posts/frontend/": frontendSidebar,
@@ -741,6 +779,20 @@ export default defineUserConfig({
         text: "后端",
         link: "/category/backend/",
         activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql|go-zero|goframe|dbx)/)",
+      },
+      {
+        text: "嵌入式",
+        children: [
+          {
+            text: "电子元器件零基础入门",
+            link: "/posts/embedded/electronics-basics.html",
+          },
+          {
+            text: "C 语言课程",
+            link: "/posts/embedded/",
+          },
+        ],
+        activeMatch: "^/posts/embedded/",
       },
       {
         text: "AI",
@@ -814,6 +866,7 @@ export default defineUserConfig({
         lineNumbers: true,
       },
       codeTabs: true,
+      tabs: true,
     },
     plugins: {
       catalog: {
