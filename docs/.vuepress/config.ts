@@ -22,6 +22,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/linux/": "Linux 课程",
   "/posts/ai/": "人工智能",
   "/posts/ai/nlp/": "NLP",
+  "/posts/ai/LangGraph/": "LangGraph",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
@@ -486,6 +487,25 @@ const langChain2026Sidebar = [
   },
 ];
 
+const langGraphArticles = [
+  { text: "00. 环境配置", link: "/posts/ai/LangGraph/00-环境配置.html" },
+  { text: "1. LangGraph总览", link: "/posts/ai/LangGraph/01-LangGraph基础入门.html" },
+  { text: "4. 控制流", link: "/posts/ai/LangGraph/02-LangGraph控制流与节点执行.html" },
+  { text: "6. 持久化机制和可恢复执行", link: "/posts/ai/LangGraph/03-LangGraph持久化与记忆管理.html" },
+  { text: "8. 中断", link: "/posts/ai/LangGraph/04-LangGraph中断与工具与部署.html" },
+  { text: "11. 流式执行", link: "/posts/ai/LangGraph/05-LangGraph高级特性.html" },
+];
+
+const langGraphSidebar = [
+  {
+    text: "LangGraph",
+    prefix: "/posts/ai/LangGraph/",
+    collapsible: true,
+    expanded: false,
+    children: langGraphArticles,
+  },
+];
+
 const aiSidebar = [
   ...pythonSidebar,
   ...nlpSidebar,
@@ -494,6 +514,7 @@ const aiSidebar = [
   ...mlSidebar,
   ...langChainSidebar,
   ...langChain2026Sidebar,
+  ...langGraphSidebar,
 ];
 
 const vue3Articles = [
@@ -816,6 +837,7 @@ export default defineUserConfig({
             ...mlArticles,
             ...langChainArticles,
             ...langChain2026Articles,
+            ...langGraphArticles,
           ],
         },
       ],
