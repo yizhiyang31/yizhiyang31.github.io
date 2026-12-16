@@ -12,15 +12,13 @@ tag:
 
 ## 14.1 文件的基本介绍
 
-•文件的概念  
-文件,对我们并不陌生,文件是数据源(保存数据的地方)的一种,比如大家经常使用的word 文档,txt 文  
-件,excel 文件...都是文件。文件最主要的作用就是保存数据,它既可以保存一张图片,也可以保持视频,声  
-音...  
-•输入流和输出流
+- 文件的概念  
+文件,对我们并不陌生,文件是数据源(保存数据的地方)的一种,比如大家经常使用的word 文档,txt 文件,excel 文件...都是文件。文件最主要的作用就是保存数据,它既可以保存一张图片,也可以保持视频,声音...  
+- 输入流和输出流
 
 ![图 1](./images/ch14-001.jpg)
 
-•os.File 封装所有文件相关操作，File 是一个结构体
+- os.File 封装所有文件相关操作，File 是一个结构体
 
 ![图 2](./images/ch14-002.jpg)
 
@@ -28,13 +26,13 @@ tag:
 
 ## 14.2 打开文件和关闭文件
 
-•使用的函数和方法
+- 使用的函数和方法
 
 ![图 3](./images/ch14-003.jpg)
 
 ![图 4](./images/ch14-004.jpg)
 
-•案例演示
+- 案例演示
 
 ```go
 package main
@@ -66,8 +64,7 @@ func main() {
 
 ## 14.3 读文件操作应用实例
 
-1) 读取文件的内容并显示在终端(带缓冲区的方式)，使用os.Open, file.Close, bufio.NewReader(),  
-reader.ReadString 函数和方法.  
+1) 读取文件的内容并显示在终端(带缓冲区的方式)，使用os.Open, file.Close, bufio.NewReader(),  reader.ReadString 函数和方法.  
 代码实现：
 
 ```go
@@ -112,8 +109,7 @@ func main() {
 }
 ```
 
-2) 读取文件的内容并显示在终端(使用ioutil 一次将整个文件读入到内存中)，这种方式适用于文件  
-不大的情况。相关方法和函数(ioutil.ReadFile)  
+2) 读取文件的内容并显示在终端(使用ioutil 一次将整个文件读入到内存中)，这种方式适用于文件不大的情况。相关方法和函数(ioutil.ReadFile)  
 代码演示：
 
 ```go
@@ -344,16 +340,32 @@ func main() {
 
 ### 14.4.4 判断文件是否存在
 
-![图 11](./images/ch14-011.jpg)
+golang 判断文件或文件夹是否存在的方法为使用 `os.Stat()` 函数返回的错误值进行判断:
+
+1. 如果返回的错误为 `nil`, 说明文件或文件夹存在
+2. 如果返回的错误类型使用 `os.IsNotExist()` 判断为 `true`, 说明文件或文件夹不存在
+3. 如果返回的错误为其它类型, 则不确定是否存在
+
+```go
+//自己写了一个函数
+func PathExists(path string) (bool, error) {
+	_, err := os.Stat(path)
+	if err == nil { //文件或者目录存在
+		return true, nil
+	}
+	if os.IsNotExist(err) {
+		return false, nil
+	}
+	return false, err
+}
+```
 
 ## 14.5 文件编程应用实例
 
 ### 14.5.1 拷贝文件
 
-说明：将一张图片/电影/mp3 拷贝到另外一个文件e:/abc.jpgio 包
+说明：将一张图片/电影/mp3 拷贝到另外一个文件e:/abc.jpgio 包 func Copy(dst Writer, src Reader) (written int64, err error) 。注意; Copy 函数是io 包提供的.  
 
-func Copy(dst Writer, src Reader) (written int64, err error)  
-注意; Copy 函数是io 包提供的.  
 代码实现：
 
 ```go
@@ -407,73 +419,64 @@ func main() {
 
 ```go
 package main
+
 import (
-"fmt"
-"os"
-"io"
-"bufio"
+	"bufio"
+	"fmt"
+	"io"
+	"os"
 )
+
 //定义一个结构体，用于保存统计结果
 type CharCount struct {
-```
-
-ChCount int // 记录英文个数  
-NumCount int // 记录数字的个数  
-SpaceCount int // 记录空格的个数  
-OtherCount int // 记录其它字符的个数
-
-```go
+	ChCount    int // 记录英文个数
+	NumCount   int // 记录数字的个数
+	SpaceCount int // 记录空格的个数
+	OtherCount int // 记录其它字符的个数
 }
+
 func main() {
-//思路: 打开一个文件, 创一个Reader
-//每读取一行，就去统计该行有多少个英文、数字、空格和其他字符
-//然后将结果保存到一个结构体
-fileName := "e:/abc.txt"
-file, err := os.Open(fileName)
-if err != nil {
-fmt.Printf("open file err=%v\n", err)
-return
-}
-defer file.Close()
-//定义个CharCount 实例
-var count CharCount
-//创建一个Reader
-reader := bufio.NewReader(file)
-//开始循环的读取fileName 的内容
-for {
-str, err := reader.ReadString('\n')
-if err == io.EOF { //读到文件末尾就退出
-break
-}
-//为了兼容中文字符, 可以将str 转成[]rune
-str = []run(str)
-//遍历str ，进行统计
-for _, v := range str {
-switch {
-case v >= 'a' && v <= 'z':
-```
-
-fallthrough //穿透
-
-case v >= 'A' && v <= 'Z':  
-count.ChCount++
-
-case v == ' ' || v == '\t':  
-count.SpaceCount++
-
-case v >= '0' && v <= '9':  
-count.NumCount++
-
-default :  
-count.OtherCount++
-
-```go
-}
-}
-}
-//输出统计的结果看看是否正确
-fmt.Printf("字符的个数为=%v 数字的个数为=%v 空格的个数为=%v 其它字符个数=%v",
-count.ChCount, count.NumCount, count.SpaceCount, count.OtherCount)
+	//思路: 打开一个文件, 创一个Reader
+	//每读取一行，就去统计该行有多少个英文、数字、空格和其他字符
+	//然后将结果保存到一个结构体
+	fileName := "e:/abc.txt"
+	file, err := os.Open(fileName)
+	if err != nil {
+		fmt.Printf("open file err=%v\n", err)
+		return
+	}
+	defer file.Close()
+	//定义个CharCount 实例
+	var count CharCount
+	//创建一个Reader
+	reader := bufio.NewReader(file)
+	//开始循环的读取fileName 的内容
+	for {
+		str, err := reader.ReadString('\n')
+		if err == io.EOF { //读到文件末尾就退出
+			break
+		}
+		//为了兼容中文字符, 可以将str 转成[]rune
+		strRune := []rune(str)
+		//遍历str ，进行统计
+		for _, v := range strRune {
+			switch {
+			case v >= 'a' && v <= 'z':
+				fallthrough //穿透
+			case v >= 'A' && v <= 'Z':
+				count.ChCount++
+			case v == ' ' || v == '\t':
+				count.SpaceCount++
+			case v >= '0' && v <= '9':
+				count.NumCount++
+			default:
+				count.OtherCount++
+			}
+		}
+	}
+	//输出统计的结果看看是否正确
+	fmt.Printf("字符的个数为=%v 数字的个数为=%v 空格的个数为=%v 其它字符个数=%v",
+		count.ChCount, count.NumCount, count.SpaceCount, count.OtherCount)
 }
 ```
 
@@ -563,240 +566,267 @@ func main() {
 
 ## 14.7 json 基本介绍
 
-•概述
+- 概述
 
-![图 18](./images/ch14-018.jpg)
+JSON (JavaScript Object Notation) 是一种轻量级的数据交换格式。易于人阅读和编写。同时也易于机器解析和生成。key-val
 
-•应用场景(示意图)
+JSON 是在 2001 年开始被推广使用，到目前为止，已经成为了主流的数据格式。
+
+JSON 是易于机器解析和生成，有效地提升网络传输效率，通常程序在网络传输时会先将数据（结构体、map 等）序列化成 json 字符串。接收方获取到 json 字符串后，再反序列化恢复成原数据类型（结构体、map 等）。这种方式已经成为各语言的标准。
+
+流程示意：
+
+![序列化流程](./images/ch14-018-flow.png)
+
+- 应用场景(示意图)
 
 ![图 19](./images/ch14-019.jpg)
 
 ## 14.8 json 数据格式说明
 
-![图 20](./images/ch14-020.jpg)
+在 JS 语言中，一切都是对象。因此，任何的数据类型都可以通过 JSON 来表示，例如字符串、数字、对象、数组、map、结构体等。
+
+
+**任何数据类型都可以转成 json 格式。**
+
+JSON 键值对是用来保存数据的一种方式，键/值对组合中的键名写在前面并用双引号 `""` 包裹，使用冒号 `:` 分隔，然后紧接着值：
+
+```json
+[{"key1":val1, "key2":val2, "key3":val3, "key4":[val4, val5]},
+{"key1":val1, "key2":val2, "key3":val3, "key4":[val4, val5]}]
+```
+
+比如：
+
+```json
+{"firstName": "Json"}
+```
+
+比如：
+
+```json
+{"name": "tom", "age": 18, "address":["北京","上海"]}
+```
+
+比如：
+
+```json
+[{"name": "tom", "age": 18, "address":["北京","上海"]},
+{"name": "mary", "age": 28, "address":["广州","深圳"]}]
+```
 
 ## 14.9 json 数据在线解析
 
-https://www.json.cn/ 网站可以验证一个json 格式的数据是否正确。尤其是在我们编写比较复杂的  
-json 格式数据时，很有用。
-
-![图 21](./images/ch14-021.jpg)
-
-![图 22](./images/ch14-022.jpg)
+https://www.json.cn/ 网站可以验证一个json 格式的数据是否正确。尤其是在我们编写比较复杂的json 格式数据时，很有用。
 
 ## 14.10 json 的序列化
 
-•介绍  
-json 序列化是指，将有key-value 结构的数据类型(比如结构体、map、切片)序列化成json 字符串  
-的操作。  
-•应用案例  
+- 介绍  
+json 序列化是指，将有key-value 结构的数据类型(比如结构体、map、切片)序列化成json 字符串的操作。  
+- 应用案例  
 这里我们介绍一下结构体、map 和切片的序列化，其它数据类型的序列化类似。  
-•代码演示
+- 代码演示
 
 ```go
 package main
+
 import (
-"fmt"
-"encoding/json"
+	"encoding/json"
+	"fmt"
 )
+
 //定义一个结构体
 type Monster struct {
-```
-
-Name string  
-Age int  
-Birthday string  
-Sal float64  
-Skill string
-
-```go
+	Name     string
+	Age      int
+	Birthday string
+	Sal      float64
+	Skill    string
 }
+
 func testStruct() {
-//演示
-monster := Monster{
-```
+	//演示
+	monster := Monster{
+		Name:     "牛魔王",
+		Age:      500,
+		Birthday: "2011-11-11",
+		Sal:      8000.0,
+		Skill:    "牛魔拳",
+	}
+	//将monster 序列化
+	data, err := json.Marshal(&monster)
+	if err != nil {
+		fmt.Printf("序列号错误err=%v\n", err)
+	}
+	//输出序列化后的结果
+	fmt.Printf("monster 序列化后=%v\n", string(data))
+}
 
-Name :"牛魔王",  
-Age : 500,  
-Birthday : "2011-11-11",  
-Sal : 8000.0,  
-Skill : "牛魔拳",
-
-```go
-}
-//将monster 序列化
-data, err := json.Marshal(&monster)
-if err != nil {
-fmt.Printf("序列号错误err=%v\n", err)
-}
-//输出序列化后的结果
-fmt.Printf("monster 序列化后=%v\n", string(data))
-}
 //将map 进行序列化
 func testMap() {
-//定义一个map
-var a map[string]interface{}
-//使用map,需要make
-a = make(map[string]interface{})
-```
-
-a["name"] = "红孩儿"
-
-a["age"] = 30  
-a["address"] = "洪崖洞"
-
-```go
-//将a 这个map 进行序列化
-// 将monster 序列化
-data, err := json.Marshal(a)
-if err != nil {
-	fmt.Printf("序列化错误err=%v\n", err)
-}
-// 输出序列化后的结果
-fmt.Printf("a map 序列化后=%v\n", string(data))
+	//定义一个map
+	var a map[string]interface{}
+	//使用map,需要make
+	a = make(map[string]interface{})
+	a["name"] = "红孩儿"
+	a["age"] = 30
+	a["address"] = "洪崖洞"
+	//将a 这个map 进行序列化
+	data, err := json.Marshal(a)
+	if err != nil {
+		fmt.Printf("序列化错误err=%v\n", err)
+	}
+	// 输出序列化后的结果
+	fmt.Printf("a map 序列化后=%v\n", string(data))
 }
 
 // 演示对切片进行序列化, 我们这个切片[]map[string]interface{}
 func testSlice() {
-var slice []map[string]interface{}
-var m1 map[string]interface{}
-// 使用map 前，需要先make
-m1 = make(map[string]interface{})
-m1["name"] = "jack"
-m1["age"] = "7"
-```
-
-m1["address"] = "北京"
-
-```go
-slice = append(slice, m1)
-var m2 map[string]interface{}
-// 使用map 前，需要先make
-m2 = make(map[string]interface{})
-m2["name"] = "tom"
-m2["age"] = "20"
-```
-
-m2["address"] = [2]string{"墨西哥","夏威夷"}
-
-```go
-slice = append(slice, m2)
-// 将切片进行序列化操作
-data, err := json.Marshal(slice)
-if err != nil {
-	fmt.Printf("序列化错误err=%v\n", err)
-}
-// 输出序列化后的结果
-fmt.Printf("slice 序列化后=%v\n", string(data))
+	var slice []map[string]interface{}
+	var m1 map[string]interface{}
+	// 使用map 前，需要先make
+	m1 = make(map[string]interface{})
+	m1["name"] = "jack"
+	m1["age"] = "7"
+	m1["address"] = "北京"
+	slice = append(slice, m1)
+	var m2 map[string]interface{}
+	// 使用map 前，需要先make
+	m2 = make(map[string]interface{})
+	m2["name"] = "tom"
+	m2["age"] = "20"
+	m2["address"] = [2]string{"墨西哥", "夏威夷"}
+	slice = append(slice, m2)
+	// 将切片进行序列化操作
+	data, err := json.Marshal(slice)
+	if err != nil {
+		fmt.Printf("序列化错误err=%v\n", err)
+	}
+	// 输出序列化后的结果
+	fmt.Printf("slice 序列化后=%v\n", string(data))
 }
 
 // 对基本数据类型序列化，对基本数据类型进行序列化意义不大
 func testFloat64() {
-var num1 float64 = 2345.67
-// 对num1 进行序列化
-data, err := json.Marshal(num1)
-if err != nil {
-	fmt.Printf("序列化错误err=%v\n", err)
+	var num1 float64 = 2345.67
+	// 对num1 进行序列化
+	data, err := json.Marshal(num1)
+	if err != nil {
+		fmt.Printf("序列化错误err=%v\n", err)
+	}
+	// 输出序列化后的结果
+	fmt.Printf("num1 序列化后=%v\n", string(data))
 }
-// 输出序列化后的结果
-fmt.Printf("num1 序列化后=%v\n", string(data))
-}
+
 func main() {
-// 演示将结构体, map , 切片进行序列号
-testStruct()
-testMap()
+	// 演示将结构体, map , 切片进行序列号
+	testStruct()
+	testMap()
+	testSlice()   //演示对切片的序列化
+	testFloat64() //演示对基本数据类型的序列化
+}
 ```
 
-testSlice()//演示对切片的序列化  
-testFloat64()//演示对基本数据类型的序列化
+- 注意事项  
+对于结构体的序列化，如果我们希望序列化后的key 的名字，又我们自己重新制定，那么可以给struct指定一个tag 标签.
 
-}  
-•注意事项  
-对于结构体的序列化，如果我们希望序列化后的key 的名字，又我们自己重新制定，那么可以给struct  
-指定一个tag 标签.
-
-![图 23](./images/ch14-023.jpg)
+```go
+//定义一个结构体
+type Monster struct {
+	Name     string  `json:"monster_name"` //反射机制
+	Age      int     `json:"monster_age"`
+	Birthday string  //....
+	Sal      float64
+	Skill    string
+}
+```
 
 序列化后：  
 {"monster_name":"牛魔王","monster_age":500,"Birthday":"2011-11-11","Sal":8000,"Skill":"牛魔拳"}
 
 ## 14.11 json 的反序列化
 
-•基本介绍  
+- 基本介绍  
 json 反序列化是指，将json 字符串反序列化成对应的数据类型(比如结构体、map、切片)的操作  
-•应用案例  
+- 应用案例  
 这里我们介绍一下将json 字符串反序列化成结构体、map 和切片  
 代码演示：
 
 ```go
 package main
+
 import (
-"fmt"
-"encoding/json"
+	"encoding/json"
+	"fmt"
 )
+
 //定义一个结构体
 type Monster struct {
-```
-
-Name string  
-Age int  
-Birthday string //....  
-Sal float64  
-Skill string
-
-```go
+	Name     string
+	Age      int
+	Birthday string //....
+	Sal      float64
+	Skill    string
 }
+
 //演示将json 字符串，反序列化成struct
 func unmarshalStruct() {
-//说明str 在项目开发中，是通过网络传输获取到.. 或者是读取文件获取到
-str := "{\"Name\":\"牛魔王\",\"Age\":500,\"Birthday\":\"2011-11-11\",\"Sal\":8000,\"Skill\":\"牛魔拳\"}"
-//定义一个Monster 实例
-var monster Monster
-err := json.Unmarshal([]byte(str), &monster)
-if err != nil {
-fmt.Printf("unmarshal err=%v\n", err)
+	//说明str 在项目开发中，是通过网络传输获取到.. 或者是读取文件获取到
+	str := "{\"Name\":\"牛魔王\",\"Age\":500,\"Birthday\":\"2011-11-11\",\"Sal\":8000,\"Skill\":\"牛魔拳\"}"
+	//定义一个Monster 实例
+	var monster Monster
+	err := json.Unmarshal([]byte(str), &monster)
+	if err != nil {
+		fmt.Printf("unmarshal err=%v\n", err)
+	}
+	fmt.Printf("反序列化后monster=%v monster.Name=%v \n", monster, monster.Name)
 }
-fmt.Printf("反序列化后monster=%v monster.Name=%v \n", monster, monster.Name)
-}
+
 //演示将json 字符串，反序列化成map
 func unmarshalMap() {
-str := "{\"address\":\"洪崖洞\",\"age\":30,\"name\":\"红孩儿\"}"
-//定义一个map
-var a map[string]interface{}
-//反序列化
-//注意：反序列化map,不需要make,因为make 操作被封装到Unmarshal 函数
-err := json.Unmarshal([]byte(str), &a)
-if err != nil {
-fmt.Printf("unmarshal err=%v\n", err)
+	str := "{\"address\":\"洪崖洞\",\"age\":30,\"name\":\"红孩儿\"}"
+	//定义一个map
+	var a map[string]interface{}
+	//反序列化
+	//注意：反序列化map,不需要make,因为make 操作被封装到Unmarshal 函数
+	err := json.Unmarshal([]byte(str), &a)
+	if err != nil {
+		fmt.Printf("unmarshal err=%v\n", err)
+	}
+	fmt.Printf("反序列化后a=%v\n", a)
 }
-fmt.Printf("反序列化后a=%v\n", a)
-}
+
 //演示将json 字符串，反序列化成切片
 func unmarshalSlice() {
-str := "[{\"address\":\"北京\",\"age\":\"7\",\"name\":\"jack\"}," +
-```
-
-"{\"address\":[\"墨西哥\",\"夏威夷\"],\"age\":\"20\",\"name\":\"tom\"}]"
-
-```go
-//定义一个slice
-var slice []map[string]interface{}
-//反序列化，不需要make,因为make 操作被封装到Unmarshal 函数
-err := json.Unmarshal([]byte(str), &slice)
-if err != nil {
-fmt.Printf("unmarshal err=%v\n", err)
+	str := "[{\"address\":\"北京\",\"age\":\"7\",\"name\":\"jack\"}," +
+		"{\"address\":[\"墨西哥\",\"夏威夷\"],\"age\":\"20\",\"name\":\"tom\"}]"
+	//定义一个slice
+	var slice []map[string]interface{}
+	//反序列化，不需要make,因为make 操作被封装到Unmarshal 函数
+	err := json.Unmarshal([]byte(str), &slice)
+	if err != nil {
+		fmt.Printf("unmarshal err=%v\n", err)
+	}
+	fmt.Printf("反序列化后slice=%v\n", slice)
 }
-fmt.Printf("反序列化后slice=%v\n", slice)
-}
+
 func main() {
-unmarshalStruct()
-unmarshalMap()
-unmarshalSlice()
+	unmarshalStruct()
+	unmarshalMap()
+	unmarshalSlice()
 }
 ```
 
-•对上面代码的小结说明  
+- 对上面代码的小结说明  
 1) 在反序列化一个json 字符串时，要确保反序列化后的数据类型和原来序列化前的数据类型一致。  
 2) 如果json 字符串是通过程序获取到的，则不需要再对“ 转义处理。
 
-![图 24](./images/ch14-024.jpg)
+```go
+//演示将json字符串，反序列化成map
+func unmarshalMap() {
+	//str := "{\"address\":\"洪崖洞\",\"age\":30,\"name\":\"红孩儿\"}" // 直接写str是需要转义
+	str := testMap() // 通过程序获取的，不需要转义. 因为内部已经转义
+	//定义一个map
+	var a map[string]interface{}
+}
+```

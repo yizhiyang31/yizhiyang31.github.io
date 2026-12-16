@@ -424,7 +424,12 @@ func (this *customerView) add() {
 
 - 功能说明
 
-![图 16](./images/ch13-016.jpg)
+```text
+-----------------删除客户-----------------
+请选择待删除客户编号(-1退出)：1
+确认是否删除(Y/N)：y
+-----------------删除完成-----------------
+```
 
 - 思路分析
 
@@ -434,11 +439,58 @@ func (this *customerView) add() {
 customerManage/model/customer.go [没有变化]  
 customerManage/service/customerService.go
 
-![图 18](./images/ch13-018.jpg)
+```go
+func (this *CustomerService) Delete(id int) bool {
+	index := this.FindById(id)
+	//如果index == -1, 说明没有这个客户
+	if index == -1 {
+		return false
+	}
+	//如何从切片中删除一个元素
+	this.customers = append(this.customers[:index], this.customers[index+1:]...)
+	return true
+}
+
+//根据id查找客户在切片中对应下标,如果没有该客户, 返回-1
+func (this *CustomerService) FindById(id int) int {
+	index := -1
+	//遍历this.customers 切片
+	for i := 0; i < len(this.customers); i++ {
+		if this.customers[i].Id == id {
+			//找到
+			index = i
+		}
+	}
+	return index
+}
+```
 
 customerManage/view/customerView.go
 
-![图 19](./images/ch13-019.jpg)
+```go
+// 得到用户的输入id，删除该id对应的客户
+func (this *customerView) delete() {
+	fmt.Println("---------------------删除客户---------------------")
+	fmt.Print("请选择待删除客户编号(-1退出): ")
+	id := -1
+	fmt.Scanln(&id)
+	if id == -1 {
+		return // 放弃删除操作
+	}
+	fmt.Println("确认是否删除(Y/N): ")
+	// 这里同学们可以加入一个循环判断，直到用户输入 y 或者 n,才退出..
+	choice := ""
+	fmt.Scanln(&choice)
+	if choice == "y" || choice == "Y" {
+		// 调用customerService 的 Delete方法
+		if this.customerService.Delete(id) {
+			fmt.Println("---------------------删除完成---------------------")
+		} else {
+			fmt.Println("---------------------删除失败，输入的id号不存在----")
+		}
+	}
+}
+```
 
 ## 13.8 项目功能实现-完善退出确认功能（课后作业）
 
@@ -470,4 +522,19 @@ func (this *customerView) exit() {
 
 ## 13.9 客户关系管理系统-课后练习
 
-![图 21](./images/ch13-021.jpg)
+- 功能说明
+
+```text
+---------------------修改客户---------------------
+请选择待修改客户编号(-1退出)：1
+姓名(张三)：<直接回车表示不修改>
+性别(男)：
+年龄(30)：
+电话(010-56253825)：
+邮箱(zhang@abc.com)：zsan@abc.com
+---------------------修改完成---------------------
+```
+
+- 思路分析：  
+需要编写 CustomerView.go 和 CustomerService.go  
+- 代码实现：
