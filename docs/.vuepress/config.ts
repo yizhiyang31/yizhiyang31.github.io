@@ -23,6 +23,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/ai/": "人工智能",
   "/posts/ai/nlp/": "NLP",
   "/posts/ai/LangGraph/": "LangGraph",
+  "/posts/ai/data-analysis/": "数据分析大模型笔记",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
@@ -506,6 +507,23 @@ const langGraphSidebar = [
   },
 ];
 
+const dataAnalysisArticles = [
+  { text: "第 1 章 数据分析概述与环境搭建", link: "/posts/ai/data-analysis/01-overview-and-environment/01-overview-and-environment.html" },
+  { text: "第 2 章 Numpy科学计算", link: "/posts/ai/data-analysis/02-numpy-scientific-computing/02-numpy-scientific-computing.html" },
+  { text: "第 3 章 Pandas数据分析", link: "/posts/ai/data-analysis/03-pandas-data-analysis/03-pandas-data-analysis.html" },
+  { text: "第 4 章 数据可视化", link: "/posts/ai/data-analysis/04-data-visualization/04-data-visualization.html" },
+];
+
+const dataAnalysisSidebar = [
+  {
+    text: "数据分析大模型笔记",
+    prefix: "/posts/ai/data-analysis/",
+    collapsible: true,
+    expanded: false,
+    children: dataAnalysisArticles,
+  },
+];
+
 const aiSidebar = [
   ...pythonSidebar,
   ...nlpSidebar,
@@ -515,6 +533,7 @@ const aiSidebar = [
   ...langChainSidebar,
   ...langChain2026Sidebar,
   ...langGraphSidebar,
+  ...dataAnalysisSidebar,
 ];
 
 const vue3Articles = [
