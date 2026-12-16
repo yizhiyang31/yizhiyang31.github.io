@@ -21,7 +21,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/java/": "Java 基础",
   "/posts/backend/linux/": "Linux 课程",
   "/posts/ai/": "人工智能",
-  "/posts/ai/nlp/": "尚硅谷大模型技术之 NLP",
+  "/posts/ai/nlp/": "NLP",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
@@ -376,7 +376,7 @@ const nlpArticles = [
 
 const nlpSidebar = [
   {
-    text: "尚硅谷大模型技术之 NLP",
+    text: "NLP",
     prefix: "/posts/ai/nlp/",
     collapsible: true,
     expanded: false,
@@ -392,7 +392,7 @@ const mathArticles = [
 
 const mathSidebar = [
   {
-    text: "尚硅谷大模型技术之数学基础",
+    text: "数学基础",
     prefix: "/posts/ai/math/",
     collapsible: true,
     expanded: false,
@@ -414,7 +414,7 @@ const dlArticles = [
 
 const dlSidebar = [
   {
-    text: "尚硅谷大模型技术之深度学习",
+    text: "深度学习",
     prefix: "/posts/ai/dl/",
     collapsible: true,
     expanded: false,
@@ -435,11 +435,54 @@ const mlArticles = [
 
 const mlSidebar = [
   {
-    text: "尚硅谷大模型技术之机器学习",
+    text: "机器学习",
     prefix: "/posts/ai/ml/",
     collapsible: true,
     expanded: false,
     children: mlArticles,
+  },
+];
+
+const langChainArticles = [
+  { text: "第01章：LangChain使用概述", link: "/posts/ai/langChain/01-LangChain使用概述.html" },
+  { text: "第02章：LangChain使用之Model I/O", link: "/posts/ai/langChain/02-LangChain使用之Model IO.html" },
+  { text: "第03章：LangChain使用之Chains", link: "/posts/ai/langChain/03-LangChain使用之Chains.html" },
+  { text: "第04章：LangChain使用之Memory", link: "/posts/ai/langChain/04-LangChain使用之Memory.html" },
+  { text: "第05章：LangChain使用之Tools", link: "/posts/ai/langChain/05-LangChain使用之Tools.html" },
+  { text: "第06章：LangChain使用之Agents", link: "/posts/ai/langChain/06-LangChain使用之Agents.html" },
+  { text: "第07章：LangChain使用之Retrieval", link: "/posts/ai/langChain/07-LangChain使用之Retrieval.html" },
+];
+
+const langChainSidebar = [
+  {
+    text: "LangChain",
+    prefix: "/posts/ai/langChain/",
+    collapsible: true,
+    expanded: false,
+    children: langChainArticles,
+  },
+];
+
+const langChain2026Articles = [
+  { text: "第01章：LangChain 1.2 概述", link: "/posts/ai/langChain(2026）/尚硅谷-01-LangChain概述.html" },
+  { text: "第02章：模型的创建与调用", link: "/posts/ai/langChain(2026）/尚硅谷-02-模型的创建与调用.html" },
+  { text: "第03章：LangSmith基本使用", link: "/posts/ai/langChain(2026）/尚硅谷-03-LangSmith的使用.html" },
+  { text: "第04章：消息与提示词模板", link: "/posts/ai/langChain(2026）/尚硅谷-04-Message与提示词模板.html" },
+  { text: "第05章：Tools", link: "/posts/ai/langChain(2026）/尚硅谷-05-Tools.html" },
+  { text: "第06章：结构化输出(Structured Output)", link: "/posts/ai/langChain(2026）/尚硅谷-06-结构化输出.html" },
+  { text: "第07章：智能体", link: "/posts/ai/langChain(2026）/尚硅谷-07-智能体.html" },
+  { text: "第08章：中间件(Middleware)", link: "/posts/ai/langChain(2026）/尚硅谷-08-中间件.html" },
+  { text: "第09章：上下文与记忆", link: "/posts/ai/langChain(2026）/尚硅谷-09-上下文与记忆.html" },
+  { text: "第10章：RAG（Retrieval）", link: "/posts/ai/langChain(2026）/尚硅谷-10-RAG.html" },
+];
+
+const langChain2026Sidebar = [
+  {
+    text: "LangChain 1.2（2026）",
+    prefix: "/posts/ai/langChain(2026）/",
+    collapsible: true,
+    expanded: false,
+    children: langChain2026Articles,
   },
 ];
 
@@ -449,6 +492,8 @@ const aiSidebar = [
   ...mathSidebar,
   ...dlSidebar,
   ...mlSidebar,
+  ...langChainSidebar,
+  ...langChain2026Sidebar,
 ];
 
 const vue3Articles = [
@@ -769,6 +814,8 @@ export default defineUserConfig({
             ...mathArticles,
             ...dlArticles,
             ...mlArticles,
+            ...langChainArticles,
+            ...langChain2026Articles,
           ],
         },
       ],
