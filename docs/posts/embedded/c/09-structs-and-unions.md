@@ -11,13 +11,7 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
-
-## 本章专题脉络
-
-<img src="./images/第7章_结构体与共用体.png" alt="第7章_结构体与共用体" style="zoom: 67%;" />
 
 ## 1、结构体(struct)类型的基本使用
 

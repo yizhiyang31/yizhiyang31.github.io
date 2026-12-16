@@ -91,8 +91,6 @@ Object.entries(slugMap).forEach(([name, slug]) => {
 
 const cArticles = [
   { text: "第 1 章 C 语言入门", link: "/posts/embedded/c/01-c-intro.html" },
-  { text: "附录 CLion 的使用", link: "/posts/embedded/c/02-clion.html" },
-  { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/c/03-mingw.html" },
   { text: "第 2 章 变量与进制", link: "/posts/embedded/c/04-variables-and-radix.html" },
   { text: "第 3 章 运算符与流程控制", link: "/posts/embedded/c/05-operators-and-flow.html" },
   { text: "第 4 章 数组", link: "/posts/embedded/c/06-arrays.html" },
@@ -101,6 +99,8 @@ const cArticles = [
   { text: "第 7 章 结构体与共用体", link: "/posts/embedded/c/09-structs-and-unions.html" },
   { text: "第 8 章 C 语言常用函数", link: "/posts/embedded/c/10-common-functions.html" },
   { text: "第 9 章 文件操作", link: "/posts/embedded/c/11-file-operations.html" },
+  { text: "附录 CLion 的使用", link: "/posts/embedded/c/02-clion.html" },
+  { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/c/03-mingw.html" },
 ];
 
 const cSidebar = [

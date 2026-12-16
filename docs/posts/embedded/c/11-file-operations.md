@@ -11,13 +11,7 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
-
-## 本章专题脉络
-
-<img src="./images/第9章_文件操作.png" alt="第9章_文件操作" style="zoom:50%;" />
 
 ## 1、文件和流的介绍
 

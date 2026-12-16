@@ -11,15 +11,7 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
-
-## 本章专题脉络
-
-<img src="./images/第3章_运算符与流程控制.png" alt="第3章_运算符与流程控制" style="zoom: 50%;" />
-
-
 
 ## 1. 运算符（Operator）
 

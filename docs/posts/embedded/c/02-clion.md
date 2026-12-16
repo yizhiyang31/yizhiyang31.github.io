@@ -11,8 +11,6 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
 
 ## 1. 认识CLion

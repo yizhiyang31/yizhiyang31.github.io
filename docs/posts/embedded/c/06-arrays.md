@@ -11,13 +11,7 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
-
-## 本章专题脉络
-
-<img src="./images/第4章_数组.png" alt="第4章_数组" style="zoom: 50%;" />
 
 ## 1、数组的概述
 

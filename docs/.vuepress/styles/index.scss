@@ -1601,12 +1601,22 @@ html {
   border-left: 3px solid var(--vp-c-brand-1);
   background: var(--vp-c-brand-soft);
   border-radius: 0 8px 8px 0;
+  padding-block: 0.35rem;
+  margin-block: 0.6rem;
   font-family: var(--font-heading);
   font-size: var(--text-md);
   font-weight: var(--fw-medium);
   font-style: normal;
   letter-spacing: 0.015em;
   line-height: var(--lh-relaxed);
+
+  p {
+    margin-block: 0.15em;
+  }
+
+  & + blockquote {
+    margin-block-start: 0.35rem;
+  }
 }
 
 // 代码块统一使用深色配色，不随站点明暗主题切换

@@ -11,13 +11,7 @@ tag:
   - 学习笔记
 ---
 
-官网：[http://www.atguigu.com](http://www.atguigu.com/)
-
 ***
-
-## 本章专题脉络
-
-<img src="./images/第2章_变量与进制.png" alt="第2章_变量与进制" style="zoom: 40%;" />
 
 ## 1、关键字(keyword)
 
