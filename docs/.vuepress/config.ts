@@ -90,10 +90,6 @@ Object.entries(slugMap).forEach(([name, slug]) => {
 });
 
 const cArticles = [
-  {
-    text: "C 语言课程",
-    link: "/posts/embedded/c/",
-  },
   { text: "第 1 章 C 语言入门", link: "/posts/embedded/c/01-c-intro.html" },
   { text: "附录 CLion 的使用", link: "/posts/embedded/c/02-clion.html" },
   { text: "附录 MinGW 的安装与配置", link: "/posts/embedded/c/03-mingw.html" },
