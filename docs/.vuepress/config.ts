@@ -31,6 +31,9 @@ const catalogTitles: Record<string, string> = {
   "/posts/frontend/promise/": "Promise 从入门到自定义",
   "/posts/frontend/react/": "React 全家桶",
   "/posts/frontend/react-router6/": "React Router 6 快速上手",
+  "/posts/dataStructure/": "数据结构",
+  "/posts/dataStructure/algorithm/": "算法",
+  "/posts/dataStructure/designPattern/": "设计模式",
   "/posts/engineering/": "工程化",
   "/posts/engineering/git/": "Git",
   "/tools/": "工具",
@@ -78,6 +81,11 @@ const slugMap: Record<string, string> = {
   大模型: "llm",
   NLP: "nlp",
   "C语言": "c",
+  数据结构: "dataStructure",
+  算法: "algorithm",
+  设计模式: "designPattern",
+  快速排序: "quick-sort",
+  简单工厂: "simple-factory",
 };
 
 const slugify = (name: string): string =>
@@ -119,6 +127,35 @@ const embeddedSidebar = [
     link: "/posts/embedded/electronics/electronics-basics.html",
   },
   ...cSidebar,
+];
+
+const algorithmArticles = [
+  {
+    text: "快速排序笔记",
+    link: "/posts/dataStructure/algorithm/快速排序笔记.html",
+  },
+];
+
+const designPatternArticles = [
+  {
+    text: "简单工厂模式笔记",
+    link: "/posts/dataStructure/designPattern/简单工厂模式笔记.html",
+  },
+];
+
+const dataStructureSidebar = [
+  {
+    text: "算法",
+    prefix: "/posts/dataStructure/algorithm/",
+    collapsible: true,
+    children: algorithmArticles,
+  },
+  {
+    text: "设计模式",
+    prefix: "/posts/dataStructure/designPattern/",
+    collapsible: true,
+    children: designPatternArticles,
+  },
 ];
 
 const golangArticles = [
@@ -793,6 +830,7 @@ export default defineUserConfig({
       "/category/frontend/": frontendSidebar,
       "/category/engineering/": engineeringCategorySidebar,
       "/category/ai/": aiSidebar,
+      "/category/dataStructure/": dataStructureSidebar,
       "/category/vuepress/": [
         {
           text: "VuePress",
@@ -814,6 +852,9 @@ export default defineUserConfig({
       "/posts/embedded/": embeddedSidebar,
       "/posts/embedded/c/": embeddedSidebar,
       "/posts/embedded/electronics/": embeddedSidebar,
+      "/posts/dataStructure/": dataStructureSidebar,
+      "/posts/dataStructure/algorithm/": dataStructureSidebar,
+      "/posts/dataStructure/designPattern/": dataStructureSidebar,
       "/posts/ai/": aiSidebar,
       "/posts/ai/nlp/": aiSidebar,
       "/posts/frontend/": frontendSidebar,
@@ -855,6 +896,11 @@ export default defineUserConfig({
             ...langGraphArticles,
           ],
         },
+        {
+          text: "数据结构",
+          link: "/posts/dataStructure/algorithm/快速排序笔记.html",
+          children: dataStructureSidebar,
+        },
       ],
     },
     navbar: [
@@ -873,6 +919,11 @@ export default defineUserConfig({
         text: "嵌入式",
         link: "/posts/embedded/electronics/electronics-basics.html",
         activeMatch: "^/posts/embedded/",
+      },
+      {
+        text: "数据结构",
+        link: "/posts/dataStructure/algorithm/快速排序笔记.html",
+        activeMatch: "^/(category/dataStructure/|posts/dataStructure/)",
       },
       {
         text: "AI",

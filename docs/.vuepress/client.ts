@@ -20,6 +20,7 @@ const sidebarDefaultArticles: Record<string, string> = {
   "/category/backend/": "/posts/backend/golang/01-go-intro-and-setup.html",
   "/category/engineering/": "/posts/engineering/git/01-git-operations.html",
   "/category/ai/": "/posts/ai/nlp/01-nlp-intro.html",
+  "/category/dataStructure/": "/posts/dataStructure/algorithm/快速排序笔记.html",
 };
 
 const TagRootPage = defineComponent({
