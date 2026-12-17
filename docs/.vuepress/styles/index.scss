@@ -231,6 +231,18 @@ li,
     margin-block: 0.9em;
   }
 
+  ul,
+  ol {
+    padding-inline-start: 20px;
+  }
+
+  ul ul,
+  ol ol,
+  ul ol,
+  ol ul {
+    padding-inline-start: 1.35em;
+  }
+
   li + li {
     margin-block-start: 0.35em;
   }
@@ -1560,6 +1572,12 @@ html {
   border-radius: var(--card-radius-sm);
 }
 
+// 可选图片边框：![说明](path.png){.img-border}
+[vp-content] img.img-border {
+  border: 1px solid var(--vp-c-divider);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
 [vp-content] table {
   display: table;
   width: 100%;
@@ -1617,6 +1635,38 @@ html {
   & + blockquote {
     margin-block-start: 0.35rem;
   }
+}
+
+// 高亮块：::: highlight ... :::（类名避开主题首页 .vp-highlight）
+[vp-content] .md-highlight {
+  display: block;
+  margin-block: 0.85rem;
+  margin-inline: 0;
+  padding: 0.85rem 1.1rem;
+  max-width: none;
+  border: 1px solid #e8d0df;
+  border-radius: 6px;
+  background: #fdf0f6;
+  color: var(--vp-c-text);
+  text-align: start;
+
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
+  }
+
+  p {
+    margin-block: 0.2em;
+    text-align: start;
+  }
+}
+
+[data-theme="dark"] [vp-content] .md-highlight {
+  border-color: rgba(232, 208, 223, 0.28);
+  background: rgba(253, 240, 246, 0.1);
 }
 
 // 代码块统一使用深色配色，不随站点明暗主题切换

@@ -1,4 +1,5 @@
 import { fileURLToPath } from "node:url";
+import { container } from "@mdit/plugin-container";
 import { viteBundler } from "@vuepress/bundler-vite";
 import { defineUserConfig } from "vuepress";
 import { hopeTheme } from "vuepress-theme-hope";
@@ -120,13 +121,13 @@ const cSidebar = [
   },
 ];
 
-// 嵌入式栏目的统一侧边栏：电子元器件与 C 语言基础两个平级分组
+// 嵌入式栏目的统一侧边栏：C 语言基础与电子元器件两个平级分组
 const embeddedSidebar = [
+  ...cSidebar,
   {
     text: "电子元器件零基础入门",
     link: "/posts/embedded/electronics/electronics-basics.html",
   },
-  ...cSidebar,
 ];
 
 const algorithmArticles = [
@@ -773,6 +774,18 @@ export default defineUserConfig({
   lang: "zh-CN",
   title: "易只烊",
   description: "记录前端、后端开发中的技术学习、实践总结与问题复盘。",
+  plugins: [
+    {
+      name: "highlight-container",
+      extendsMarkdown: (md) => {
+        md.use(container, {
+          name: "highlight",
+          openRenderer: () => '<div class="md-highlight">\n',
+          closeRenderer: () => "</div>\n",
+        });
+      },
+    },
+  ],
   head: [
     ["link", { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" }],
     ["meta", { name: "theme-color", content: "#2a69ed" }],
@@ -975,6 +988,7 @@ export default defineUserConfig({
     markdown: {
       mermaid: true,
       math: true,
+      attrs: true,
       highlighter: {
         type: "shiki",
         themes: {
