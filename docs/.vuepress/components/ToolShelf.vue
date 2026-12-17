@@ -30,11 +30,30 @@ interface ToolCatalog {
 }
 
 const catalog = toolsData as ToolCatalog;
+const ALL_TAB_KEY = "all";
 const tabs = catalog.tabs;
-const activeKey = ref(tabs[0]?.key ?? "");
+
+const allTab = computed<ToolTab>(() => ({
+  key: ALL_TAB_KEY,
+  label: "全部",
+  hint: "汇总全部工具分类，方便一次性浏览与搜索。",
+  categories: tabs.flatMap((tab) =>
+    tab.categories.map((category) => ({
+      ...category,
+      key: `${tab.key}__${category.key}`,
+      label: category.label,
+    })),
+  ),
+}));
+
+const displayTabs = computed(() => [allTab.value, ...tabs]);
+const activeKey = ref(ALL_TAB_KEY);
 
 const currentTab = computed(
-  () => tabs.find((tab) => tab.key === activeKey.value) ?? tabs[0] ?? null,
+  () =>
+    displayTabs.value.find((tab) => tab.key === activeKey.value) ??
+    displayTabs.value[0] ??
+    null,
 );
 const currentCategories = computed(() => currentTab.value?.categories ?? []);
 
@@ -99,17 +118,18 @@ onBeforeUnmount(() => {
 
 const onTabKeydown = (event: KeyboardEvent, index: number): void => {
   const keys = ["ArrowLeft", "ArrowRight", "Home", "End"];
+  const tabList = displayTabs.value;
 
-  if (!keys.includes(event.key) || tabs.length === 0) return;
+  if (!keys.includes(event.key) || tabList.length === 0) return;
   event.preventDefault();
 
   let nextIndex = index;
-  if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
-  if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+  if (event.key === "ArrowRight") nextIndex = (index + 1) % tabList.length;
+  if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabList.length) % tabList.length;
   if (event.key === "Home") nextIndex = 0;
-  if (event.key === "End") nextIndex = tabs.length - 1;
+  if (event.key === "End") nextIndex = tabList.length - 1;
 
-  activeKey.value = tabs[nextIndex].key;
+  activeKey.value = tabList[nextIndex].key;
 
   const buttons = (event.currentTarget as HTMLElement).parentElement?.querySelectorAll<HTMLButtonElement>(
     '[role="tab"]',
@@ -177,7 +197,7 @@ const onTabKeydown = (event: KeyboardEvent, index: number): void => {
 
     <div class="tool-tabs" role="tablist" aria-label="工具分类">
       <button
-        v-for="(tab, index) in tabs"
+        v-for="(tab, index) in displayTabs"
         :key="tab.key"
         class="tool-tabs__tab"
         :class="{ 'is-active': activeKey === tab.key }"

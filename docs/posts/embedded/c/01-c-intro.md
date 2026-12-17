@@ -142,7 +142,7 @@ https://www.nowcoder.com/stack/209
 
 - 2011年，标准化组织再一次对C 语言进行修订，增加了_Generic、static_assert 和原子类型限定符。这个版本称为C11。
 
-::: highlight
+::: highlight pink
 ⚠️ 需要强调的是，修订标准的原因不是因为原标准不能用，而是需要跟进新的技术。
 :::
 
@@ -263,7 +263,9 @@ Visual Studio 2019有三种版本：社区版(免费，不支持企业使用)，
 
 Visual Studio旨在成为世界上最好的IDE（集成开发环境），目前最新版本为 Visual Studio 2023。
 
-> 这就好像Office 2007是由Word 2007、Excel 2007、Access 2007等等组成的一个道理。其中Visual C++就是Visual Studio的一个重要的组成部分。
+::: highlight
+这就好像Office 2007是由Word 2007、Excel 2007、Access 2007等等组成的一个道理。其中Visual C++就是Visual Studio的一个重要的组成部分。
+:::
 
 官网地址：https://visualstudio.microsoft.com
 
@@ -289,7 +291,7 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 ### 4.2 CLion的下载与安装
 
-详细见`《第01章附录：C开发利器：CLion的使用.md》`。
+详细见 [附录 CLion 的使用](./02-clion.md)。
 
 ### 4.3 CLion中HelloWorld的执行
 
@@ -331,9 +333,11 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 将编译形成的目标文件“.obj”和库函数及其他目录文件连接/链接，形成统一的`可执行的`二进制文件“`.exe`”。
 
-> 为什么需要链接库文件呢？
->
-> 因为我们的C程序中会使用 C程序库的内容，比如<stdio.h> 、<stdlib.h> 中的函数printf()、system()等，这些函数不是程序员自己写的，而是C程序库中提供的，因此需要链接。链接后，生成的.exe 文件，比obj 文件大了很多。
+::: highlight
+为什么需要链接库文件呢？
+
+因为我们的C程序中会使用 C程序库的内容，比如`<stdio.h>` 、`<stdlib.h>` 中的函数`printf()`、`system()`等，这些函数不是程序员自己写的，而是C程序库中提供的，因此需要链接。链接后，生成的.exe 文件，比obj 文件大了很多。
+:::
 
 **过程4：运行**
 
@@ -376,12 +380,12 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 - 注释是一个程序员必须要具有的良好编程习惯。实际开发中，程序员可以先将自己的`思想`通过注释整理出来，再用`代码`去体现。
 
-  > 程序员最讨厌两件事：
-  >
-  > - 一件是自己写代码被要求加注释
-  >
-  >
-  > - 另一件是接手别人代码，发现没有注释
+::: highlight
+程序员最讨厌两件事：
+
+- 一件是自己写代码被要求加注释
+- 另一件是接手别人代码，发现没有注释
+:::
 
 - 不加注释的危害
 

@@ -354,13 +354,13 @@ const nodeArticles = [
 ];
 
 const backendSeriesSidebar = [
-  { text: "Golang基础", prefix: "/posts/backend/golang/", collapsible: true, children: golangArticles },
   {
     text: "Go语言核心编程",
     prefix: "/posts/backend/golang-core/",
     collapsible: true,
     children: golangCoreArticles,
   },
+  { text: "Golang基础", prefix: "/posts/backend/golang/", collapsible: true, children: golangArticles },
   { text: "Gin 框架", prefix: "/posts/backend/gin/", collapsible: true, children: ginArticles },
   { text: "GoFrame", prefix: "/posts/backend/goframe/", collapsible: true, children: goFrameArticles },
   { text: "MySQL", prefix: "/posts/backend/mysql/", collapsible: true, children: mysqlArticles },
@@ -778,9 +778,24 @@ export default defineUserConfig({
     {
       name: "highlight-container",
       extendsMarkdown: (md) => {
+        const highlightColors = new Set([
+          "brand",
+          "pink",
+          "blue",
+          "green",
+          "yellow",
+          "orange",
+          "gray",
+        ]);
+
         md.use(container, {
           name: "highlight",
-          openRenderer: () => '<div class="md-highlight">\n',
+          openRenderer: (tokens, idx) => {
+            const info = tokens[idx].info.trim().replace(/^highlight\s*/, "");
+            const color = info.split(/\s+/)[0] || "brand";
+            const variant = highlightColors.has(color) ? color : "brand";
+            return `<div class="md-highlight md-highlight--${variant}">\n`;
+          },
           closeRenderer: () => "</div>\n",
         });
       },

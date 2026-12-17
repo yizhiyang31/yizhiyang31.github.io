@@ -16,7 +16,7 @@ tag:
 - 官网：[The Go Programming Language](https://go.dev/)；
 - 国内镜像：[golang.google.cn](https://golang.google.cn/)。
 
-![图 1](./images/ch01-001.jpg)
+![GOLANG · 职业方向](./images/ch01-001.png)
 
 ## 1.2 Golang 的应用领域
 
@@ -65,7 +65,7 @@ for i := 0; i < 10; i++ {
 2) 注重Go 语言体系，同时也兼顾技术细节  
 3) 在实际工作中，如何快速的掌握一个技术的分享，同时也是我们授课的思路(怎么讲解或者学习一个技术)。(很多学员反馈非常受用)
 
-![图 2](./images/ch01-002.png)
+![如何快速深入学习一项新技术或知识点](./images/ch01-002.png)
 
 ## 1.5 相关框架与官方地址
 

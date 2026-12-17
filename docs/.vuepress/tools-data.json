@@ -471,7 +471,7 @@
         {
           "key": "ai-creation",
           "label": "AI 演示与创作",
-          "summary": "AI 生成 PPT、数字人视频与界面设计工具。",
+          "summary": "AI 生成 PPT、数字人视频、界面设计与 draw.io 图表工具。",
           "tools": [
             {
               "name": "AiPPT",
@@ -502,6 +502,12 @@
               "badge": "JS",
               "description": "即时设计推出的 AI 设计工具，用自然语言生成可二次编辑的 UI 设计稿，支持整套界面与多风格产出。",
               "url": "https://js.design/ai/create"
+            },
+            {
+              "name": "Next AI Draw.io",
+              "badge": "ND",
+              "description": "AI 驱动的 draw.io 图表生成器，可用文字描述或上传截图、PDF，生成可继续编辑与导出的流程图、架构图等。",
+              "url": "https://next-ai-drawio.jiang.jp/zh"
             }
           ]
         }
