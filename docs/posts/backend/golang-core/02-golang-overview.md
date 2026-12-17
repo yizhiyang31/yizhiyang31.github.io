@@ -1,6 +1,6 @@
 ---
 title: 第 2 章 GOLANG 的概述
-excerpt: 第 2 章，保留原文章节、文字、代码与配图。
+excerpt: 第 2 章：Go 概述、GoLand 安装配置与快速入门。
 author: yizhiyang
 date: 2026-12-01
 category:
@@ -85,341 +85,134 @@ func getSumAndSub(n1 int, n2 int) (int, int) {
 
 7) 新的创新：比如切片`slice`、延时执行`defer`
 
-## 2.4 Golang 的开发工具的介绍
+## 2.4 GoLand 的安装与配置
 
-### 2.4.1 工具介绍
+本课程统一使用 JetBrains 公司的 **GoLand** 作为 Go 开发 IDE。GoLand 专为 Go 语言打造，开箱即用，自带智能提示、调试、测试、重构等能力，不需要再单独安装一堆插件。
 
-1. Visual Studio Code（Microsoft 产品，VSCode）：一个运行于 Mac OS X、Windows 和 Linux 之上的，默认提供 Go 语言的语法高亮，安装 Go 语言插件，还可以支持智能提示，编译运行等功能。
-2. Sublime Text：可以免费使用，默认也支持 Go 代码语法高亮，只是保存次数达到一定数量之后就会提示是否购买，点击取消继续用，和正式注册版本没有任何区别。
-3. Vim：Vim 是从 vi 发展出来的一个文本编辑器，代码补全、编译及错误跳转等方便编程的功能特别丰富，在程序员中被广泛使用。
-4. Emacs：Emacs 传说中的神器，她不仅仅是一个编辑器，因为功能强大，可称它为集成开发环境。
-5. Eclipse：IDE 工具，开源免费，并提供 `GoEclipse` 插件。
-6. LiteIDE：LiteIDE 是一款专门为 Go 语言开发的跨平台轻量级集成开发环境（IDE），是国人开发的。
-7. JetBrains 公司的产品：PhpStorm、WebStorm 和 PyCharm 等 IDE 工具，都需要安装 Go 插件。
+### 2.4.1 GoLand 简介
 
-### 2.4.2 工具选择：
+- GoLand 是 JetBrains 出品的跨平台 IDE，支持 Windows、macOS、Linux。
+- 相比普通文本编辑器，GoLand 更适合做项目开发：代码补全、跳转定义、断点调试、运行配置都更完整。
+- 官网下载地址：[https://www.jetbrains.com/go/download/](https://www.jetbrains.com/go/download/)
+- 中文帮助文档：[安装 GoLand](https://www.jetbrains.com/zh-cn/help/go/installation-guide.html)
 
-如何选择开发工具  
-- 我们先选择用`visual studio code` 或者 `vim` 文本编辑器本，到大家对Go 语言有一定了解后，我们再使用Eclipse 等IDE 开发工具。  
-- 这是为什么呢?  
-	1) 更深刻的理解Go 语言技术,培养代码感。->写代码的感觉。  
-	2) 有利于公司面试。-> 给你纸，写程序
+系统要求（简要）：
 
-### 2.4.3 VSCode 的安装和使用
-
-**1. 先到下载地址去选择适合自己系统的VSCode 安装软件**  
-https://code.visualstudio.com/download
-
-![图 2](./images/ch02-002.png)
-
-**2. 演示如何在windows 下安装vscode 并使用**
-
-步骤1: 把vscode 安装文件准备好
-
-![图 3](./images/ch02-003.png)
-
-![图 4](./images/ch02-004.png)
-
-步骤2：双击安装文件，就可以一步一步安装，我个人的习惯是安装到`d:/programs` 目录.  
-当看到如下界面时，就表示安装成功!
-
-![图 5](./images/ch02-005.jpg)
-
-步骤3: 简单的使用一下vscode在d 盘创建了一个文件夹gocode.
-
-```
-d:/gocode/
-└── test.go
-```
-
-```go
-package main // 把这个 test.go 归属一个包
-
-import "fmt" // 引入一个包 fmt
-
-func main() {
-	// 输出 hello
-	fmt.Println("hello")
-}
-```
-
-**3. 演示如何在Linux(ubuntu /centos)下安装vscode 并使用**
-这里，我们介绍一下我的linux 的环境:  
-步骤1: 先下载linux 版本的vscode 安装软件.
-
-![图 6](./images/ch02-006.png)
-
-步骤2: 因为我这里使用的是虚拟机的ubuntu, 因此我们需要先将vscode 安装软件传输到ubuntu下,使用的xftp5 软件上传。  
-步骤3: 如果你是在ubuntu 下做go 开发，我们建议将vscode 安装到`/opt` 目录..  
-步骤4：将安装软件拷贝到/opt  
-步骤5:`cd /opt` 【切换到 `/opt`】  
-步骤6: 将安装文件解决即可
-```bash
-root@ubuntu:/opt# tar -zxvf code-stable-code_1.22.2-1523551015_amd64.tar.gz
-```
-步骤7: 现在进入解压后的目录，即可运行我们的vscode
-```bash
-root@ubuntu:/opt/VSCode-linux-x64# ./code
-```
-```go
-package main
-import "fmt"
-func main() {
-	fmt.Println("hello")
-}
-```
-
-**4.演示如何在Mac 下安装vscode 并使用** 
-
-如果你使用的就是mac 系统，也可以在该系统下进行go 开发. 
-
-步骤1：下载mac 版本的vscode 安装软件
-
-![图 7](./images/ch02-007.jpg)
-
-步骤2：把vscode 安装软件，传输到mac 系统  
-- 细节: 在，默认情况下mac 没有启动ssh 服务，所以需要我们启动一下，才能远程传输文件.  
-- mac 本身安装了ssh 服务，默认情况下不会开机自启 
-
-- 启动sshd 服务：  
-
-```bash
-sudo launchctl load -w /System/Library/LaunchDaemons/ssh.plist
-```
-
-- 停止sshd 服务：  
-
-```bash
-sudo launchctl unload -w /System/Library/LaunchDaemons/ssh.plist
-```
-
-- 查看是否启动：  
-
-```bash
-sudo launchctl list | grep ssh
-```
-
-- 如果看到下面的输出表示成功启动了：  
-
-```bash
-－－－－－－－－－－－－－－  
-- 0 com.openssh.sshd  
-```
-
-步骤3：将安装软件解压后即可使用.
-
-```bash
-Mac:~ atguigu$ unzip VSCode-darwin-stable.zip
-```
-进入到这个解压后的文件夹(图形界面)，双击即可  
-
-步骤4：编写解简单测试.  
-
-- 在用户所在的目录，创建了gocode,然后将test.go 写到这个文件夹下..
-
-```go
-package main
-
-import "fmt"
-
-func main() {
-	fmt.Println("hello,world")
-}
-```
-
-### 2.4.4 小结
-
-我们会讲解在windows，linux , mac 如何安装vscode 开发工具，并且还会讲解如何在三个系统下安装go 的sdk 和如何开发go 程序。但是为了学习方便，我们前期选择Windows 下开发go。到我们开始讲项目和将区块链时，就会使用linux 系统。在实际开发中，也可以在windows 开发好程序，然后部署到linux 下。
-
-## 2.5 Windows 下搭建Go 开发环境-安装和配置SDK
-
-### 2.5.1 介绍了SDK
-
-1) SDK 的全称(`Software Development Kit`软件开发工具包)  
-2) SDK 是提供给开发人员使用的，其中包含了对应开发语言的工具包
-
-### 2.5.2 下载SDK 工具包
-
-1) Go 语言的官网为：`golang.org` , 因为各种原因，可能无法访问。  
-2) SDK 下载地址：Golang 中国 `https://www.golangtc.com/download`  
-3) 如何选择对应的sdk 版本
-
-![图 8](./images/ch02-008.png)
-
-### 2.5.3 windows 下安装sdk
-
-1) Windows 下SDK 的各个版本说明：  
-	- Windows 下：根据自己系统是32 位还是64 位进行下载：  
-	- 32 位系统：`go1.9.2.windows-386.zip`  
-	- 64 位系统：`go1.9.2.windows-amd64.zip`  
-2) 请注意：安装路径不要有中文或者特殊符号如空格等  
-3) SDK 安装目录建议：windows 一般我安装在`d:/programs`  
-4) 安装时，基本上是傻瓜式安装，解压就可以使用  
-5) 安装看老师的演示：  
-6) 解压后，我们会看到`d:/go` 目录，这个是sdk
-
-![图 9](./images/ch02-009.png)
-
-![图 10](./images/ch02-010.png)
-
-如何测试我们的go 的sdk 安装成功。
-
-```bash
-D:\programfiles\go\bin>go version
-go version go1.9.2 windows/amd64
-```
-
-### 2.5.4 windows 下配置Golang 环境变量：
-
-**为什么需要配置环境变量**
-
-1) 看一个现象：在 dos 命令行中敲入 `go`，出现错误提示
-
-```bash
-C:\Users\Administrator>go
-'go' 不是内部或外部命令，也不是可运行的程序或批处理文件。
-```
-
-2) 原因分析
-
-- 错误原因：当前执行的程序在当前目录下如果不存在，windows 系统会在系统中已有的一个名为 `path` 的环境变量指定的目录中查找。如果仍未找到，会出现以上的错误提示。所以进入到 go 安装路径 `\bin` 目录下，执行 go，会看到 go 参数提示信息。
-
-**配置环境变量介绍**  
-- 根据windows 系统在查找可执行程序的原理，可以将Go 所在路径定义到环境变量中，让系统帮我们去找运行执行的程序，这样在任何目录下都可以执行go 指令。  
-在Go 开发中，需要配置哪些环境变量
-
-| 环境变量 | 说明 |
+| 项目 | 建议 |
 | --- | --- |
-| GOROOT | 指定 SDK 的安装路径 `d:/programs/go` |
-| Path | 添加 SDK 的 `/bin` 目录 |
-| GOPATH | 工作目录，将来我们的 go 项目的工作路径 |
+| CPU | x86_64 或 arm64，建议 4 核及以上 |
+| 内存 | 8 GB 及以上（IDE 大约需要 3 GB） |
+| 磁盘 | 约 10 GB 可用空间 |
+| 系统 | Windows 10/11，或较新的 macOS / Linux |
 
-**看老师如何配置** 
-步骤1：先打开环境变量配置的界面
+### 2.4.2 下载 GoLand
 
-![图 11](./images/ch02-011.png)
+1. 打开官网下载页：[https://www.jetbrains.com/go/download/](https://www.jetbrains.com/go/download/)
+2. 选择自己的操作系统（Windows / macOS / Linux）
+3. 推荐两种安装方式：
+   - **独立安装包**：直接下载 `.exe`（Windows）、`.dmg`（macOS）或 `.tar.gz`（Linux）
+   - **JetBrains Toolbox**：先装 Toolbox，再在 Toolbox 里一键安装 / 升级 GoLand（方便管理多个 JetBrains 产品）
 
-步骤2: 配置我们的环境变量
+说明：GoLand 是商业 IDE，可先用试用期体验；有 JetBrains 账号/许可证时可登录激活。
 
-![图 12](./images/ch02-012.png)
+### 2.4.3 Windows 下安装 GoLand
 
-![图 13](./images/ch02-013.png)
+前期学习以 Windows 为主，安装步骤如下：
 
-```bash
-C:\Users\Administrator>go version
-go version go1.9.2 windows/amd64
-```
+1. 下载 Windows 安装程序（通常是 `.exe`；ARM64 机器请选对应安装包）
+2. 双击运行安装程序，按向导下一步即可
+3. 安装路径建议不要包含中文或空格，例如：`D:\Programs\GoLand`
+4. 安装选项中可勾选：
+   - 创建桌面快捷方式
+   - 添加到 `PATH`（可选）
+   - 关联相关文件类型（可选）
+5. 安装完成后，从「开始菜单」或桌面快捷方式启动 GoLand
+6. 首次启动可按提示导入设置、选择 UI 主题，并登录 JetBrains 账号（也可稍后处理）
 
-注意：配置环境变量后，需要重新打开一次dos 的终端，这样环境变量才会生效。
+macOS / Linux 安装要点：
 
-## 2.6 Linux 下搭建Go 开发环境-安装和配置SDK
+- **macOS**：下载 `.dmg`，挂载后把 GoLand 拖到「应用程序」文件夹
+- **Linux**：解压 `.tar.gz` 到目标目录（如 `/opt`），进入 `bin` 目录运行 `./goland.sh`；也可用 Toolbox 安装
 
-### 2.6.1 Linux 下安装SDK：
+### 2.4.4 在 GoLand 中配置 Go SDK
 
-1) Linux 下SDK 的各个版本说明：  
-- Linux 下：根据系统是32 位还是64 位进行下载：  
-- 32 位系统：`go1.9.2.linux-386.tar.gz`  
-- v64 位系统：`go1.9.2.linux-amd64.tar.gz`  
+要编译、运行、调试 Go 程序，还需要 **Go SDK**（Software Development Kit，软件开发工具包）。  
+GoLand 可以直接帮你下载 SDK，也可以使用本机已安装的 SDK。
 
-如何确认你的linux 是多少位：
-```bash
-liguigu@ubuntu:~$ uname -a
-Linux ubuntu 4.13.0-38-generic #43~16.04.1-Ubuntu SMP Wed Mar
-18 18:54:48 x86_64 x86_64 x86_64 GNU/Linux
-liguigu@ubuntu:~$
-```
+**方式一：在 GoLand 内下载 SDK（推荐）**
 
-2) 请注意：安装路径不要有中文或者特殊符号如空格等  
-3) SDK 安装目录建议：linux 放在`/opt` 目录下  
-4) 安装时，解压即可，我们使用的是tar.gz  
-5) 看老师演示
+1. 打开设置：`Ctrl + Alt + S`（macOS 一般为 `⌘ ,`）
+2. 进入 `Go` → `GOROOT`
+3. 点击 `Add SDK` → `Download...`
+4. 选择需要的 Go 版本，指定安装目录（路径不要有中文/空格）
+5. 点击确定，等待下载解压完成
 
-- 步骤1: 将go1.9.2.linux-amd64.tar.gz 传输到ubuntu  
-- 步骤2: 将go1.9.2.linux-amd64.tar.gz 拷贝到/opt 下
+**方式二：使用本机已有 SDK**
 
-```bash
-liguigu@ubuntu:~$ cp go1.9.2.linux-amd64.tar.gz /opt
-```
+1. 同样进入 `Go` → `GOROOT`
+2. 点击 `Add SDK` → `Local...`
+3. 选择本机 Go 安装目录（该目录下应同时包含 `bin` 和 `src`）
+4. 确认后，GoLand 会自动识别版本
 
-- 步骤3: `cd /opt`  
-- 步骤4：`tar -zxvf go1.9.2.linux-amd64.tar.gz` [解压后，就可以看到一个 go 目录]  
-- 步骤5: `cd go/bin`  
-- 步骤6：./go version
+相关概念：
 
-```bash
-root@ubuntu:/opt/go/bin# ./go version
-go version go1.9.2 linux/amd64
-root@ubuntu:/opt/go/bin#
-```
+| 配置项 | 说明 |
+| --- | --- |
+| `GOROOT` | Go SDK 的安装根目录 |
+| `GOPATH` | Go 工作区；Windows 默认多为 `%USERPROFILE%\go`，类 Unix 默认多为 `$HOME/go` |
+| `Path` / `PATH` | 若要在终端任意目录使用 `go` 命令，需把 `GOROOT\bin` 加入系统 PATH |
 
-### 2.6.2 Linux 下配置Golang 环境变量
+可在设置里继续配置 `Go` → `GOPATH`（支持全局 / 项目 / 模块范围）。多数情况下保持默认即可。
 
-步骤1：使用 root 的权限来编辑 `vim /etc/profile` 文件
-
-```bash
-export GOROOT=/opt/go
-export PATH=$PATH:$GOROOT/bin
-export GOPATH=$HOME/goproject
-```
-
-步骤2: 如果需要生效的话，需要注销一下(重新登录)，再使用
+验证：打开 GoLand 自带终端，执行：
 
 ```bash
-atguigu@ubuntu:~$ go version
-go version go1.9.2 linux/amd64
-atguigu@ubuntu:~$ atguigu@ubuntu:~$
+go version
 ```
 
-## 2.7 Mac 下搭建Go 开发环境-安装和配置SDK
+能输出版本信息，说明 SDK 已可用。
 
-### 2.7.1 mac 下安装Go 的sdk
+### 2.4.5 用 GoLand 写一个最小示例
 
-1) Mac 下SDK 的各个版本说明：  
-Mac OS 下：只有64 位的软件安装包  
-Mac OS 系统的安装包：`go1.9.2.darwin-amd64.tar.gz`  
-2) 请注意：安装路径不要有中文或者特殊符号如空格等  
-3) SDK 安装目录建议：Mac 一般放在用户目录下`go_dev/go` 下  
-4) 安装时，解压即可  
-5) 看老师的演示步骤  
-步骤1：先将我们的安装文件go1.9.2.darwin-amd64.tar.gz 上传到mac  
-步骤2:先在用户目录下，创建一个目录go_dev , 将我们上传的文件移动到go_dev 目录  
-步骤3：解压 `tar -zxvf go1.9.2.darwin-amd64.tar.gz`  
-步骤4: 解压后，我们会得到一个目录go，进入到`go/bin` 就是可以使用
+1. `File` → `New` → `Project...`，选择 Go 项目类型
+2. 确认 `GOROOT` 已指向可用 SDK，点击创建
+3. 在项目中新建 `hello.go`，写入：
+
+```go
+package main
+
+import "fmt"
+
+func main() {
+	fmt.Println("hello,world!")
+}
+```
+
+4. 右键文件，选择 `Run 'go build hello.go'`，或点击运行按钮
+5. 也可在终端中执行：
 
 ```bash
-atguiguMac:bin atguigu$ ./go version
-go version go1.9.2 darwin/amd64
-atguiguMac:bin atguigu$
+go run hello.go
 ```
 
-这里还是有一个问题，就是如果我们不做bin 目录下，就使用不了go 程序。因此我们仍然需要配置go的环境变量。
+看到输出 `hello,world!` 即表示开发环境搭建完成。
 
-### 2.7.2 Mac 下配置Golang 环境变量：
+### 2.4.6 小结
 
-步骤1：使用 root 用户，修改 `/etc/profile` 增加环境变量的配置
+- 本课程开发工具统一为 **GoLand**
+- 安装顺序：安装 GoLand → 配置 / 下载 Go SDK → 新建项目并运行
+- 前期学习主要在 Windows 下完成；GoLand 与 Go 程序在 macOS、Linux 上同样可用
+- 实际项目中常见做法是：本机用 GoLand 开发，再把程序部署到 Linux 服务器
 
-```bash
-export GOROOT=$HOME/go_dev/go
-export PATH=$PATH:$GOROOT/bin
-export GOPATH=$HOME/goproject
-```
+## 2.5 Go 语言快速开发入门
 
-步骤2: 配置完后，需要重新注销用户，配置才会生效.
-```bash
-atguigudeMac:~ atguigu$ pwd
-/Users/atguigu
-atguigudeMac:~ atguigu$ go version
-go version go1.9.2 darwin/amd64
-atguigudeMac:~ atguigu$
-```
+安装好 GoLand 并配置好 Go SDK 后，就可以开始写第一个程序了。下面既可用 GoLand 运行，也可在终端用 `go build` / `go run` 验证。
 
-## 2.8 Go 语言快速开发入门
-
-### 2.8.1 需求
+### 2.5.1 需求
 
 要求开发一个`hello.go` 程序，可以输出"hello,world”
 
-### 2.8.2 开发的步骤
+### 2.5.2 开发的步骤
 
 1) 开发这个程序/项目时，go 的目录结构怎么处理.
 
@@ -490,7 +283,7 @@ D:\goproject\src\go_code\project01\main>go run hello.go
 hello,world!
 ```
 
-### 2.8.3 linux 下如何开发Go 程序
+### 2.5.3 linux 下如何开发Go 程序
 
 说明：linux 下开发go 和windows 开发基本是一样的。只是在运行可执行的程序时，是以`./文件名`方式  
 演示: 在linux 下开发Go 程序。
@@ -527,7 +320,7 @@ hello,go
 atguigu@ubuntu:~/goproject/src/go_code/project01/main$
 ```
 
-### 2.8.4 Mac 下如何开发Go 程序
+### 2.5.4 Mac 下如何开发Go 程序
 
 - 说明：在mac 下开发go 程序和windows 基本一样。  
 - 演示一下：如何在mac 下开发一个hello.go 程序  
@@ -578,10 +371,10 @@ hello,atguigu
 atguiguideMac:main atguigu$
 ```
 
-### 2.8.5 go 语言的快速入门的课堂练习
+### 2.5.5 go 语言的快速入门的课堂练习
 要求 Windows 下开发一个 `hi.go` 程序，可以输出 `"hello,world!"`（5min）。
 
-### 2.8.6 Golang 执行流程分析
+### 2.5.6 Golang 执行流程分析
 
 - 如果是对源码编译后，再执行，Go 的执行流程如下图
 
@@ -596,7 +389,7 @@ atguiguideMac:main atguigu$
 2) 如果我们是直接`go run` go 源代码，那么如果要在另外一个机器上这么运行，也需要go 开发环境，否则无法执行。  
 3) 在编译时，编译器会将程序运行依赖的库文件包含在可执行文件中，所以，可执行文件变大了很多。
 
-### 2.8.7 编译和运行说明
+### 2.5.7 编译和运行说明
 
 1) 有了go 源文件，通过编译器将其编译成机器可以识别的二进制码文件。  
 2) 在该源文件目录下，通过`go build` 对`hello.go` 文件进行编译。可以指定生成的可执行文件名，在  
@@ -637,7 +430,7 @@ D:\programfiles\gocode>
 - 直接运行生成的可执行Go程序，比如hello.exe
 - 通过运行工具`go run` 对源代码文件进行运行。
 
-### 2.8.8 Go 程序开发的注意事项
+### 2.5.8 Go 程序开发的注意事项
 
 1) Go 源文件以`go` 为扩展名。  
 2) Go 应用程序的执行入口是`main()` 函数。这个是和其它编程语言（比如java/c）  
@@ -675,7 +468,7 @@ func main() {
 
 7) 大括号都是成对出现的，缺一不可。
 
-## 2.9 Go 语言的转义字符(escape char)
+## 2.6 Go 语言的转义字符(escape char)
 
 说明:常用的转义字符有如下:  
 1) `\t`：表示一个制表符，通常使用它可以排版。
@@ -728,9 +521,9 @@ func main() {
 }
 ```
 
-## 2.10 Golang 开发常见问题和解决方法
+## 2.7 Golang 开发常见问题和解决方法
 
-### 2.10.1 文件名或者路径错误
+### 2.7.1 文件名或者路径错误
 
 ```text
 D:\programfiles\gocode>go build hello100.go
@@ -750,7 +543,7 @@ D:\programfiles\gocode>hello02.exe
 
 - 解决方法：源文件名不存在或者写错，或者当前路径错误
 
-### 2.10.2 小结和提示
+### 2.7.2 小结和提示
 
 学习编程最容易犯的错是语法错误。Go 要求你必须按照语法规则编写代码。如果你的程序违反了  语法规则，例如：忘记了大括号、引号，或者拼错了单词，Go 编译器都会报语法错误，要求：尝试着去看懂编译器会报告的错误信息。
 
@@ -768,14 +561,14 @@ D:\goproject\src\go_code\chapter02\escapechar\pkg>
 - `undefined: fmt.Println` 表示编译器无法识别 `fmt.Println`，通常是因为没有引入 `fmt` 包，或者 `import` 写法有误。
 - 在文件开头加上 `import "fmt"` 后重新编译即可。
 
-## 2.11 注释(comment)
+## 2.8 注释(comment)
 
-### 2.11.1 介绍注释
+### 2.8.1 介绍注释
 
 - 用于注解说明解释程序的文字就是注释，注释提高了代码的阅读性；  
 - 注释是一个程序员必须要具有的良好编程习惯。将自己的思想通过注释先整理出来，再用代码去体现。
 
-### 2.11.2 在Golang 中注释有两种形式
+### 2.8.2 在Golang 中注释有两种形式
 
 1) 行注释  
 - 基本语法
@@ -822,11 +615,11 @@ fmt.Println("tom说\"i love you\"")
 1) 对于行注释和块注释，被注释的文字，不会被Go 编译器执行。  
 2) 块注释里面不允许有块注释嵌套[注意一下]
 
-## 2.12 规范的代码风格
+## 2.9 规范的代码风格
 
-### 2.12.1 正确的注释和注释风格：
+### 2.9.1 正确的注释和注释风格：
 
-### 2.12.2 正确的缩进和空白
+### 2.9.2 正确的缩进和空白
 
 1) 使用一次 `Tab` 操作，实现缩进,默认整体向右边移动，时候用 `Shift+Tab` 整体向左移  
 
@@ -908,7 +701,7 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 	"ldhelloworIdhelloworlddhelloworlddhelloworlddhelloworlddhelloworld")
 ```
 
-## 2.13 Golang 官方编程指南
+## 2.10 Golang 官方编程指南
 
 - 说明：Golang 官方网站 `https://golang.org`
 
@@ -926,7 +719,7 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 `api`：application program interface :应用程序编程接口。就是我们Go的各个包的各个函数。
 
-## 2.14 Golang 标准库API 文档
+## 2.11 Golang 标准库API 文档
 
 1) `API`（Application Programming Interface，应用程序编程接口）是Golang 提供的基本编程接口。  
 2) Go 语言提供了大量的标准库，因此google 公司也为这些标准库提供了相应的API 文档，用于告诉开发者如何使用这些标准库，以及标准库包含的方法。  
@@ -937,13 +730,13 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 5) 有一个离线版的 `Golang_Manual_By_AstaXie_20120522.chm`
 
-## 2.15 Dos 的常用指令(了解)
+## 2.12 Dos 的常用指令(了解)
 
-### 2.15.1 dos 的基本介绍
+### 2.12.1 dos 的基本介绍
 
 `DOS`：Disk Operating System 磁盘操作系统, 简单说一下windows 的目录结构
 
-### 2.15.2 dos 的基本操作原理
+### 2.12.2 dos 的基本操作原理
 
 ```text
 Dos 的基本操作原理
@@ -951,7 +744,7 @@ Dos 的基本操作原理
 操作指令 md test200  →  Dos 操作系统（核心：解析指令 md）  →  Windows 的目录
 ```
 
-### 2.15.3 目录操作指令
+### 2.12.3 目录操作指令
 
 - 查看当前目录是什么
 
@@ -1037,7 +830,7 @@ d:\test200>rd /s ok300
 ok300，是否确认(Y/N)? y
 ```
 
-### 2.15.4 文件的操作
+### 2.12.4 文件的操作
 
 - 新建或追加内容到文件  
 案例演示：
@@ -1082,7 +875,7 @@ d:\test100\abc100>dir
 d:\test100\abc100>del *.txt
 ```
 
-### 2.15.5 其它指令
+### 2.12.5 其它指令
 
 清屏（记忆口诀：苍老师）：
 
@@ -1096,11 +889,11 @@ d:\test100\abc100>cls
 d:\test100\abc100>exit
 ```
 
-### 2.15.6 综合案例
+### 2.12.6 综合案例
 
 切换到 E 盘下，新建一个目录 `atguigu100`（文件夹），切换到该目录，新建 `a`、`b`、`c` 三个目录，然后切换到 `a`，新建文件 `news.txt`，然后复制文件到 `b` 下，最后都删除。
 
-## 2.16 课后练习题的评讲
+## 2.13 课后练习题的评讲
 
 1) 独立编写Hello,Golang!程序[评讲]
 ```go
@@ -1127,17 +920,21 @@ func main() {
 
 ![图 20](./images/ch02-020.jpg)
 
-## 2.17 本章的知识回顾
+## 2.14 本章的知识回顾
+
+**本课程使用什么开发工具？**
+
+- 统一使用 JetBrains **GoLand**。安装 GoLand 后，在 IDE 中配置或下载 Go SDK 即可开始开发。
 
 **Go 语言的 `SDK` 是什么?**
 
-- SDK 就是软件开发工具包。我们做Go 开发，首先需要先安装并配置好 `SDK`.
+- SDK 就是软件开发工具包。做 Go 开发需要先准备好 Go SDK（可在 GoLand 的 `Go | GOROOT` 中下载或指定本地路径）。
 
-**Golang 环境变量配置及其作用。**
+**Golang 环境变量 / IDE 配置及其作用。**
 
-- `GOROOT`: 指定 go SDK 安装目录。
-- `Path`: 指令 SDK\bin 目录：`go.exe`、`godoc.exe`、`gofmt.exe`
-- `GOPATH`: 就是 golang 工作目录：我们的所有项目的源码都这个目录下。
+- `GOROOT`: 指定 Go SDK 安装目录。
+- `Path` / `PATH`: 把 SDK 的 `bin` 目录加入系统路径后，可在任意终端使用 `go` 命令。
+- `GOPATH`: Go 工作区目录；现代 Go 模块模式下多数依赖会进模块缓存，仍建议了解其含义。
 
 **Golang 程序的编写、编译、运行步骤是什么? 能否一步执行?**
 

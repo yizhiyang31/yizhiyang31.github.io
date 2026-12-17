@@ -25,6 +25,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/ai/nlp/": "NLP",
   "/posts/ai/LangGraph/": "LangGraph",
   "/posts/ai/data-analysis/": "数据分析大模型笔记",
+  "/posts/ai/tools/": "AI 工具笔记",
   "/posts/frontend/": "前端",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
@@ -558,6 +559,23 @@ const dataAnalysisSidebar = [
   },
 ];
 
+const aiToolsArticles = [
+  {
+    text: "Cursor 接入 stylewx MCP",
+    link: "/posts/ai/tools/stylewx-mcp-cursor配置笔记.html",
+  },
+];
+
+const aiToolsSidebar = [
+  {
+    text: "AI 工具笔记",
+    prefix: "/posts/ai/tools/",
+    collapsible: true,
+    expanded: false,
+    children: aiToolsArticles,
+  },
+];
+
 const aiSidebar = [
   ...pythonSidebar,
   ...nlpSidebar,
@@ -568,6 +586,7 @@ const aiSidebar = [
   ...langChain2026Sidebar,
   ...langGraphSidebar,
   ...dataAnalysisSidebar,
+  ...aiToolsSidebar,
 ];
 
 const vue3Articles = [
