@@ -156,7 +156,7 @@
   - FileDescriptor
     > 文件描述符（File descriptor）是计算机科学中的一个术语，是一个用于表述指向文件的引用的抽象化概念。文件描述符在形式上是一个非负整数。实际上，它是一个索引值，指向内核为每一个进程所维护的该进程打开文件的记录表。当程序打开一个现有文件或者创建一个新文件时，内核向进程返回一个文件描述符。在程序设计中，文件描述符这一概念往往只适用于UNIX、Linux这样的操作系统。
     >
-    > ![示意图](../images/a710f3f95bc5a4ef.png)<br>图片文字（OCR）：率 lnstances Of the fi[e descr 、 讠 亡 引 、 c 饭 IS s S e rve as an opaque hand[e 率 亡 0 the under 、 [ying machine-spectfic structure representing an 0 n fi[e, an 0 n socket, 率 u S {@L FiLeInputStream 率 舁 〕 >A [ 讠 ca 亡 讠 巧 s h 0 u [ d no 亡 @g_u_tt_g_c pavani Dtwanj1 @5_@n_C_g JDKI · 9 0 S 0 rC 0 Sink Of bytes. a fi[e descr 、 亡 引 、 is 亡 0 0 、 eate a {@《也n々 Fi [ eOutputStream} 亡 0 contain 讠 亡 ． create their own fi[e descr 、 亡 引 、 s ． public final class Fi1eDescr 、 iptor 、 int fd; private long handle; private private C10seab1e parent; L1st<C10seab1e> otherparents; private boolean closed ； private
+    > ![示意图](../images/a710f3f95bc5a4ef.png)<br>图片文字（OCR）：率 lnstances Of the fi[e descr 、 讠 亡 引 、 c 饭 IS s S e rve as an opaque hand[e 率 亡 0 the under 、 [ying machine-spectfic structure representing an 0 n fi[e, an 0 n socket, 率 u S {@L FiLeInputStream 率 舁 〕 >A [ 讠 ca 亡 讠 巧 s h 0 u [ d no 亡 @g_u_tt_g_c pavani Dtwanj1 @5_@n_C_g JDKI · 9 0 S 0 rC 0 Sink Of bytes. a fi[e descr 、 亡 引 、 is 亡 0 0 、 eate a {@《也n々 Fi [ eOutputStream} 亡 0 contain 讠 亡 ． create their own fi[e descr 、 亡 引 、 s ． public final class Fi1eDescr 、 iptor 、 int fd; private long handle; private private C10seab1e parent; L1st&lt;C10seab1e> otherparents; private boolean closed ； private
 
 - 首次浅谈IO多路复用，<br>IO多路复用是什么
 

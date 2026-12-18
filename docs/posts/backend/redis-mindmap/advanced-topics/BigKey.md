@@ -195,7 +195,7 @@
     > ![示意图](../images/1c2d727ec6dff0f7.png)<br>图片文字（OCR）：Redis HSCAN 命 甲 于 洙 代 冶 希 中 的 鼕 后 灯 ： 语 法 redis HSCAN 品 基 法 如 下 。 5 [ 射 刂 匚 」 「 SO 「 [ ÅT 〔 pattern] LCOLINT CLlrSOr _ 《 小 ： pattern - 匹 配 的 ： count 一 从 数 窦 多 少 元 · 认 值 大 10 。 可 用 版 本 返 回 值 返 回 的 每 个 元 都 是 一 个 元 每 一 个 元 元 一 个 字 〔 和 （ “ 地 到 生 ：
 
   - 阿里手册
-    > ![示意图](../images/09d509d5842dc551.png)<br>图片文字（OCR）：1 · HashH*: hscan + hdel public void de1BigHash(String host, int port, String passwor 、 d, new ]edis(host, port), ]edis jedis String bigHashKey) { if （ pas sword ！ = nu11 & & ！ “ j edis 。 auth (password); C u rS 0 .equals(password)) { ScanParams() ． 匚 ount （ 193 ） ； ScanResu1t<Entry<String, jedis 。 hscan(bigHashKey , String> > scanResuIt C SOr List<Entry<String, String>> entryList = scanResu1t.getResu1t(), if (entr 、 yList ！ = nu11 & & ！ entr 、 yList.isEmpty()) { for (Entr 、 y<String, Str 、 ing> entr 、 y ： entr 、 yList) { jedis.hde1(bigHashKey, entr 、 y.getKey()); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ／ ／ 梁 b 讠 g 々 jedis 。 del （ bigHashKey) ，
+    > ![示意图](../images/09d509d5842dc551.png)<br>图片文字（OCR）：1 · HashH*: hscan + hdel public void de1BigHash(String host, int port, String passwor 、 d, new ]edis(host, port), ]edis jedis String bigHashKey) { if （ pas sword ！ = nu11 & & ！ “ j edis 。 auth (password); C u rS 0 .equals(password)) { ScanParams() ． 匚 ount （ 193 ） ； ScanResu1t&lt;Entry&lt;String, jedis 。 hscan(bigHashKey , String> > scanResuIt C SOr List&lt;Entry&lt;String, String>> entryList = scanResu1t.getResu1t(), if (entr 、 yList ！ = nu11 & & ！ entr 、 yList.isEmpty()) { for (Entr 、 y&lt;String, Str 、 ing> entr 、 y ： entr 、 yList) { jedis.hde1(bigHashKey, entr 、 y.getKey()); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ／ ／ 梁 b 讠 g 々 jedis 。 del （ bigHashKey) ，
 
 - list
 
@@ -223,7 +223,7 @@
   - 阿里手册
     > <br>
     >
-    > ![示意图](../images/dd62f970477b168b.png)<br>图片文字（OCR）：土 SetBJ*: sscan + srem public void de1BigSet(String host, int por 、 t, String password, new ]edis(host, port), ]edis jedis if （ pas sword ！ = nu11 & & ！ “ .equals(password)) { j edis 。 auth (password); new ScanParams() ． 匚 ount （ 193 ） ； C u rS 0 jedis 。 sscan( bigSetKey 丿 ScanResuIt<String> scanResuIt scanResu1t 。 getResu1t （ 〕 ， List<Str 、 ing> memberList if (memberList ！ = nu11 & & !memberList.isEmpty()) { for （ String member memberList) { j edis ． s rem( bigSetKey, member); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ／ ／ 0 》 梁 b 讠 g 々 jedis 。 del （ bigSetKey) ； Str 、 ing bigSetKey ） { Cu TS 0
+    > ![示意图](../images/dd62f970477b168b.png)<br>图片文字（OCR）：土 SetBJ*: sscan + srem public void de1BigSet(String host, int por 、 t, String password, new ]edis(host, port), ]edis jedis if （ pas sword ！ = nu11 & & ！ “ .equals(password)) { j edis 。 auth (password); new ScanParams() ． 匚 ount （ 193 ） ； C u rS 0 jedis 。 sscan( bigSetKey 丿 ScanResuIt&lt;String> scanResuIt scanResu1t 。 getResu1t （ 〕 ， List&lt;Str 、 ing> memberList if (memberList ！ = nu11 & & !memberList.isEmpty()) { for （ String member memberList) { j edis ． s rem( bigSetKey, member); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ／ ／ 0 》 梁 b 讠 g 々 jedis 。 del （ bigSetKey) ； Str 、 ing bigSetKey ） { Cu TS 0
 
 - zset
 
@@ -237,7 +237,7 @@
   - 阿里手册
     > <br>
     >
-    > ![示意图](../images/1c2a26ec40b06b5c.png)<br>图片文字（OCR）：4 ． SortedSetE*: zscan + zrem public void de18igZset(String host, int por 、 t, String password, new ]edis(host, port), ]edis jedis if （ pas sword ！ = nL 」 11 & & ！ “ .equals(password)) { j edis 。 auth (password); new ScanParams() ． 匚 ount （ 193 ） ； 、 匚 」 rS 0 ScanResu1t<Tup1e> scanResu1t = jedis.zscan(bigZsetKey, scanResu1t. getResu1t （ ） ； List<Tup1e> tup1eList if (tup1eList ！ = nu11 & & ！ tup1eList.isEmpty()) { for (Tup1e tuple ： tup1eList) { jedis.zrem(bigZsetKey, tup1e.getE1ement()); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ff]*bigkey jedis .del （ bigZsetKey) , String bigZsetKey) { Cu rS 0
+    > ![示意图](../images/1c2a26ec40b06b5c.png)<br>图片文字（OCR）：4 ． SortedSetE*: zscan + zrem public void de18igZset(String host, int por 、 t, String password, new ]edis(host, port), ]edis jedis if （ pas sword ！ = nL 」 11 & & ！ “ .equals(password)) { j edis 。 auth (password); new ScanParams() ． 匚 ount （ 193 ） ； 、 匚 」 rS 0 ScanResu1t&lt;Tup1e> scanResu1t = jedis.zscan(bigZsetKey, scanResu1t. getResu1t （ ） ； List&lt;Tup1e> tup1eList if (tup1eList ！ = nu11 & & ！ tup1eList.isEmpty()) { for (Tup1e tuple ： tup1eList) { jedis.zrem(bigZsetKey, tup1e.getE1ement()); scanResu1t .getStr 、 ingCursor 、 0 ； C SOr } while （ ！ " “ .equals(cursor)); ff]*bigkey jedis .del （ bigZsetKey) , String bigZsetKey) { Cu rS 0
 
 ## BigKey生产调优
 

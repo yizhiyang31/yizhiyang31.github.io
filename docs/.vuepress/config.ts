@@ -1022,7 +1022,11 @@ export default defineUserConfig({
     markdown: {
       mermaid: true,
       math: true,
-      attrs: true,
+      // Inline attrs like {.img-border} stay enabled; dict dumps remain text.
+      attrs: {
+        allowed: ["id", "class", "style"],
+        rule: ["inline", "fence", "heading", "table"],
+      },
       highlighter: {
         type: "shiki",
         themes: {

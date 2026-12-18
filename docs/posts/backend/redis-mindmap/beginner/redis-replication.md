@@ -39,7 +39,7 @@
 #### master如果配置了requirepass参数，需要密码登陆
 
 #### 那么slave就要配置masterauth来设置校验密码，<br>否则的话master会拒绝slave的访问请求
-> ![示意图](../images/e97652ac2c444946.png)<br>图片文字（OCR）：530 531 532 533 535 536 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before # starting the replication synchronization process, otherwise the master will refuse the replica request. masterauth <master- password> masterauth 111111
+> ![示意图](../images/e97652ac2c444946.png)<br>图片文字（OCR）：530 531 532 533 535 536 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before # starting the replication synchronization process, otherwise the master will refuse the replica request. masterauth &lt;master- password> masterauth 111111
 
 ### 基本操作命令
 
@@ -137,7 +137,7 @@
   > ![示意图](../images/747306f3f0a2d137.png)<br>图片文字（OCR）：1377 1378 appen 1 ename "appen on y. ao 1380 # FO r convenience, Redis stores all persistent append- only files in a dedicated # directory. The name Of the directory is determined by the appenddirname 1381 # configuration parameter. 1382 1383 1384 appenddirname "appendonlydir" 1385
 
 - 从机访问主机的通行密码masterauth，必须
-  > ![示意图](../images/26ec775558e26ba0.png)<br>图片文字（OCR）：526 # # replicaof <masterip> <masterpor > 527 replicaof 192 ． 168 ． 111 ． 183 6379 528 530 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before 531 # starting the replication synchronization process, otherwise the master will 532 # refuse the replica request. 533 # masterauth <master- password> 535 masterauth " 111111 " 536 537
+  > ![示意图](../images/26ec775558e26ba0.png)<br>图片文字（OCR）：526 # # replicaof &lt;masterip> &lt;masterpor > 527 replicaof 192 ． 168 ． 111 ． 183 6379 528 530 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before 531 # starting the replication synchronization process, otherwise the master will 532 # refuse the replica request. 533 # masterauth &lt;master- password> 535 masterauth " 111111 " 536 537
 
   - 从机需要配置，主机不用
 
@@ -156,12 +156,12 @@
     - 配置从机6380
       > <br>
       >
-      > ![示意图](../images/0c435ac75ebcb435.png)<br>图片文字（OCR）：replicaof <masterip> <masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6379 528 529 # If the master is password protected （ using the " requirepass" configuration 530 # directive below) it is possible tO tell the replica tO authenticate before 531 starting the replication synchronization process, otherwise the master will 532 refuse the replica request. 533 534 # masterauth <master- password> 535 masterauth 111111 536 537
+      > ![示意图](../images/0c435ac75ebcb435.png)<br>图片文字（OCR）：replicaof &lt;masterip> &lt;masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6379 528 529 # If the master is password protected （ using the " requirepass" configuration 530 # directive below) it is possible tO tell the replica tO authenticate before 531 starting the replication synchronization process, otherwise the master will 532 refuse the replica request. 533 534 # masterauth &lt;master- password> 535 masterauth 111111 536 537
 
     - 配置从机6381
       > <br>
       >
-      > ![示意图](../images/9893998866ad7214.png)<br>图片文字（OCR）：replicaof <masterip> <masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6379 528 529 # If the master is password protected （ using the " requirepass" configuration 530 # directive below) it is possible tO tell the replica tO authenticate before 531 starting the replication synchronization process, otherwise the master will 532 refuse the replica request. 533 534 # masterauth <master- password> 535 masterauth 111111 536
+      > ![示意图](../images/9893998866ad7214.png)<br>图片文字（OCR）：replicaof &lt;masterip> &lt;masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6379 528 529 # If the master is password protected （ using the " requirepass" configuration 530 # directive below) it is possible tO tell the replica tO authenticate before 531 starting the replication synchronization process, otherwise the master will 532 refuse the replica request. 533 534 # masterauth &lt;master- password> 535 masterauth 111111 536
 
   - 先master后两台slave依次启动
     > ![示意图](../images/4c7c19f1ff143692.png)<br>图片文字（OCR）：redis- server /myredis/redis6379. conf [ rootazyy redis- cli 一 a 111111 [ rootazyy Warn1ng: US1ng a passwor W1t 127 ． 0 ． 0 ． 七 6379 > keys * 1 ） " k1" 一 u' optlon on the command line interface may not be safe.

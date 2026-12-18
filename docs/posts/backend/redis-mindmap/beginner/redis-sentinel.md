@@ -93,39 +93,39 @@
 
   - 工作目录
 
-- sentinel monitor <master-name> <ip> <redis-port> <quorum>
+- sentinel monitor &lt;master-name> &lt;ip> &lt;redis-port> &lt;quorum>
 
   - 设置要监控的master服务器
 
   - quorum表示最少有几个哨兵认可客观下线，<br>同意故障迁移的法定票数。
     > 行尾最后的quorum代表什么意思呢？quorum：确认客观下线的最少的哨兵数量
     >
-    > ![示意图](../images/39dce096df2eb0cf.png)<br>图片文字（OCR）：sentinel monitor <master- name> <iP> < redis- port> <quorum> # Tells Sentinel to monito # （ 0bjectively Down) state only if at least <quorum> sentinels agre # Note that whatever is the 0D0 N quorum, a Sentinel will requi re tO # be elected by the majority Of the known Sentinels in order tO a failover, SO no failover can be performed in minority. # Replicas a re auto- discovered, SO you don' t need tO specify replicas in # any way. Sentinel itself will rewrite this configuration file adding # the replicas using additional configuration options. # AISO note that the configuration file is rewritten when a replica is promoted tO master. # Note: master name should not include special characters 0 r spaces. # The valid charset is A- z 0 一 9 and the three characters
+    > ![示意图](../images/39dce096df2eb0cf.png)<br>图片文字（OCR）：sentinel monitor &lt;master- name> &lt;iP> < redis- port> &lt;quorum> # Tells Sentinel to monito # （ 0bjectively Down) state only if at least &lt;quorum> sentinels agre # Note that whatever is the 0D0 N quorum, a Sentinel will requi re tO # be elected by the majority Of the known Sentinels in order tO a failover, SO no failover can be performed in minority. # Replicas a re auto- discovered, SO you don' t need tO specify replicas in # any way. Sentinel itself will rewrite this configuration file adding # the replicas using additional configuration options. # AISO note that the configuration file is rewritten when a replica is promoted tO master. # Note: master name should not include special characters 0 r spaces. # The valid charset is A- z 0 一 9 and the three characters
     >
     > 我们知道，网络是不可靠的，有时候一个sentinel会因为网络堵塞而误以为一个master redis已经死掉了，在sentinel集群环境下需要多个sentinel互相沟通来确认某个master是否真的死了，quorum这个参数是进行客观下线的一个依据，意思是至少有quorum个sentinel认为这个master有故障，才会对这个master进行下线以及故障转移。因为有的时候，某个sentinel节点可能因为自身网络原因，导致无法连接master，而此时master并没有出现故障，所以，这就需要多个sentinel都一致认为该master有问题，才可以进行下一步操作，这就保证了公平性和高可用。
 
-- sentinel auth-pass <master-name> <password>
+- sentinel auth-pass &lt;master-name> &lt;password>
 
   - master设置了密码，连接master服务的密码
 
 - 其它
-  > sentinel down-after-milliseconds <master-name> <milliseconds>：
+  > sentinel down-after-milliseconds &lt;master-name> &lt;milliseconds>：
   >
   > 指定多少毫秒之后，主节点没有应答哨兵，此时哨兵主观上认为主节点下线
   >
-  > sentinel parallel-syncs <master-name> <nums>：
+  > sentinel parallel-syncs &lt;master-name> &lt;nums>：
   >
   > 表示允许并行同步的slave个数，当Master挂了后，哨兵会选出新的Master，此时，剩余的slave会向新的master发起同步数据
   >
-  > sentinel failover-timeout <master-name> <milliseconds>：
+  > sentinel failover-timeout &lt;master-name> &lt;milliseconds>：
   >
   > 故障转移的超时时间，进行故障转移时，如果超过设置的毫秒，表示故障转移失败
   >
-  > sentinel notification-script <master-name> <script-path> ：
+  > sentinel notification-script &lt;master-name> &lt;script-path> ：
   >
   > 配置当某一事件发生时所需要执行的脚本
   >
-  > sentinel client-reconfig-script <master-name> <script-path>：
+  > sentinel client-reconfig-script &lt;master-name> &lt;script-path>：
   >
   > 客户端重新配置主节点参数脚本
 
@@ -164,27 +164,27 @@
   >
   > | 1 | 169机器上新建redis6379.conf配置文件，由于要配合本次案例，请设置masterauth项访问密码为111111，不然后续可能报错master_link_status:down |
   > | --- | --- |
-  > | 2 | 172机器上新建redis6380.conf配置文件，设置好replicaof <masterip> <masterport> |
-  > | 3 | 173机器上新建redis6381.conf配置文件，设置好replicaof <masterip> <masterport> |
+  > | 2 | 172机器上新建redis6380.conf配置文件，设置好replicaof &lt;masterip> &lt;masterport> |
+  > | 3 | 173机器上新建redis6381.conf配置文件，设置好replicaof &lt;masterip> &lt;masterport> |
 
 - 请看一眼redis6379.conf、redis6380.conf、redis6381.conf<br>我们自己填写主从复制相关内容
 
   - 主机6379
-    > ![示意图](../images/824a1687292ab199.png)<br>图片文字（OCR）：replicaof <masterip> <masterport> 527 528 # If the master is password protected （ using the " requirepass" configuration 529 # directive below) it is possible tO tell the replica tO authenticate before 530 # starting the replication synchronization process, otherwise the master will 531 refuse the replica request. 532 533 # masterauth <master- password> 534 masterauth " 111111 " 535
+    > ![示意图](../images/824a1687292ab199.png)<br>图片文字（OCR）：replicaof &lt;masterip> &lt;masterport> 527 528 # If the master is password protected （ using the " requirepass" configuration 529 # directive below) it is possible tO tell the replica tO authenticate before 530 # starting the replication synchronization process, otherwise the master will 531 refuse the replica request. 532 533 # masterauth &lt;master- password> 534 masterauth " 111111 " 535
     >
     > 6379后续可能会变成从机，需要设置访问新主机的密码， 请设置masterauth项访问密码为111111，
     >
     > 不然后续可能报错master_link_status:down
 
   - 6380
-    > ![示意图](../images/2119531e13af2b89.png)<br>图片文字（OCR）：526 # # replicaof <masterip> <masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6370 528 529 530 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before 531 # starting the replication synchronization process, otherwise the master will 532 # refuse the replica request. 533 534 # # masterauth <master- password> 535 masterauth " 111111 " 536 537
+    > ![示意图](../images/2119531e13af2b89.png)<br>图片文字（OCR）：526 # # replicaof &lt;masterip> &lt;masterport> 527 replicaof 192 ． 168 ． 111 ． 169 6370 528 529 530 # If the master is password protected （ using the " requirepass" configuration # directive below) it is possible tO tell the replica tO authenticate before 531 # starting the replication synchronization process, otherwise the master will 532 # refuse the replica request. 533 534 # # masterauth &lt;master- password> 535 masterauth " 111111 " 536 537
     >
     > <br>
     >
     > 具体IP地址和密码根据你本地真实情况，酌情修改
 
   - 6381
-    > ![示意图](../images/e496970d768fe829.png)<br>图片文字（OCR）：replicaof <masterip> <masterport> 526 replicaof 192 ． 168 ． 111 ． 169 6379 527 528 # If the master is password protected （ using the " requirepass" configuration 529 # directive below) it is possible tO tell the replica tO authenticate before 530 # starting the replication synchronization process, otherwise the master will 531 refuse the replica request. 532 533 # masterauth <master- password> 534 masterauth " 111111 " 535
+    > ![示意图](../images/e496970d768fe829.png)<br>图片文字（OCR）：replicaof &lt;masterip> &lt;masterport> 526 replicaof 192 ． 168 ． 111 ． 169 6379 527 528 # If the master is password protected （ using the " requirepass" configuration 529 # directive below) it is possible tO tell the replica tO authenticate before 530 # starting the replication synchronization process, otherwise the master will 531 refuse the replica request. 532 533 # masterauth &lt;master- password> 534 masterauth " 111111 " 535
     >
     > <br>
     >
@@ -327,9 +327,9 @@
 - 说明
   > 所谓主观下线（Subjectively Down， 简称 SDOWN）指的是单个Sentinel实例对服务器做出的下线判断，即单个sentinel认为某个服务下线（有可能是接收不到订阅，之间的网络不通等等原因）。主观下线就是说如果服务器在[sentinel down-after-milliseconds]给定的毫秒数之内没有回应PING命令或者返回一个错误消息， 那么这个Sentinel会主观的(单方面的)认为这个master不可以用了，o(╥﹏╥)o
   >
-  > ![示意图](../images/e605f53260cf5cb1.png)<br>图片文字（OCR）：sentinel down- after- milliseconds <master- name> <miIIisecondS> 106 107 # Number Of milliseconds the master （ 0 r any attached replica 0 r sentinel) should 108 # be unreachable （ as in, not acceptable reply tO PING, continuously, for the 109 specified period) in order tO consider it in S_DOWN state （ Subjectively 110 111 # Down) 生 土 配 置 文 件 se i nel.conf 默 认 值 112 13 # Default i s 30 seconds. sentinel down- after- milliseconds mymaster 30000 114 115
+  > ![示意图](../images/e605f53260cf5cb1.png)<br>图片文字（OCR）：sentinel down- after- milliseconds &lt;master- name> &lt;miIIisecondS> 106 107 # Number Of milliseconds the master （ 0 r any attached replica 0 r sentinel) should 108 # be unreachable （ as in, not acceptable reply tO PING, continuously, for the 109 specified period) in order tO consider it in S_DOWN state （ Subjectively 110 111 # Down) 生 土 配 置 文 件 se i nel.conf 默 认 值 112 13 # Default i s 30 seconds. sentinel down- after- milliseconds mymaster 30000 114 115
   >
-  > sentinel down-after-milliseconds <masterName> <timeout>
+  > sentinel down-after-milliseconds &lt;masterName> &lt;timeout>
   >
   > 表示master被当前sentinel实例认定为失效的间隔时间，这个配置其实就是进行主观下线的一个依据
   >
@@ -344,7 +344,7 @@
   >
   > masterName是对某个master+slave组合的一个区分标识(一套sentinel可以监听多组master+slave这样的组合)
   >
-  > ![示意图](../images/265a7c180e1affd9.png)<br>图片文字（OCR）：sentinel monitor <master- name <iP> redis- port> <quorum> 56 57 58 # Tells Sentinel to monitor this master, and to consider it in 0 DOWN # （ 0bjectively Down) state only if at least <quorum> sentinels agree. 59 # Note that whatever is the 0D0 N quorum, a Sentinel will requi re tO 61 # be elected by the majority Of the known Sentinels in order tO 62 a failover, SO no failover can be performed in minority. 63 # Replicas a re auto- discovered, SO you don' t need tO specify replicas in 65 # any way. Sentinel itself will rewrite this configuration file adding 66 # the replicas using additional configuration options. 67 # AISO note that the configuration file is rewritten when a 68 replica is promoted tO master. 69 70 # # Note: master name should not include special characters 0 r spaces. 71 72 # The valid charset is A- z 0 一 9 and the th ree characters sentinel monitor mymaster 127 ． 0 ． 0 ． 1 6379 2 73
+  > ![示意图](../images/265a7c180e1affd9.png)<br>图片文字（OCR）：sentinel monitor &lt;master- name &lt;iP> redis- port> &lt;quorum> 56 57 58 # Tells Sentinel to monitor this master, and to consider it in 0 DOWN # （ 0bjectively Down) state only if at least &lt;quorum> sentinels agree. 59 # Note that whatever is the 0D0 N quorum, a Sentinel will requi re tO 61 # be elected by the majority Of the known Sentinels in order tO 62 a failover, SO no failover can be performed in minority. 63 # Replicas a re auto- discovered, SO you don' t need tO specify replicas in 65 # any way. Sentinel itself will rewrite this configuration file adding 66 # the replicas using additional configuration options. 67 # AISO note that the configuration file is rewritten when a 68 replica is promoted tO master. 69 70 # # Note: master name should not include special characters 0 r spaces. 71 72 # The valid charset is A- z 0 一 9 and the th ree characters sentinel monitor mymaster 127 ． 0 ． 0 ． 1 6379 2 73
   >
   > **quorum这个参数是进行客观下线的一个依据**，法定人数/法定票数
   >
@@ -353,7 +353,7 @@
 #### 选举出领导者哨兵(哨兵中选出兵王)
 > <br>
 >
-> ![示意图](../images/2662bf1c5ee39b65.png)<br>图片文字（OCR）：# sentinel monitor <master- name> <iP> < redis- port> <quorum> # （ 0bjectively Down 〕 state only if at least <quorum> sentinels agree. # Note that whatever i s require tO # be elected bv the maioritv Of the known Sentinels in order tO start failover, SO no failover can be performed in minority. # Replicas a re auto- discovered, SO you don' t need tO specify replicas in # any way. Sentinel itself will rewrite this configuration file adding # the replicas using additional configuration options. # AISO note that the configuration file is rewritten when a replica is promoted tO master. # Note: master name should not include special characters 0 r spaces. # The valid charset is A- z 0 一 9 and the th ree characters sentinel monitor mymaster 127 ． 0 ． 0 ． 1 6379 2 # sentinel auth- paSS <master- name> <password>
+> ![示意图](../images/2662bf1c5ee39b65.png)<br>图片文字（OCR）：# sentinel monitor &lt;master- name> &lt;iP> < redis- port> &lt;quorum> # （ 0bjectively Down 〕 state only if at least &lt;quorum> sentinels agree. # Note that whatever i s require tO # be elected bv the maioritv Of the known Sentinels in order tO start failover, SO no failover can be performed in minority. # Replicas a re auto- discovered, SO you don' t need tO specify replicas in # any way. Sentinel itself will rewrite this configuration file adding # the replicas using additional configuration options. # AISO note that the configuration file is rewritten when a replica is promoted tO master. # Note: master name should not include special characters 0 r spaces. # The valid charset is A- z 0 一 9 and the th ree characters sentinel monitor mymaster 127 ． 0 ． 0 ． 1 6379 2 # sentinel auth- paSS &lt;master- name> &lt;password>
 
 - 当主节点被判断客观下线以后，各个哨兵节点会进行协商，<br>先选举出一个领导者哨兵节点（兵王）并由该领导者节点，<br>也即被选举出的兵王进行failover（故障迁移）
 
