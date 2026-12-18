@@ -52,7 +52,7 @@ func main() {
 
 要求如下：
 
-1) 定义两个匿名函数
+1. 定义两个匿名函数
 
 ```go
 test1 := func(v1 int, v2 int) {
@@ -64,7 +64,7 @@ test2 := func(v1 int, v2 int, s string) {
 }
 ```
 
-2) 定义一个适配器函数用作统一处理接口，其大致结构如下：
+2. 定义一个适配器函数用作统一处理接口，其大致结构如下：
 
 ```go
 bridge := func(call interface{}, args ...interface{}) {
@@ -78,24 +78,24 @@ bridge(test1, 1, 2)
 bridge(test2, 1, 2, "test2")
 ```
 
-3) 要求使用反射机制完成 (note: 学习reflect后，回头来解决)
+3. 要求使用反射机制完成 (note: 学习reflect后，回头来解决)
 
 ## 17.3 反射的基本介绍
 
 ### 17.3.1 基本介绍
 
-1) 反射可以在运行时动态获取变量的各种信息, 比如变量的类型(type)，类别(kind)  
-2) 如果是结构体变量，还可以获取到结构体本身的信息(包括结构体的字段、方法)  
-3) 通过反射，可以修改变量的值，可以调用关联的方法。  
-4) 使用反射，需要import (“reflect”)  
-5) 示意图
+1. 反射可以在运行时动态获取变量的各种信息, 比如变量的类型(type)，类别(kind)  
+2. 如果是结构体变量，还可以获取到结构体本身的信息(包括结构体的字段、方法)  
+3. 通过反射，可以修改变量的值，可以调用关联的方法。  
+4. 使用反射，需要import (“reflect”)  
+5. 示意图
 
 ![图 3](./images/ch17-003.jpg)
 
 ### 17.3.2 反射的应用场景
 
 反射常见应用场景有以下两种  
-1) 不知道接口调用哪个函数，根据传入参数在运行时确定调用的具体接口，这种需要对函数或方法反射。例如以下这种桥接模式，比如我前面提出问题。
+1. 不知道接口调用哪个函数，根据传入参数在运行时确定调用的具体接口，这种需要对函数或方法反射。例如以下这种桥接模式，比如我前面提出问题。
 
 ```go
 func bridge(funcPtr interface{}, args ...interface{})
@@ -103,7 +103,7 @@ func bridge(funcPtr interface{}, args ...interface{})
 
 第一个参数funcPtr以接口的形式传入函数指针，函数参数args以可变参数的形式传入，bridge函数中可以用反射来动态执行funcPtr函数
 
-2) 对结构体序列化时，如果结构体有指定Tag，也会使用到反射生成对应的字符串。
+2. 对结构体序列化时，如果结构体有指定Tag，也会使用到反射生成对应的字符串。
 
 ```go
 package main
@@ -134,12 +134,12 @@ func main() {
 
 ### 17.3.3 反射重要的函数和概念
 
-1) `reflect.TypeOf(变量名)`, 获取变量的类型，返回reflect.Type类型  
-2) `reflect.ValueOf(变量名)`, 获取变量的值，返回reflect.Value类型。reflect.Value是一个结构体类型。【看文档】，通过reflect.Value, 可以获取到关于该变量的很多信息。
+1. `reflect.TypeOf(变量名)`, 获取变量的类型，返回reflect.Type类型  
+2. `reflect.ValueOf(变量名)`, 获取变量的值，返回reflect.Value类型。reflect.Value是一个结构体类型。【看文档】，通过reflect.Value, 可以获取到关于该变量的很多信息。
 
 ![图 6](./images/ch17-006.png)
 
-3) 变量、interface{} 和reflect.Value 是可以相互转换的，这点在实际开发中，会经常使用到。画出示意图
+3. 变量、interface{} 和reflect.Value 是可以相互转换的，这点在实际开发中，会经常使用到。画出示意图
 
 ![图 7](./images/ch17-007.jpg)
 
@@ -227,16 +227,16 @@ func main() {
 
 ## 17.5 反射的注意事项和细节
 
-1) reflect.Value.Kind，获取变量的类别，返回的是一个常量
+1. reflect.Value.Kind，获取变量的类别，返回的是一个常量
 
 ![图 9](./images/ch17-009.jpg)
 
-2) Type 和Kind 的区别  
+2. Type 和Kind 的区别  
 Type 是类型, Kind 是类别，Type 和Kind 可能是相同的，也可能是不同的.  
 比如:var num int = 10num 的Type 是int , Kind 也是int  
 比如:var stu Studentstu 的Type 是pkg1.Student , Kind 是struct
 
-3) 通过反射可以运行变量在 `interface{}` 和 `reflect.Value` 之间相互转换，这点在前面画过示意图并在快速入门案例中讲解过，这里我们看下是如何在代码中体现的.
+3. 通过反射可以运行变量在 `interface{}` 和 `reflect.Value` 之间相互转换，这点在前面画过示意图并在快速入门案例中讲解过，这里我们看下是如何在代码中体现的.
 
 变量 <-------> interface{} <-------> reflect.Value
 
@@ -252,7 +252,7 @@ if ok {
 }
 ```
 
-4) 使用反射的方式来获取变量的值(并返回对应的类型)，要求数据类型匹配，比如x是int, 那么就应该使用 `reflect.Value(x).Int()`, 而不能使用其它的，否则报panic
+4. 使用反射的方式来获取变量的值(并返回对应的类型)，要求数据类型匹配，比如x是int, 那么就应该使用 `reflect.Value(x).Int()`, 而不能使用其它的，否则报panic
 
 ```go
 func (Value) Int
@@ -269,7 +269,7 @@ func testInt(b interface{}) {
 }
 ```
 
-5) 通过反射的来修改变量, 注意当使用SetXxx 方法来设置需要通过对应的指针类型来完成, 这样才能改变传入的变量的值, 同时需要使用到reflect.Value.Elem()方
+5. 通过反射的来修改变量, 注意当使用SetXxx 方法来设置需要通过对应的指针类型来完成, 这样才能改变传入的变量的值, 同时需要使用到reflect.Value.Elem()方
 
 ```go
 func testInt(b interface{}) {
@@ -285,15 +285,15 @@ func main() {
 }
 ```
 
-6) reflect.Value.Elem() 应该如何理解？
+6. reflect.Value.Elem() 应该如何理解？
 
 ![图 12](./images/ch17-012.jpg)
 
 ## 17.6 反射课堂练习
 
-1) 给你一个变量var v float64 = 1.2 , 请使用反射来得到它的reflect.Value, 然后获取对应的Type,  
+1. 给你一个变量var v float64 = 1.2 , 请使用反射来得到它的reflect.Value, 然后获取对应的Type,  
 Kind 和值，并将reflect.Value 转换成interface{}, 再将interface{} 转换成float64. [不说：]  
-2) 看段代码，判断是否正确，为什么
+2. 看段代码，判断是否正确，为什么
 
 ```go
 package main
@@ -332,7 +332,7 @@ func main() {
 
 ## 17.7 反射最佳实践
 
-1) 使用反射来遍历结构体的字段，调用结构体的方法，并获取结构体标签的值
+1. 使用反射来遍历结构体的字段，调用结构体的方法，并获取结构体标签的值
 
 ```go
 package main
@@ -421,14 +421,14 @@ func main() {
 }
 ```
 
-2) 使用反射的方式来获取结构体的tag 标签, 遍历字段的值，修改字段值，调用结构体方法(要求：通过传递地址的方式完成, 在前面案例上修改即可)  
-3) 定义了两个函数test1 和test2，定义一个适配器函数用作统一处理接口【了解】  
-4) 使用反射操作任意结构体类型：【了解】  
-5) 使用反射创建并操作结构体
+2. 使用反射的方式来获取结构体的tag 标签, 遍历字段的值，修改字段值，调用结构体方法(要求：通过传递地址的方式完成, 在前面案例上修改即可)  
+3. 定义了两个函数test1 和test2，定义一个适配器函数用作统一处理接口【了解】  
+4. 使用反射操作任意结构体类型：【了解】  
+5. 使用反射创建并操作结构体
 
 ## 17.8 课后作业
 要求：  
-1) 编写一个 Cal 结构体，有两个字段 Num1, 和 Num2。  
-2) 方法 GetSub(name string)  
-3) 使用反射遍历 Cal 结构体所有的字段信息.  
-4) 使用反射机制完成对 GetSub 的调用，输出形式为 "tom 完成了减法运行，8 - 3 = 5"
+1. 编写一个 Cal 结构体，有两个字段 Num1, 和 Num2。  
+2. 方法 GetSub(name string)  
+3. 使用反射遍历 Cal 结构体所有的字段信息.  
+4. 使用反射机制完成对 GetSub 的调用，输出形式为 "tom 完成了减法运行，8 - 3 = 5"

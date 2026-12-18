@@ -62,11 +62,11 @@ func main() {
 ```
 
 - 对上面代码的说明  
-1) map 在使用前一定要make  
-2) map 的key 是不能重复，如果重复了，则以最后这个key-value 为准  
-3) map 的value 是可以相同的.  
-4) map 的key-value 是无序  
-5) make 内置函数数目
+1. map 在使用前一定要make  
+2. map 的key 是不能重复，如果重复了，则以最后这个key-value 为准  
+3. map 的value 是可以相同的.  
+4. map 的key-value 是无序  
+5. make 内置函数数目
 
 ![图 2](./images/ch09-002.jpg)
 
@@ -322,9 +322,9 @@ func main() {
 
 ### 9.7.1 基本介绍
 
-1) golang 中没有一个专门的方法针对map 的key 进行排序  
-2) golang 中的map 默认是无序的，注意也不是按照添加的顺序存放的，你每次遍历，得到的输出可能不一样. 【案例演示1】  
-3) golang 中map 的排序，是先将key 进行排序，然后根据key 值遍历输出即可
+1. golang 中没有一个专门的方法针对map 的key 进行排序  
+2. golang 中的map 默认是无序的，注意也不是按照添加的顺序存放的，你每次遍历，得到的输出可能不一样. 【案例演示1】  
+3. golang 中map 的排序，是先将key 进行排序，然后根据key 值遍历输出即可
 
 ### 9.7.2 案例演示
 
@@ -370,12 +370,12 @@ func main() {
 
 ## 9.8 map 使用细节
 
-1) map 是引用类型，遵守引用类型传递的机制，在一个函数接收map，修改后，会直接修改原来的map 【案例演示】
+1. map 是引用类型，遵守引用类型传递的机制，在一个函数接收map，修改后，会直接修改原来的map 【案例演示】
 
 ![图 19](./images/ch09-019.jpg)
 
-2) map 的容量达到后，再想map 增加元素，会自动扩容，并不会发生panic，也就是说map 能动态的增长键值对(key-value)  
-3) map 的value 也经常使用struct 类型，更适合管理复杂的数据(比前面value 是一个map 更好)，比如value 为Student 结构体【案例演示，因为还没有学结构体，体验一下即可】
+2. map 的容量达到后，再想map 增加元素，会自动扩容，并不会发生panic，也就是说map 能动态的增长键值对(key-value)  
+3. map 的value 也经常使用struct 类型，更适合管理复杂的数据(比前面value 是一个map 更好)，比如value 为Student 结构体【案例演示，因为还没有学结构体，体验一下即可】
 
 ```go
 //map的value 也经常使用struct 类型，
@@ -406,10 +406,10 @@ for k, v := range students {
 ## 9.9 map 的课堂练习题
 
 - 课堂练习:  
-1) 使用map[string]map[string]sting 的map 类型  
-2) key: 表示用户名，是唯一的，不可以重复  
-3) 如果某个用户名存在，就将其密码修改"888888"，如果不存在就增加这个用户信息,（包括昵称nickname 和密码pwd）。  
-4) 编写一个函数modifyUser(users map[string]map[string]sting, name string) 完成上述功能  
+1. 使用map[string]map[string]sting 的map 类型  
+2. key: 表示用户名，是唯一的，不可以重复  
+3. 如果某个用户名存在，就将其密码修改"888888"，如果不存在就增加这个用户信息,（包括昵称nickname 和密码pwd）。  
+4. 编写一个函数modifyUser(users map[string]map[string]sting, name string) 完成上述功能  
 - 代码实现
 
 ```go
@@ -420,10 +420,10 @@ import (
 )
 
 /*
-1) 使用 map[string]map[string]string 的 map 类型
-2) key: 表示用户名，是唯一的，不可以重复
-3) 如果某个用户名存在，就将其密码修改为 "888888"，如果不存在就增加这个用户信息（包括昵称 nickname 和密码 pwd）
-4) 编写一个函数 modifyUser(users map[string]map[string]string, name string) 完成上述功能
+1. 使用 map[string]map[string]string 的 map 类型
+2. key: 表示用户名，是唯一的，不可以重复
+3. 如果某个用户名存在，就将其密码修改为 "888888"，如果不存在就增加这个用户信息（包括昵称 nickname 和密码 pwd）
+4. 编写一个函数 modifyUser(users map[string]map[string]string, name string) 完成上述功能
 */
 func modifyUser(users map[string]map[string]string, name string) {
 	// 判断 users 中是否有 name

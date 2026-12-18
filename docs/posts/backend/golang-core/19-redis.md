@@ -136,8 +136,8 @@ OK
 127.0.0.1:6379> get worker02
 "scott"
 127.0.0.1:6379> mget worker01 worker02
-1) "tom"
-2) "scott"
+1. "tom"
+2. "scott"
 ```
 
 ### 19.4.4 Hash (哈希，类似golang 里的Map)-介绍
@@ -187,12 +187,12 @@ hset/hget/hgetall/hdel
 127.0.0.1:6379> hget user1 job
 "golang coder"
 127.0.0.1:6379> hgetall user1
-1) "name"
-2) "smith"
-3) "age"
-4) "30"
-5) "job"
-6) "golang coder"
+1. "name"
+2. "smith"
+3. "age"
+4. "30"
+5. "job"
+6. "golang coder"
 ```
 
 ### 19.4.6 Hash-使用细节和注意事项
@@ -206,9 +206,9 @@ hset/hget/hgetall/hdel
 127.0.0.1:6379> hmset user2 name jerry age 110 job "java coder"
 OK
 127.0.0.1:6379> hmget user2 name age job
-1) "jerry"
-2) "110"
-3) "java coder"
+1. "jerry"
+2. "110"
+3. "java coder"
 127.0.0.1:6379> hlen user2
 (integer) 3
 127.0.0.1:6379> hexists user2 name
@@ -240,9 +240,9 @@ key : city
 127.0.0.1:6379> lpush city beijing shanghai tianjing
 (integer) 3
 127.0.0.1:6379> lrange city 0 -1
-1) "tianjing"
-2) "shanghai"
-3) "beijing"
+1. "tianjing"
+2. "shanghai"
+3. "beijing"
 ```
 
 ### 19.4.9 List（列表）-CRUD
@@ -260,30 +260,30 @@ herosList 的演示
 127.0.0.1:6379> lpush herolist aaa bbb ccc
 (integer) 3
 127.0.0.1:6379> lrange herolist 0 -1
-1) "ccc"
-2) "bbb"
-3) "aaa"
+1. "ccc"
+2. "bbb"
+3. "aaa"
 127.0.0.1:6379> rpush herolist ddd eee
 (integer) 5
 127.0.0.1:6379> lrange herolist 0 -1
-1) "ccc"
-2) "bbb"
-3) "aaa"
-4) "ddd"
-5) "eee"
+1. "ccc"
+2. "bbb"
+3. "aaa"
+4. "ddd"
+5. "eee"
 127.0.0.1:6379> lpop herolist
 "ccc"
 127.0.0.1:6379> lrange herolist 0 -1
-1) "bbb"
-2) "aaa"
-3) "ddd"
-4) "eee"
+1. "bbb"
+2. "aaa"
+3. "ddd"
+4. "eee"
 127.0.0.1:6379> rpop herolist
 "eee"
 127.0.0.1:6379> lrange herolist 0 -1
-1) "bbb"
-2) "aaa"
-3) "ddd"
+1. "bbb"
+2. "aaa"
+3. "ddd"
 127.0.0.1:6379> del herolist
 (integer) 1
 127.0.0.1:6379> lrange herolist 0 -1
@@ -316,18 +316,18 @@ redis>sadd emailxx xxx
 127.0.0.1:6379> sadd emails tom@sohu.com jack@qq.com
 (integer) 2
 127.0.0.1:6379> smembers emails
-1) "tom@sohu.com"
-2) "jack@qq.com"
+1. "tom@sohu.com"
+2. "jack@qq.com"
 127.0.0.1:6379> smembers emails
-1) "tom@sohu.com"
-2) "jack@qq.com"
+1. "tom@sohu.com"
+2. "jack@qq.com"
 127.0.0.1:6379> sadd emails kk@yy.com yy@sohu.com
 (integer) 2
 127.0.0.1:6379> smembers emails
-1) "kk@yy.com"
-2) "tom@sohu.com"
-3) "jack@qq.com"
-4) "yy@sohu.com"
+1. "kk@yy.com"
+2. "tom@sohu.com"
+3. "jack@qq.com"
+4. "yy@sohu.com"
 127.0.0.1:6379> sadd emails tom@sohu.com
 (integer) 0
 ```
@@ -353,9 +353,9 @@ srem [删除指定值]
 127.0.0.1:6379> srem emails tom@sohu.com
 (integer) 1
 127.0.0.1:6379> smembers emails
-1) "yy@sohu.com"
-2) "kk@yy.com"
-3) "jack@qq.com"
+1. "yy@sohu.com"
+2. "kk@yy.com"
+3. "jack@qq.com"
 ```
 
 ### 19.4.13 Set 课堂练习
@@ -368,10 +368,10 @@ srem [删除指定值]
 
 ### 19.5.1 安装第三方开源Redis 库
 
-1) 使用第三方开源的redis 库: github.com/garyburd/redigo/redis  
-2) 在使用Redis 前，先安装第三方Redis 库，在GOPATH 路径下执行安装指令:  
+1. 使用第三方开源的redis 库: github.com/garyburd/redigo/redis  
+2. 在使用Redis 前，先安装第三方Redis 库，在GOPATH 路径下执行安装指令:  
 D:\goproject>go get github.com/garyburd/redigo/redis  
-3) 安装成功后,可以看到如下包
+3. 安装成功后,可以看到如下包
 
 ![图 22](./images/ch19-022.jpg)
 
@@ -551,14 +551,14 @@ r, err := redis.String(c.Do("rpop", "heroList"))
 ### 19.5.7 Redis 链接池
 
 - 说明: 通过Golang 对Redis 操作，还可以通过Redis 链接池, 流程如下：  
-1) 事先初始化一定数量的链接，放入到链接池  
-2) 当Go 需要操作Redis 时，直接从Redis 链接池取出链接即可。  
-3) 这样可以节省临时获取Redis 链接的时间，从而提高效率.  
-4) 示意图
+1. 事先初始化一定数量的链接，放入到链接池  
+2. 当Go 需要操作Redis 时，直接从Redis 链接池取出链接即可。  
+3. 这样可以节省临时获取Redis 链接的时间，从而提高效率.  
+4. 示意图
 
 ![图 23](./images/ch19-023.jpg)
 
-5) 链接池使用的案例
+5. 链接池使用的案例
 
 ```go
 package main
