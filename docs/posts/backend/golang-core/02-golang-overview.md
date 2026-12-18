@@ -378,11 +378,11 @@ atguiguideMac:main atguigu$
 
 - 如果是对源码编译后，再执行，Go 的执行流程如下图
 
-![图 14](./images/ch02-014.jpg)
+![图 14](./images/ch02-014.png)
 
 - 如果我们是对源码直接执行go run 源码，Go 的执行流程如下图
 
-![图 15](./images/ch02-015.jpg)
+![图 15](./images/ch02-015.png)
 
 - 两种执行流程的方式区别  
 1) 如果我们先编译生成了可执行文件，那么我们可以将该可执行文件拷贝到没有go 开发环境的机器上，仍然可以运行  
@@ -738,160 +738,42 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 ### 2.12.2 dos 的基本操作原理
 
-```text
-Dos 的基本操作原理
-
-操作指令 md test200  →  Dos 操作系统（核心：解析指令 md）  →  Windows 的目录
-```
+![DOS 的基本操作原理](./images/ch02-021.png)
 
 ### 2.12.3 目录操作指令
 
-- 查看当前目录是什么
-
-```text
-D:\>dir
-
-驱动器 D 中的卷是 新加卷
-卷的序列号是 D2ND-BC9F
-
-D:\ 的目录
-
-11  10:51    <DIR>    10201_client_win32
-05  10:46    <DIR>    360Downloads
-```
-
-- 切换到其他盘下：盘符号F 盘  
-案例演示：
-
-```text
-D:\>cd /d f:
-```
-
-- 切换到当前盘的其他目录下(使用相对路径和绝对路径演示)  
-案例演示：
-
-```text
-D:\>cd d:\test100
-
-d:\test100>cd abc100                 # 相对路径
-d:\test100\abc100>cd d:\test100
-
-d:\test100>cd d:\test100\abc100      # 绝对路径
-d:\test100\abc100>
-```
-
-- 切换到上一级：  
-案例演示：
-
-```text
-d:\test100\abc100>cd ..
-d:\test100>
-```
-
-- 切换到根目录：  
-案例演示：
-
-```text
-d:\test100>cd \
-d:\>
-```
-
-- 新建目录md （make directory）  
-新建一个目录：
-
-```text
-d:\test200>md ok200
-```
-
-新建多个目录：
-
-```text
-d:\test200>md ok300 ok400
-d:\test200>
-```
-
-- 删除目录  
-删除空目录
-
-```text
-d:\test200>rd ok100
-```
-
-删除目录以及下面的子目录和文件，不带询问
-
-```text
-d:\test200>rd /q/s ok200
-```
-
-删除目录以及下面的子目录和文件，带询问
-
-```text
-d:\test200>rd /s ok300
-ok300，是否确认(Y/N)? y
-```
+| 操作 | 示例 | 说明 |
+| --- | --- | --- |
+| 查看当前目录 | `D:\>dir` | 列出当前目录下的文件和子目录，例如 `10201_client_win32`、`360Downloads` |
+| 切换到其他盘 | `D:\>cd /d f:` | 从 D 盘切换到 F 盘 |
+| 进入目录（绝对路径） | `D:\>cd D:\test100` | 使用完整路径进入 `D:\test100` |
+| 进入目录（相对路径） | `D:\test100>cd abc100` | 相对当前目录进入 `abc100` |
+| 切换到上一级 | `D:\test100\abc100>cd ..` | 回到 `D:\test100` |
+| 切换到根目录 | `D:\test100>cd \` | 回到 `D:\` |
+| 新建一个目录 | `D:\test200>md ok200` | `md` 即 make directory |
+| 新建多个目录 | `D:\test200>md ok300 ok400` | 一次创建多个目录 |
+| 删除空目录 | `D:\test200>rd ok100` | 只能删除空目录 |
+| 删除目录及内容，不询问 | `D:\test200>rd /q/s ok200` | 删除目录及其子目录和文件 |
+| 删除目录及内容，带询问 | `D:\test200>rd /s ok300` | 提示 `ok300，是否确认(Y/N)?`，输入 `y` 后删除 |
 
 ### 2.12.4 文件的操作
 
-- 新建或追加内容到文件  
-案例演示：
-
-```text
-d:\test200>echo hello > d:\test100\abc100\abc.txt
-```
-
-```text
-d:\test100\abc100>echo atguigu > abc2.txt
-```
-
-- 复制或移动文件  
-复制
-
-```text
-d:\test100\abc100>copy abc.txt d:\test200
-已复制         1 个文件。
-d:\test100\abc100>copy abc.txt d:\test200\ok.txt
-已复制         1 个文件。
-```
-
-移动
-
-```text
-d:\test100\abc100>move abc.txt f:\
-        1 个文件。
-```
-
-- 删除文件  
-删除指定文件
-
-```text
-d:\test100\abc100>del abc2.txt
-
-d:\test100\abc100>dir
-```
-
-删除所有文件
-
-```text
-d:\test100\abc100>del *.txt
-```
+| 操作 | 示例 | 说明 |
+| --- | --- | --- |
+| 新建或追加内容到文件（绝对路径） | `D:\test200>echo hello > D:\test100\abc100\abc.txt` | 把 `hello` 写入指定文件 |
+| 新建或追加内容到文件（相对路径） | `D:\test100\abc100>echo atguigu > abc2.txt` | 在当前目录创建 `abc2.txt` |
+| 复制文件 | `D:\test100\abc100>copy abc.txt D:\test200` | 复制到目标目录，提示已复制 1 个文件 |
+| 复制并改名 | `D:\test100\abc100>copy abc.txt D:\test200\ok.txt` | 复制后保存为 `ok.txt` |
+| 移动文件 | `D:\test100\abc100>move abc.txt f:\` | 把 `abc.txt` 移动到 F 盘 |
+| 删除指定文件 | `D:\test100\abc100>del abc2.txt` | 删除后可用 `dir` 查看结果 |
+| 删除所有同类文件 | `D:\test100\abc100>del *.txt` | 删除当前目录下全部 `.txt` 文件 |
 
 ### 2.12.5 其它指令
 
-清屏（记忆口诀：苍老师）：
-
-```text
-d:\test100\abc100>cls
-```
-
-退出 DOS：
-
-```text
-d:\test100\abc100>exit
-```
-
-### 2.12.6 综合案例
-
-切换到 E 盘下，新建一个目录 `atguigu100`（文件夹），切换到该目录，新建 `a`、`b`、`c` 三个目录，然后切换到 `a`，新建文件 `news.txt`，然后复制文件到 `b` 下，最后都删除。
+| 操作 | 示例 | 说明 |
+| --- | --- | --- |
+| 清屏 | `D:\test100\abc100>cls` | 记忆口诀：苍老师 |
+| 退出 DOS | `D:\test100\abc100>exit` | 关闭当前命令行窗口 |
 
 ## 2.13 课后练习题的评讲
 
