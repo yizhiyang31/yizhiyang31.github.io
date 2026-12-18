@@ -959,7 +959,7 @@ export default defineUserConfig({
       },
       {
         text: "后端",
-        link: "/category/backend/",
+        link: "/posts/backend/golang-core/01-golang-intro.html",
         activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql|go-zero|goframe|dbx)/)",
       },
       {

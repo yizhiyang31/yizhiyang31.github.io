@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net"><diagram id="mdnbsbpd-1zow" name="指针内存布局">
+    <mxGraphModel dx="1546" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="p2" parent="1" style="rounded=1;fillColor=#1e1e1e;strokeColor=#333333;fontColor=#e8e8e8;fontFamily=Courier New;fontSize=12;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="&lt;font color=&quot;#7F8C98&quot;&gt;//演示golang中指针类型&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#FC5FA3&quot;&gt;func&lt;/font&gt; main() {&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;//基本数据类型在内存布局&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#FC5FA3&quot;&gt;var&lt;/font&gt; i &lt;font color=&quot;#9EF1DD&quot;&gt;int&lt;/font&gt; = &lt;font color=&quot;#D0BF69&quot;&gt;10&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;// i 的地址是什么,&amp;i&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Println&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;i的地址=&quot;&lt;/font&gt;, &amp;i)&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;//下面的 var ptr *int = &amp;i&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;//1. ptr 是一个指针变量&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;//2. ptr 的类型 *int&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#7F8C98&quot;&gt;//3. ptr 本身的值&amp;i&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#FC5FA3&quot;&gt;var&lt;/font&gt; ptr *&lt;font color=&quot;#9EF1DD&quot;&gt;int&lt;/font&gt; = &amp;i&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Printf&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;ptr=%v\n&quot;&lt;/font&gt;, ptr)&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Printf&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;ptr 的地址=%v&quot;&lt;/font&gt;, &amp;ptr)&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Printf&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;ptr 指向的值=%v&quot;&lt;/font&gt;, *ptr)&lt;br&gt;}" vertex="1">
+          <mxGeometry height="320" width="290" x="20" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p3" parent="1" style="rounded=1;fillColor=#fde0dd;strokeColor=#ef9a9a;align=left;verticalAlign=top;spacingLeft=16;spacingTop=10;fontSize=16;fontStyle=1;fontColor=#8e3b46;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="320" width="440" x="340" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="p4" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=15;fontColor=#37474f;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" value="i" vertex="1">
+          <mxGeometry height="30" width="40" x="385" y="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="p5" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#616e7c;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc04204e080" vertex="1">
+          <mxGeometry height="26" width="220" x="500" y="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="p6" parent="1" style="rounded=1;fillColor=#c8e6c9;strokeColor=#66bb6a;fontSize=16;fontStyle=1;fontColor=#1b5e20;whiteSpace=wrap;html=1;" value="10" vertex="1">
+          <mxGeometry height="56" width="220" x="500" y="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="p7" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=15;fontColor=#37474f;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" value="ptr" vertex="1">
+          <mxGeometry height="30" width="65" x="375" y="273" as="geometry"/>
+        </mxCell>
+        <mxCell id="p8" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=11;fontColor=#616e7c;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc04206c020" vertex="1">
+          <mxGeometry height="26" width="130" x="545" y="218" as="geometry"/>
+        </mxCell>
+        <mxCell id="p9" parent="1" style="rounded=1;fillColor=#bbdefb;strokeColor=#1976d2;fontSize=13;fontStyle=1;fontColor=#0d47a1;whiteSpace=wrap;html=1;" value="0xc04204e080" vertex="1">
+          <mxGeometry height="56" width="220" x="500" y="252" as="geometry"/>
+        </mxCell>
+        <mxCell id="pe1" edge="1" parent="1" source="p2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7cb342;strokeWidth=3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="p3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pe2" edge="1" parent="1" source="p4" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7cb342;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pe3" edge="1" parent="1" source="p7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7e57c2;strokeWidth=2;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.64286;entryDx=0;entryDy=0;" target="p9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pe4" edge="1" parent="1" source="p9" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7e57c2;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="p6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

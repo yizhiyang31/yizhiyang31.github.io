@@ -1,0 +1,17 @@
+<mxfile host="app.diagrams.net"><diagram id="3m3vi6sn-x8mn" name="栈区与堆区">
+    <mxGraphModel dx="1546" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="s1" parent="1" style="rounded=1;arcSize=5;fillColor=#d9e8ff;strokeColor=#8ab4e8;align=left;verticalAlign=top;spacingLeft=20;spacingTop=12;fontSize=18;fontStyle=1;fontColor=#1f4e79;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="220" width="720" x="40" y="30" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=1;arcSize=5;fillColor=#eaf7c9;strokeColor=#a4c15c;align=left;verticalAlign=top;spacingLeft=18;spacingTop=12;fontSize=14;spacing=6;whiteSpace=wrap;html=1;" value="&lt;font color=&quot;#33691e&quot;&gt;&lt;b&gt;栈区&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#33691e&quot;&gt;值类型数据，通常是在栈区&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="310" x="80" y="85" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=1;arcSize=5;fillColor=#eaf7c9;strokeColor=#a4c15c;align=left;verticalAlign=top;spacingLeft=18;spacingTop=12;fontSize=14;spacing=6;whiteSpace=wrap;html=1;" value="&lt;font color=&quot;#33691e&quot;&gt;&lt;b&gt;堆区&lt;/b&gt;&lt;/font&gt;&lt;br&gt;&lt;font color=&quot;#33691e&quot;&gt;引用类型，&lt;/font&gt;&lt;font color=&quot;#c62828&quot;&gt;&lt;b&gt;通常&lt;/b&gt;&lt;/font&gt;&lt;font color=&quot;#33691e&quot;&gt;在堆区分配空间&lt;/font&gt;" vertex="1">
+          <mxGeometry height="140" width="310" x="410" y="85" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

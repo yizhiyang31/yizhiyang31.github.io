@@ -1,0 +1,93 @@
+<mxfile host="localhost">
+  <diagram id="6ausye9r-deiq" name="Page-1">
+    <mxGraphModel dx="1546" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#eef6ff;strokeColor=#b6d4f0;fontSize=13;align=center;verticalAlign=middle;fontColor=#1f4e79;whiteSpace=wrap;html=1;" value="每一种数据都定义了明确的数据类型，在内存中分配了不同大小的内存空间。" vertex="1">
+          <mxGeometry height="38" width="760" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontStyle=1;fillColor=#1f4e79;strokeColor=#163a5f;fontColor=#ffffff;fontSize=16;whiteSpace=wrap;html=1;" value="数据类型" vertex="1">
+          <mxGeometry height="56" width="110" x="20" y="284" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fillColor=#dae8fc;strokeColor=#6c8ebf;fontColor=#1f4e79;whiteSpace=wrap;html=1;" value="基本数据类型" vertex="1">
+          <mxGeometry height="56" width="130" x="180" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fillColor=#d5e8d4;strokeColor=#82b366;fontColor=#276221;whiteSpace=wrap;html=1;" value="派生/复杂数据类型" vertex="1">
+          <mxGeometry height="56" width="130" x="180" y="454" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;strokeWidth=1.5;align=center;verticalAlign=middle;fontStyle=1;fontSize=13;fillColor=#e1d5e7;strokeColor=#9673a6;fontColor=#5b2c6f;whiteSpace=wrap;html=1;" value="数值型" vertex="1">
+          <mxGeometry height="44" width="120" x="350" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;fillColor=#ffffff;strokeColor=#b0bec5;align=left;verticalAlign=middle;fontSize=12;spacingLeft=8;whiteSpace=wrap;html=1;" value="字符型&lt;br&gt;没有专门的字符型，使用 byte 保存单个字母字符" vertex="1">
+          <mxGeometry height="56" width="250" x="350" y="216" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;fillColor=#ffffff;strokeColor=#b0bec5;align=left;verticalAlign=middle;fontSize=12;spacingLeft=8;whiteSpace=wrap;html=1;" value="布尔型 (bool)" vertex="1">
+          <mxGeometry height="44" width="250" x="350" y="292" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;fillColor=#ffffff;strokeColor=#b0bec5;align=left;verticalAlign=middle;fontSize=12;spacingLeft=8;whiteSpace=wrap;html=1;" value="字符串 (string)&lt;br&gt;官方将 string 归到基本数据类型" vertex="1">
+          <mxGeometry height="56" width="250" x="350" y="356" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=12;spacingLeft=8;strokeColor=#9673a6;whiteSpace=wrap;html=1;" value="整数类型&lt;br&gt;int, int8, int16, int32, int64&lt;br&gt;uint, uint8, uint16, uint32, uint64, byte" vertex="1">
+          <mxGeometry height="72" width="280" x="510" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;fillColor=#ffffff;align=left;verticalAlign=middle;fontSize=12;spacingLeft=8;strokeColor=#9673a6;whiteSpace=wrap;html=1;" value="浮点类型 (float32, float64)" vertex="1">
+          <mxGeometry height="44" width="280" x="510" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;fillColor=#ffffff;strokeColor=#82b366;align=left;verticalAlign=middle;fontSize=12;spacingLeft=12;whiteSpace=wrap;html=1;" value="1. 指针 (Pointer)&lt;br&gt;2. 数组&lt;br&gt;3. 结构体 (struct)&lt;br&gt;4. 管道 (Channel)&lt;br&gt;5. 函数（也是一种类型）&lt;br&gt;6. 切片 (slice)&lt;br&gt;7. 接口 (interface)&lt;br&gt;8. map" vertex="1">
+          <mxGeometry height="170" width="290" x="350" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;fillColor=#fff2cc;strokeColor=#d6b656;align=center;verticalAlign=middle;fontSize=12;fontColor=#7f6000;whiteSpace=wrap;html=1;" value="对于派生/复杂类型，&lt;br&gt;我们放到后面去讲解" vertex="1">
+          <mxGeometry height="88" width="130" x="660" y="468" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="198" />
+              <mxPoint x="332" y="132" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="198" />
+              <mxPoint x="332" y="244" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="198" />
+              <mxPoint x="332" y="314" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="9">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="332" y="198" />
+              <mxPoint x="332" y="384" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.3;html=1;entryX=0;entryY=0.62778;entryDx=0;entryDy=0;" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.7;entryX=0;entryY=0.5;html=1;" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=none;strokeColor=#90a4ae;strokeWidth=1.5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

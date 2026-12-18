@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net"><diagram id="xf4szjbk-6g1b" name="指针案例-修改值">
+    <mxGraphModel dx="1546" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="r2" parent="1" style="rounded=1;arcSize=5;fillColor=#1e1e1e;strokeColor=#333333;fontColor=#e8e8e8;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;font color=&quot;#FC5FA3&quot;&gt;func&lt;/font&gt; main() {&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#FC5FA3&quot;&gt;var&lt;/font&gt; num &lt;font color=&quot;#9EF1DD&quot;&gt;int&lt;/font&gt; = &lt;font color=&quot;#D0BF69&quot;&gt;9&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Printf&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;num address=%v\n&quot;&lt;/font&gt;, &amp;num)&lt;br&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#FC5FA3&quot;&gt;var&lt;/font&gt; ptr *&lt;font color=&quot;#9EF1DD&quot;&gt;int&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;ptr = &amp;num&lt;br&gt;&amp;nbsp;&amp;nbsp;*ptr = &lt;font color=&quot;#D0BF69&quot;&gt;10&lt;/font&gt; &lt;font color=&quot;#7F8C98&quot;&gt;//这里修改时，会到num的值变化&lt;/font&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;&lt;font color=&quot;#A5C8FF&quot;&gt;fmt.Println&lt;/font&gt;(&lt;font color=&quot;#FC6A5D&quot;&gt;&quot;num =&quot;&lt;/font&gt;, num)&lt;br&gt;}" vertex="1">
+          <mxGeometry height="240" width="320" x="20" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="r3" parent="1" style="rounded=1;arcSize=5;fillColor=#fde0dd;strokeColor=#ef9a9a;align=left;verticalAlign=top;spacingLeft=12;spacingTop=8;fontSize=14;fontStyle=1;fontColor=#8e3b46;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="240" width="420" x="360" y="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="r4" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=9;fontColor=#616e7c;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc042010098" vertex="1">
+          <mxGeometry height="20" width="240" x="510" y="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="r5" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=12;fontColor=#37474f;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" value="num" vertex="1">
+          <mxGeometry height="38" width="55" x="425" y="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="r6" parent="1" style="rounded=1;fillColor=#c8e6c9;strokeColor=#66bb6a;fontSize=13;fontStyle=1;fontColor=#1b5e20;whiteSpace=wrap;html=1;" value="10" vertex="1">
+          <mxGeometry height="38" width="240" x="510" y="72" as="geometry"/>
+        </mxCell>
+        <mxCell id="r7" parent="1" style="rounded=0;fillColor=none;strokeColor=none;fontSize=12;fontColor=#37474f;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" value="ptr" vertex="1">
+          <mxGeometry height="38" width="65" x="410" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="r8" parent="1" style="rounded=1;fillColor=#bbdefb;strokeColor=#1976d2;fontSize=11;fontStyle=1;fontColor=#0d47a1;whiteSpace=wrap;html=1;" value="0xc042010098" vertex="1">
+          <mxGeometry height="38" width="240" x="510" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="re1" edge="1" parent="1" source="r2" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7cb342;strokeWidth=3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="r3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re2" edge="1" parent="1" source="r5" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7cb342;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="r6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re3" edge="1" parent="1" source="r7" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7e57c2;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="r8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="re4" edge="1" parent="1" source="r8" style="edgeStyle=orthogonalEdgeStyle;endArrow=block;strokeColor=#7e57c2;strokeWidth=2;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="r6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>
