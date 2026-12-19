@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net" agent="codebuddy" version="24.0.0">
+  <diagram id="ch20-002-gobang" name="五子棋程序">
+    <mxGraphModel dx="1000" dy="620" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="1000" pageHeight="620" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1000" height="620" as="geometry" /></mxCell>
+        <mxCell id="3" value="" style="rounded=0;fillColor=#1E3A8A;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1000" height="8" as="geometry" /></mxCell>
+        <mxCell id="4" value="五子棋程序 · 棋盘与落子示意" style="fontFamily=Microsoft YaHei;fontSize=20;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="22" width="600" height="36" as="geometry" /></mxCell>
+        <mxCell id="5" value="数据结构与算法 · 交互示例" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="640" y="26" width="332" height="28" as="geometry" /></mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="70" width="944" height="500" as="geometry" /></mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="52" y="92" width="400" height="456" as="geometry" /></mxCell>
+        <mxCell id="8" value="程序界面" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="104" width="200" height="28" as="geometry" /></mxCell>
+        <mxCell id="9" value="" style="rounded=1;arcSize=6;fillColor=#E2E8F0;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="138" width="368" height="34" as="geometry" /></mxCell>
+        <mxCell id="10" value="游戏设置" style="fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#0F172A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="138" width="184" height="34" as="geometry" /></mxCell>
+        <mxCell id="11" value="help" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#475569;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="252" y="138" width="184" height="34" as="geometry" /></mxCell>
+        <mxCell id="12" value="" style="rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="82" y="176" width="220" height="160" as="geometry" /></mxCell>
+        <mxCell id="13" value="音乐" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="82" y="190" width="220" height="32" as="geometry" /></mxCell>
+        <mxCell id="14" value="悔棋" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="82" y="224" width="220" height="32" as="geometry" /></mxCell>
+        <mxCell id="15" value="存档退出" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="82" y="258" width="220" height="32" as="geometry" /></mxCell>
+        <mxCell id="16" value="退出程序" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="82" y="292" width="220" height="32" as="geometry" /></mxCell>
+        <mxCell id="17" value="落子规则" style="fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="338" width="300" height="28" as="geometry" /></mxCell>
+        <mxCell id="18" value="" style="rounded=1;arcSize=30;fillColor=#0F172A;strokeColor=#334155;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="374" width="30" height="30" as="geometry" /></mxCell>
+        <mxCell id="19" value="左键 → 黑方" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="108" y="374" width="260" height="30" as="geometry" /></mxCell>
+        <mxCell id="20" value="" style="rounded=1;arcSize=30;fillColor=#2563EB;strokeColor=#60A5FA;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="414" width="30" height="30" as="geometry" /></mxCell>
+        <mxCell id="21" value="右键 → 蓝方" style="fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="108" y="414" width="260" height="30" as="geometry" /></mxCell>
+        <mxCell id="22" value="五子连珠即为胜" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="68" y="462" width="340" height="28" as="geometry" /></mxCell>
+        <mxCell id="23" value="9 × 9 棋盘 · 落子示意" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="480" y="104" width="300" height="28" as="geometry" /></mxCell>
+        <mxCell id="24" value="" style="rounded=0;fillColor=#FDE9C8;strokeColor=#94A3B8;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="150" width="396" height="396" as="geometry" /></mxCell>
+        <mxCell id="25" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="509" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="26" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="553" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="27" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="597" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="28" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="641" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="29" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="685" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="30" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="729" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="31" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="773" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="32" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="817" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="33" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="861" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="34" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="905" y="150" width="2" height="396" as="geometry" /></mxCell>
+        <mxCell id="35" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="149" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="36" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="193" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="37" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="237" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="38" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="281" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="39" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="325" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="40" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="369" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="41" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="413" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="42" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="457" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="43" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="501" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="44" value="" style="rounded=0;fillColor=#64748B;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="510" y="545" width="396" height="2" as="geometry" /></mxCell>
+        <mxCell id="45" value="" style="rounded=1;arcSize=50;fillColor=#0F172A;strokeColor=#000000;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="626" y="178" width="32" height="32" as="geometry" /></mxCell>
+        <mxCell id="46" value="" style="rounded=1;arcSize=50;fillColor=#2563EB;strokeColor=#1E40AF;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="582" y="222" width="32" height="32" as="geometry" /></mxCell>
+        <mxCell id="47" value="" style="rounded=1;arcSize=50;fillColor=#2563EB;strokeColor=#1E40AF;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="222" width="32" height="32" as="geometry" /></mxCell>
+        <mxCell id="48" value="" style="rounded=1;arcSize=50;fillColor=#0F172A;strokeColor=#000000;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="626" y="266" width="32" height="32" as="geometry" /></mxCell>
+        <mxCell id="49" value="" style="rounded=1;arcSize=50;fillColor=#2563EB;strokeColor=#1E40AF;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="310" width="32" height="32" as="geometry" /></mxCell>
+        <mxCell id="50" value="说明：程序用二维数组保存棋盘，左键落黑子、右键落蓝子，每次落子后判断五个同色棋子是否连成一线。" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="584" width="944" height="26" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

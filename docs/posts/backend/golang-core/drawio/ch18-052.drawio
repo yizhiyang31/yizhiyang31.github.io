@@ -1,0 +1,40 @@
+<mxfile host="localhost">
+  <diagram id="oakkmaoz-7m6m" name="Page-1">
+    <mxGraphModel dx="1878" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;arcSize=6;fillColor=#f8fafc;strokeColor=#94a3b8;strokeWidth=1.5;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="492" width="720" x="40" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0f172a;whiteSpace=wrap;html=1;" value="客户端" vertex="1">
+          <mxGeometry height="30" width="120" x="52" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;arcSize=10;fillColor=#dbeafe;strokeColor=#3b82f6;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=12;fontSize=13;fontColor=#1e3a8a;whiteSpace=wrap;html=1;" value="&lt;b&gt;main.go&lt;/b&gt;&lt;br&gt;1. 显示第一级菜单&lt;br&gt;2. 根据用户的输入，&lt;br&gt;　 去调用对应的处理器" vertex="1">
+          <mxGeometry height="142" width="224" x="88" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;arcSize=10;fillColor=#dcfce7;strokeColor=#22c55e;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=12;fontSize=13;fontColor=#14532d;whiteSpace=wrap;html=1;" value="&lt;b&gt;smsProcess.go&lt;/b&gt;&lt;br&gt;1. 处理和短消息相关逻辑&lt;br&gt;2. 私聊，3. 群发" vertex="1">
+          <mxGeometry height="110" width="262" x="390" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=10;fillColor=#dcfce7;strokeColor=#22c55e;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=12;fontSize=13;fontColor=#14532d;whiteSpace=wrap;html=1;" value="&lt;b&gt;userProcess.go&lt;/b&gt;&lt;br&gt;1. 处理和用户相关的业务&lt;br&gt;2. 登录 3. 注册等等.." vertex="1">
+          <mxGeometry height="110" width="262" x="390" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;arcSize=10;fillColor=#ffedd5;strokeColor=#f97316;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=12;fontSize=13;fontColor=#7c2d12;whiteSpace=wrap;html=1;" value="&lt;b&gt;utils.go&lt;/b&gt;&lt;br&gt;1. 把一些常用的工具的函&lt;br&gt;　 数，结构体&lt;br&gt;2. 提供常用的方法和函数" vertex="1">
+          <mxGeometry height="126" width="224" x="88" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;arcSize=10;fillColor=#ede9fe;strokeColor=#8b5cf6;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;spacingRight=12;fontSize=13;fontColor=#4c1d95;whiteSpace=wrap;html=1;" value="&lt;b&gt;server.go&lt;/b&gt;&lt;br&gt;1. 显示登录成功界面&lt;br&gt;2. 保持和服务器通讯【即启动协程】&lt;br&gt;3. 当读取服务器发送的消息后，&lt;br&gt;　 就会显示在界面" vertex="1">
+          <mxGeometry height="126" width="262" x="390" y="398" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endFill=1;entryX=0;entryY=0.36;html=1;exitX=1;exitY=0.13803;exitDx=0;exitDy=0;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#3b82f6;endArrow=block;endFill=1;exitX=1;exitY=0.72;entryX=0;entryY=0.4;html=1;" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#16a34a;endArrow=block;endFill=1;exitX=0.62;exitY=1;entryX=0.62;entryY=0;html=1;" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

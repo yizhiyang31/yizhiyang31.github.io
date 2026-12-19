@@ -30,8 +30,6 @@ tag:
 
 ![图 3](./images/ch14-003.jpg)
 
-![图 4](./images/ch14-004.jpg)
-
 - 案例演示
 
 ```go
@@ -139,9 +137,7 @@ func main() {
 
 ## 14.4 写文件操作应用实例
 
-### 14.4.1 基本介绍-os.OpenFile 函数
-
-![图 7](./images/ch14-007.jpg)
+<img src="./images/ch14-004.jpg" alt="图 7" style="width:100%;" />
 
 ### 14.4.2 基本应用实例-方式一
 
@@ -486,7 +482,9 @@ func main() {
 
 我们希望能够获取到命令行输入的各种参数，该如何处理? 如图：=> 命令行参数
 
-![图 12](./images/ch14-012.jpg)
+```text
+D:\goproject\src\go_code>test.exe tom c:/aa/bb/config.init 88
+```
 
 ### 14.6.2 基本介绍
 
@@ -496,7 +494,15 @@ os.Args 是一个string 的切片，用来存储所有的命令行参数
 
 请编写一段代码，可以获取命令行各个参数
 
-![图 13](./images/ch14-013.jpg)
+```text
+D:\goproject\src\go_code>test.exe tom c:/aaa/bbb/test.log 99
+参数个数=4
+args[0]=test.exe
+args[1]=tom
+args[2]=c:/aaa/bbb/test.log
+args[3]=99
+
+```
 
 代码实现:
 
@@ -526,7 +532,14 @@ func main() {
 包，可以方便的解析命令行参数，而且参数顺序可以随意  
 请编写一段代码，可以获取命令行各个参数.
 
-![图 15](./images/ch14-015.jpg)
+```text
+D:\goproject\src\go_code>test.exe -u root -pwd root -h 192.168.0.1 -port 3306
+user= root
+pwd= root
+host= 192.168.0.1
+port= 3306
+
+```
 
 代码实现：
 
@@ -576,11 +589,11 @@ JSON 是易于机器解析和生成，有效地提升网络传输效率，通常
 
 流程示意：
 
-![序列化流程](./images/ch14-018-flow.png)
+![序列化流程](./images/ch14-005.png)
 
 - 应用场景(示意图)
 
-![图 19](./images/ch14-019.jpg)
+![图 19](./images/ch14-006.jpg)
 
 ## 14.8 json 数据格式说明
 
@@ -742,8 +755,9 @@ type Monster struct {
 ```
 
 序列化后：  
+```json
 {"monster_name":"牛魔王","monster_age":500,"Birthday":"2011-11-11","Sal":8000,"Skill":"牛魔拳"}
-
+```
 ## 14.11 json 的反序列化
 
 - 基本介绍  

@@ -87,7 +87,7 @@ tag:
 
 ## 13.3 客户关系管理系统的程序框架图
 
-![图 6](./images/ch13-006.jpg)
+![图 6](./images/ch13-001.jpg)
 
 ## 13.4 项目功能实现-显示主菜单和完成退出软件功能
 
@@ -217,7 +217,7 @@ func main() {
 
 - 思路分析
 
-![图 8](./images/ch13-008.jpg)
+![图 8](./images/ch13-002.jpg)
 
 - 代码实现  
 customerManage/model/customer.go
@@ -343,7 +343,7 @@ func main() {
 
 - 思路分析
 
-![图 12](./images/ch13-012.jpg)
+![图 12](./images/ch13-003.jpg)
 
 - 代码实现  
 customerManage/model/customer.go
@@ -433,7 +433,7 @@ func (this *customerView) add() {
 
 - 思路分析
 
-![图 17](./images/ch13-017.jpg)
+![图 17](./images/ch13-004.jpg)
 
 - 代码实现  
 customerManage/model/customer.go [没有变化]  

@@ -28,7 +28,7 @@ tag:
 
 ### 16.2.2 程序、进程和线程的关系示意图
 
-![图 2](./images/ch16-002.jpg)
+![图 2](./images/ch16-001.jpg)
 
 ### 16.2.3 并发和并行
 
@@ -37,7 +37,7 @@ tag:
 2. 多线程程序在多核上运行，就是并行  
 3. 示意图:
 
-![图 3](./images/ch16-003.jpg)
+![图 3](./images/ch16-002.jpg)
 
 - 小结
 
@@ -54,7 +54,7 @@ tag:
 4. 协程是轻量级的线程  
 - 一个示意图
 
-![图 5](./images/ch16-005.jpg)
+![图 5](./images/ch16-003.jpg)
 
 ## 16.3 goroutine-快速入门
 
@@ -89,11 +89,28 @@ func main() {
 
 输出的效果说明，main 这个主线程和test 协程同时执行.
 
-![图 7](./images/ch16-007.jpg)
+```text
+D:\goproject\src\go_code\chapter16\goroutine
+main() hello,golang1
+tesst() hello,world 1
+tesst() hello,world 2
+main() hello,golang2
+tesst() hello,world 3
+tesst() hello,world 4
+main() hello,golang4
+tesst() hello,world 5
+tesst() hello,golang5
+tesst() hello,world 6
+main() hello,golang6
+tesst() hello,world 7
+main() hello,golang7
+tesst() hello,world 8
+main() hello,golang8
+```
 
 - 主线程和协程执行流程图
 
-![图 8](./images/ch16-008.jpg)
+![图 8](./images/ch16-004.jpg)
 
 ### 16.3.2 快速入门小结
 
@@ -105,15 +122,15 @@ func main() {
 
 ### 16.4.1 MPG 模式基本介绍
 
-![图 9](./images/ch16-009.jpg)
+![图 9](./images/ch16-005.png)
 
 ### 16.4.2 MPG 模式运行的状态1
 
-![图 10](./images/ch16-010.jpg)
+![图 10](./images/ch16-006.jpg)
 
 ### 16.4.3 MPG 模式运行的状态2
 
-![图 11](./images/ch16-011.jpg)
+![图 11](./images/ch16-007.jpg)
 
 ## 16.5 设置Golang 运行的cpu 数
 
@@ -194,7 +211,7 @@ func main() {
 
 4. 示意图：
 
-![图 13](./images/ch16-013.jpg)
+![图 13](./images/ch16-008.jpg)
 
 ### 16.6.1 不同goroutine 之间如何通讯
 
@@ -259,7 +276,7 @@ lock.Unlock()
 4. channel 有类型的，一个string 的channel 只能存放string 类型数据。  
 5. 示意图：
 
-![图 17](./images/ch16-017.jpg)
+![图 17](./images/ch16-009.jpg)
 
 ### 16.6.5 定义/声明channel
 
@@ -536,7 +553,7 @@ for v := range intChan2 {
 
 - 思路分析：
 
-![图 29](./images/ch16-029.jpg)
+![图 29](./images/ch16-010.jpg)
 
 - 代码的实现:
 
@@ -622,7 +639,7 @@ func main() {
 使用并发/并行的方式，将统计素数的任务分配给多个(4 个)goroutine 去完成，完成任务时间短。  
 - 画出分析思路
 
-![图 31](./images/ch16-031.jpg)
+![图 31](./images/ch16-011.jpg)
 
 - 代码实现
 
@@ -836,8 +853,12 @@ func main() {
 ```
 
 4. goroutine 中使用recover，解决协程中出现panic，导致程序崩溃问题
+说明：如果我们起了一个协程，但是这个协程出现了 panic，如果我们没有捕获这个 panic，就会造成整个程序崩溃，这时我们可以在 goroutine 中使用 recover 来捕获 panic，进行处理，这样即使这个协程发生的问题，但是主流程仍然不受影响，可以继续执行。
 
-![图 34](./images/ch16-034.jpg)
+```go
+var map1 map[string]string
+map1["nol"] = "tom"
+```
 
 代码实现：
 

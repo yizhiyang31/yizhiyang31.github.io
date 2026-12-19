@@ -1,0 +1,79 @@
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="ch16-029" name="write-read-coordination">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bg" value="" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="1200" height="560" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="goroutine 协同：writeData / readData" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="48" y="6" width="520" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="writeData 写入 1–50 → readData 读完写入 true → main 读取 exitChan 后退出" style="text;html=1;align=left;verticalAlign=middle;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="48" y="44" width="700" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="main" value="Go 主协程" style="rounded=1;arcSize=10;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=top;spacingTop=20;shadow=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="60" y="150" width="200" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="track" value="" style="rounded=0;fillColor=#A3E635;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="85" y="208" width="6" height="210" as="geometry" />
+        </mxCell>
+        <mxCell id="trackArrow" value="" style="shape=triangle;direction=south;fillColor=#A3E635;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="80" y="418" width="16" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="pbox" value="P&lt;br&gt;&lt;font style=&quot;font-size:10px;font-weight:normal;color:#9F1239;&quot;&gt;创建管道&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=2;fontColor=#7F1D1D;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="112" y="216" width="114" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="forbox" value="for { }&lt;br&gt;&lt;font style=&quot;font-size:10px;font-weight:normal;color:#9F1239;&quot;&gt;读取 exitChan&lt;/font&gt;" style="rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=2;fontColor=#7F1D1D;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="112" y="332" width="114" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" value="协程 1 · writeData&lt;br&gt;&lt;font style=&quot;font-size:11px;font-weight:normal;color:#475569;&quot;&gt;写入 1–50 到 intChan&lt;/font&gt;" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontColor=#1E3A8A;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;shadow=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="180" width="220" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" value="协程 2 · readData&lt;br&gt;&lt;font style=&quot;font-size:11px;font-weight:normal;color:#475569;&quot;&gt;读完 50 个数据后&lt;br&gt;向 exitChan 写入 true，并关闭管道&lt;/font&gt;" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#93C5FD;strokeWidth=2;fontColor=#1E3A8A;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;shadow=1;html=1;" vertex="1" parent="1">
+          <mxGeometry x="350" y="320" width="220" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="intchan" value="channel 管道队列 · intChan" style="rounded=1;arcSize=12;fillColor=#FFE4E6;strokeColor=#FB7185;strokeWidth=2;fontColor=#9F1239;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=10;html=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="175" width="320" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="1" style="ellipse;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="718" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="2" style="ellipse;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="778" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="5" style="ellipse;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="838" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="8" style="ellipse;fillColor=#2563EB;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontSize=16;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="898" y="210" width="44" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="exitchan" value="channel 管道队列 · exitChan" style="rounded=1;arcSize=12;fillColor=#F5F3FF;strokeColor=#A78BFA;strokeWidth=2;fontColor=#6D28D9;fontSize=14;fontStyle=1;align=center;verticalAlign=top;spacingTop=10;html=1;" vertex="1" parent="1">
+          <mxGeometry x="680" y="330" width="320" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="true" value="true" style="ellipse;fillColor=#8B5CF6;strokeColor=#6D28D9;strokeWidth=2;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;html=1;" vertex="1" parent="1">
+          <mxGeometry x="765" y="372" width="150" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="eStart1" value="启动" style="endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=10;fontColor=#4D7C0F;exitX=1;exitY=0.18;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="main" target="w1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eStart2" value="启动" style="endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=10;fontColor=#4D7C0F;exitX=1;exitY=0.63;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="main" target="w2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eWrite" value="写入" style="endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=10;fontColor=#4D7C0F;exitX=1;exitY=0.5;entryX=0;entryY=0.55;html=1;" edge="1" parent="1" source="w1" target="intchan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eRead" value="读取" style="endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=10;fontColor=#4D7C0F;exitX=0.2;exitY=1;entryX=0.86;entryY=0;html=1;" edge="1" parent="1" source="intchan" target="w2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eTrue" value="写入 true" style="endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=10;fontColor=#4D7C0F;exitX=1;exitY=0.55;entryX=0;entryY=0.65;html=1;" edge="1" parent="1" source="w2" target="exitchan">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eBack" value="读取 exitChan（解除阻塞）" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;endFill=1;strokeColor=#65A30D;strokeWidth=2;fontSize=11;fontColor=#4D7C0F;exitX=0.5;exitY=1;entryX=0.5;entryY=1;html=1;" edge="1" parent="1" source="exitchan" target="main">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

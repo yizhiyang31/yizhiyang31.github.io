@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1410" height="545" viewBox="0 0 1410 545">
+<content value="&lt;mxfile host=&quot;app.diagrams.net&quot;&gt;&lt;diagram name=&quot;Redis 启动终端&quot;&gt;&lt;mxGraphModel&gt;&lt;root&gt;&lt;mxCell id=&quot;0&quot;/&gt;&lt;mxCell id=&quot;1&quot; parent=&quot;0&quot;/&gt;&lt;/root&gt;&lt;/mxGraphModel&gt;&lt;/diagram&gt;&lt;/mxfile&gt;" style="display:block"/>
+<rect width="1410" height="545" fill="#F8FAFC"/>
+<rect width="1410" height="16" fill="#1E293B"/>
+<text x="31" y="62" font-family="Microsoft YaHei, sans-serif" font-size="32" font-weight="bold" fill="#0F172A">启动 Redis 服务器</text>
+<text x="1379" y="48" text-anchor="end" font-family="Microsoft YaHei, sans-serif" font-size="20" fill="#64748B">Redis 3.2.100 · Windows 64-bit · 本地启动流程</text>
+<rect x="31" y="94" width="1348" height="420" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="59" y="118" width="1292" height="369" rx="12" fill="#0F172A"/>
+<path d="M59 153 H1351 V130 Q1351 118 1339 118 H71 Q59 118 59 130 Z" fill="#1E293B"/>
+<circle cx="90" cy="143" r="8" fill="#F43F5E"/><circle cx="118" cy="143" r="8" fill="#FBBF24"/><circle cx="145" cy="143" r="8" fill="#22C55E"/>
+<text x="176" y="148" font-family="Consolas, monospace" font-size="20" fill="#94A3B8">Administrator: C:/Windows/system32/cmd.exe</text>
+<text x="86" y="209" font-family="Consolas, monospace" font-size="26" fill="#22C55E">C:/Redis&gt;</text>
+<text x="196" y="209" font-family="Consolas, monospace" font-size="26" fill="#93C5FD">redis-server.exe</text>
+<text x="410" y="209" font-family="Consolas, monospace" font-size="26" fill="#FBBF24">redis.windows.conf</text>
+<text x="86" y="249" font-family="Consolas, monospace" font-size="18" fill="#F87171">[1228]</text>
+<text x="150" y="249" font-family="Consolas, monospace" font-size="18" fill="#94A3B8">01 Jan 12:00:00.000 # oO0OyO4OyO.OO0OyO Redis is starting oO0OyO4OyO.OO0OyO</text>
+<text x="86" y="277" font-family="Consolas, monospace" font-size="18" fill="#F87171">[1228]</text>
+<text x="150" y="277" font-family="Consolas, monospace" font-size="18" fill="#94A3B8">01 Jan 12:00:00.001 # Redis version=3.2.100, bits=64, commit=00000000</text>
+<text x="86" y="305" font-family="Consolas, monospace" font-size="18" fill="#F87171">[1228]</text>
+<text x="150" y="305" font-family="Consolas, monospace" font-size="18" fill="#94A3B8">01 Jan 12:00:00.002 # Configuration loaded</text>
+<rect x="591" y="325" width="1" height="132" fill="#334155"/>
+<circle cx="668" cy="392" r="54" fill="#DC2626" stroke="#FCA5A5" stroke-width="4"/>
+<text x="668" y="397" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#FFFFFF">R</text>
+<text x="668" y="425" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#FFFFFF">REDIS</text>
+<text x="748" y="348" font-family="Consolas, monospace" font-size="24" fill="#E2E8F0">Redis 3.2.100 (00000000/0) 64 bit</text>
+<text x="748" y="386" font-family="Consolas, monospace" font-size="22" fill="#86EFAC">Running in standalone mode</text>
+<text x="748" y="420" font-family="Consolas, monospace" font-size="22" fill="#CBD5E1">Port: </text>
+<text x="822" y="420" font-family="Consolas, monospace" font-size="22" fill="#FBBF24">6379</text>
+<text x="912" y="420" font-family="Consolas, monospace" font-size="22" fill="#CBD5E1">PID: </text>
+<text x="980" y="420" font-family="Consolas, monospace" font-size="22" fill="#FBBF24">5688</text>
+<text x="748" y="458" font-family="Consolas, monospace" font-size="22" fill="#60A5FA">http://redis.io</text>
+<rect x="86" y="424" width="348" height="52" rx="20" fill="#DCFCE7" stroke="#86EFAC" stroke-width="2"/>
+<circle cx="114" cy="450" r="6" fill="#166534"/>
+<text x="195" y="458" text-anchor="middle" font-family="Microsoft YaHei, sans-serif" font-size="20" font-weight="bold" fill="#166534">服务已启动 · 6379</text>
+</svg>

@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net"><diagram id="ch18-040" name="server-structure">
+    <mxGraphModel dx="1878" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bg" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="540" width="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="header" parent="1" style="rounded=1;arcSize=14;fillColor=#0F172A;strokeColor=none;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="752" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-accent" parent="1" style="rounded=0;fillColor=#3B82F6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="6" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#FFFFFF;whiteSpace=wrap;html=1;" value="服务端程序结构改进" vertex="1">
+          <mxGeometry height="28" width="400" x="48" y="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#94A3B8;whiteSpace=wrap;html=1;" value="入口监听 → 总处理器分发 → 业务处理器 → 工具函数" vertex="1">
+          <mxGeometry height="20" width="620" x="48" y="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="server" parent="1" style="rounded=1;arcSize=12;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=2;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="320" width="720" x="40" y="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="server-label" parent="1" style="text;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#334155;whiteSpace=wrap;html=1;" value="服务器" vertex="1">
+          <mxGeometry height="26" width="100" x="60" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="main" parent="1" style="rounded=1;arcSize=8;fillColor=#B91C1C;strokeColor=#7F1D1D;strokeWidth=2;fontSize=12;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;main.go&lt;/b&gt;&lt;br&gt;1.监听&lt;br&gt;2.等待客户端的连接&lt;br&gt;3.初始化的工作" vertex="1">
+          <mxGeometry height="120" width="190" x="60" y="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="processor" parent="1" style="rounded=1;arcSize=8;fillColor=#BFDBFE;strokeColor=#3B82F6;strokeWidth=2;fontSize=12;fontColor=#1E3A8A;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;processor.go(总的处理)&lt;/b&gt;&lt;br&gt;1.根据客户端的请求，调用对应的处理器，完成相应的任务" vertex="1">
+          <mxGeometry height="120" width="200" x="290" y="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="sms" parent="1" style="rounded=1;arcSize=8;fillColor=#DCFCE7;strokeColor=#22C55E;strokeWidth=2;fontSize=12;fontColor=#14532D;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;smsProcess.go&lt;/b&gt;&lt;br&gt;1.处理和短消息相关的请求&lt;br&gt;2.群聊，3点对点聊天" vertex="1">
+          <mxGeometry height="95" width="200" x="540" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="user" parent="1" style="rounded=1;arcSize=8;fillColor=#DCFCE7;strokeColor=#22C55E;strokeWidth=2;fontSize=12;fontColor=#14532D;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;userProcess.go&lt;/b&gt;&lt;br&gt;1.处理和用户相关的请求&lt;br&gt;2.登录 3.注册 4.注销&lt;br&gt;5.用户列表管理" vertex="1">
+          <mxGeometry height="105" width="200" x="540" y="255" as="geometry"/>
+        </mxCell>
+        <mxCell id="utils" parent="1" style="rounded=1;arcSize=8;fillColor=#FED7AA;strokeColor=#F97316;strokeWidth=2;fontSize=12;fontColor=#7C2D12;align=left;verticalAlign=top;spacingLeft=14;spacingTop=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;utils.go&lt;/b&gt;&lt;br&gt;1.把一些常用的工具的函数，结构体&lt;br&gt;2.提供常用的方法和函数" vertex="1">
+          <mxGeometry height="95" width="250" x="60" y="320" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-main-proc" edge="1" parent="1" source="main" style="edgeStyle=curvedEdgeStyle;curved=1;strokeColor=#7C3AED;strokeWidth=4;endArrow=block;endFill=1;exitX=1;exitY=0.35;entryX=0;entryY=0.5;html=1;" target="processor">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-main-utils" edge="1" parent="1" source="main" style="edgeStyle=curvedEdgeStyle;curved=1;strokeColor=#F97316;strokeWidth=4;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="utils">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-proc-sms" edge="1" parent="1" source="processor" style="edgeStyle=curvedEdgeStyle;curved=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.3;entryX=0;entryY=0.5;html=1;" target="sms">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-proc-user" edge="1" parent="1" source="processor" style="edgeStyle=curvedEdgeStyle;curved=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.7;entryX=0;entryY=0.5;html=1;" target="user">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e-user-utils" edge="1" parent="1" source="user" style="edgeStyle=curvedEdgeStyle;curved=1;strokeColor=#F97316;strokeWidth=4;endArrow=block;endFill=1;exitX=0.25;exitY=1;entryX=1;entryY=0.5;html=1;" target="utils">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="common" parent="1" style="rounded=1;arcSize=10;fillColor=#F5F3FF;strokeColor=#A78BFA;strokeWidth=2;fontSize=12;fontColor=#5B21B6;align=left;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;html=1;" value="&lt;b&gt;common/message&lt;/b&gt;&lt;br&gt;有服务器和客户端共用的文件，比如说 message.go" vertex="1">
+          <mxGeometry height="60" width="720" x="40" y="455" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

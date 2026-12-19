@@ -1,0 +1,53 @@
+<mxfile host="app.diagrams.net"><diagram id="ch05-010" name="图10-continue案例分析">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="codeBg" parent="1" style="rounded=0;fillColor=#202a26;strokeColor=#202a26;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="215" width="490" x="40" y="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="memBg" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=#9aa0a6;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="215" width="225" x="555" y="48" as="geometry"/>
+        </mxCell>
+        <mxCell id="memText" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei,Arial;fontSize=14;fontColor=#222222;whiteSpace=wrap;html=1;" value="内存&lt;br&gt;i=1&lt;br&gt;j=1&lt;br&gt;j=3" vertex="1">
+          <mxGeometry height="110" width="185" x="575" y="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="line1" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="&lt;span style=color:#6a9955&gt;//lable2:&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="line2" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="&lt;span style=color:#c586c0&gt;for&lt;/span&gt; &lt;span style=color:#9cdcfe&gt;i&lt;/span&gt; &lt;span style=color:#f07178&gt;:=&lt;/span&gt; &lt;span style=color:#b5cea8&gt;0&lt;/span&gt;; &lt;span style=color:#9cdcfe&gt;i&lt;/span&gt; &lt;span style=color:#f07178&gt;&amp;lt;&lt;/span&gt; &lt;span style=color:#b5cea8&gt;4&lt;/span&gt;; &lt;span style=color:#9cdcfe&gt;i++&lt;/span&gt; &lt;span style=color:#dcdcaa&gt;{&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="line3" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="    &lt;span style=color:#6a9955&gt;//lable1: // 设置一个标签&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="line4" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="    &lt;span style=color:#c586c0&gt;for&lt;/span&gt; &lt;span style=color:#9cdcfe&gt;j&lt;/span&gt; &lt;span style=color:#f07178&gt;:=&lt;/span&gt; &lt;span style=color:#b5cea8&gt;0&lt;/span&gt;; &lt;span style=color:#9cdcfe&gt;j&lt;/span&gt; &lt;span style=color:#f07178&gt;&amp;lt;&lt;/span&gt; &lt;span style=color:#b5cea8&gt;10&lt;/span&gt;; &lt;span style=color:#9cdcfe&gt;j++&lt;/span&gt; &lt;span style=color:#dcdcaa&gt;{&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="line5" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="        &lt;span style=color:#c586c0&gt;if&lt;/span&gt; &lt;span style=color:#9cdcfe&gt;j&lt;/span&gt; &lt;span style=color:#f07178&gt;==&lt;/span&gt; &lt;span style=color:#b5cea8&gt;2&lt;/span&gt; &lt;span style=color:#dcdcaa&gt;{&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="line6" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="            &lt;span style=color:#c586c0&gt;continue&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="line7" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="        &lt;span style=color:#e6e6e6&gt;}&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="line8" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="        &lt;span style=color:#dcdcaa&gt;fmt.Println(&lt;/span&gt;&lt;span style=color:#ce9178&gt;&quot;j=&quot;&lt;/span&gt;&lt;span style=color:#e6e6e6&gt;, j)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="line9" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="    &lt;span style=color:#e6e6e6&gt;}&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="line10" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="&lt;span style=color:#e6e6e6&gt;}&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="450" x="65" y="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="termBg" parent="1" style="rounded=0;fillColor=#dbe5f1;strokeColor=#9bb7d4;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="190" width="740" x="40" y="285" as="geometry"/>
+        </mxCell>
+        <mxCell id="termText" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei,Arial;fontSize=14;fontColor=#111111;spacing=8;whiteSpace=wrap;html=1;" value="终端&lt;br&gt;j=0&lt;br&gt;j=1&lt;br&gt;j=3&lt;br&gt;j=4..&lt;br&gt;j=9&lt;br&gt;&lt;br&gt;输出四次上面的结果，但是每次都没有j=2" vertex="1">
+          <mxGeometry height="170" width="690" x="65" y="298" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

@@ -40,7 +40,9 @@ func main() {
 ```
 
 输出结果：  
-`json result: {"monsterName":"玉兔精","monsterAge":20,"monsterSal":888.99,"monsterSex":"female"}`
+```json
+json result: {"monsterName":"玉兔精","monsterAge":20,"monsterSal":888.99,"monsterSex":"female"}
+```
 
 思考问题：  
 为什么序列化后，key-val 的key值是 结构体 Tag的值，而不是字段的名称，比如：不是Name 而是："monsterName":"玉兔精"
@@ -90,7 +92,7 @@ bridge(test2, 1, 2, "test2")
 4. 使用反射，需要import (“reflect”)  
 5. 示意图
 
-![图 3](./images/ch17-003.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch17-001.png" alt="图 3" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 17.3.2 反射的应用场景
 
@@ -137,13 +139,13 @@ func main() {
 1. `reflect.TypeOf(变量名)`, 获取变量的类型，返回reflect.Type类型  
 2. `reflect.ValueOf(变量名)`, 获取变量的值，返回reflect.Value类型。reflect.Value是一个结构体类型。【看文档】，通过reflect.Value, 可以获取到关于该变量的很多信息。
 
-![图 6](./images/ch17-006.png)
+![图 6](./images/ch17-002.png)
 
 3. 变量、interface{} 和reflect.Value 是可以相互转换的，这点在实际开发中，会经常使用到。画出示意图
 
-![图 7](./images/ch17-007.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch17-003.png" alt="图 7" style="display:block;width:100%;margin:0 auto;" /></p>
 
-![图 8](./images/ch17-008.jpg)
+![图 8](./images/ch17-004.png)
 
 ## 17.4 反射的快速入门
 
@@ -229,7 +231,7 @@ func main() {
 
 1. reflect.Value.Kind，获取变量的类别，返回的是一个常量
 
-![图 9](./images/ch17-009.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch17-005.png" alt="图 9" style="display:block;width:100%;margin:0 auto;" /></p>
 
 2. Type 和Kind 的区别  
 Type 是类型, Kind 是类别，Type 和Kind 可能是相同的，也可能是不同的.  
@@ -287,7 +289,7 @@ func main() {
 
 6. reflect.Value.Elem() 应该如何理解？
 
-![图 12](./images/ch17-012.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch17-006.png" alt="图 12" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ## 17.6 反射课堂练习
 

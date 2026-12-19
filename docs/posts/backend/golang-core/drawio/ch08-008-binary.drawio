@@ -1,0 +1,62 @@
+<mxfile host="app.diagrams.net"><diagram id="ch08-008-binary" name="图8-二分查找思路">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" parent="1" style="text;strokeColor=none;fillColor=none;fontColor=#1F2937;align=left;verticalAlign=middle;fontSize=14;whiteSpace=wrap;html=1;" value="arr =" vertex="1">
+          <mxGeometry height="30" width="60" x="40" y="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="1" vertex="1">
+          <mxGeometry height="44" width="84" x="110" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="8" vertex="1">
+          <mxGeometry height="44" width="84" x="194" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="10" vertex="1">
+          <mxGeometry height="44" width="84" x="278" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="89" vertex="1">
+          <mxGeometry height="44" width="84" x="362" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="1000" vertex="1">
+          <mxGeometry height="44" width="84" x="446" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=#86EFAC;strokeWidth=1;fontColor=#166534;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="1234" vertex="1">
+          <mxGeometry height="44" width="84" x="530" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;strokeColor=none;fillColor=none;fontColor=#1F2937;align=left;verticalAlign=middle;fontSize=14;whiteSpace=wrap;html=1;" value="8" vertex="1">
+          <mxGeometry height="30" width="30" x="632" y="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#65A30D;whiteSpace=wrap;html=1;" value="leftIndex" vertex="1">
+          <mxGeometry height="24" width="120" x="82" y="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#8B5CF6;whiteSpace=wrap;html=1;" value="middle" vertex="1">
+          <mxGeometry height="24" width="120" x="270" y="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;fontColor=#DC2626;whiteSpace=wrap;html=1;" value="rightIndex" vertex="1">
+          <mxGeometry height="24" width="120" x="484" y="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="10" style="rounded=0;strokeWidth=3;endArrow=block;endSize=12;strokeColor=#65A30D;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.38095;entryY=0;entryDx=0;entryDy=0;" target="3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="11" style="rounded=0;strokeWidth=3;endArrow=block;endSize=12;strokeColor=#8B5CF6;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.61905;entryY=0;entryDx=0;entryDy=0;" target="5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="12" style="rounded=0;strokeWidth=3;endArrow=block;endSize=12;strokeColor=#DC2626;html=1;edgeStyle=orthogonalEdgeStyle;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.16667;entryY=0;entryDx=0;entryDy=0;" target="8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;strokeColor=none;fillColor=none;fontColor=#1F2937;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;" value="二分查找的思路:比如我们要查找的数是 findVal" vertex="1">
+          <mxGeometry height="24" width="720" x="40" y="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=top;whiteSpace=wrap;html=1;" value="1. arr是一个有序数组，并且是从小到大排序&lt;br&gt;2. 先找到中间的下标 middle=(leftIndex+rightIndex)/2,然后让中间下标的值和findVal进行比较&lt;br&gt;&amp;nbsp; &amp;nbsp; 2.1 如果 arr[middle]&amp;gt;findVal, 就应该向 leftIndex----- (middle-1)&lt;br&gt;&amp;nbsp; &amp;nbsp; 2.2 如果 arr[middle]&amp;lt;findVal, 就应该向 middel+1---- rightIndex&lt;br&gt;&amp;nbsp; &amp;nbsp; 2.3 如果 arr[middle]==findVal，就找到&lt;br&gt;&amp;nbsp; &amp;nbsp; 2.4 上面的2.1 2.2 2.3 的逻辑会递归执行" vertex="1">
+          <mxGeometry height="108" width="720" x="40" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=top;whiteSpace=wrap;html=1;" value="3. 想一下，怎么样的情况下，就说明找不到[&lt;font color=&quot;#DC2626&quot;&gt;分析出退出递归的条件!!!&lt;/font&gt;]&#xa;if leftIndex&gt;rightIndex{&#xa;//找不到..&#xa;return...&#xa;}" vertex="1">
+          <mxGeometry height="90" width="720" x="40" y="280" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="思路 --------》代码..." vertex="1">
+          <mxGeometry height="24" width="720" x="40" y="370" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

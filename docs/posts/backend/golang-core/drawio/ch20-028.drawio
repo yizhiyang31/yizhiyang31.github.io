@@ -1,0 +1,44 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="insertion-sort-example" name="插入排序应用实例">
+    <mxGraphModel dx="1286" dy="404" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="643" pageHeight="202">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="643" height="202" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="有一群小牛，考试成绩分别是 23、0、12、56、34，请从大到小排序" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#334155;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="16" y="8" width="610" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="初始成绩" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontStyle=1;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="44" width="80" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="23" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="72" width="48" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="0" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#475569;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="76" y="72" width="48" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="12" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="132" y="72" width="48" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="56" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="188" y="72" width="48" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="34" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="244" y="72" width="48" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#0F172A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="330" y="44" width="300" height="146" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="插入排序核心循环" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontStyle=1;fontColor=#94A3B8;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="330" y="44" width="300" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;span style='color:#C084FC'&gt;for&lt;/span&gt; i := 1; i &amp;lt; &lt;span style='color:#93C5FD'&gt;len&lt;/span&gt;(arr); i++ {&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;insertVal := arr[i]&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;insertIndex := i - 1&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;span style='color:#C084FC'&gt;for&lt;/span&gt; insertIndex &amp;gt;= 0 &amp;amp;&amp;amp;&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;arr[insertIndex] &amp;lt; insertVal {&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;arr[insertIndex+1] = arr[insertIndex]&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;insertIndex--&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;}&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;arr[insertIndex+1] = insertVal&lt;br&gt;}" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=10;fontColor=#E2E8F0;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;" vertex="1" parent="1">
+          <mxGeometry x="330" y="66" width="300" height="118" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

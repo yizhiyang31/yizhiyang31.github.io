@@ -83,20 +83,33 @@ fmt.Printf("totalWeight2=%v avgWeight2=%v", totalWeight2, avgWeight2)
 ## 7.4 数组定义和内存布局
 
 - 数组的定义  
-var数组名[数组大小]数据类型
-
-var a [5]int  
-赋初值a[0] = 1 a[1] = 30 ....  
+	var数组名[数组大小]数据类型\
+	var a [5]int  \
+	赋初值a[0] = 1 a[1] = 30 ....  
 - 数组在内存布局(重要)
 
-![图 3](./images/ch07-003.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch07-001.png" alt="图 3" style="display:block;max-width:100%;max-height:420px;width:auto;margin:0 auto;" /></p>
 
 对上图的总结:  
 1. 数组的地址可以通过数组名来获取&intArr  
 2. 数组的第一个元素的地址，就是数组的首地址  
 3. 数组的各个元素的地址间隔是依据数组的类型决定，比如int64 -> 8int32->4...
 
-![图 4](./images/ch07-004.jpg)
+```go
+func main() {
+
+	var intArr [3]int //int占8个字节
+	//当我们定义完数组后，其实数组的各个元素有默认值 0
+	fmt.Println(intArr)
+	intArr[0] = 10
+	intArr[1] = 20
+	intArr[2] = 30
+	fmt.Println(intArr)
+	fmt.Printf("intArr的地址=%p intArr[0] 地址%p intArr[1] 地址%p intArr[2] 地址%p",
+		&intArr, &intArr[0], &intArr[1], &intArr[2])
+
+}
+```
 
 ## 7.5 数组的使用
 
@@ -249,16 +262,14 @@ var index int = 3
 arr04[index] = "tom" // 因为下标是 0 - 2，因此arr04[3]就越界
 ```
 
-7. 数组下标必须在指定范围内使用，否则报panic：数组越界，比如
-
-var arr [5]int则有效下标为0-4  
+7. 数组下标必须在指定范围内使用，否则报panic：数组越界，比如 var arr [5]int则有效下标为0-4  
 8. Go 的数组属值类型，在默认情况下是值传递，因此会进行值拷贝。数组间不会相互影响
 
-![图 12](./images/ch07-012.jpg)
+![图 12：数组值传递示意](./images/ch07-002.png)
 
 9. 如想在其它函数中，去修改原来的数组，可以使用引用传递(指针方式)
 
-![图 13](./images/ch07-013.jpg)
+![图 13：数组引用传递示意](./images/ch07-003.png)
 
 10. 长度是数组类型的一部分，在传递函数参数时需要考虑数组的长度，看下面案例
 
@@ -460,7 +471,7 @@ slice 的容量 = 4
 为了让大家更加深入的理解切片，我们画图分析一下切片在内存中是如何布局的，这个是一个非常重要的知识点：(以前面的案例来分析)  
 - 画出前面的切片内存布局
 
-![图 21](./images/ch07-021.jpg)
+![图 21：切片内存布局](./images/ch07-004.png)
 
 - 对上面的分析图总结  
 1. slice 的确是一个引用类型  
@@ -476,10 +487,7 @@ type slice struct {
 
 ## 7.13 切片的使用
 
-- 方式1  
-第一种方式：定义一个切片，然后让切片去引用一个已经创建好的数组，比如前面的案例就是这  
-样的。
-
+- 第一种方式：定义一个切片，然后让切片去引用一个已经创建好的数组，比如前面的案例就是这样的。
 ```go
 func main() {
 	var arr [5]int = [...]int{1, 2, 3, 4, 5}
@@ -491,23 +499,19 @@ func main() {
 }
 ```
 
-- 方式2  
-第二种方式：通过make 来创建切片.
-
+- 第二种方式：通过make 来创建切片.
 基本语法：var 切片名[]type = make([]type, len, [cap])  
 参数说明: type: 就是数据类型len : 大小cap ：指定切片容量，可选，如果你分配了cap,则要求cap>=len.  
 案例演示：
 
-![图 23](./images/ch07-023.jpg)
+![图 23：make 创建切片](./images/ch07-005.png)
 
 对上面代码的小结:  
 1. 通过make 方式创建切片可以指定切片的大小和容量  
-2. 如果没有给切片的各个元素赋值，那么就会使用默认值[int , float=> 0string =>””bool =>  
-false]  
-3. 通过make 方式创建的切片对应的数组是由make 底层维护，对外不可见，即只能通过slice 去  
-访问各个元素.  
-- 方式3  
-第3 种方式：定义一个切片，直接就指定具体数组，使用原理类似make 的方式  
+2. 如果没有给切片的各个元素赋值，那么就会使用默认值[int , float=> 0string =>””bool => false]  
+3. 通过make 方式创建的切片对应的数组是由make 底层维护，对外不可见，即只能通过slice 去  访问各个元素.  
+- 第三种方式：定义一个切片，直接就指定具体数组，使用原理类似make 的方式  
+
 案例演示：
 
 ```go
@@ -522,7 +526,10 @@ fmt.Println("strSlice cap=", cap(strSlice))  // ?
 
 - 方式1 和方式2 的区别(面试)
 
-![图 25](./images/ch07-025.jpg)
+	- 方式1是直接引用数组，这个数组是事先存在的，程序员是可见的。
+	- 方式2是通过make来创建切片，make也会创建一个数组，是由切片在底层进行维护，
+	- 程序员是看不见的。make创建切片的示意图：
+![图 25：make 创建切片示意](./images/ch07-006.png)
 
 ## 7.14 切片的遍历
 
@@ -603,7 +610,7 @@ fmt.Println("slice3", slice3)
 
 对上面代码的小结
 
-![图 29](./images/ch07-029.jpg)
+![图 29：append 底层原理](./images/ch07-007.png)
 
 切片append 操作的底层原理分析:  
 	切片append 操作的本质就是对数组扩容
@@ -693,7 +700,7 @@ func main() {
 
 2. string 和切片在内存的形式，以"abcd" 画出内存示意图
 
-![图 34](./images/ch07-034.jpg)
+![图 34：string 与切片内存示意](./images/ch07-008.png)
 
 3. string 是不可变的，也就说不能通过str[0] = 'z' 方式来修改字符串
 

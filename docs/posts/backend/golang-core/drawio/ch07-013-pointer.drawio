@@ -1,0 +1,70 @@
+<mxfile host="app.diagrams.net"><diagram id="ch07-013-pointer" name="图13-引用传递">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=19;fontStyle=1;fontColor=#1F2937;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="引用传递：函数通过指针修改原数组" vertex="1">
+          <mxGeometry height="32" width="520" x="40" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;arcSize=8;fillColor=#1E293B;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontFamily=Consolas;fontSize=13;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;whiteSpace=wrap;html=1;" value="arr := [3]int{11, 22, 33}&#xa;test02(&amp;arr)&#xa;fmt.Println(&quot;main arr=&quot;, arr)" vertex="1">
+          <mxGeometry height="94" width="280" x="40" y="76" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;arcSize=8;fillColor=#1E293B;strokeColor=#334155;strokeWidth=1.5;fontColor=#E2E8F0;fontFamily=Consolas;fontSize=13;align=left;verticalAlign=middle;spacingLeft=16;spacingRight=10;whiteSpace=wrap;html=1;" value="func test02(arr *[3]int) {&#xa;    (*arr)[0] = 88&#xa;}" vertex="1">
+          <mxGeometry height="80" width="280" x="40" y="238" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;arcSize=12;fillColor=#EFF6FF;strokeColor=#4A80C4;strokeWidth=3;strokeOpacity=100;verticalAlign=top;spacingTop=8;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="282" width="410" x="348" y="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=18;fillColor=#EDE9FE;strokeColor=#7C3AED;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="88" width="374" x="366" y="108" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="test02 栈帧" vertex="1">
+          <mxGeometry height="22" width="170" x="560" y="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=12;fontColor=#6B21A8;fontFamily=Consolas;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc042004030" vertex="1">
+          <mxGeometry height="18" width="170" x="560" y="134" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="arr " vertex="1">
+          <mxGeometry height="24" width="24" x="378" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;arcSize=10;fillColor=#DDD6FE;strokeColor=#6D28D9;strokeWidth=2;fontColor=#4C1D95;fontFamily=Consolas;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc042005e60" vertex="1">
+          <mxGeometry height="30" width="118" x="402" y="136" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;arcSize=18;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="88" width="374" x="366" y="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="main 栈帧（原数组）" vertex="1">
+          <mxGeometry height="22" width="182" x="548" y="214" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=12;fontColor=#6B21A8;fontFamily=Consolas;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="0xc042005e60" vertex="1">
+          <mxGeometry height="20" width="100" x="636" y="240" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="arr " vertex="1">
+          <mxGeometry height="24" width="24" x="378" y="245" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;arcSize=12;fillColor=#FDE68A;strokeColor=#D97706;strokeWidth=2.5;fontColor=#7C2D12;fontFamily=Consolas;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="88" vertex="1">
+          <mxGeometry height="34" width="62" x="430" y="238" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1;fontColor=#0F172A;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="22" vertex="1">
+          <mxGeometry height="34" width="62" x="496" y="238" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1;fontColor=#0F172A;fontFamily=Consolas;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="33" vertex="1">
+          <mxGeometry height="34" width="62" x="562" y="238" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" source="3" style="edgeStyle=none;rounded=0;strokeColor=#DC2626;strokeWidth=3;endArrow=block;endSize=12;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="10" style="edgeStyle=none;rounded=0;strokeColor=#EF4444;strokeWidth=3;endArrow=block;endSize=10;exitX=0.5;exitY=1;entryX=0.5;entryY=0;fontSize=12;html=1;" target="15" value="指向同一数组">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="80" y="-30" as="offset"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=14;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="输出：[88 22 33]" vertex="1">
+          <mxGeometry height="24" width="240" x="40" y="344" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=14;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="共享同一份数组数据" vertex="1">
+          <mxGeometry height="24" width="240" x="366" y="344" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

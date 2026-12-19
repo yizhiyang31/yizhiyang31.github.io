@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="hanoi-tower" name="汉诺塔示意图">
+    <mxGraphModel dx="1092" dy="520" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="546" pageHeight="260">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="546" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="26" y="20" width="494" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#FBBF24;strokeColor=#F59E0B;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="58" y="158" width="430" height="12" as="geometry" />
+        </mxCell>
+        <mxCell id="pA" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="144" y="70" width="3" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="pB" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="273" y="70" width="3" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="pC" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="398" y="70" width="3" height="88" as="geometry" />
+        </mxCell>
+        <mxCell id="tA" value="" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="141" y="67" width="9" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="tB" value="" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="270" y="67" width="9" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="tC" value="" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#EF4444;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="395" y="67" width="9" height="9" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#2563EB;strokeColor=#1E40AF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="96" y="140" width="98" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#3B82F6;strokeColor=#1E40AF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="107" y="122" width="76" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#3B82F6;strokeColor=#1E40AF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="117" y="104" width="56" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#60A5FA;strokeColor=#1E40AF;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="127" y="86" width="36" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="la" value="A塔" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#DC2626;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="176" width="50" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lb" value="B塔" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#DC2626;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="249" y="176" width="50" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="lc" value="C塔" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#DC2626;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="374" y="176" width="50" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="cap" value="将全部盘子从A塔搬到B塔或C塔" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#DC2626;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="120" y="204" width="306" height="26" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

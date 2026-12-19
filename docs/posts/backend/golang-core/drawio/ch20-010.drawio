@@ -1,0 +1,33 @@
+<mxfile host="app.diagrams.net" agent="codebuddy" version="24.0.0">
+  <diagram id="ch20-010-arrayqueue" name="数组模拟队列">
+    <mxGraphModel dx="1000" dy="420" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="1000" pageHeight="420" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1000" height="420" as="geometry" /></mxCell>
+        <mxCell id="3" value="" style="rounded=0;fillColor=#1E3A8A;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1000" height="8" as="geometry" /></mxCell>
+        <mxCell id="4" value="数据结构与算法 · 队列（FIFO）" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="620" y="20" width="352" height="28" as="geometry" /></mxCell>
+        <mxCell id="5" value="" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="54" width="944" height="334" as="geometry" /></mxCell>
+        <mxCell id="6" value="队列 - 数组" style="fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="70" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="7" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="110" y="170" width="140" height="80" as="geometry" /></mxCell>
+        <mxCell id="12" value="0" style="fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="110" y="250" width="140" height="32" as="geometry" /></mxCell>
+        <mxCell id="8" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="250" y="170" width="140" height="80" as="geometry" /></mxCell>
+        <mxCell id="13" value="1" style="fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="250" y="250" width="140" height="32" as="geometry" /></mxCell>
+        <mxCell id="9" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="390" y="170" width="140" height="80" as="geometry" /></mxCell>
+        <mxCell id="14" value="2" style="fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="390" y="250" width="140" height="32" as="geometry" /></mxCell>
+        <mxCell id="10" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="530" y="170" width="140" height="80" as="geometry" /></mxCell>
+        <mxCell id="15" value="3" style="fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="530" y="250" width="140" height="32" as="geometry" /></mxCell>
+        <mxCell id="11" value="" style="rounded=0;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="170" width="140" height="80" as="geometry" /></mxCell>
+        <mxCell id="16" value="4" style="fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="250" width="140" height="32" as="geometry" /></mxCell>
+        <mxCell id="17" value="" style="rounded=1;arcSize=50;fillColor=#86EFAC;strokeColor=#22C55E;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="154.0" y="184.0" width="52" height="52" as="geometry" /></mxCell>
+        <mxCell id="18" value="" style="rounded=1;arcSize=50;fillColor=#86EFAC;strokeColor=#22C55E;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="294.0" y="184.0" width="52" height="52" as="geometry" /></mxCell>
+        <mxCell id="19" value="" style="rounded=1;arcSize=50;fillColor=#86EFAC;strokeColor=#22C55E;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="434.0" y="184.0" width="52" height="52" as="geometry" /></mxCell>
+        <mxCell id="20" value="front（队首 · 出队）" style="fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#16A34A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="60" y="110" width="160" height="30" as="geometry" /></mxCell>
+        <mxCell id="21" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#22C55E;strokeWidth=3;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="140" y="140" width="2" height="30" as="geometry" /></mxCell>
+        <mxCell id="22" value="rear（队尾 · 入队）" style="fontFamily=Microsoft YaHei;fontSize=12;fontStyle=1;fontColor=#EA580C;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="520" y="90" width="180" height="30" as="geometry" /></mxCell>
+        <mxCell id="23" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#F97316;strokeWidth=3;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="600" y="120" width="2" height="50" as="geometry" /></mxCell>
+        <mxCell id="24" value="说明：用数组存储队列元素，front 指向队首（出队），rear 指向队尾后一位（入队），遵循先入先出。" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="350" width="904" height="26" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

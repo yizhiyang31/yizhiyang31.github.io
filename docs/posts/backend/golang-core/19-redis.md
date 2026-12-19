@@ -27,17 +27,17 @@ tag:
 
 ### 19.1.2 Redis 操作的基本原理图
 
-![图 3](./images/ch19-003.jpg)
+![图 3](./images/ch19-001.png)
 
 ## 19.2 Redis 的安装和基本使用
 
 ### 19.2.1 Redis 的启动:
 
-![图 4](./images/ch19-004.jpg)
+![图 4](./images/ch19-002.png)
 
 ## 19.3 Redis 的操作指令一览
 
-![图 5](./images/ch19-005.jpg)
+![图 5](./images/ch19-003.png)
 
 ### 19.3.1 Redis 的基本使用:
 
@@ -252,7 +252,7 @@ lpush/rpush/lrange/lpop/rpop/del/
 - 说明:  
 List 画图帮助学员理解(可以把l 想象成一根管道.)
 
-![图 16](./images/ch19-016.jpg)
+![图 16](./images/ch19-004.png)
 
 herosList 的演示
 
@@ -373,7 +373,7 @@ srem [删除指定值]
 D:\goproject>go get github.com/garyburd/redigo/redis  
 3. 安装成功后,可以看到如下包
 
-![图 22](./images/ch19-022.jpg)
+![图 22](./images/ch19-005.png)
 
 - 特别说明: 在安装Redis 库前，确保已经安装并配置了Git, 因为是从github 下载安装Redis 库的，  
 需要使用到Git。如果没有安装配置过Git，请参考: 如何安装配置Git
@@ -556,7 +556,7 @@ r, err := redis.String(c.Do("rpop", "heroList"))
 3. 这样可以节省临时获取Redis 链接的时间，从而提高效率.  
 4. 示意图
 
-![图 23](./images/ch19-023.jpg)
+![图 23](./images/ch19-006.png)
 
 5. 链接池使用的案例
 

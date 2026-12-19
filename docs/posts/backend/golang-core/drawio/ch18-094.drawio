@@ -1,0 +1,34 @@
+<mxfile host="localhost">
+  <diagram id="px718c87-sjus" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;arcSize=4;fillColor=#f8fafc;strokeColor=#e2e8f0;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="410" width="750" x="25" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;arcSize=8;fillColor=#fee2e2;strokeColor=#f87171;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=16;spacingRight=14;fontSize=14;fontColor=#7f1d1d;whiteSpace=wrap;html=1;" value="&lt;b&gt;model/CurUser&lt;/b&gt;&lt;br&gt;struct {&lt;br&gt;　Conn net.Conn&lt;br&gt;　message.User&lt;br&gt;}" vertex="1">
+          <mxGeometry height="130" width="260" x="70" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;arcSize=8;fillColor=#3b82f6;strokeColor=#1d4ed8;strokeWidth=2;shadow=1;align=left;verticalAlign=top;spacingLeft=18;spacingTop=16;spacingRight=14;fontSize=14;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="&lt;b&gt;SmsMes struct {&lt;/b&gt;&lt;br&gt;　Content string&lt;br&gt;　User　// 匿名结构体，继承&lt;br&gt;}" vertex="1">
+          <mxGeometry height="130" width="310" x="390" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;arcSize=6;fillColor=#ffffff;strokeColor=#94a3b8;strokeWidth=1.5;dashed=1;dashPattern=6 4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="195" width="680" x="60" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=15;fontStyle=1;fontColor=#0f172a;whiteSpace=wrap;html=1;" value="&lt;b&gt;完成客户端可以发送消息的思路&lt;/b&gt;" vertex="1">
+          <mxGeometry height="26" width="640" x="80" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=14;fontColor=#334155;whiteSpace=wrap;html=1;" value="1. 新增一个消息结构体 SmsMes...&lt;br&gt;2. 新增一个 model CurUser&lt;br&gt;3. 在 smsProcess.go 增加相应的方法 &lt;b&gt;SendGroupMes&lt;/b&gt;, 发送一个群聊的消息" vertex="1">
+          <mxGeometry height="78" width="640" x="80" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=14;fontColor=#dc2626;whiteSpace=wrap;html=1;" value="4. 在服务器端接收到 SmsMes 消息&lt;br&gt;5. 在 server/process/SmsProcess.go 文件增加群发消息的方法&lt;br&gt;6. 在客户端还要增加去处理服务器端转发的群发消息 SmsMes" vertex="1">
+          <mxGeometry height="62" width="640" x="80" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeWidth=2;strokeColor=#22c55e;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.78;entryY=0;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

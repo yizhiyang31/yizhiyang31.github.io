@@ -1,0 +1,40 @@
+<mxfile host="app.diagrams.net" agent="codebuddy" version="24.0.0">
+  <diagram id="ch20-016-singlelink" name="单链表示意图">
+    <mxGraphModel dx="1120" dy="440" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="1120" pageHeight="440" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1120" height="440" as="geometry" /></mxCell>
+        <mxCell id="3" value="" style="rounded=0;fillColor=#1E3A8A;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1120" height="8" as="geometry" /></mxCell>
+        <mxCell id="4" value="数据结构与算法 · 单链表" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="760" y="18" width="332" height="28" as="geometry" /></mxCell>
+        <mxCell id="5" value="" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="54" width="1064" height="372" as="geometry" /></mxCell>
+        <mxCell id="6" value="单链表 · 示意图" style="fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="68" width="300" height="28" as="geometry" /></mxCell>
+        <mxCell id="7" value="type Person struct {
+  name string
+  next *Person
+}" style="fontFamily=Courier New;fontSize=12;fillColor=#0F172A;strokeColor=none;fontColor=#E2E8F0;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="700" y="66" width="360" height="96" as="geometry" /></mxCell>
+        <mxCell id="8" value="head" style="rounded=1;arcSize=10;fillColor=#E2E8F0;strokeColor=#94A3B8;strokeWidth=1;fontFamily=Courier New;fontSize=14;fontStyle=1;fontColor=#0F172A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="44" y="232" width="70" height="34" as="geometry" /></mxCell>
+        <mxCell id="9" value="" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=2;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="170" y="214" width="170" height="76" as="geometry" /></mxCell>
+        <mxCell id="10" value="(空)" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#7F1D1D;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="174" y="222" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="11" value="next [*Person]" style="fontFamily=Courier New;fontSize=12;fontColor=#991B1B;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="174" y="254" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="12" value="" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=2;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="420" y="214" width="170" height="76" as="geometry" /></mxCell>
+        <mxCell id="13" value="tom" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#7F1D1D;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="424" y="222" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="14" value="next [*Person]" style="fontFamily=Courier New;fontSize=12;fontColor=#991B1B;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="424" y="254" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="15" value="" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=2;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="670" y="214" width="170" height="76" as="geometry" /></mxCell>
+        <mxCell id="16" value="jack" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#7F1D1D;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="674" y="222" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="17" value="next [*Person]" style="fontFamily=Courier New;fontSize=12;fontColor=#991B1B;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="674" y="254" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="18" value="" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=2;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="920" y="214" width="170" height="76" as="geometry" /></mxCell>
+        <mxCell id="19" value="scott" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#7F1D1D;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="924" y="222" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="20" value="next [*Person]" style="fontFamily=Courier New;fontSize=12;fontColor=#991B1B;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="924" y="254" width="162" height="30" as="geometry" /></mxCell>
+        <mxCell id="21" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#3B82F6;strokeWidth=2;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="150" y="200" as="point"/></Array></mxGeometry></mxCell>
+        <mxCell id="22" value="0x11" style="rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;fontFamily=Courier New;fontSize=11;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="358.0" y="232" width="44" height="28" as="geometry" /></mxCell>
+        <mxCell id="23" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#3B82F6;strokeWidth=2;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="380.0" y="215" as="point"/></Array></mxGeometry></mxCell>
+        <mxCell id="24" value="0x15" style="rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;fontFamily=Courier New;fontSize=11;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="608.0" y="232" width="44" height="28" as="geometry" /></mxCell>
+        <mxCell id="25" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#3B82F6;strokeWidth=2;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="630.0" y="215" as="point"/></Array></mxGeometry></mxCell>
+        <mxCell id="26" value="0x20" style="rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;fontFamily=Courier New;fontSize=11;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="858.0" y="232" width="44" height="28" as="geometry" /></mxCell>
+        <mxCell id="27" value="" style="endArrow=classic;html=1;rounded=1;strokeColor=#3B82F6;strokeWidth=2;endFill=1;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="880.0" y="215" as="point"/></Array></mxGeometry></mxCell>
+        <mxCell id="28" value="说明：head 为头结点（不存数据），每个结点含数据域与 next 指针域，next 指向下一个结点的地址。" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="380" width="1000" height="26" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,63 @@
+<mxfile host="localhost">
+  <diagram id="yx5aay8x-kef3" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#4A80C4;strokeWidth=2.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="165" width="620" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="24" width="80" x="58" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=15;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="monster1" vertex="1">
+          <mxGeometry height="26" width="90" x="80" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;arcSize=12;fillColor=#111827;strokeColor=#111827;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="90" width="150" x="185" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#F8FAFC;spacingLeft=14;whiteSpace=wrap;html=1;" value="牛魔王" vertex="1">
+          <mxGeometry height="30" width="150" x="185" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="122" x="199" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#F8FAFC;spacingLeft=14;whiteSpace=wrap;html=1;" value="500" vertex="1">
+          <mxGeometry height="32" width="150" x="185" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=15;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="monster2" vertex="1">
+          <mxGeometry height="26" width="90" x="380" y="128" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;arcSize=12;fillColor=#111827;strokeColor=#111827;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="90" width="150" x="485" y="85" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#F8FAFC;spacingLeft=14;whiteSpace=wrap;html=1;" value="青牛精" vertex="1">
+          <mxGeometry height="30" width="150" x="485" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="122" x="499" y="133" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#F8FAFC;spacingLeft=14;whiteSpace=wrap;html=1;" value="500" vertex="1">
+          <mxGeometry height="32" width="150" x="485" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="4" style="edgeStyle=none;curved=1;rounded=1;strokeWidth=3;endArrow=block;endSize=14;exitX=0.5;exitY=0;entryX=0;entryY=0.2;strokeColor=#16A34A;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="155" y="92" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="9" style="edgeStyle=none;curved=1;rounded=1;strokeWidth=3;endArrow=block;endSize=14;exitX=0.5;exitY=0;entryX=0;entryY=0.2;strokeColor=#EA580C;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="455" y="92" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#64748B;whiteSpace=wrap;html=1;" value="monster2 := monster1 是值拷贝：两者内存相互独立，&lt;br&gt;修改 monster2.Name 不影响 monster1" vertex="1">
+          <mxGeometry height="50" width="620" x="40" y="220" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

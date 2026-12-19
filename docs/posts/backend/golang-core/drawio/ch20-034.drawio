@@ -1,0 +1,119 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="stack-array-example" name="数组模拟栈示意图与代码">
+    <mxGraphModel dx="1800" dy="680" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="900" pageHeight="340">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="900" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="实现思路分析：数组模拟栈" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#1E293B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="400" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="42" width="360" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cap" value="初始空栈" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontStyle=1;fontColor=#475569;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="58" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="g0mt" value="MaxTop = 4" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="86" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g0top" value="Top = -1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="104" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g0idx0" value="4" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="126" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cell0" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="126" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0idx1" value="3" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="152" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cell1" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="152" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0idx2" value="2" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="178" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cell2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="178" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0idx3" value="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="204" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cell3" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="204" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0idx4" value="0" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="230" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0cell4" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="75" y="230" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g0arr" value="arr  [5]int" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=9;fontColor=#64748B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="260" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g0stack" value="top = -1" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=10;fontStyle=1;fontColor=#334155;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="45" y="280" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cap" value="入栈后" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontStyle=1;fontColor=#475569;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="58" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="g1mt" value="MaxTop = 4" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="86" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g1top" value="Top = 2" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="104" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g1idx0" value="4" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="126" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cell0" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="126" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1idx1" value="3" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="152" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cell1" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="152" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1idx2" value="2" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="178" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cell2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FCA5A5;strokeColor=#DC2626;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="178" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1idx3" value="1" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="204" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cell3" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FCA5A5;strokeColor=#DC2626;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="204" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1idx4" value="0" style="html=1;whiteSpace=wrap;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=right;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="230" width="24" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1cell4" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FCA5A5;strokeColor=#DC2626;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="255" y="230" width="70" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="g1arr" value="arr  [5]int" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=9;fontColor=#64748B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="260" width="100" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="g1stack" value="top = 2" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=10;fontStyle=1;fontColor=#334155;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="280" width="100" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=8;fillColor=#0F172A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="400" y="42" width="480" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Go 代码：Push / List / Pop" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#94A3B8;align=left;verticalAlign=middle;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="400" y="42" width="480" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;span style='color:#C084FC'&gt;func&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;*&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;Stack&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;Push&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;val&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#93C5FD'&gt;int&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;err&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#93C5FD'&gt;error&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;if&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;maxSize&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FDBA74'&gt;1&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;return&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;errors&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;New&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#86EFAC'&gt;&amp;quot;stack&amp;nbsp;full&amp;quot;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;+&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;+&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;arr&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;[&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;]&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;val&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;return&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#C084FC'&gt;func&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;*&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;Stack&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;List&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;if&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;IsEmpty&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;fmt&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;Println&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#86EFAC'&gt;&amp;quot;栈情况为空&amp;quot;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;return&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;for&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;i&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;:&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;i&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;gt;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FDBA74'&gt;0&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;i&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;fmt&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;Printf&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#86EFAC'&gt;&amp;quot;arr[%d]=%d\n&amp;quot;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;,&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;i&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;,&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;arr&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;[&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;i&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;]&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#C084FC'&gt;func&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;*&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;Stack&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;Pop&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;val&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#93C5FD'&gt;int&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;,&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;err&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#93C5FD'&gt;error&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;if&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;IsEmpty&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;{&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;return&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;span style='color:#FDBA74'&gt;1&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;,&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;errors&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#FBBF24'&gt;New&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;(&lt;/span&gt;&lt;span style='color:#86EFAC'&gt;&amp;quot;stack&amp;nbsp;empty&amp;quot;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;)&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;val&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;=&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;arr&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;[&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;]&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;this&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;.&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;top&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;span style='color:#E2E8F0'&gt;-&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/span&gt;&lt;span style='color:#C084FC'&gt;return&lt;/span&gt;&lt;br&gt;&lt;span style='color:#E2E8F0'&gt;}&lt;/span&gt;" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=9;fontColor=#E2E8F0;align=left;verticalAlign=top;spacingLeft=12;spacingTop=4;" vertex="1" parent="1">
+          <mxGeometry x="400" y="70" width="480" height="246" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

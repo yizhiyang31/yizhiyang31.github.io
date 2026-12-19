@@ -1,0 +1,71 @@
+<mxfile host="app.diagrams.net"><diagram id="ch07-003" name="图3-数组内存布局">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="codeBg" parent="1" style="rounded=1;arcsize=6;fillColor=#202a26;strokeColor=#202a26;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="180" width="330" x="35" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="line1" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="&lt;span style=color:#c586c0&gt;func&lt;/span&gt; &lt;span style=color:#dcdcaa&gt;main()&lt;/span&gt; &lt;span style=color:#e6e6e6&gt;{&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="55" y="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="line2" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="    &lt;span style=color:#c586c0&gt;var&lt;/span&gt; &lt;span style=color:#9cdcfe&gt;intArr&lt;/span&gt; &lt;span style=color:#9cdcfe&gt;[3]int&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="55" y="75" as="geometry"/>
+        </mxCell>
+        <mxCell id="line3" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=11;html=1;" value="&lt;span style=color:#6a9955&gt;//当我们定义完数组后，其实数组的各个元素有默认值 0&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="55" y="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="line4" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="    &lt;span style=color:#dcdcaa&gt;fmt.Println&lt;/span&gt;(&lt;span style=color:#9cdcfe&gt;intArr&lt;/span&gt;)" vertex="1">
+          <mxGeometry height="20" width="300" x="55" y="135" as="geometry"/>
+        </mxCell>
+        <mxCell id="line5" parent="1" style="text;align=left;verticalAlign=top;fillColor=none;strokeColor=none;whiteSpace=nowrap;fontFamily=Courier New,Consolas,monospace;fontSize=13;html=1;" value="&lt;span style=color:#e6e6e6&gt;}&lt;/span&gt;" vertex="1">
+          <mxGeometry height="20" width="300" x="55" y="165" as="geometry"/>
+        </mxCell>
+        <mxCell id="memPanel" parent="1" style="rounded=1;arcsize=6;fillColor=#4f81bd;strokeColor=#3b6ea5;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="180" width="400" x="400" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="memTitle" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei,Arial;fontSize=14;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="内存" vertex="1">
+          <mxGeometry height="30" width="80" x="420" y="35" as="geometry"/>
+        </mxCell>
+        <mxCell id="addrTop1" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=10;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="0xc04204a0a0" vertex="1">
+          <mxGeometry height="25" width="82" x="495" y="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="addrTop2" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=10;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="0xc04204a0b0" vertex="1">
+          <mxGeometry height="25" width="82" x="666" y="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="arrayBox" parent="1" style="rounded=1;arcsize=6;fillColor=#111111;strokeColor=#ffffff;strokeWidth=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="35" width="250" x="500" y="100" as="geometry"/>
+        </mxCell>
+        <mxCell id="divider1" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="31" width="2" x="581" y="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="divider2" parent="1" style="rounded=0;fillColor=#ffffff;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="31" width="2" x="664" y="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="val1" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="10" vertex="1">
+          <mxGeometry height="27" width="76" x="501" y="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="val2" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="20" vertex="1">
+          <mxGeometry height="27" width="77" x="584" y="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="val3" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="30" vertex="1">
+          <mxGeometry height="27" width="76" x="668" y="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="intArrLabel" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="intArr" vertex="1">
+          <mxGeometry height="25" width="60" x="420" y="105" as="geometry"/>
+        </mxCell>
+        <mxCell id="idx0" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=12;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="intArr[0]" vertex="1">
+          <mxGeometry height="25" width="80" x="499" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="addrMid" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=10;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="0xc04204a0a8" vertex="1">
+          <mxGeometry height="25" width="82" x="579" y="65" as="geometry"/>
+        </mxCell>
+        <mxCell id="idx1" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=12;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="intArr[1]" vertex="1">
+          <mxGeometry height="25" width="80" x="584" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="idx2" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=12;fontColor=#ffffff;whiteSpace=wrap;html=1;" value="intArr[2]" vertex="1">
+          <mxGeometry height="25" width="80" x="666" y="140" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

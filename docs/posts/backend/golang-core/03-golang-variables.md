@@ -1082,7 +1082,7 @@ var goodPrice float32 = 1234.5
 
 文件目录结构（GOPROJECT）：
 
-![文件目录结构](./images/ch03-directory.png)
+![文件目录结构](./images/ch03-012.png)
 
 - main.go 代码：
 

@@ -1,0 +1,59 @@
+<mxfile host="app.diagrams.net"><diagram id="ch09-014-len" name="图14-len内置函数">
+    <mxGraphModel page="1" grid="1" gridSize="10">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" value="func len" style="text;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;fontColor=#1E3A8A;fontFamily=Consolas;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="16" width="200" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" value="func len(v Type) int" style="rounded=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#1F2937;fontFamily=Consolas;fontSize=15;align=left;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="58" width="720" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" value="内建函数len返回 v 的长度，这取决于具体类型：" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="112" width="720" height="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" value="" style="rounded=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="146" width="720" height="152" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" value="数组" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontColor=#1D4ED8;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="158" width="64" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" value="v中元素的数量" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="132" y="158" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" value="数组指针" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontColor=#1D4ED8;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="184" width="64" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" value="*v中元素的数量（v为nil时panic）" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="132" y="184" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" value="" style="rounded=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#FDE68A;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="48" y="208" width="704" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" value="切片、映射" style="rounded=1;arcSize=20;fillColor=#FDE68A;strokeColor=#D97706;strokeWidth=1.5;fontColor=#92400E;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="210" width="72" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" value="v中元素的数量；若v为nil, len(v)即为零" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="210" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" value="字符串" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontColor=#1D4ED8;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="238" width="64" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" value="v中字节的数量" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="132" y="238" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" value="通道" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontColor=#1D4ED8;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="56" y="264" width="64" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" value="通道缓存中队列（未读取）元素的数量；若v为 nil, len(v)即为零" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#334155;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="132" y="264" width="600" height="22" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" value="案例演示：" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=middle;fontStyle=1;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="312" width="90" height="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" value="fmt.Println(len(stus))" style="rounded=1;arcSize=6;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#1F2937;fontFamily=Consolas;fontSize=14;align=left;verticalAlign=middle;spacingLeft=14;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="140" y="308" width="240" height="32" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

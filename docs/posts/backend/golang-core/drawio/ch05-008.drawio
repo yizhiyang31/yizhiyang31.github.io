@@ -1,0 +1,75 @@
+<mxfile host="app.diagrams.net"><diagram id="ch05-008" name="图8-for+break流程图">
+    <mxGraphModel dx="970" dy="1863" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei,Arial;fontSize=14;fontColor=#333333;whiteSpace=wrap;html=1;" value="for循环+break的流程控制图" vertex="1">
+          <mxGeometry height="25" width="260" x="40" y="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="anchorTop" parent="1" style="fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="1" width="1" x="380" y="10" as="geometry"/>
+        </mxCell>
+        <mxCell id="anchorBottom" parent="1" style="fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="1" width="1" x="380" y="445" as="geometry"/>
+        </mxCell>
+        <mxCell id="init" parent="1" style="rounded=0;fillColor=#f6b8b8;strokeColor=#d96666;strokeWidth=1;fontColor=#7a1f1f;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="循环变量初始化" vertex="1">
+          <mxGeometry height="55" width="180" x="290" y="45" as="geometry"/>
+        </mxCell>
+        <mxCell id="cond" parent="1" style="rhombus;fillColor=#4f81bd;strokeColor=#2f5597;strokeWidth=1;fontColor=#ffffff;fontSize=13;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="循环条件" vertex="1">
+          <mxGeometry height="90" width="200" x="290" y="125" as="geometry"/>
+        </mxCell>
+        <mxCell id="op" parent="1" style="rounded=0;fillColor=#f6b8b8;strokeColor=#d96666;strokeWidth=1;fontColor=#7a1f1f;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="循环操作1&lt;br&gt;if条件 { break }&lt;br&gt;循环操作2" vertex="1">
+          <mxGeometry height="80" width="200" x="280" y="250" as="geometry"/>
+        </mxCell>
+        <mxCell id="iter" parent="1" style="rounded=0;fillColor=#f6b8b8;strokeColor=#d96666;strokeWidth=1;fontColor=#7a1f1f;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="循环变量迭代" vertex="1">
+          <mxGeometry height="55" width="160" x="40" y="260" as="geometry"/>
+        </mxCell>
+        <mxCell id="endBox" parent="1" style="rounded=1;fillColor=#4f81bd;strokeColor=#2f5597;strokeWidth=1;fontColor=#ffffff;fontSize=13;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="for循环结束" vertex="1">
+          <mxGeometry height="55" width="200" x="280" y="365" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=0;fillColor=#dbe5f1;strokeColor=#9bb7d4;fontColor=#1f3864;fontSize=13;align=left;verticalAlign=middle;spacingLeft=6;whiteSpace=wrap;html=1;" value="当执行到break，就直接终止for循环" vertex="1">
+          <mxGeometry height="45" width="240" x="540" y="265" as="geometry"/>
+        </mxCell>
+        <mxCell id="trueLabel" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#222222;whiteSpace=wrap;html=1;" value="True" vertex="1">
+          <mxGeometry height="25" width="60" x="395" y="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="falseLabel" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#222222;whiteSpace=wrap;html=1;" value="False" vertex="1">
+          <mxGeometry height="25" width="70" x="530" y="225" as="geometry"/>
+        </mxCell>
+        <mxCell id="eTop" edge="1" parent="1" source="anchorTop" style="edgeStyle=none;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="init">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eInit" edge="1" parent="1" source="init" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;entryX=0.5;entryY=0;html=1;exitX=0.55556;exitY=1;exitDx=0;exitDy=0;" target="cond">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eTrue" edge="1" parent="1" source="cond" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0.5;exitY=1;html=1;entryX=0.55;entryY=0;entryDx=0;entryDy=0;" target="op">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eOpIter" edge="1" parent="1" source="op" style="edgeStyle=none;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0;exitY=0.5;entryX=1;entryY=0.5;html=1;" target="iter">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eIterCond" edge="1" parent="1" source="iter" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0.5;exitY=0;entryX=0;entryY=0.5;html=1;" target="cond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="170"/>
+              <mxPoint x="270" y="170"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eFalse" edge="1" parent="1" source="cond" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=1;exitY=0.5;entryX=1;entryY=0.5;html=1;" target="endBox">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="170"/>
+              <mxPoint x="520" y="393"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eBreak" edge="1" parent="1" source="op" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#d32f2f;strokeWidth=3;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="endBox">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eBottom" edge="1" parent="1" source="endBox" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8fbc53;strokeWidth=4;endArrow=block;endFill=1;endSize=10;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="anchorBottom">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

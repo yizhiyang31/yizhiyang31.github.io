@@ -1,0 +1,143 @@
+<mxfile host="app.diagrams.net"><diagram id="ch18-002-final" name="network-hardware">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="440" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bg" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="440" width="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="header" parent="1" style="rounded=1;arcSize=14;fillColor=#0F172A;strokeColor=none;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="752" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-accent" parent="1" style="rounded=0;fillColor=#3B82F6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="6" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#FFFFFF;whiteSpace=wrap;html=1;" value="计算机间通信的硬件条件" vertex="1">
+          <mxGeometry height="28" width="500" x="48" y="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#94A3B8;whiteSpace=wrap;html=1;" value="网线 · 网卡 / 无线网卡" vertex="1">
+          <mxGeometry height="20" width="600" x="48" y="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="left-card" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="250" width="340" x="40" y="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="right-card" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="250" width="340" x="420" y="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="plus" parent="1" style="text;align=center;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#64748B;whiteSpace=wrap;html=1;" value="+" vertex="1">
+          <mxGeometry height="40" width="24" x="388" y="205" as="geometry"/>
+        </mxCell>
+        <mxCell id="left-title" parent="1" style="text;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#1D4ED8;whiteSpace=wrap;html=1;" value="网线（双绞线）" vertex="1">
+          <mxGeometry height="28" width="240" x="60" y="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="rj45-badge" parent="1" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=none;fontSize=10;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="RJ45" vertex="1">
+          <mxGeometry height="22" width="60" x="300" y="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="coil-outer" parent="1" style="ellipse;fillColor=none;strokeColor=#94A3B8;strokeWidth=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="100" width="150" x="75" y="172" as="geometry"/>
+        </mxCell>
+        <mxCell id="coil-inner" parent="1" style="ellipse;fillColor=none;strokeColor=#CBD5E1;strokeWidth=3;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="74" width="120" x="90" y="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="cable-tie" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="18" x="143" y="168" as="geometry"/>
+        </mxCell>
+        <mxCell id="plug" parent="1" style="rounded=1;arcSize=10;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="46" x="250" y="222" as="geometry"/>
+        </mxCell>
+        <mxCell id="cable" edge="1" parent="1" source="coil-outer" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#94A3B8;strokeWidth=3;endArrow=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="plug">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin0" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="254" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin1" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="259" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin2" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="264" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin3" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="269" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin4" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="274" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin5" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="279" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin6" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="284" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="pin7" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="12" width="3" x="289" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="left-caption" parent="1" style="text;align=left;verticalAlign=top;fontSize=11;fontColor=#64748B;whiteSpace=wrap;html=1;" value="通过 RJ45 水晶头连接计算机与网络设备" vertex="1">
+          <mxGeometry height="44" width="300" x="60" y="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="right-title" parent="1" style="text;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#15803D;whiteSpace=wrap;html=1;" value="网卡 / 无线网卡" vertex="1">
+          <mxGeometry height="28" width="240" x="440" y="126" as="geometry"/>
+        </mxCell>
+        <mxCell id="nic-badge" parent="1" style="rounded=1;arcSize=20;fillColor=#DCFCE7;strokeColor=none;fontSize=10;fontStyle=1;fontColor=#166534;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="NIC" vertex="1">
+          <mxGeometry height="22" width="50" x="690" y="128" as="geometry"/>
+        </mxCell>
+        <mxCell id="bracket" parent="1" style="rounded=0;fillColor=#94A3B8;strokeColor=#64748B;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="95" width="14" x="445" y="175" as="geometry"/>
+        </mxCell>
+        <mxCell id="board" parent="1" style="rounded=1;arcSize=8;fillColor=#DCFCE7;strokeColor=#22C55E;strokeWidth=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="75" width="235" x="470" y="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip" parent="1" style="rounded=0;fillColor=#1E293B;strokeColor=none;fontSize=10;fontColor=#FFFFFF;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="芯片" vertex="1">
+          <mxGeometry height="34" width="70" x="510" y="200" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip2" parent="1" style="rounded=0;fillColor=#334155;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="22" width="34" x="592" y="202" as="geometry"/>
+        </mxCell>
+        <mxCell id="chip3" parent="1" style="rounded=0;fillColor=#334155;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="22" width="32" x="634" y="202" as="geometry"/>
+        </mxCell>
+        <mxCell id="nic-label" parent="1" style="text;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#166534;whiteSpace=wrap;html=1;" value="网卡" vertex="1">
+          <mxGeometry height="20" width="60" x="600" y="226" as="geometry"/>
+        </mxCell>
+        <mxCell id="gold-base" parent="1" style="rounded=0;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="210" x="480" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap0" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="497" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap1" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="519" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap2" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="541" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap3" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="563" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap4" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="585" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap5" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="607" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap6" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="629" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap7" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="651" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="gap8" parent="1" style="rounded=0;fillColor=#DCFCE7;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="3" x="673" y="258" as="geometry"/>
+        </mxCell>
+        <mxCell id="right-caption" parent="1" style="text;align=left;verticalAlign=top;fontSize=11;fontColor=#64748B;whiteSpace=wrap;html=1;" value="为计算机提供网络接口，支持有线或无线通信" vertex="1">
+          <mxGeometry height="44" width="300" x="440" y="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="result-bar" parent="1" style="rounded=1;arcSize=14;fillColor=#EFF6FF;strokeColor=#BFDBFE;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="44" width="720" x="40" y="382" as="geometry"/>
+        </mxCell>
+        <mxCell id="result" parent="1" style="text;align=center;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E3A8A;whiteSpace=wrap;html=1;" value="网线 + 网卡（或无线网卡） → 计算机间可以相互通讯" vertex="1">
+          <mxGeometry height="28" width="680" x="60" y="390" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

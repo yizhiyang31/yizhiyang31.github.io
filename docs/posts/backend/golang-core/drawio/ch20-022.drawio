@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="josephus" name="约瑟夫问题示意图">
+    <mxGraphModel dx="1534" dy="704" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="767" pageHeight="352">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#FFFFFF;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="767" height="352" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="约瑟夫的问题" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#334155;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="250" y="16" width="260" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="ring" value="" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=none;strokeColor=#BFDBFE;strokeWidth=2;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="70" width="395" height="255" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="1" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="225" y="78" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="2" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="395" y="140" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="3" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="365" y="235" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="4" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="165" y="248" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="5" style="html=1;whiteSpace=wrap;ellipse=1;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontFamily=Arial;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="65" y="168" width="70" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow" value="" style="endArrow=block;strokeColor=#65A30D;strokeWidth=4;rounded=0;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="235" y="190" as="sourcePoint" />
+            <mxPoint x="200" y="248" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="box" value="实际应用的场景：&lt;br&gt;1. 5 人围成一圈，n = 5&lt;br&gt;2. 从第二个人（k = 2）开始报数，数 3 下（m = 2）&lt;br&gt;3. 按照老师刚才的分析，使用单向环形链表来解决" style="html=1;whiteSpace=wrap;rounded=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#334155;align=left;verticalAlign=top;spacingLeft=12;spacingTop=10;" vertex="1" parent="1">
+          <mxGeometry x="490" y="80" width="250" height="190" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

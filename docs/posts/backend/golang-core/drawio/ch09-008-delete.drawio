@@ -1,0 +1,17 @@
+<mxfile host="app.diagrams.net"><diagram id="ch09-008-delete" name="图8-delete内置函数">
+    <mxGraphModel dx="726" dy="771" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=20;fontStyle=1;fontColor=#1E3A8A;fontFamily=Consolas;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="func delete" vertex="1">
+          <mxGeometry height="32" width="240" x="40" y="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;arcSize=8;fillColor=#F1F5F9;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#1F2937;fontFamily=Consolas;fontSize=15;align=left;verticalAlign=middle;spacingLeft=16;whiteSpace=wrap;html=1;" value="func delete(m map[Type]Type1, key Type)" vertex="1">
+          <mxGeometry height="40" width="720" x="40" y="58" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="内建函数delete按照指定的键将元素从映射中删除。若 m为nil或无此元素，delete不进行操作。" vertex="1">
+          <mxGeometry height="24" width="720" x="40" y="112" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

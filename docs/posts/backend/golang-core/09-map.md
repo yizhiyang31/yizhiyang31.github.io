@@ -19,13 +19,15 @@ map 是key-value 数据结构，又称为字段或者关联数组。类似其它
 ### 9.2.1 基本语法
 
 var map 变量名map[keytype]valuetype  
+
 - key 可以是什么类型  
-golang 中的map，的key 可以是很多种类型，比如bool, 数字，string, 指针, channel , 还可以是只包含前面几个类型的接口, 结构体, 数组  
-通常key 为int 、string  
-注意: slice，map 还有function 不可以，因为这几个没法用== 来判断  
+	- golang 中的map，的key 可以是很多种类型，比如bool, 数字，string, 指针, channel , 还可以是只包含前面几个类型的接口, 结构体, 数组  
+	通常key 为int 、string  
+	-	注意: slice，map 还有function 不可以，因为这几个没法用== 来判断  
+
 - valuetype 可以是什么类型  
-valuetype 的类型和key 基本一样，这里我就不再赘述了  
-通常为: 数字(整数,浮点数),string,map,struct
+	- valuetype 的类型和key 基本一样，这里我就不再赘述了  
+	- 通常为: 数字(整数,浮点数),string,map,struct
 
 ### 9.2.2 map 声明的举例
 
@@ -39,7 +41,6 @@ var a map[string]map[string]string
 ```
 
 注意：声明是不会分配内存的，初始化需要make ，分配内存后才能赋值和使用。  
-案例演示：
 
 ```go
 package main
@@ -62,13 +63,13 @@ func main() {
 ```
 
 - 对上面代码的说明  
-1. map 在使用前一定要make  
-2. map 的key 是不能重复，如果重复了，则以最后这个key-value 为准  
-3. map 的value 是可以相同的.  
-4. map 的key-value 是无序  
-5. make 内置函数数目
+	- map 在使用前一定要make  
+	- map 的key 是不能重复，如果重复了，则以最后这个key-value 为准  
+	- map 的value 是可以相同的.  
+	- map 的key-value 是无序  
+	- make 内置函数数目
 
-![图 2](./images/ch09-002.jpg)
+![图 2：make 内置函数说明](./images/ch09-001.png)
 
 ## 9.3 map 的使用
 
@@ -112,10 +113,9 @@ fmt.Println("heroes=", heroes)
 ```
 
 - map 使用的课堂案例  
-课堂练习：演示一个key-value 的value 是map 的案例  
-比如：我们要存放3 个学生信息, 每个学生有name 和sex 信息  
-思路:map[string]map[string]string  
-代码：
+	- 课堂练习：演示一个key-value 的value 是map 的案例  
+	- 比如：我们要存放3 个学生信息, 每个学生有name 和sex 信息  
+	- 思路:map[string]map[string]string  
 
 ```go
 // 案例
@@ -142,7 +142,7 @@ fmt.Println(studentMap["stu02"]["address"])
 ## 9.4 map 的增删改查操作
 
 - map 增加和更新：  
-map["key"] = value //如果key 还没有，就是增加，如果key 存在就是修改。
+	- map["key"] = value //如果key 还没有，就是增加，如果key 存在就是修改。
 
 ```go
 func main() {
@@ -159,12 +159,10 @@ func main() {
 }
 ```
 
-- map 删除：  
-说明：  
-delete(map，"key") ，delete 是一个内置函数，如果key 存在，就删除该key-value,如果key 不存在，  
-不操作，但是也不会报错
+- map 删除：   
+	- delete(map，"key") ，delete 是一个内置函数，如果key 存在，就删除该key-value,如果key 不存在，不操作，但是也不会报错
 
-![图 8](./images/ch09-008.jpg)
+![图 8：delete 内置函数](./images/ch09-002.png)
 
 案例演示：
 
@@ -178,9 +176,7 @@ fmt.Println(cities)
 ```
 
 - 细节说明  
-如果我们要删除map 的所有key ,没有一个专门的方法一次删除，可以遍历一下key, 逐个删除
-
-或者map = make(...)，make 一个新的，让原来的成为垃圾，被gc 回收
+	- 如果我们要删除map 的所有key ,没有一个专门的方法一次删除，可以遍历一下key, 逐个删除或者map = make(...)，make 一个新的，让原来的成为垃圾，被gc 回收
 
 ```go
 //如果希望一次性删除所有的key
@@ -191,8 +187,6 @@ fmt.Println(cities)
 ```
 
 - map 查找：  
-案例演示：
-
 ```go
 //演示map的查找
 val, ok := cities["no2"]
@@ -210,6 +204,7 @@ if ok {
 
 案例演示相对复杂的map 遍历：该map 的value 又是一个map  
 说明：map 的遍历使用for-range 的结构遍历  
+
 - 案例演示：
 
 ```go
@@ -256,7 +251,7 @@ func main() {
 
 - map 的长度：
 
-![图 14](./images/ch09-014.jpg)
+![图 14：len 内置函数](./images/ch09-003.png)
 
 ## 9.6 map 切片
 
@@ -372,7 +367,31 @@ func main() {
 
 1. map 是引用类型，遵守引用类型传递的机制，在一个函数接收map，修改后，会直接修改原来的map 【案例演示】
 
-![图 19](./images/ch09-019.jpg)
+```go
+package main
+
+import (
+	"fmt"
+)
+
+func modify(map1 map[int]int) {
+	map1[10] = 900
+}
+
+func main() {
+	//map是引用类型，遵守引用类型传递的机制，在一个函数接收map，
+	//修改后，会直接修改原来的map
+	map1 := make(map[int]int)
+	map1[1] = 90
+	map1[2] = 88
+	map1[10] = 1
+	map1[20] = 2
+	modify(map1)
+	// 看看结果， map1[10] = 900 ,说明map是引用类型
+	fmt.Println(map1)
+}
+
+```
 
 2. map 的容量达到后，再想map 增加元素，会自动扩容，并不会发生panic，也就是说map 能动态的增长键值对(key-value)  
 3. map 的value 也经常使用struct 类型，更适合管理复杂的数据(比前面value 是一个map 更好)，比如value 为Student 结构体【案例演示，因为还没有学结构体，体验一下即可】
@@ -406,10 +425,11 @@ for k, v := range students {
 ## 9.9 map 的课堂练习题
 
 - 课堂练习:  
-1. 使用map[string]map[string]sting 的map 类型  
-2. key: 表示用户名，是唯一的，不可以重复  
-3. 如果某个用户名存在，就将其密码修改"888888"，如果不存在就增加这个用户信息,（包括昵称nickname 和密码pwd）。  
-4. 编写一个函数modifyUser(users map[string]map[string]sting, name string) 完成上述功能  
+	1. 使用map[string]map[string]sting 的map 类型  
+	2. key: 表示用户名，是唯一的，不可以重复  
+	3. 如果某个用户名存在，就将其密码修改"888888"，如果不存在就增加这个用户信息,（包括昵称nickname 和密码pwd）。  
+	4. 编写一个函数modifyUser(users map[string]map[string]sting, name string) 完成上述功能  
+
 - 代码实现
 
 ```go

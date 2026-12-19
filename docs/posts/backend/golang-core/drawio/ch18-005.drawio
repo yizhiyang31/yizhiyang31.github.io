@@ -1,0 +1,158 @@
+<mxfile host="app.diagrams.net"><diagram id="ch18-005" name="tcpip-communication">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="bg" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="560" width="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="header" parent="1" style="rounded=1;arcSize=14;fillColor=#0F172A;strokeColor=none;shadow=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="752" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="header-accent" parent="1" style="rounded=0;fillColor=#3B82F6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="6" x="24" y="18" as="geometry"/>
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;align=left;verticalAlign=middle;fontSize=20;fontStyle=1;fontColor=#FFFFFF;whiteSpace=wrap;html=1;" value="TCP/IP 通信过程" vertex="1">
+          <mxGeometry height="28" width="400" x="48" y="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#94A3B8;whiteSpace=wrap;html=1;" value="数据封装 → 网络转发 → 数据解封装" vertex="1">
+          <mxGeometry height="20" width="600" x="48" y="56" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-left" parent="1" style="rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=none;fontSize=11;fontStyle=1;fontColor=#1D4ED8;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="① 数据封装" vertex="1">
+          <mxGeometry height="24" width="175" x="225" y="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="cap-right" parent="1" style="rounded=1;arcSize=20;fillColor=#EDE9FE;strokeColor=none;fontSize=11;fontStyle=1;fontColor=#6D28D9;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="② 数据解封装" vertex="1">
+          <mxGeometry height="24" width="175" x="415" y="112" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-left" parent="1" style="rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#9F1239;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="张三 QQ 中国&lt;br&gt;hello" vertex="1">
+          <mxGeometry height="40" width="170" x="40" y="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="host-right" parent="1" style="rounded=1;arcSize=10;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#9F1239;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="李四 QQ 美国" vertex="1">
+          <mxGeometry height="40" width="170" x="605" y="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-app" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="应用层(application..)" vertex="1">
+          <mxGeometry height="34" width="150" x="50" y="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-tcp" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="传输层(tcp)" vertex="1">
+          <mxGeometry height="34" width="150" x="50" y="204" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-ip" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="IP层" vertex="1">
+          <mxGeometry height="34" width="150" x="50" y="248" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-link" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="链路层" vertex="1">
+          <mxGeometry height="34" width="150" x="50" y="292" as="geometry"/>
+        </mxCell>
+        <mxCell id="l-nic" parent="1" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#9F1239;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="网卡" vertex="1">
+          <mxGeometry height="30" width="150" x="50" y="336" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-app" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="应用层(application..)" vertex="1">
+          <mxGeometry height="34" width="150" x="615" y="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-tcp" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="传输层(tcp)" vertex="1">
+          <mxGeometry height="34" width="150" x="615" y="204" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-ip" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="IP层" vertex="1">
+          <mxGeometry height="34" width="150" x="615" y="248" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-link" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#60A5FA;strokeWidth=1;fontSize=12;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="链路层" vertex="1">
+          <mxGeometry height="34" width="150" x="615" y="292" as="geometry"/>
+        </mxCell>
+        <mxCell id="r-nic" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontSize=12;fontStyle=1;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="网关" vertex="1">
+          <mxGeometry height="30" width="150" x="615" y="336" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld0" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="hello" vertex="1">
+          <mxGeometry height="28" width="175" x="225" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld1" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="225" y="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld2" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="TCP头 | App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="225" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld3" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="IP头 | TCP头 | App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="225" y="272" as="geometry"/>
+        </mxCell>
+        <mxCell id="ld4" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=9;whiteSpace=wrap;html=1;" value="帧头 | IP头 | TCP头 | App | hello | 帧尾" vertex="1">
+          <mxGeometry height="28" width="175" x="225" y="316" as="geometry"/>
+        </mxCell>
+        <mxCell id="rd0" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="hello" vertex="1">
+          <mxGeometry height="28" width="175" x="415" y="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="rd1" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="415" y="184" as="geometry"/>
+        </mxCell>
+        <mxCell id="rd2" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="TCP头 | App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="415" y="228" as="geometry"/>
+        </mxCell>
+        <mxCell id="rd3" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontSize=10.5;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="IP头 | TCP头 | App | hello" vertex="1">
+          <mxGeometry height="28" width="175" x="415" y="272" as="geometry"/>
+        </mxCell>
+        <mxCell id="rd4" parent="1" style="rounded=1;arcSize=16;fillColor=#8FBC57;strokeColor=#7CA742;strokeWidth=1;fontColor=#FFFFFF;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=10;fontSize=9;whiteSpace=wrap;html=1;" value="帧头 | IP头 | TCP头 | App | hello | 帧尾" vertex="1">
+          <mxGeometry height="28" width="175" x="415" y="316" as="geometry"/>
+        </mxCell>
+        <mxCell id="lde0" edge="1" parent="1" source="ld0" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="ld1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lde1" edge="1" parent="1" source="ld1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="ld2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lde2" edge="1" parent="1" source="ld2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="ld3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="lde3" edge="1" parent="1" source="ld3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#60A5FA;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="ld4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rde0" edge="1" parent="1" source="rd4" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="rd3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rde1" edge="1" parent="1" source="rd3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="rd2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rde2" edge="1" parent="1" source="rd2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="rd1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="rde3" edge="1" parent="1" source="rd1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="rd0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-nic-l" parent="1" style="rounded=1;arcSize=10;fillColor=#FECACA;strokeColor=#F87171;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#9F1239;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="网卡" vertex="1">
+          <mxGeometry height="44" width="90" x="40" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-gw-l" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="网关" vertex="1">
+          <mxGeometry height="44" width="90" x="160" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-r1" parent="1" style="ellipse;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=1;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="路由器" vertex="1">
+          <mxGeometry height="44" width="70" x="280" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-r2" parent="1" style="ellipse;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=1;fontSize=10;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="路由器" vertex="1">
+          <mxGeometry height="44" width="70" x="380" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-gw-r" parent="1" style="rounded=1;arcSize=10;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#1E3A8A;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="网关" vertex="1">
+          <mxGeometry height="44" width="90" x="480" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-pc" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#94A3B8;strokeWidth=1;fontSize=11;fontStyle=1;fontColor=#334155;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="接收端计算机" vertex="1">
+          <mxGeometry height="44" width="120" x="600" y="450" as="geometry"/>
+        </mxCell>
+        <mxCell id="to-net-l" edge="1" parent="1" source="l-nic" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="net-nic-l">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-a" edge="1" parent="1" source="net-nic-l" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="net-gw-l">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-b" edge="1" parent="1" source="net-gw-l" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="net-r1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-c" edge="1" parent="1" source="net-r1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="net-r2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-d" edge="1" parent="1" source="net-r2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="net-gw-r">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="net-e" edge="1" parent="1" source="net-gw-r" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="net-pc">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="to-host-r" edge="1" parent="1" source="net-pc" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=0;html=1;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="r-nic">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

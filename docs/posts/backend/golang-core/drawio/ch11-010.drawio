@@ -1,0 +1,67 @@
+<mxfile host="localhost">
+  <diagram id="7lt0y7nt-rcpc" name="Page-1">
+    <mxGraphModel dx="1878" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="studentCard" parent="1" style="rounded=1;arcSize=10;fillColor=#111827;strokeColor=#334155;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="100" width="260" x="250" y="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="studentTitle" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#93C5FD;whiteSpace=wrap;html=1;" value="Student" vertex="1">
+          <mxGeometry height="24" width="228" x="266" y="52" as="geometry"/>
+        </mxCell>
+        <mxCell id="studentFields" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontColor=#F8FAFC;fontSize=11;whiteSpace=wrap;html=1;" value="共有字段：Name / Age / Score" vertex="1">
+          <mxGeometry height="22" width="228" x="266" y="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="studentMethods" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontColor=#F8FAFC;fontSize=11;whiteSpace=wrap;html=1;" value="共有方法：ShowInfo / SetScore" vertex="1">
+          <mxGeometry height="22" width="228" x="266" y="104" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilCard" value="" style="rounded=1;arcSize=10;fillColor=#111827;strokeColor=#334155;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="230" width="260" height="156" as="geometry"/></mxCell>
+        <mxCell id="pupilTitle" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#93C5FD;whiteSpace=wrap;html=1;" value="Pupil" vertex="1">
+          <mxGeometry height="24" width="228" x="56" y="242" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilOwnField" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="特有字段：无" vertex="1">
+          <mxGeometry height="22" width="228" x="56" y="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilOwnMethod" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="特有方法：testing()" vertex="1">
+          <mxGeometry height="22" width="228" x="56" y="294" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilDiv" parent="1" style="fillColor=#334155;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="228" x="56" y="322" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilEmbed" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=11;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color:#FBBF24&quot;&gt;Student&lt;/span&gt;  // 匿名嵌入" vertex="1">
+          <mxGeometry height="22" width="228" x="56" y="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="pupilNote" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontColor=#CBD5E1;fontSize=11;whiteSpace=wrap;html=1;" value="→ 复用共有字段与方法" vertex="1">
+          <mxGeometry height="22" width="228" x="56" y="352" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradCard" value="" style="rounded=1;arcSize=10;fillColor=#111827;strokeColor=#334155;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="460" y="230" width="260" height="156" as="geometry"/></mxCell>
+        <mxCell id="gradTitle" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#93C5FD;whiteSpace=wrap;html=1;" value="Graduate" vertex="1">
+          <mxGeometry height="24" width="228" x="476" y="242" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradOwnField" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="特有字段：无" vertex="1">
+          <mxGeometry height="22" width="228" x="476" y="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradOwnMethod" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="特有方法：testing()" vertex="1">
+          <mxGeometry height="22" width="228" x="476" y="294" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradDiv" parent="1" style="fillColor=#334155;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="228" x="476" y="322" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradEmbed" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=11;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="&lt;span style=&quot;color:#FBBF24&quot;&gt;Student&lt;/span&gt;  // 匿名嵌入" vertex="1">
+          <mxGeometry height="22" width="228" x="476" y="330" as="geometry"/>
+        </mxCell>
+        <mxCell id="gradNote" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontColor=#CBD5E1;fontSize=11;whiteSpace=wrap;html=1;" value="→ 复用共有字段与方法" vertex="1">
+          <mxGeometry height="22" width="228" x="476" y="352" as="geometry"/>
+        </mxCell>
+        <mxCell id="note" value="Go 中嵌入匿名结构体 Student 后，Pupil / Graduate 可直接访问其字段和方法，从而实现继承特性。" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="40" y="410" width="680" height="24" as="geometry"/></mxCell>
+        <mxCell id="inherit1" edge="1" parent="1" source="pupilCard" style="edgeStyle=none;curved=1;rounded=1;strokeColor=#8B5CF6;strokeWidth=4;endArrow=block;endSize=14;exitX=0.5;exitY=0;fontColor=#7C3AED;fontSize=12;labelBackgroundColor=#FFFFFF;spacing=4;entryX=0.3;entryY=1;html=1;" target="studentCard" value="继承">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="inherit2" edge="1" parent="1" source="gradCard" style="edgeStyle=none;curved=1;rounded=1;strokeColor=#8B5CF6;strokeWidth=4;endArrow=block;endSize=14;exitX=0.5;exitY=0;fontColor=#7C3AED;fontSize=12;labelBackgroundColor=#FFFFFF;spacing=4;entryX=0.7;entryY=1;html=1;" target="studentCard" value="继承">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

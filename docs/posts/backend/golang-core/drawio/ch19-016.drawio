@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram id="redis-list-structure" name="List 的数据结构分析">
+    <mxGraphModel dx="1332" dy="500" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="666" pageHeight="250">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="666" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="List 画图帮助学员理解（可以把 L 想象成一根管道）" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="10" width="500" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="34" width="626" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="List 的数据结构分析" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#0F172A;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="220" y="44" width="226" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#BFDBFE;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="120" y="138" width="515" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="endArrow=block;endFill=1;endSize=18;strokeColor=#3B82F6;strokeWidth=18;rounded=0;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="125" as="sourcePoint" />
+            <mxPoint x="125" y="125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8" value="" style="endArrow=block;endFill=1;endSize=18;strokeColor=#3B82F6;strokeWidth=18;rounded=0;html=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="621" y="125" as="sourcePoint" />
+            <mxPoint x="541" y="125" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="n1" value="c" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="135" y="145" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="b" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="235" y="145" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" value="a" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="335" y="145" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" value="d" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="455" y="145" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n5" value="e" style="html=1;whiteSpace=wrap;rounded=1;arcSize=12;fillColor=#3B82F6;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#FFFFFF;fontFamily=Arial;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="555" y="145" width="70" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="" style="edgeStyle=none;rounded=0;endArrow=block;strokeColor=#60A5FA;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="n1" target="n2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="" style="edgeStyle=none;rounded=0;endArrow=block;strokeColor=#60A5FA;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="n2" target="n3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;rounded=0;endArrow=block;strokeColor=#60A5FA;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="n3" target="n4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="" style="edgeStyle=none;rounded=0;endArrow=block;strokeColor=#60A5FA;strokeWidth=2;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" edge="1" parent="1" source="n4" target="n5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="herosList 的演示" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=11;fontColor=#64748B;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="20" y="230" width="200" height="18" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

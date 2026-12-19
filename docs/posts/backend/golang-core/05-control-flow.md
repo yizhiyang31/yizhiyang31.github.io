@@ -38,7 +38,7 @@ fmt.Printf("%v 对应的摄氏温度=%v \n", huashi, sheshi)
 
 ### 5.2.1 顺序控制的一个流程图
 
-![图 1](./images/ch05-001.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-001.png" alt="图 1" style="display:block;width:280px;margin:0 auto;" /></p>
 
 ### 5.2.2 顺序控制举例和注意事项
 
@@ -81,8 +81,10 @@ if 条件表达式 {
 }
 ```
 
-> 说明：当条件表达式为 true 时，就会执行 `{}` 的代码。  
-> 注意 `{}` 是必须有的，就算你只写一行代码。
+::: highlight
+说明：当条件表达式为 true 时，就会执行 `{}` 的代码。  
+注意 `{}` 是必须有的，就算你只写一行代码。
+:::
 
 - **应用案例**  
 
@@ -126,7 +128,7 @@ D:\goproject\src\go_code\chapter05\ifdemo>go run main.go
 
 流程图可以用图形方式来更加清晰的描述程序执行的流程。
 
-![图 2](./images/ch05-002.png)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-002.png" alt="图 2" style="display:block;width:280px;margin:0 auto;" /></p>
 
 - 单分支的细节说明
 
@@ -183,7 +185,7 @@ func main() {
 
 - **双分支的流程图的分析**
 
-![图 3](./images/ch05-003.png)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-003.png" alt="图 3" style="display:block;width:100%;margin:0 auto;" /></p>
 
 对双分支的总结  
 1. 从上图看条件表达式就是age >18
@@ -326,7 +328,7 @@ if 条件表达式1 {
 
 	- 看一个多分支的流程图(更加清晰)
 
-![图 4](./images/ch05-004.png)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-004.png" alt="图 4" style="display:block;max-width:100%;max-height:520px;width:auto;margin:0 auto;" /></p>
 
 - **多分支的快速入门案例**
 
@@ -588,7 +590,7 @@ default:
 
 ### 5.4.3 switch 的流程图
 
-![图 5](./images/ch05-005.png)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-005.png" alt="图 5" style="display:block;width:100%;margin:0 auto;" /></p>
 
 对上图的说明和总结  
 1. switch 的执行的流程是，先执行表达式，得到值，然后和case 的表达式进行比较，如果相等，就匹配到，然后执行对应的case 的语句块，然后退出switch 控制。  
@@ -937,11 +939,11 @@ for 循环变量初始化; 循环条件; 循环变量迭代{
 
 - **for 循环的流程图**
 
-![图 6](./images/ch05-006.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-006.png" alt="图 6" style="display:block;max-width:100%;max-height:420px;width:auto;margin:0 auto;" /></p>
 
 - **对照代码分析for 循环的执行过程**
 
-![图 7](./images/ch05-007.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-007.png" alt="图 7" style="display:block;max-width:100%;max-height:420px;width:auto;margin:0 auto;" /></p>
 
 ### 5.5.5 for 循环的使用注意事项和细节讨论
 
@@ -1014,7 +1016,9 @@ for index, val := range str {
 
 - **上面代码的细节讨论**
 
-> 如果我们的字符串含有中文，那么传统的遍历字符串方式，就是错误，会出现乱码。原因是传统的对字符串的遍历是按照字节来遍历，而一个汉字在utf8 编码是对应3 个字节。如何解决需要要将str 转成[]rune 切片.=> 体验一把
+::: highlight
+如果我们的字符串含有中文，那么传统的遍历字符串方式，就是错误，会出现乱码。原因是传统的对字符串的遍历是按照字节来遍历，而一个汉字在utf8 编码是对应3 个字节。如何解决需要要将str 转成[]rune 切片.=> 体验一把
+:::
 
 ```go
 //字符串遍历方式1-传统方式
@@ -1170,9 +1174,11 @@ for {
 
 1. 统计3 个班成绩情况，每个班有5 名同学，求出各个班的平均分和所有班级的平均分[学生的成绩从键盘输入]  
 
->编程时两大绝招  
->(1) 先易后难，即将一个复杂的问题分解成简单的问题。  
->(2) 先死后活 
+::: highlight
+编程时两大绝招  
+(1) 先易后难，即将一个复杂的问题分解成简单的问题。  
+(2) 先死后活 
+:::
 
 代码:
 
@@ -1412,7 +1418,7 @@ break 语句用于终止某个语句块的执行，用于中断当前for 循环�
 ```
 ### 5.8.5 以for 循环使用break 为例,画出示意图
 
-![图 8](./images/ch05-008.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-008.png" alt="图 8" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 5.8.6 break 的注意事项和使用细节
 
@@ -1504,11 +1510,11 @@ if loginChance == 0 {
 
 ### 5.9.3 continue 流程图
 
-![图 9](./images/ch05-009.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-009.png" alt="图 9" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 5.9.4 案例分析continue 的使用
 
-![图 10](./images/ch05-010.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-010.png" alt="图 10" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 5.9.5 continu 的课堂练习
 
@@ -1645,7 +1651,7 @@ label: statement
 
 ### 5.10.3 goto 的流程图
 
-![图 11](./images/ch05-011.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch05-011.png" alt="图 11" style="display:block;max-width:100%;max-height:420px;width:auto;margin:0 auto;" /></p>
 
 ### 5.10.4 快速入门案例
 

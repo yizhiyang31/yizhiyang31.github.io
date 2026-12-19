@@ -241,7 +241,22 @@ func main() {
 
 3. 在支出时，判断余额是否够，并给出相应的提示
 
-![图 13](./images/ch12-013.jpg)
+```go
+case "3":
+    fmt.Println("本次支出金额：")
+    fmt.Scanln(&money)
+    //这里需要做一个必要的判断
+    if money > balance {
+        fmt.Println("余额的金额不足")
+        break
+    }
+    balance -= money
+    fmt.Println("本次支出说明：")
+    fmt.Scanln(&note)
+    details += fmt.Sprintf("\n支出\t%v\t%v\t%v", balance, money, note)
+    flag = true
+
+```
 
 4. 将面向过程的代码修改成面向对象的方法，编写myFamilyAccount.go ，并使用testMyFamilyAccount.go 去完成测试  
 思路分析：  

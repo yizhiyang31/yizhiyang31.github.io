@@ -1,0 +1,98 @@
+<mxfile host="localhost">
+  <diagram id="rhl2hs6q-nyzh" name="Page-1">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;arcSize=8;fillColor=#dcedc8;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="表达式" vertex="1">
+          <mxGeometry height="44" width="120" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rhombus;fillColor=#fde0dd;strokeColor=#ef9a9a;strokeWidth=2;fontColor=#8e3b46;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="是否等于表达式1?" vertex="1">
+          <mxGeometry height="76" width="150" x="30" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rhombus;fillColor=#fde0dd;strokeColor=#ef9a9a;strokeWidth=2;fontColor=#8e3b46;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="是否等于表达式2?" vertex="1">
+          <mxGeometry height="76" width="150" x="235" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rhombus;fillColor=#fde0dd;strokeColor=#ef9a9a;strokeWidth=2;fontColor=#8e3b46;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="是否等于表达式n?" vertex="1">
+          <mxGeometry height="76" width="150" x="440" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=8;fillColor=#dcedc8;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="语句块1" vertex="1">
+          <mxGeometry height="46" width="120" x="45" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;arcSize=8;fillColor=#dcedc8;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="语句块2" vertex="1">
+          <mxGeometry height="46" width="120" x="250" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;arcSize=8;fillColor=#dcedc8;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="语句块n" vertex="1">
+          <mxGeometry height="46" width="120" x="455" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;arcSize=8;fillColor=#dcedc8;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="default语句块" vertex="1">
+          <mxGeometry height="46" width="130" x="650" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;arcSize=30;fillColor=#4fc3f7;strokeColor=#0288d1;strokeWidth=2;fontColor=#ffffff;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;shadow=1;whiteSpace=wrap;html=1;" value="switch结束" vertex="1">
+          <mxGeometry height="48" width="140" x="290" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;fillColor=#bbdefb;strokeColor=#64b5f6;fontColor=#0d47a1;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="继续执行其他的代码…" vertex="1">
+          <mxGeometry height="44" width="170" x="275" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;entryX=0.5;entryY=0;html=1;exitX=0.54167;exitY=1;exitDx=0;exitDy=0;" target="3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="4" value="FALSE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="5" value="FALSE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="6" value="TRUE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="7" value="TRUE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="8" value="TRUE">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=1;exitY=0.5;entryX=0.5;entryY=0;html=1;" target="9" value="FALSE">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="148" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.15;entryY=0;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="105" y="310" />
+              <mxPoint x="311" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.4;entryY=0;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="310" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.6;entryY=0;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="515" y="300" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.85;entryY=0;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="715" y="310" />
+              <mxPoint x="409" y="310" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;rounded=1;endArrow=block;strokeColor=#9ccc65;strokeWidth=2;fontColor=#33691e;fontSize=11;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

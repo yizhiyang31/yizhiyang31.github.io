@@ -14,7 +14,7 @@ tag:
 
 - QQ,迅雷,百度网盘客户端.新浪网站,京东商城,淘宝..
 
-![图 1](./images/ch18-001.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-001.png" alt="图 1" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ## 18.2 网络编程基本介绍
 
@@ -27,19 +27,19 @@ Golang 的主要设计目标之一就是面向大规模后端服务程序，网�
 
 计算机间要相互通讯,必须要求网线,网卡,或者是无线网卡.
 
-![图 2](./images/ch18-002.jpg)
+![图 2](./images/ch18-002.png)
 
 ### 18.2.2 协议(tcp/ip)
 
 TCP/IP（Transmission Control Protocol/Internet Protocol)的简写,中文译名为传输控制协议/因特网互联协议，又叫网络通讯协议，这个协议是Internet 最基本的协议、Internet 国际互联网络的基础，简单地说，就是由网络层的IP 协议和传输层的TCP 协议组成的。
 
-![图 3](./images/ch18-003.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-003.png" alt="图 3" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 18.2.3 OSI 与Tcp/ip 参考模型(推荐tcp/ip 协议3 卷)
 
-![图 4](./images/ch18-004.jpg)
+![图 4](./images/ch18-004.png)
 
-![图 5](./images/ch18-005.jpg)
+![图 5](./images/ch18-005.png)
 
 ### 18.2.4 ip 地址
 
@@ -71,7 +71,7 @@ Windows IP 配置
 我们这里所指的端口不是指物理意义上的端口，而是特指TCP/IP 协议中的端口，是逻辑意义上的端口。  
 如果把IP 地址比作一间房子，端口就是出入这间房子的门。真正的房子只有几个门，但是一个IP 地址的端口可以有65536（即：256×256）个之多！端口是通过端口号来标记的，端口号只有整数，范围是从0 到65535（256×256-1）
 
-![图 7](./images/ch18-007.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-006.png" alt="图 7" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 18.2.6 端口(port)-分类
 
@@ -94,7 +94,7 @@ Windows IP 配置
 
 为了授课方法，我们将tcp socket 编程，简称socket 编程.下图为Golang socket 编程中客户端和服务器的网络分布
 
-![图 8](./images/ch18-008.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-007.png" alt="图 8" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ## 18.4 tcp socket 编程的快速入门
 
@@ -112,7 +112,7 @@ Windows IP 配置
 
 ### 18.4.3 简单的程序示意图
 
-![图 9](./images/ch18-009.jpg)
+![图 9](./images/ch18-008.png)
 
 ### 18.4.4 代码的实现
 
@@ -284,7 +284,7 @@ for {
 
 项目要保存用户信息和消息数据，因此我们需要学习数据库(Redis 或者Mysql) , 这里我们选择Redis ，所以先给同学们讲解如何在Golang 中使用Redis.
 
-![图 13](./images/ch18-013.jpg)
+![图 13](./images/ch18-009.png)
 
 ### 18.5.5 实现功能-显示客户端登录菜单
 
@@ -408,7 +408,7 @@ func login(userId int, userPwd string) (err error) {
 - 要求：先完成指定用户的验证，用户id=100, 密码pwd=123456 可以登录，其它用户不能登录  
 - 这里需要先说明一个Message 的组成(示意图)，并发送一个Message 的流程
 
-![图 20](./images/ch18-020.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-010.png" alt="图 20" style="display:block;width:100%;margin:0 auto;" /></p>
 
 - 1.完成客户端可以发送消息长度，服务器端可以正常收到该长度值  
 分析思路  
@@ -416,7 +416,7 @@ func login(userId int, userPwd string) (err error) {
 (2) 然后根据上图的分析完成代码  
 (3) 示意图
 
-![图 21](./images/ch18-021.jpg)
+![图 21](./images/ch18-011.png)
 
 代码实现：  
 server/main.go
@@ -844,7 +844,7 @@ client/login.go 增加代码
 - 程序结构的改进，前面的程序虽然完成了功能，但是没有结构，系统的可读性、扩展性和维护性都不好，因此需要对程序的结构进行改进。  
 1. 先改进服务端, 先画出程序的框架图[思路]，再写代码.
 
-![图 40](./images/ch18-040.jpg)
+![图 40](./images/ch18-012.png)
 
 2. 步骤  
 [1] . 先把分析出来的文件，创建好，然后放到相应的文件夹[包]
@@ -1089,7 +1089,7 @@ func process(conn net.Conn) {
 - 修改客户端, 先画出程序的框架图[思路]，再写代码  
 [1] 步骤1-画出示意图
 
-![图 52](./images/ch18-052.jpg)
+![图 52](./images/ch18-013.png)
 
 [2] 先把各个文件放到对应的文件夹[包]
 
@@ -1215,11 +1215,19 @@ func serverProcessMes(conn net.Conn) {
 
 - 在Redis 手动添加测试用户,并画图+说明注意. (后面通过程序注册用户)
 
-![图 59](./images/ch18-059.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-014.png" alt="图 59" style="display:block;width:100%;margin:0 auto;" /></p>
 
 手动直接在redis 增加一个用户信息：
 
-![图 60](./images/ch18-060.jpg)
+```text
+127.0.0.1:6379> hget user 100
+"123456","userName":"scott"
+127.0.0.1:6379> hset user 100 "{"userId":100,"userPwd":"123456","userName":"scott"}"
+(integer) 0
+127.0.0.1:6379> hget user 100
+"{"userId":100,"userPwd":"123456","userName":"scott"}"
+127.0.0.1:6379>
+```
 
 - 如输入的用户名密码在Redis 中存在则登录，否则退出系统，并给出相应的  
 提示信息:  
@@ -1616,14 +1624,39 @@ func (this *UserProcess) ServerProcessRegister(mes *message.Message) (err error)
 
 [7] server/main/processor.go 调用了
 
-![图 70](./images/ch18-070.jpg)
+```go
+//功能：根据客户端发送消息种类不同，决定调用哪个函数来处理
+func (this *Processor) serverProcessMes(mes *message.Message) (err error) {
+	switch mes.Type {
+	case message.LoginMesType:
+		//处理登录登录
+		//创建一个UserProcess实例
+		up := &process2.UserProcess{
+			Conn : this.Conn,
+		}
+		err = up.ServerProcessLogin(mes)
+
+	case message.RegisterMesType:
+		//处理注册
+		up := &process2.UserProcess{
+			Conn : this.Conn,
+		}
+		err = up.ServerProcessRegister(mes) // type : data
+
+	default :
+		fmt.Println("消息类型不存在，无法处理...")
+	}
+	return
+}
+
+```
 
 ### 18.5.8 实现功能-完成登录时能返回当前在线用户
 
 - 用户登录后，可以得到当前在线用户列表思路分析、示意图、代码实现  
 思路分析：
 
-![图 71](./images/ch18-071.jpg)
+![图 71](./images/ch18-015.png)
 
 代码实现：  
 [1] 编写了server/process/userMgr.go
@@ -1932,7 +1965,7 @@ fmt.Print("\n\n")
 - 步骤1：步骤1:当一个用户上线后，可以将群聊消息发给服务器，服务器可以接收到  
 思路分析:
 
-![图 87](./images/ch18-087.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch18-016.png" alt="图 87" style="display:block;width:100%;margin:0 auto;" /></p>
 
 代码实现：  
 [1] common/message/messag.go
@@ -2028,12 +2061,21 @@ if loginResMes.Code == 200 {
 
 [4] 测试
 
-![图 93](./images/ch18-093.jpg)
+```text
+等待客户端来链接服务器....
+读取客户端发送的数据...
+mes = &LoginMes {"userId":100,"userPwd":"123456","userName":"3"}
+&{100 123456 tom} 登录成功
+读取客户端发送的数据...
+mes = &SmsMes {"content":"hello,body!","userId":100,"userPwd":"","userName":"","userStatus":0}
+消息类型不存在，无法处理...
+读取客户端发送的数据...
+```
 
 - 步骤2:服务器可以将接收到的消息，群发给所有在线用户(发送者除外)  
 思路分析：
 
-![图 94](./images/ch18-094.jpg)
+![图 94](./images/ch18-017.png)
 
 代码实现：  
 [1] server/process/smsProcess.go

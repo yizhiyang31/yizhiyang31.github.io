@@ -1,0 +1,98 @@
+<mxfile host="localhost">
+  <diagram id="3svolcsb-sn8d" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="600" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;arcSize=8;fillColor=#1E293B;strokeColor=none;fontColor=#FFFFFF;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=24;whiteSpace=wrap;html=1;" value="Redis 手动添加测试用户 — 用户注册 / 登录架构" vertex="1">
+          <mxGeometry height="46" width="760" x="20" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="fillColor=#3B82F6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="46" width="8" x="20" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748B;whiteSpace=wrap;html=1;" value="在 Redis 手动添加测试用户：客户端请求 → 处理器分发 → model 数据层 → Redis 连接池（后面通过程序注册用户）" vertex="1">
+          <mxGeometry height="22" width="760" x="20" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#B91C1C;whiteSpace=wrap;html=1;" value="请求入口" vertex="1">
+          <mxGeometry height="20" width="105" x="20" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#1D4ED8;whiteSpace=wrap;html=1;" value="总处理器" vertex="1">
+          <mxGeometry height="20" width="135" x="155" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#15803D;whiteSpace=wrap;html=1;" value="业务处理" vertex="1">
+          <mxGeometry height="20" width="150" x="320" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#6D28D9;whiteSpace=wrap;html=1;" value="数据层 model" vertex="1">
+          <mxGeometry height="20" width="140" x="500" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#15803D;whiteSpace=wrap;html=1;" value="存储层" vertex="1">
+          <mxGeometry height="20" width="145" x="650" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=1;fontColor=#991B1B;align=center;verticalAlign=middle;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;&#39;&gt;建立连接&lt;/b&gt;&lt;br&gt;main.go" vertex="1">
+          <mxGeometry height="70" width="105" x="20" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;arcSize=8;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;fontColor=#1E3A8A;align=left;verticalAlign=middle;spacingLeft=12;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;color:#1E3A8A;&#39;&gt;processor.go（总的处理器）&lt;/b&gt;&lt;br&gt;1. 根据客户端的请求，调用对应的处理器，完成相应的任务" vertex="1">
+          <mxGeometry height="130" width="135" x="155" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;fillColor=#DCFCE7;strokeColor=#86EFAC;fontColor=#14532D;align=left;verticalAlign=middle;spacingLeft=12;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;color:#14532D;&#39;&gt;smsProcess.go&lt;/b&gt;&lt;br&gt;1. 处理和短消息相关的请求&lt;br&gt;2. 群聊，3 点对点聊天" vertex="1">
+          <mxGeometry height="100" width="150" x="320" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;fillColor=#DCFCE7;strokeColor=#86EFAC;fontColor=#14532D;align=left;verticalAlign=middle;spacingLeft=12;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;color:#14532D;&#39;&gt;userProcess.go&lt;/b&gt;&lt;br&gt;1. 处理和用户相关的请求&lt;br&gt;2. 登录 3. 注册 4. 注销&lt;br&gt;5. 用户列表管理" vertex="1">
+          <mxGeometry height="120" width="150" x="320" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;arcSize=8;fillColor=#EDE9FE;strokeColor=#C4B5FD;strokeWidth=1;fontColor=#4C1D95;align=left;verticalAlign=middle;spacingLeft=12;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:13px;color:#5B21B6;&#39;&gt;model [数据]&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;b&gt;user.go&lt;/b&gt;&lt;br&gt;1. 定义一个 User 结构体&lt;br&gt;&lt;br&gt;&lt;b&gt;userDao.go&lt;/b&gt;&lt;br&gt;1. dao: data access object&lt;br&gt;2. 编写对 User 对象（实例）操作的各种方法，主要就是增删改查&lt;br&gt;&lt;br&gt;&lt;b&gt;error.go&lt;/b&gt;&lt;br&gt;1. 自定义错误" vertex="1">
+          <mxGeometry height="300" width="140" x="500" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;arcSize=8;fillColor=#D9F99D;strokeColor=#A3E635;strokeWidth=1;fontColor=#3F6212;align=center;verticalAlign=middle;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;&#39;&gt;Redis 的连接池&lt;/b&gt;&lt;br&gt;redis.go" vertex="1">
+          <mxGeometry height="75" width="115" x="665" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="shape=cylinder;fillColor=#FEE2E2;strokeColor=#F87171;strokeWidth=1;fontColor=#7F1D1D;align=left;verticalAlign=middle;spacingLeft=16;fontSize=10.5;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;font-size:12px;&#39;&gt;Redis&lt;/b&gt;&lt;br&gt;&lt;br&gt;hash&lt;br&gt;users →&lt;br&gt;　100　用户信息 str&lt;br&gt;　200　用户信息 str" vertex="1">
+          <mxGeometry height="185" width="145" x="650" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;arcSize=8;fillColor=#FEF9C3;strokeColor=#FDE047;strokeWidth=1;fontColor=#713F12;align=left;verticalAlign=middle;spacingLeft=14;fontSize=11;whiteSpace=wrap;html=1;" value="&lt;b style=&#39;color:#92400E;&#39;&gt;注意：&lt;/b&gt;先在 Redis 的 hash（users）中手动写入测试数据，key 为用户 id（100、200），value 为序列化后的用户信息字符串；后面再改成通过程序注册用户。" vertex="1">
+          <mxGeometry height="70" width="610" x="20" y="475" as="geometry" />
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#8B5CF6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.4;html=1;entryX=0;entryY=0.21538;entryDx=0;entryDy=0;" target="7" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;entryX=0;entryY=0.4;html=1;exitX=1;exitY=0.30769;exitDx=0;exitDy=0;" target="8" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.78;entryX=0;entryY=0.35;html=1;" target="9" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#65A30D;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.16667;entryDx=0;entryDy=0;" target="10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#65A30D;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.72;html=1;" target="10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="24" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;entryX=0;entryY=0.5;html=1;exitX=1;exitY=0.125;exitDx=0;exitDy=0;" target="11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#EF4444;strokeWidth=2;endArrow=block;endFill=1;entryX=0.35;entryY=0;html=1;exitX=0.3113;exitY=1;exitDx=0;exitDy=0;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" edge="1" parent="1" source="12" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#EF4444;strokeWidth=2;endArrow=block;endFill=1;exitX=0.65;exitY=0;html=1;entryX=0.68957;entryY=1;entryDx=0;entryDy=0;" target="11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="27" edge="1" parent="1" source="10" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#3B82F6;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.72;entryX=0;entryY=0.42;html=1;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="9" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#F59E0B;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=1;html=1;" target="6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="72" y="455" as="point" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#B45309;whiteSpace=wrap;html=1;" value="结果返回" vertex="1">
+          <mxGeometry height="20" width="110" x="200" y="432" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

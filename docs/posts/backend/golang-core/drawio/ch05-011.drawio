@@ -1,0 +1,65 @@
+<mxfile host="app.diagrams.net"><diagram id="ch05-011" name="图11-goto流程图">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="startDot" parent="1" style="ellipse;fillColor=#111111;strokeColor=#111111;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="16" width="16" x="202" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" parent="1" style="rounded=0;fillColor=#2d2d2d;strokeColor=#1a1a1a;strokeWidth=1;fontColor=#ffffff;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="statement 1" vertex="1">
+          <mxGeometry height="50" width="140" x="140" y="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" parent="1" style="rounded=0;fillColor=#2d2d2d;strokeColor=#1a1a1a;strokeWidth=1;fontColor=#ffffff;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="statement 2" vertex="1">
+          <mxGeometry height="50" width="140" x="140" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" parent="1" style="rounded=0;fillColor=#2d2d2d;strokeColor=#1a1a1a;strokeWidth=1;fontColor=#ffffff;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="statement 3" vertex="1">
+          <mxGeometry height="50" width="140" x="140" y="270" as="geometry"/>
+        </mxCell>
+        <mxCell id="label1" parent="1" style="text;align=right;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#111111;whiteSpace=wrap;html=1;" value="label 1" vertex="1">
+          <mxGeometry height="26" width="90" x="35" y="102" as="geometry"/>
+        </mxCell>
+        <mxCell id="label2" parent="1" style="text;align=right;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#111111;whiteSpace=wrap;html=1;" value="label 2" vertex="1">
+          <mxGeometry height="26" width="90" x="35" y="192" as="geometry"/>
+        </mxCell>
+        <mxCell id="label3" parent="1" style="text;align=right;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Arial;fontSize=13;fontStyle=1;fontColor=#111111;whiteSpace=wrap;html=1;" value="label 3" vertex="1">
+          <mxGeometry height="26" width="90" x="35" y="282" as="geometry"/>
+        </mxCell>
+        <mxCell id="diamond" parent="1" style="rhombus;fillColor=#c00000;strokeColor=#8b0000;strokeWidth=1;fontColor=#ffffff;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="go to&lt;br&gt;label 3" vertex="1">
+          <mxGeometry height="90" width="120" x="310" y="185" as="geometry"/>
+        </mxCell>
+        <mxCell id="endOuter" parent="1" style="ellipse;fillColor=#ffffff;strokeColor=#111111;strokeWidth=3;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="32" width="32" x="195" y="345" as="geometry"/>
+        </mxCell>
+        <mxCell id="endInner" parent="1" style="ellipse;fillColor=#111111;strokeColor=#111111;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="207" y="357" as="geometry"/>
+        </mxCell>
+        <mxCell id="eStart" edge="1" parent="1" source="startDot" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="s2" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="s3" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;entryX=0.5;entryY=0;html=1;exitX=0.50714;exitY=1;exitDx=0;exitDy=0;" target="endOuter">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="eToDiamond" edge="1" parent="1" source="s1" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;exitX=1;exitY=0.5;entryX=0.5;entryY=0;html=1;" target="diamond">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="115"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eBack" edge="1" parent="1" source="diamond" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#111111;strokeWidth=2;endArrow=block;endFill=1;endSize=8;rounded=0;exitX=0.5;exitY=1;entryX=1;entryY=0.5;html=1;" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370" y="330"/>
+              <mxPoint x="280" y="330"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

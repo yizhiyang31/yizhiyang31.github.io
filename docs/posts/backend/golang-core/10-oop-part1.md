@@ -16,11 +16,9 @@ tag:
 
 张老太有两只猫猫:一只名字叫小白,今年 3 岁,白色。还有一只叫小花,今年 100 岁,花色。请编写一个程序，当用户输入小猫的名字时，就显示该猫的名字，年龄，颜色。如果用户输入的小猫名错误，则显示张老太没有这只猫猫。
 
-### 10.1.2 使用现有技术解决
+### 10.1.2 使用现有技术解决代码演示：
 
 1. 单独的定义变量解决  
-代码演示：
-
 ```go
 //1. 使用变量的处理
 var cat1Name string = "小白"
@@ -33,8 +31,6 @@ var cat2Color string = "花色"
 ```
 
 2. 使用数组解决  
-代码演示：
-
 ```go
 //2. 使用数组解决
 var catNames [2]string = [...]string{"小白", "小花"}
@@ -52,7 +48,7 @@ var catColors [2]string = [...]string{"白色", "花色"}
 
 ### 10.1.4 一个程序就是一个世界，有很多对象(变量)
 
-![图 4](./images/ch10-004.jpg)
+![图 4](./images/ch10-001.jpg)
 
 ### 10.1.5 Golang 语言面向对象编程说明
 
@@ -64,16 +60,16 @@ var catColors [2]string = [...]string{"白色", "花色"}
 
 ### 10.1.6 结构体与结构体变量(实例/对象)的关系示意图
 
-![图 5](./images/ch10-005.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch10-002.png" alt="图 5" style="display:block;width:100%;margin:0 auto;" /></p>
 
 - 对上图的说明  
-1. 将一类事物的特性提取出来(比如猫类)，形成一个新的数据类型，就是一个结构体。  
-2. 通过这个结构体，我们可以创建多个变量(实例/对象)  
-3. 事物可以猫类，也可以是Person ，Fish 或是某个工具类。。。
+	1. 将一类事物的特性提取出来(比如猫类)，形成一个新的数据类型，就是一个结构体。  
+	2. 通过这个结构体，我们可以创建多个变量(实例/对象)  
+	3. 事物可以猫类，也可以是Person ，Fish 或是某个工具类。。。
 
 - 上图说明  
-注意：从猫结构体到变量，就是创建一个 Cat 结构体变量，也可以说是定义一个 Cat 结构体变量。  
-当然：上面的猫也是鱼、狗、人。
+	- 注意：从猫结构体到变量，就是创建一个 Cat 结构体变量，也可以说是定义一个 Cat 结构体变量。  
+	- 当然：上面的猫也是鱼、狗、人。
 
 ### 10.1.7 快速入门-面向对象的方式(struct)解决养猫问题
 
@@ -113,42 +109,42 @@ fmt.Println("hobby=", cat1.Hobby)
 
 ### 10.1.9 结构体变量(实例)在内存的布局(重要!)
 
-![图 9](./images/ch10-009.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch10-003.png" alt="图 9" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 10.1.10 如何声明结构体
 
 - 基本语法
 
-type 结构体名称struct {  
-field1 type  
-field2 type
+```go
+type 结构体名称 struct {
+	field1 type
+	field2 type
+}
+```
 
-}  
 - 举例:
 
-type Student struct {  
-Name string //字段  
-Age int //字段  
-Score float32
-
+```go
+type Student struct {
+	Name string //字段
+	Age  int    //字段
+	Score float32
 }
+```
 
 ### 10.1.11 字段/属性
 
 - 基本介绍  
-1. 从概念或叫法上看：结构体字段= 属性= field （即授课中，统一叫字段)  
-2. 字段是结构体的一个组成部分，一般是基本数据类型、数组,也可是引用类型。比如我们前面定义猫结构体的Name string就是属性  
+	- 从概念或叫法上看：结构体字段= 属性= field （即授课中，统一叫字段)  
+	- 字段是结构体的一个组成部分，一般是基本数据类型、数组,也可是引用类型。比如我们前面定义猫结构体的Name string就是属性  
 
 - 注意事项和细节说明  
-1. 字段声明语法同变量，示例：字段名字段类型  
-2. 字段的类型可以为：基本类型、数组或引用类型  
-3. 在创建一个结构体变量后，如果没有给字段赋值，都对应一个零值(默认值)，规则同前面讲的 一样:  
-		布尔类型是false ，数值是0 ，字符串是""。  
-		数组类型的默认值和它的元素类型相关，比如score [3]int 则为[0, 0, 0]  
-		指针，slice，和map 的零值都是nil ，即还没有分配空间。  
-
-案例演示：
-
+	- 字段声明语法同变量，示例：字段名字段类型  
+	- 字段的类型可以为：基本类型、数组或引用类型  
+	- 在创建一个结构体变量后，如果没有给字段赋值，都对应一个零值(默认值)，规则同前面讲的 一样:  
+		- 布尔类型是false ，数值是0 ，字符串是""。  
+		- 数组类型的默认值和它的元素类型相关，比如score [3]int 则为[0, 0, 0]  
+		- 指针，slice，和map 的零值都是nil ，即还没有分配空间。  
 ```go
 package main
 
@@ -197,8 +193,6 @@ func main() {
 ```
 
 4. 不同结构体变量的字段是独立，互不影响，一个结构体变量字段的更改，不影响另外一个, 结构体是值类型。  
-案例：
-
 ```go
 type Monster struct {
 	Name string
@@ -222,15 +216,15 @@ fmt.Println("monster2=", monster2) //monster2= {青牛精 500}
 
 画出上面代码的内存示意图：
 
-![图 14](./images/ch10-014.jpg)
+<p align="center" style="margin:4px 0;"><img src="./images/ch10-004.png" alt="图 14" style="display:block;width:100%;margin:0 auto;" /></p>
 
 ### 10.1.12 创建结构体变量和访问结构体字段
 
 - 方式1-直接声明  
-案例演示: var person Person  
-前面我们已经说了。  
+	- 案例演示: var person Person  
+	- 前面我们已经说了。  
 - 方式2-{}  
-案例演示: var person Person = Person{}
+	- 案例演示: var person Person = Person{}
 
 ```go
 //方式2
@@ -241,7 +235,7 @@ fmt.Println(p2)
 ```
 
 - 方式3-&  
-案例: var person *Person = new (Person)
+	- 案例: var person *Person = new (Person)
 
 ```go
 // 方式3-&
@@ -262,7 +256,7 @@ fmt.Println(*p3)
 ```
 
 - 方式4-{}  
-案例: var person *Person = &Person{}
+	- 案例: var person *Person = &Person{}
 
 ```go
 // 方式4-{}
@@ -284,17 +278,14 @@ fmt.Println(*person)
 ```
 
 - 说明:  
-1. 第3 种和第4 种方式返回的是结构体指针。  
-2. 结构体指针访问字段的标准方式应该是：(*结构体指针).字段名，比如(*person).Name = "tom"  
-3. 但go 做了一个简化，也支持结构体指针.字段名,比如person.Name = "tom"。更加符合程序员  
-使用的习惯，go 编译器底层对person.Name 做了转化(*person).Name。
+	- 第3 种和第4 种方式返回的是结构体指针。  
+	- 结构体指针访问字段的标准方式应该是：(*结构体指针).字段名，比如(*person).Name = "tom"  
+	- 但go 做了一个简化，也支持结构体指针.字段名,比如person.Name = "tom"。更加符合程序员使用的习惯，go 编译器底层对person.Name 做了转化(*person).Name。
 
 ### 10.1.13 struct 类型的内存分配机制
 
 - 看一个思考题
-
 我们定义一个 Person 结构体（包括 名字,年龄）。
-
 我们看看下面一段代码,输出什么内容?
 
 ```go
@@ -309,6 +300,7 @@ fmt.Printf("p2.Name=%v p1.Name=%v", p2.Name, p1.Name)
 ```
 
 输出的结果是: p2.Name = tom p1.Name = 小明  
+
 - 基本说明
 
 变量总是存在内存中的, 那么结构体变量在内存中究竟是怎样存在的?
@@ -317,7 +309,7 @@ fmt.Printf("p2.Name=%v p1.Name=%v", p2.Name, p1.Name)
 
 - 结构体在内存中示意图
 
-![图 20](./images/ch10-020.jpg)
+![图 20](./images/ch10-005.jpg)
 
 - 看下面代码，并分析原因
 
@@ -357,7 +349,7 @@ p2的地址0xc042004028 p2的值0xc0420023e0
 
 上面代码对应的内存图的分析：
 
-![图 23](./images/ch10-023.jpg)
+![图 23](./images/ch10-006.jpg)
 
 - 看下面代码，并分析原因
 
@@ -417,7 +409,7 @@ func main() {
 
 对应的分析图:
 
-![图 27](./images/ch10-027.jpg)
+![图 27](./images/ch10-007.jpg)
 
 2. 结构体是用户单独定义的类型，和其它类型进行转换时需要有完全相同的字段(名字、个数和类  
 型)
@@ -477,7 +469,7 @@ func main() {
 列化和反序列化。  
 - 序列化的使用场景:
 
-![图 30](./images/ch10-030.jpg)
+![图 30](./images/ch10-008.jpg)
 
 - 举例:
 
@@ -642,7 +634,7 @@ fmt.Println("res=", res)
 - 案例1：  
 画出前面getSum 方法的执行过程+说明
 
-![图 41](./images/ch10-041.jpg)
+![图 41](./images/ch10-009.jpg)
 
 说明:  
 1. 在通过一个变量去调用方法时，其调用机制和函数一样  
@@ -654,7 +646,7 @@ fmt.Println("res=", res)
 2. 声明一个方法area 和Circle 绑定，可以返回面积。  
 3. 提示：画出area 执行过程+说明
 
-![图 42](./images/ch10-042.jpg)
+![图 42](./images/ch10-010.jpg)
 
 ### 10.2.5 方法的声明(定义)
 
@@ -679,7 +671,7 @@ return 返回值
 1. 结构体类型是值类型，在方法调用中，遵守值类型的传递机制，是值拷贝传递方式  
 2. 如程序员希望在方法中，修改结构体变量的值，可以通过结构体指针的方式来处理
 
-![图 43](./images/ch10-043.jpg)
+![图 43](./images/ch10-011.jpg)
 
 3. Golang 中的方法作用在指定的数据类型上的(即：和指定的数据类型绑定)，因此自定义类型，都可以有方法，而不仅仅是struct，比如int , float32 等都可以有方法
 
@@ -717,9 +709,17 @@ func (stu *Student) String() string {
 	str := fmt.Sprintf("Name=[%v] Age=[%v]", stu.Name, stu.Age)
 	return str
 }
-```
 
-![图 46](./images/ch10-046.jpg)
+//定义一个Student变量
+stu := Student{
+    Name : "tom",
+    Age : 20,
+}
+
+//如果你实现了 *Student 类型的 String方法，就会自动调用
+fmt.Println(&stu)
+
+```
 
 ### 10.2.7 方法的课堂练习题
 
@@ -1079,9 +1079,22 @@ func (visitor *Visitor) showPrice() {
 		fmt.Printf("游客的名字为 %v 年龄为 %v 免费 \n", visitor.Name, visitor.Age)
 	}
 }
-```
 
-![图 63](./images/ch10-063.jpg)
+//测试
+var v Visitor
+for {
+	fmt.Println("请输入你的名字")
+	fmt.Scanln(&v.Name)
+	if v.Name == "n" {
+		fmt.Println("退出程序....")
+		break
+	}
+	fmt.Println("请输入你的年龄")
+	fmt.Scanln(&v.Age)
+	v.showPrice()
+}
+
+```
 
 ## 10.4 创建结构体变量时指定字段值
 
@@ -1204,11 +1217,48 @@ func main() {
 如果model 包的结构体变量首字母小写，引入后，不能直接使用, 可以工厂模式解决，看老师演示，代码:  
 student.go
 
-![图 69](./images/ch10-069.jpg)
+```go
+package model
+
+//定义一个结构体
+type student struct {
+	Name  string
+	Score float64
+}
+
+//因为student结构体首字母是小写，因此是只能在model使用
+//我们通过工厂模式来解决
+func NewStudent(n string, s float64) *student {
+	return &student{
+		Name:  n,
+		Score: s,
+	}
+}
+```
 
 main.go
 
-![图 70](./images/ch10-070.jpg)
+```go
+package main
+import (
+	"fmt"
+	"go_code/chapter10/factory/model"
+)
+
+func main() {
+	//创建要给Student实例
+	// var stu = model.Student{
+	//  Name : "tom",
+	//  Score : 78.9,
+	// }
+
+	//定student结构体是首字母小写，我们可以通过工厂模式来解决
+	var stu = model.NewStudent("tom~", 88.8)
+
+	fmt.Println(*stu) //&{....}
+	fmt.Println("name=", stu.Name, " score=", stu.Score)
+}
+```
 
 ### 10.5.4 思考题
 

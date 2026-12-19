@@ -1,0 +1,82 @@
+<mxfile host="localhost">
+  <diagram id="qzay6y2w-pfvm" name="Page-1">
+    <mxGraphModel dx="1878" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="header" parent="1" style="rounded=1;arcSize=6;roundedBottom=0;fillColor=#1E40AF;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="56" width="720" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="headerAccent" parent="1" style="fillColor=#60A5FA;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="4" width="720" x="40" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="body" parent="1" style="rounded=1;arcSize=6;roundedTop=0;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="220" width="720" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="title" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=24;fontStyle=1;fontColor=#FFFFFF;whiteSpace=wrap;html=1;" value="学生会管理系统" vertex="1">
+          <mxGeometry height="36" width="400" x="60" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;align=right;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#DBEAFE;whiteSpace=wrap;html=1;" value="功能菜单" vertex="1">
+          <mxGeometry height="28" width="220" x="520" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="card1" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="70" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="badge1" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#22C55E;whiteSpace=wrap;html=1;" value="册" vertex="1">
+          <mxGeometry height="46" width="46" x="137" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="label1" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="资料注册" vertex="1">
+          <mxGeometry height="22" width="160" x="80" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="card2" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="280" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="badge2" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#3B82F6;whiteSpace=wrap;html=1;" value="员" vertex="1">
+          <mxGeometry height="46" width="46" x="347" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="label2" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="人员变动" vertex="1">
+          <mxGeometry height="22" width="160" x="290" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="card3" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="490" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="badge3" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#8B5CF6;whiteSpace=wrap;html=1;" value="活" vertex="1">
+          <mxGeometry height="46" width="46" x="557" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="label3" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="活动安排" vertex="1">
+          <mxGeometry height="22" width="160" x="500" y="182" as="geometry" />
+        </mxCell>
+        <mxCell id="card4" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="70" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="badge4" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#F59E0B;whiteSpace=wrap;html=1;" value="会" vertex="1">
+          <mxGeometry height="46" width="46" x="137" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="label4" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="会议管理" vertex="1">
+          <mxGeometry height="22" width="160" x="80" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="card5" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="280" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="badge5" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#14B8A6;whiteSpace=wrap;html=1;" value="寝" vertex="1">
+          <mxGeometry height="46" width="46" x="347" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="label5" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="查寝管理" vertex="1">
+          <mxGeometry height="22" width="160" x="290" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="card6" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;shadow=1;shadowColor=#CBD5E1;shadowAlpha=30;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="86" width="180" x="490" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="badge6" parent="1" style="ellipse;fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;strokeColor=none;fillColor=#EF4444;whiteSpace=wrap;html=1;" value="分" vertex="1">
+          <mxGeometry height="46" width="46" x="557" y="234" as="geometry" />
+        </mxCell>
+        <mxCell id="label6" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="扣分查询" vertex="1">
+          <mxGeometry height="22" width="160" x="500" y="282" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="text;align=center;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#64748B;whiteSpace=wrap;html=1;" value="六个功能入口存在大量重复代码 → 引出继承与代码复用" vertex="1">
+          <mxGeometry height="24" width="720" x="40" y="332" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

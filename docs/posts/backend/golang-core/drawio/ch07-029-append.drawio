@@ -1,0 +1,64 @@
+<mxfile host="app.diagrams.net"><diagram id="ch07-029-append" name="图29-append底层原理">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" parent="1" style="rounded=1;arcSize=12;strokeWidth=3;strokeOpacity=100;fillColor=#EFF6FF;strokeColor=#4A80C4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="240" width="720" x="40" y="16" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="内存【分析append底层原理】" vertex="1">
+          <mxGeometry height="22" width="400" x="56" y="26" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;fontColor=#1F2937;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="slice3" vertex="1">
+          <mxGeometry height="22" width="70" x="60" y="70" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;verticalAlign=middle;align=left;spacingLeft=12;whiteSpace=wrap;html=1;" value="0xc042006038" vertex="1">
+          <mxGeometry height="36" width="180" x="180" y="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="6" vertex="1">
+          <mxGeometry height="36" width="60" x="360" y="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="6" vertex="1">
+          <mxGeometry height="36" width="60" x="420" y="62" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="100" vertex="1">
+          <mxGeometry height="36" width="70" x="250" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="200" vertex="1">
+          <mxGeometry height="36" width="70" x="320" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="300" vertex="1">
+          <mxGeometry height="36" width="70" x="390" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="400" vertex="1">
+          <mxGeometry height="36" width="70" x="460" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="500" vertex="1">
+          <mxGeometry height="36" width="70" x="530" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=0;fillColor=#111827;strokeColor=#111827;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="600" vertex="1">
+          <mxGeometry height="36" width="70" x="600" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=0;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;fillColor=#64748B;strokeColor=#475569;whiteSpace=wrap;html=1;" value="100" vertex="1">
+          <mxGeometry height="36" width="70" x="180" y="178" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=0;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;fillColor=#64748B;strokeColor=#475569;whiteSpace=wrap;html=1;" value="200" vertex="1">
+          <mxGeometry height="36" width="70" x="250" y="178" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=0;fontColor=#F8FAFC;fontFamily=Consolas;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;fillColor=#64748B;strokeColor=#475569;whiteSpace=wrap;html=1;" value="300" vertex="1">
+          <mxGeometry height="36" width="70" x="320" y="178" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;strokeColor=none;fillColor=none;fontSize=13;align=left;verticalAlign=middle;fontColor=#64748B;whiteSpace=wrap;html=1;" value="垃圾，就会被回收" vertex="1">
+          <mxGeometry height="18" width="220" x="180" y="218" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" source="5" style="edgeStyle=none;curved=1;rounded=1;strokeWidth=4;endArrow=block;endSize=12;exitX=0.15;exitY=1;entryX=0.15;entryY=0;strokeColor=#65A30D;html=1;" target="8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="215" y="100"/>
+              <mxPoint x="245" y="115"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

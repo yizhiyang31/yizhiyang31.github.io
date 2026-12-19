@@ -1,0 +1,23 @@
+<mxfile host="app.diagrams.net" agent="codebuddy" version="24.0.0">
+  <diagram id="ch20-020-josephus" name="环形链表应用场景">
+    <mxGraphModel dx="1120" dy="420" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="1120" pageHeight="420" background="#F8FAFC">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1120" height="420" as="geometry" /></mxCell>
+        <mxCell id="3" value="" style="rounded=0;fillColor=#1E3A8A;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="0" y="0" width="1120" height="8" as="geometry" /></mxCell>
+        <mxCell id="4" value="" style="fontFamily=Microsoft YaHei;fontSize=18;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="16" width="560" height="36" as="geometry" /></mxCell>
+        <mxCell id="5" value="数据结构与算法 · Josephu 问题" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#64748B;align=right;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="660" y="20" width="432" height="28" as="geometry" /></mxCell>
+        <mxCell id="6" value="" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;shadow=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="28" y="58" width="1064" height="336" as="geometry" /></mxCell>
+        <mxCell id="7" value="" style="rounded=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#93C5FD;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="80" width="412" height="190" as="geometry" /></mxCell>
+        <mxCell id="8" value="丢手帕问题" style="fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#1D4ED8;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="282" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="9" value="小朋友围成一圈 → 循环链表的直观模型" style="fontFamily=Microsoft YaHei;fontSize=11;fontColor=#64748B;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="48" y="310" width="412" height="26" as="geometry" /></mxCell>
+        <mxCell id="10" value="" style="rounded=1;arcSize=6;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=1;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="486" y="80" width="586" height="300" as="geometry" /></mxCell>
+        <mxCell id="11" value="Josephu 问题" style="fontFamily=Microsoft YaHei;fontSize=17;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="502" y="90" width="300" height="30" as="geometry" /></mxCell>
+        <mxCell id="12" value="设编号为 1，2，…，n 的 n 个人围坐一圈，约定编号为 k（1<=k<=n）的人从 1 开始报数，数到 m 的那个人出列，它的下一位又从 1 开始报数，数到 m 的那个人又出列，依次类推，直到所有人出列为止，由此产生一个出队编号的序列。" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#334155;align=left;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="502" y="124" width="554" height="104" as="geometry" /></mxCell>
+        <mxCell id="13" value="提示" style="fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#B45309;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="502" y="236" width="200" height="26" as="geometry" /></mxCell>
+        <mxCell id="14" value="用一个不带头结点的循环链表来处理 Josephu 问题：先构成一个有 n 个结点的单循环链表，然后由 k 结点起从 1 开始计数，计到 m 时，对应结点从链表中删除，然后再从被删除结点的下一个结点又从 1 开始计数，直到最后一个结点从链表中删除，算法结束。" style="fontFamily=Microsoft YaHei;fontSize=12;fontColor=#334155;align=left;verticalAlign=top;whiteSpace=wrap;html=1;" vertex="1" parent="1"><mxGeometry x="502" y="264" width="554" height="110" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

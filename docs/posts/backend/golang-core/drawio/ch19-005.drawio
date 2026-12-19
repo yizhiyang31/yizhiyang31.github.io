@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net">
+  <diagram id="redis-command-reference" name="Redis 命令参考">
+    <mxGraphModel dx="1512" dy="668" grid="0" gridSize="10" page="1" pageScale="1" pageWidth="756" pageHeight="334">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#F8FAFC;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="756" height="334" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#1E3A8A;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="0" y="0" width="756" height="6" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#E2E8F0;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="24" y="24" width="180" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#3B82F6;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="24" y="24" width="4" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="Redis 的命令一览" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#2563EB;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="44" width="150" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#CBD5E1;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="40" y="76" width="130" height="2" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="http://redisdoc.com/" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#DBEAFE;strokeColor=#BFDBFE;fontFamily=Consolas;fontSize=11;fontColor=#1D4ED8;textDecoration=underline;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="40" y="96" width="150" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="官方文档中文翻译版&lt;br&gt;涵盖事务、持久化、复制、&lt;br&gt;Sentinel、集群等功能" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#64748B;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="40" y="150" width="150" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="" style="html=1;whiteSpace=wrap;rounded=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#E2E8F0;strokeWidth=1;shadow=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="24" width="512" height="286" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Redis 命令参考" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=28;fontStyle=1;fontColor=#0F172A;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="244" y="40" width="300" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="COMMAND REFERENCE" style="html=1;whiteSpace=wrap;rounded=1;arcSize=20;fillColor=#F1F5F9;strokeColor=#E2E8F0;fontFamily=Arial;fontSize=9;fontColor=#64748B;align=center;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="470" y="48" width="110" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="本文档是 Redis Command Reference 和 Redis Documentation 的中文翻译版，阅读这个文档，并学会如何使用 Redis 的事务、持久化、复制、Sentinel、集群等功能。" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=10;fontColor=#64748B;align=left;verticalAlign=top;" vertex="1" parent="1">
+          <mxGeometry x="244" y="86" width="464" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="" style="html=1;whiteSpace=wrap;rounded=0;fillColor=#DC2626;strokeColor=none;" vertex="1" parent="1">
+          <mxGeometry x="220" y="140" width="512" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="命令目录（使用 CTRL + F 快速查找）" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="220" y="140" width="400" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Key（键）" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#B91C1C;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="244" y="184" width="130" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="String（字符串）" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#B91C1C;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="390" y="184" width="130" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="Hash（哈希表）" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=13;fontStyle=1;fontColor=#B91C1C;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="536" y="184" width="130" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; DEL" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="244" y="212" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; DUMP" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="244" y="238" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; EXISTS" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="244" y="264" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; APPEND" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="212" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; BITCOUNT" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="238" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; BITOP" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="390" y="264" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; HDEL" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="536" y="212" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; HEXISTS" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="536" y="238" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="&lt;span style='color:#DC2626'&gt;●&lt;/span&gt; HGET" style="html=1;whiteSpace=wrap;fontFamily=Consolas;fontSize=11;fontColor=#334155;align=left;verticalAlign=middle;spacingLeft=4;" vertex="1" parent="1">
+          <mxGeometry x="536" y="264" width="130" height="20" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="更多命令请访问 redisdoc.com" style="html=1;whiteSpace=wrap;fontFamily=Microsoft YaHei;fontSize=9;fontColor=#94A3B8;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="244" y="292" width="460" height="14" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

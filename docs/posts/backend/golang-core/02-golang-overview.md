@@ -378,11 +378,11 @@ atguiguideMac:main atguigu$
 
 - 如果是对源码编译后，再执行，Go 的执行流程如下图
 
-![图 14](./images/ch02-014.png)
+![图 14](./images/ch02-002.png)
 
 - 如果我们是对源码直接执行go run 源码，Go 的执行流程如下图
 
-![图 15](./images/ch02-015.png)
+![图 15](./images/ch02-003.png)
 
 - 两种执行流程的方式区别  
 1) 如果我们先编译生成了可执行文件，那么我们可以将该可执行文件拷贝到没有go 开发环境的机器上，仍然可以运行  
@@ -705,15 +705,15 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 - 说明：Golang 官方网站 `https://golang.org`
 
-![图 16](./images/ch02-016.jpg)
+![图 16](./images/ch02-004.jpg)
 
 - 点击上图的 `tour` -> 选择简体中文就可以进入中文版的Go 编程指南。
 
-![图 17](./images/ch02-017.png)
+![图 17](./images/ch02-005.png)
 
 - Golang 官方标准库API 文档，`https://golang.org/pkg` 可以查看Golang 所有包下的函数和使用
 
-![图 18](./images/ch02-018.png)
+![图 18](./images/ch02-006.png)
 
 - 解释术语：`API`  
 
@@ -726,7 +726,7 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 3) Golang 中文网在线标准库文档：`https://studygolang.com/pkgdoc`  
 4) Golang 的包和源文件和函数的关系简图
 
-![图 19](./images/ch02-019.jpg)
+![图 19](./images/ch02-007.jpg)
 
 5) 有一个离线版的 `Golang_Manual_By_AstaXie_20120522.chm`
 
@@ -738,7 +738,7 @@ fmt.Println("helloworldhelloworldhelloworldhelloworld\n",
 
 ### 2.12.2 dos 的基本操作原理
 
-![DOS 的基本操作原理](./images/ch02-021.png)
+![DOS 的基本操作原理](./images/ch02-008.png)
 
 ### 2.12.3 目录操作指令
 
@@ -800,7 +800,7 @@ func main() {
 
 3) 在终端打印出如下图所示的效果
 
-![图 20](./images/ch02-020.jpg)
+![图 20](./images/ch02-009.jpg)
 
 ## 2.14 本章的知识回顾
 

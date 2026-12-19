@@ -1,0 +1,64 @@
+<mxfile host="localhost">
+  <diagram id="cfzx2xt3-tdzi" name="Page-1">
+    <mxGraphModel dx="970" dy="694" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;fontSize=22;fontStyle=1;fontColor=#223A55;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="客户管理模块 · 三层协作流程" vertex="1">
+          <mxGeometry height="34" width="400" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sub" parent="1" style="text;fontSize=11;fontColor=#6B7C8F;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="界面负责交互，业务层负责处理，数据层定义客户结构" vertex="1">
+          <mxGeometry height="22" width="460" x="42" y="53" as="geometry" />
+        </mxCell>
+        <mxCell id="n3" parent="1" style="ellipse;fillColor=#E9F5E3;strokeColor=#7FB069;strokeWidth=2;fontSize=17;fontStyle=1;fontColor=#3D6B35;whiteSpace=wrap;html=1;" value="3" vertex="1">
+          <mxGeometry height="54" width="54" x="40" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" parent="1" style="ellipse;fillColor=#E9F5E3;strokeColor=#7FB069;strokeWidth=2;fontSize=17;fontStyle=1;fontColor=#3D6B35;whiteSpace=wrap;html=1;" value="2" vertex="1">
+          <mxGeometry height="54" width="54" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="ellipse;fillColor=#E9F5E3;strokeColor=#7FB069;strokeWidth=2;fontSize=17;fontStyle=1;fontColor=#3D6B35;whiteSpace=wrap;html=1;" value="1" vertex="1">
+          <mxGeometry height="54" width="54" x="40" y="410" as="geometry" />
+        </mxCell>
+        <mxCell id="view" parent="1" style="rounded=1;arcSize=12;fillColor=#3F6FA8;strokeColor=#2C5184;strokeWidth=2;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=12;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;customerView.go｜界面层（V）&lt;/b&gt;&lt;br&gt;包含 customerService 字段&lt;br&gt;1. 可以显示界面&lt;br&gt;2. 可以接收用户的输入&lt;br&gt;3. 根据用户的输入，调用 customerService 的方法&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;完成客户的管理【修改、删除、显示等等】" vertex="1">
+          <mxGeometry height="112" width="285" x="115" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="service" parent="1" style="rounded=1;arcSize=12;fillColor=#3F6FA8;strokeColor=#2C5184;strokeWidth=2;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=12;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;customerService｜业务处理层&lt;/b&gt;&lt;br&gt;1. 完成对用户的各种操作&lt;br&gt;2. 对客户的增、删、改、显示&lt;br&gt;3. 会声明一个 customer 的切片" vertex="1">
+          <mxGeometry height="95" width="285" x="115" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="model" parent="1" style="rounded=1;arcSize=12;fillColor=#3F6FA8;strokeColor=#2C5184;strokeWidth=2;fontColor=#FFFFFF;align=left;verticalAlign=top;spacingLeft=12;spacingTop=9;fontSize=12;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;customer｜数据模型（model 层）&lt;/b&gt;&lt;br&gt;1. 表示一个客户&lt;br&gt;2. 客户各种字段" vertex="1">
+          <mxGeometry height="75" width="285" x="115" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="down1" edge="1" parent="1" source="view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#97B7D8;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="up1" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#97B7D8;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.78;exitY=0;entryX=0.78;entryY=1;html=1;" target="view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="down2" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#97B7D8;strokeWidth=3;endArrow=block;endFill=1;endSize=8;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_view" edge="1" parent="1" source="view" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#E4A15F;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="note_view">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_service" edge="1" parent="1" source="service" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#E4A15F;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="note_service">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_model" edge="1" parent="1" source="model" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#E4A15F;strokeWidth=2;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="note_model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note_view" parent="1" style="rounded=1;arcSize=8;fillColor=#FFF4E5;strokeColor=#E2A65A;strokeWidth=1.5;fontColor=#4A3B28;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=11;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;步骤 3｜显示客户列表&lt;/b&gt;&lt;br&gt;① 编写一个方法&lt;br&gt;② list 调用 customerService 的 list 方法&lt;br&gt;③ 显示客户列表" vertex="1">
+          <mxGeometry height="112" width="270" x="470" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="note_service" parent="1" style="rounded=1;arcSize=8;fillColor=#FFF4E5;strokeColor=#E2A65A;strokeWidth=1.5;fontColor=#4A3B28;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=11;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;步骤 2｜业务处理&lt;/b&gt;&lt;br&gt;① 编写 list 方法：返回客户信息（即切片）&lt;br&gt;② 编写 NewCustomerService，&lt;br&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;返回一个 customerService 实例" vertex="1">
+          <mxGeometry height="95" width="270" x="470" y="235" as="geometry" />
+        </mxCell>
+        <mxCell id="note_model" parent="1" style="rounded=0;fillColor=#FFFFFF;strokeColor=#C7D2DE;strokeWidth=1.5;fontColor=#2C3E50;align=left;verticalAlign=top;spacingLeft=14;spacingTop=10;fontSize=11;spacing=3;whiteSpace=wrap;html=1;" value="&lt;b&gt;步骤 1｜客户数据结构&lt;/b&gt;&lt;br&gt;customer 表示一个客户信息，需包含客户必须的各种字段：&lt;br&gt;&lt;font face=&quot;Courier New&quot;&gt;type Customer struct {&lt;br&gt;&amp;nbsp;&amp;nbsp;Id int&lt;br&gt;&amp;nbsp;&amp;nbsp;Name string&lt;br&gt;&amp;nbsp;&amp;nbsp;Gender string…&lt;br&gt;}&lt;/font&gt;" vertex="1">
+          <mxGeometry height="125" width="270" x="470" y="395" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" parent="1" style="text;fontSize=10;fontColor=#8A6A45;align=left;verticalAlign=middle;whiteSpace=wrap;html=1;" value="执行层级　3 → 2 → 1　｜　橙色箭头表示对应的说明与实现要点" vertex="1">
+          <mxGeometry height="22" width="400" x="470" y="535" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

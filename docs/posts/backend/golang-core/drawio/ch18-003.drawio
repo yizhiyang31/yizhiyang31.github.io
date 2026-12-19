@@ -1,0 +1,41 @@
+<mxfile host="app.diagrams.net"><diagram id="51m1h20p-um7b" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="440" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="460" width="800" as="geometry"/>
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;arcSize=8;fillColor=#1E293B;strokeColor=none;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=24;whiteSpace=wrap;html=1;" value="协议：通信双方约定的“语言”" vertex="1">
+          <mxGeometry height="52" width="720" x="40" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="4" parent="1" style="fillColor=#3B82F6;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="52" width="8" x="40" y="24" as="geometry"/>
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontColor=#64748B;whiteSpace=wrap;html=1;" value="TCP/IP 负责把数据送到对端，双方再用约定的协议（语言）理解消息内容" vertex="1">
+          <mxGeometry height="24" width="720" x="40" y="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=10;fillColor=#EFF6FF;strokeColor=#BFDBFE;strokeWidth=1;align=center;verticalAlign=middle;fontSize=11.5;fontColor=#1E3A8A;whiteSpace=wrap;html=1;" value="语言（协议）：中文（具体协议：http, ftp, https, smtp… 自定义协议）&lt;br&gt;英文 / 越南语 …" vertex="1">
+          <mxGeometry height="44" width="460" x="170" y="124" as="geometry"/>
+        </mxCell>
+        <mxCell id="7" parent="1" style="ellipse;fillColor=#3B82F6;strokeColor=none;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="A" vertex="1">
+          <mxGeometry height="90" width="90" x="120" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="8" parent="1" style="ellipse;fillColor=#3B82F6;strokeColor=none;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="B" vertex="1">
+          <mxGeometry height="90" width="90" x="590" y="180" as="geometry"/>
+        </mxCell>
+        <mxCell id="9" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#16A34A;strokeWidth=3;endArrow=block;endFill=1;exitX=1;exitY=0.35;entryX=0;entryY=0.35;html=1;" target="8" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;strokeColor=#16A34A;strokeWidth=3;endArrow=block;endFill=1;exitX=0;exitY=0.65;entryX=1;entryY=0.65;html=1;" target="7" value="">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="130" width="500" x="150" y="300" as="geometry"/>
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;spacingLeft=18;fontFamily=Consolas,monospace;fontSize=12.5;fontColor=#334155;whiteSpace=wrap;html=1;" value="&lt;span style='color:#7C3AED;font-weight:bold;'&gt;type&lt;/span&gt; &lt;span style='color:#1D4ED8;font-weight:bold;'&gt;mes&lt;/span&gt; &lt;span style='color:#334155;font-weight:bold;'&gt;struct&lt;/span&gt; { &lt;span style='color:#64748B;'&gt;// 消息&lt;/span&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Id &lt;span style='color:#059669;'&gt;int&lt;/span&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;con &lt;span style='color:#059669;'&gt;String&lt;/span&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Sendtime &lt;span style='color:#059669;'&gt;string&lt;/span&gt;&lt;br&gt;&amp;nbsp;&amp;nbsp;Getter &lt;span style='color:#B45309;'&gt;map[string]string&lt;/span&gt;&lt;br&gt;}" vertex="1">
+          <mxGeometry height="118" width="460" x="170" y="306" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram></mxfile>

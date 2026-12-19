@@ -1,0 +1,100 @@
+<mxfile host="localhost">
+  <diagram id="kzmwn36f-89u5" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="acc1" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="银行账号1" vertex="1">
+          <mxGeometry height="36" width="120" x="40" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="acc2" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="银行账号2" vertex="1">
+          <mxGeometry height="36" width="120" x="40" y="104" as="geometry" />
+        </mxCell>
+        <mxCell id="acc3" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="银行账号3" vertex="1">
+          <mxGeometry height="36" width="120" x="40" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="acc4" parent="1" style="rounded=1;arcSize=12;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#1F2937;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="银行账号n" vertex="1">
+          <mxGeometry height="36" width="120" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="abstractBox" parent="1" style="rounded=1;arcSize=10;fillColor=#FFFFFF;strokeColor=#4A80C4;strokeWidth=2.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="240" width="280" x="230" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="absTitle" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=15;fontStyle=1;fontColor=#1F2937;whiteSpace=wrap;html=1;" value="不管是哪种账号，是谁的账号" vertex="1">
+          <mxGeometry height="28" width="250" x="246" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="absDiv1" parent="1" style="fillColor=#CBD5E1;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="248" x="246" y="84" as="geometry" />
+        </mxCell>
+        <mxCell id="propLabel" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#EA580C;whiteSpace=wrap;html=1;" value="属性/字段" vertex="1">
+          <mxGeometry height="22" width="120" x="246" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="propItems" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;whiteSpace=wrap;html=1;" value="1. 账号   2. 密码   3. 余额" vertex="1">
+          <mxGeometry height="24" width="250" x="246" y="118" as="geometry" />
+        </mxCell>
+        <mxCell id="propMore" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;whiteSpace=wrap;html=1;" value="…" vertex="1">
+          <mxGeometry height="20" width="250" x="246" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="absDiv2" parent="1" style="fillColor=#CBD5E1;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="248" x="246" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="methodLabel" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=14;fontStyle=1;fontColor=#EA580C;whiteSpace=wrap;html=1;" value="行为/方法" vertex="1">
+          <mxGeometry height="22" width="120" x="246" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="methodItems" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;whiteSpace=wrap;html=1;" value="1. 存款   2. 取款   3. 查询" vertex="1">
+          <mxGeometry height="24" width="250" x="246" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="methodMore" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=13;fontColor=#334155;whiteSpace=wrap;html=1;" value="…" vertex="1">
+          <mxGeometry height="20" width="250" x="246" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="structCard" parent="1" style="rounded=1;arcSize=10;fillColor=#111827;strokeColor=#334155;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="240" width="190" x="570" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="structTitle1" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=16;fontStyle=1;fontColor=#93C5FD;whiteSpace=wrap;html=1;" value="账号结构体" vertex="1">
+          <mxGeometry height="24" width="160" x="586" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="structTitle2" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontSize=16;fontStyle=1;fontFamily=Consolas;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="Account" vertex="1">
+          <mxGeometry height="26" width="160" x="586" y="82" as="geometry" />
+        </mxCell>
+        <mxCell id="structDiv1" parent="1" style="strokeColor=none;fillColor=#334155;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="158" x="586" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="fieldsLabel" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#64748B;whiteSpace=wrap;html=1;" value="字段 / Fields" vertex="1">
+          <mxGeometry height="20" width="160" x="586" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="field1" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=11;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="AccountNo string" vertex="1">
+          <mxGeometry height="20" width="160" x="586" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="field2" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=11;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="Pwd       string" vertex="1">
+          <mxGeometry height="20" width="160" x="586" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="field3" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontSize=11;fontColor=#F8FAFC;whiteSpace=wrap;html=1;" value="Balance   float64" vertex="1">
+          <mxGeometry height="20" width="160" x="586" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="structDiv2" parent="1" style="strokeColor=none;fillColor=#334155;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="2" width="158" x="586" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="methodsLabel" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Microsoft YaHei;fontSize=11;fontStyle=1;fontColor=#64748B;whiteSpace=wrap;html=1;" value="方法 / Methods" vertex="1">
+          <mxGeometry height="20" width="160" x="586" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="methodsLine" parent="1" style="text;align=left;verticalAlign=middle;fillColor=none;strokeColor=none;fontFamily=Consolas;fontColor=#F8FAFC;fontSize=10;whiteSpace=wrap;html=1;" value="Deposite / WithDraw / Query" vertex="1">
+          <mxGeometry height="24" width="160" x="586" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="arr1" edge="1" parent="1" source="acc1" style="edgeStyle=none;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.14;html=1;" target="abstractBox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr2" edge="1" parent="1" source="acc2" style="edgeStyle=none;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.36;html=1;" target="abstractBox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr3" edge="1" parent="1" source="acc3" style="edgeStyle=none;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.58;html=1;" target="abstractBox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="arr4" edge="1" parent="1" source="acc4" style="edgeStyle=none;strokeColor=#64748B;strokeWidth=1.5;endArrow=block;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.8;html=1;" target="abstractBox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="bigArrow" edge="1" parent="1" source="abstractBox" style="edgeStyle=none;strokeColor=#22C55E;strokeWidth=12;endArrow=block;endSize=24;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="structCard">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
