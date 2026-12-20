@@ -16,6 +16,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/golang-core/": "Go语言核心编程",
   "/posts/backend/gin/": "Gin 框架",
   "/posts/backend/mysql/": "MySQL",
+  "/posts/backend/mysql-advanced/": "MySQL 高级",
   "/posts/backend/go-zero/": "go-zero",
   "/posts/backend/goframe/": "GoFrame",
   "/posts/backend/dbx/": "DBX",
@@ -228,7 +229,7 @@ const ginArticles = [
   { text: "GORM 关联查询、事务与配置", link: "/posts/backend/gin/07-gorm-relations-and-config.html" },
 ];
 
-const mysqlArticles = [
+const mysqlBasicArticles = [
   { text: "数据库概述", link: "/posts/backend/mysql/01-database-overview.html" },
   { text: "MySQL 环境搭建", link: "/posts/backend/mysql/02-mysql-setup.html" },
   { text: "基本的 SELECT 语句", link: "/posts/backend/mysql/03-basic-select.html" },
@@ -248,6 +249,47 @@ const mysqlArticles = [
   { text: "触发器", link: "/posts/backend/mysql/17-triggers.html" },
   { text: "MySQL 8 其它新特性", link: "/posts/backend/mysql/18-mysql8-new-features.html" },
 ];
+
+const mysqlAdvancedArticles: { text: string; link: string }[] = [
+  { text: "第01章 Linux下MySQL的安装与使用", link: "/posts/backend/mysql-advanced/01-linux-installation-and-usage.html" },
+  { text: "第02章 MySQL的数据目录", link: "/posts/backend/mysql-advanced/02-mysql-data-directory.html" },
+  { text: "第03章 用户与权限管理", link: "/posts/backend/mysql-advanced/03-users-and-privileges.html" },
+  { text: "第04章 逻辑架构", link: "/posts/backend/mysql-advanced/04-logical-architecture.html" },
+  { text: "第05章 存储引擎", link: "/posts/backend/mysql-advanced/05-storage-engines.html" },
+  { text: "第06章 索引的数据结构", link: "/posts/backend/mysql-advanced/06-index-data-structures.html" },
+  { text: "第07章 InnoDB数据存储结构", link: "/posts/backend/mysql-advanced/07-innodb-data-storage-structure.html" },
+  { text: "第08章 索引的创建与设计原则", link: "/posts/backend/mysql-advanced/08-index-creation-and-design.html" },
+  { text: "第09章 性能分析工具的使用", link: "/posts/backend/mysql-advanced/09-performance-analysis-tools.html" },
+  { text: "第10章 索引优化与查询优化", link: "/posts/backend/mysql-advanced/10-index-optimization-and-query-optimization.html" },
+  { text: "第11章 数据库的设计规范", link: "/posts/backend/mysql-advanced/11-database-design-norms.html" },
+  { text: "第12章 数据库其它调优策略", link: "/posts/backend/mysql-advanced/12-other-database-tuning-strategies.html" },
+  { text: "第13章 事务基础知识", link: "/posts/backend/mysql-advanced/13-transaction-fundamentals.html" },
+  { text: "第14章 MySQL事务日志", link: "/posts/backend/mysql-advanced/14-mysql-transaction-logs.html" },
+  { text: "第15章 锁", link: "/posts/backend/mysql-advanced/15-locks.html" },
+  { text: "第16章 多版本并发控制", link: "/posts/backend/mysql-advanced/16-mvcc.html" },
+  { text: "第17章 其它数据库日志", link: "/posts/backend/mysql-advanced/17-other-database-logs.html" },
+  { text: "第18章 主从复制", link: "/posts/backend/mysql-advanced/18-master-slave-replication.html" },
+  { text: "第19章 数据库备份与恢复", link: "/posts/backend/mysql-advanced/19-backup-and-recovery.html" },
+  { text: "写在最后", link: "/posts/backend/mysql-advanced/99-final-words.html" },
+];
+
+const mysqlSidebar = {
+  text: "MySQL",
+  prefix: "/posts/backend/mysql/",
+  collapsible: true,
+  children: [
+    {
+      text: "基础",
+      collapsible: true,
+      children: mysqlBasicArticles,
+    },
+    {
+      text: "高级",
+      collapsible: true,
+      children: mysqlAdvancedArticles,
+    },
+  ],
+};
 
 const goZeroArticles = [
   { text: "框架介绍与环境安装", link: "/posts/backend/go-zero/01-intro-and-setup.html" },
@@ -364,7 +406,7 @@ const backendSeriesSidebar = [
   { text: "Golang基础", prefix: "/posts/backend/golang/", collapsible: true, children: golangArticles },
   { text: "Gin 框架", prefix: "/posts/backend/gin/", collapsible: true, children: ginArticles },
   { text: "GoFrame", prefix: "/posts/backend/goframe/", collapsible: true, children: goFrameArticles },
-  { text: "MySQL", prefix: "/posts/backend/mysql/", collapsible: true, children: mysqlArticles },
+  mysqlSidebar,
   { text: "go-zero", prefix: "/posts/backend/go-zero/", collapsible: true, children: goZeroArticles },
   { text: "DBX", prefix: "/posts/backend/dbx/", collapsible: true, children: dbxArticles },
   ...javaSidebar,
@@ -960,7 +1002,7 @@ export default defineUserConfig({
       {
         text: "后端",
         link: "/posts/backend/golang-core/01-golang-intro.html",
-        activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql|go-zero|goframe|dbx)/)",
+        activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql-advanced|mysql|go-zero|goframe|dbx)/)",
       },
       {
         text: "嵌入式",
