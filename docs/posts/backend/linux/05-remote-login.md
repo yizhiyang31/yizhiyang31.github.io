@@ -17,7 +17,7 @@ tag:
 
 ### 5.1.1示意图
 
-![第 31 页图片 1](./images/linux_p31_img1.jpeg)
+![远程登录 Linux 系统示意图](./images/linux_p31_remote-login-beautified.drawio.svg)
 
 ### 5.1.2说明
 
@@ -48,7 +48,7 @@ Linux 启用了SSHD 服务，该服务会监听22 号端口。
 看老师的视频演示即可。基本是下一步即可  
 ### 5.3.2XShell5 的关键配置
 
-![第 32 页图片 1](./images/linux_p32_img1.jpeg)
+![Xshell5 关键配置](./images/linux_p32_xshell-config-beautified.drawio.svg)
 
 ### 5.3.3XShel5 远程登录到Linux 后，就可以使用指令来操作Linux 系统
 
@@ -73,20 +73,20 @@ Linux 启用了SSHD 服务，该服务会监听22 号端口。
 
 <!-- PDF 第 34 页 -->
 
-![第 34 页图片 1](./images/linux_p34_img1.jpeg)
+![Xftp5 关键配置](./images/linux_p34_xftp-config-beautified.drawio.svg)
 
 连接到Linux 的界面如下,就说明已经成功的远程连接到Linux  
 
 <!-- PDF 第 35 页 -->
 
-![第 35 页图片 1](./images/linux_p35_img1.jpeg)
+![Xftp5 连接成功界面](./images/linux_p35_xftp-connected-beautified.drawio.svg)
 
 ### 5.4.4如何解决XFTP5 中文乱码的问题
 
 
 <!-- PDF 第 36 页 -->
 
-![第 36 页图片 1](./images/linux_p36_img1.jpeg)
+![Xftp5 中文乱码设置](./images/linux_p36_xftp-encoding-fix-beautified.drawio.svg)
 
 说明：如上图配置后，还需要刷新一下，就可以解决中文乱码  
 ## 5.5 Xftp5 和XShell5 的使用

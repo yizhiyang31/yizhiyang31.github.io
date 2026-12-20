@@ -21,7 +21,7 @@ tag:
 1)先安装`virtual machine` ,vm12  
 2)再安装Linux (`CentOS 6.8`)  
 3)原理示意图，这里我们画图说明一下VM 和CentOS 的关系。  
-![第 22 页图片 1](./images/linux_p22_img1.jpeg)
+![Windows、VM 与 CentOS 的关系](./images/linux_p22_img1-beautified.png)
 
 ## 3.2 vm 软件和CentOS 的安装软件
 
@@ -41,7 +41,7 @@ tag:
 
 1) 创建虚拟机(空间)  
 这里在配置网络连接时，有三种形式，需要大家伙注意：  
-![第 23 页图片 2](./images/linux_p23_img2.jpeg)
+![虚拟机网络连接三种形式](./images/linux_p23_img2-beautified.png)
 
 2) 开始安装系统(CentOS6.8)  
 3) 看老师安装的演示过程。  
@@ -51,11 +51,11 @@ tag:
 
 <!-- PDF 第 24 页 -->
 
-![第 24 页图片 1](./images/linux_p24_img1.jpeg)
+![CentOS 终端使用](./images/linux_p24_terminal-beautified.drawio.svg)
 
 2) 配置网络，可以上网。  
 点击上面右侧的；两个计算机图片，选择启用eth0,即可成功连接到网络，就可以上网。  
-![第 24 页图片 2](./images/linux_p24_img2.jpeg)
+![CentOS 启用网络](./images/linux_p24_network-beautified.drawio.svg)
 
 ## 3.6 vmtools 安装
 
@@ -67,7 +67,7 @@ tag:
 
 <!-- PDF 第 25 页 -->
 
-![第 25 页图片 1](./images/linux_p25_img1.jpeg)
+![Windows 与 CentOS 共享文件夹](./images/linux_p25_img1-beautified.png)
 
 ## 3.7 vmtools 的安装和使用
 

@@ -15,9 +15,9 @@ tag:
 
 ## 1.1 本套Linux 课程的内容介绍
 
-![第 12 页图片 1](./images/linux_p12_img1.jpeg)
+![Linux 课程内容介绍](./images/linux_p12_course-overview-beautified.drawio.svg)
 
-![第 12 页图片 2](./images/linux_p12_img2.jpeg)
+![Linux 课程定制篇](./images/linux_p12_custom-topics-beautified.drawio.svg)
 
 ## 1.2 Linux 的学习方向
 
@@ -32,7 +32,7 @@ tag:
 
 ### 1.2.4示意图
 
-![第 13 页图片 1](./images/linux_p13_img1.jpeg)
+![Linux 学习方向示意图](./images/linux_p13_learning-directions-beautified.drawio.svg)
 
 ## 1.3 Linux 的应用领域
 
@@ -44,7 +44,7 @@ tag:
 
 <!-- PDF 第 14 页 -->
 
-![第 14 页图片 1](./images/linux_p14_img1.jpeg)
+![Ubuntu 应用概览](./images/linux_p14_ubuntu-apps-beautified.drawio.svg)
 
 ### 1.3.2服务器应用领域
 

@@ -1,0 +1,67 @@
+<mxfile host="localhost">
+  <diagram id="hgzuqux1-b88p" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=19;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;" value="Linux 和 Unix 的关系 — Linux 是怎么来的" vertex="1">
+          <mxGeometry height="35" width="720" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;fontSize=14;fontColor=#0F7B6C;align=center;verticalAlign=middle;whiteSpace=wrap;" value="伟大的 GNU 计划" vertex="1">
+          <mxGeometry height="25" width="720" x="40" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="outerCircle" parent="1" style="ellipse;fillColor=#5B4B8A;strokeColor=#FFFFFF;strokeWidth=3;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="360" width="360" x="250" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="greenCircle" parent="1" style="ellipse;fillColor=#0F7B6C;strokeColor=#FFFFFF;strokeWidth=3;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="260" width="260" x="300" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="orangeCircle" parent="1" style="ellipse;fillColor=#F5A623;strokeColor=#FFFFFF;strokeWidth=3;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="170" width="170" x="345" y="215" as="geometry" />
+        </mxCell>
+        <mxCell id="redCircle" parent="1" style="ellipse;fillColor=#C0392B;strokeColor=#FFFFFF;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="90" width="90" x="385" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="coreLabel" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=12;whiteSpace=wrap;" value="Hardware&lt;br&gt;Kernel" vertex="1">
+          <mxGeometry height="90" width="90" x="385" y="255" as="geometry" />
+        </mxCell>
+        <mxCell id="linuxLabel" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=16;whiteSpace=wrap;" value="Linux" vertex="1">
+          <mxGeometry height="35" width="170" x="345" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="shellLabel" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=16;whiteSpace=wrap;" value="GNU Shell" vertex="1">
+          <mxGeometry height="35" width="210" x="345" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="editor" parent="1" style="text;html=1;fontSize=14;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;whiteSpace=wrap;" value="Editor" vertex="1">
+          <mxGeometry height="32" width="90" x="385" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="ftp" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;whiteSpace=wrap;" value="FTP" vertex="1">
+          <mxGeometry height="30" width="50" x="252" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="dbms" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=10;whiteSpace=wrap;" value="DBMS" vertex="1">
+          <mxGeometry height="30" width="50" x="252" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="explorer" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=11;whiteSpace=wrap;" value="explorer" vertex="1">
+          <mxGeometry height="30" width="90" x="315" y="432" as="geometry" />
+        </mxCell>
+        <mxCell id="desktop" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=12;whiteSpace=wrap;" value="Desktop" vertex="1">
+          <mxGeometry height="30" width="90" x="400" y="435" as="geometry" />
+        </mxCell>
+        <mxCell id="more" parent="1" style="text;html=1;fontStyle=1;fontColor=#FFFFFF;align=center;verticalAlign=middle;fontSize=16;whiteSpace=wrap;" value="..." vertex="1">
+          <mxGeometry height="30" width="40" x="565" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="brace" parent="1" style="text;html=1;fontSize=90;fontColor=#607D8B;align=center;verticalAlign=middle;whiteSpace=wrap;" value="}" vertex="1">
+          <mxGeometry height="230" width="45" x="620" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="gnulinux" parent="1" style="text;html=1;fontSize=16;fontStyle=1;fontColor=#0F7B6C;align=left;verticalAlign=middle;whiteSpace=wrap;" value="GNU/Linux" vertex="1">
+          <mxGeometry height="40" width="120" x="665" y="275" as="geometry" />
+        </mxCell>
+        <mxCell id="stallman" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Richard Stallman&lt;br&gt;GNU 计划" vertex="1">
+          <mxGeometry height="70" width="160" x="30" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="torvalds" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Linus Torvalds&lt;br&gt;Linux 内核" vertex="1">
+          <mxGeometry height="70" width="160" x="30" y="250" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

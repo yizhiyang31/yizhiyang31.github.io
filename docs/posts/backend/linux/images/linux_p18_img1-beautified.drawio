@@ -1,0 +1,112 @@
+<mxfile host="localhost">
+  <diagram id="tddk2gsy-7747" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=20;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;" value="Linux 和 Unix 的关系" vertex="1">
+          <mxGeometry height="35" width="720" x="40" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;fontSize=13;fontColor=#607D8B;align=center;verticalAlign=middle;whiteSpace=wrap;" value="Unix 是怎么来的" vertex="1">
+          <mxGeometry height="25" width="720" x="40" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="n70" parent="1" style="ellipse;fillColor=#F5A623;strokeColor=#E67E22;fontColor=#FFFFFF;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="70&#39;s" vertex="1">
+          <mxGeometry height="50" width="60" x="50" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="n80" parent="1" style="ellipse;fillColor=#F5A623;strokeColor=#E67E22;fontColor=#FFFFFF;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="80&#39;s" vertex="1">
+          <mxGeometry height="50" width="60" x="50" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="bell" parent="1" style="rounded=1;fillColor=#EAF3FB;strokeColor=#2F5597;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="贝尔实验室" vertex="1">
+          <mxGeometry height="60" width="140" x="170" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="people" parent="1" style="rounded=1;fillColor=#EAF3FB;strokeColor=#2F5597;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Ken Thompson&lt;br&gt;Dennis Ritchie" vertex="1">
+          <mxGeometry height="60" width="180" x="340" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="unix" parent="1" style="rounded=1;fillColor=#D9EAD3;strokeColor=#38761D;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#274E13;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="UNIX" vertex="1">
+          <mxGeometry height="60" width="150" x="560" y="115" as="geometry" />
+        </mxCell>
+        <mxCell id="ibm" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#455A64;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="IBM" vertex="1">
+          <mxGeometry height="50" width="130" x="170" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="aix" parent="1" style="rounded=1;fillColor=#E6F4EA;strokeColor=#34A853;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1E4620;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="AIX" vertex="1">
+          <mxGeometry height="50" width="130" x="170" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="sun" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#455A64;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Sun" vertex="1">
+          <mxGeometry height="50" width="130" x="330" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="solaris" parent="1" style="rounded=1;fillColor=#E6F4EA;strokeColor=#34A853;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1E4620;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Solaris" vertex="1">
+          <mxGeometry height="50" width="130" x="330" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="hp" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#455A64;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="HP" vertex="1">
+          <mxGeometry height="50" width="130" x="490" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="hpux" parent="1" style="rounded=1;fillColor=#E6F4EA;strokeColor=#34A853;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#1E4620;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="HP-UX" vertex="1">
+          <mxGeometry height="50" width="130" x="490" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="linux" parent="1" style="ellipse;fillColor=#34A853;strokeColor=#1E7E34;fontColor=#FFFFFF;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Linux" vertex="1">
+          <mxGeometry height="50" width="90" x="650" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="stallman" parent="1" style="rounded=1;fillColor=#FFF4E5;strokeColor=#F57C00;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#5A3C00;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Richard Stallman" vertex="1">
+          <mxGeometry height="50" width="150" x="620" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="callout" parent="1" style="rounded=1;fillColor=#EAF3FB;strokeColor=#2F5597;strokeWidth=2;align=left;verticalAlign=top;fontSize=12;fontColor=#263238;spacing=8;whiteSpace=wrap;html=1;" value="• 用户应能免费阅读和修改源代码&lt;br&gt;• 软件公司靠提供服务与培训盈利" vertex="1">
+          <mxGeometry height="78" width="190" x="590" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="e_timeline" edge="1" parent="1" source="n70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#F5A623;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="n80">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_n70_bell" edge="1" parent="1" source="n70" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="bell">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_bell_people" edge="1" parent="1" source="bell" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="people">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_people_unix" edge="1" parent="1" source="people" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="unix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e80_ibm" edge="1" parent="1" source="n80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;html=1;entryX=0;entryY=0.7;entryDx=0;entryDy=0;" target="ibm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e80_sun" edge="1" parent="1" source="n80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.25;entryX=0.5;entryY=0;html=1;" target="sun">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="140" y="230" />
+              <mxPoint x="395" y="230" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e80_hp" edge="1" parent="1" source="n80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.2;entryX=0.5;entryY=0;html=1;" target="hp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="215" />
+              <mxPoint x="555" y="215" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e80_linux" edge="1" parent="1" source="n80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.15;entryX=0.5;entryY=0;html=1;" target="linux">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="200" />
+              <mxPoint x="695" y="200" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ibm_aix" edge="1" parent="1" source="ibm" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="aix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_sun_solaris" edge="1" parent="1" source="sun" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="solaris">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_hp_hpux" edge="1" parent="1" source="hp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="hpux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_linux_stallman" edge="1" parent="1" source="linux" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="stallman">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_stallman_callout" edge="1" parent="1" source="stallman" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;html=1;entryX=0.52778;entryY=0;entryDx=0;entryDy=0;" target="callout">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

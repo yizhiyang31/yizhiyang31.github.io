@@ -1,0 +1,55 @@
+<mxfile host="localhost">
+  <diagram id="32sa9i3b-m8xt" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=20;fontStyle=1;fontColor=#263238;align=center;verticalAlign=middle;whiteSpace=wrap;" value="目前主要的操作系统" vertex="1">
+          <mxGeometry height="40" width="720" x="40" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="winCard" parent="1" style="rounded=1;strokeWidth=2;align=center;verticalAlign=bottom;fontSize=15;fontStyle=1;fontColor=#263238;fillColor=#EAF3FB;strokeColor=#2F5597;whiteSpace=wrap;html=1;" value="Windows" vertex="1">
+          <mxGeometry height="180" width="170" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="androidCard" parent="1" style="rounded=1;strokeWidth=2;align=center;verticalAlign=bottom;fontSize=15;fontStyle=1;fontColor=#263238;fillColor=#E6F4EA;strokeColor=#34A853;whiteSpace=wrap;html=1;" value="Android" vertex="1">
+          <mxGeometry height="180" width="170" x="230" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="carCard" parent="1" style="rounded=1;strokeWidth=2;align=center;verticalAlign=bottom;fontSize=15;fontStyle=1;fontColor=#263238;fillColor=#F1F3F4;strokeColor=#455A64;whiteSpace=wrap;html=1;" value="车载系统" vertex="1">
+          <mxGeometry height="180" width="170" x="420" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="linuxCard" parent="1" style="rounded=1;strokeWidth=2;align=center;verticalAlign=bottom;fontSize=15;fontStyle=1;fontColor=#263238;fillColor=#FFF4E5;strokeColor=#F57C00;whiteSpace=wrap;html=1;" value="Linux" vertex="1">
+          <mxGeometry height="180" width="170" x="610" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="w1" parent="1" style="fillColor=#0078D4;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="28" x="95" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="w2" parent="1" style="fillColor=#0078D4;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="28" x="127" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="w3" parent="1" style="fillColor=#0078D4;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="28" x="95" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="w4" parent="1" style="fillColor=#0078D4;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="28" x="127" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="androidIcon" parent="1" style="shape=mxgraph.webicons.android;fillColor=#3DDC84;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="60" width="60" x="285" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="carScreen" parent="1" style="rounded=1;fillColor=#37474F;strokeColor=#263238;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="45" width="80" x="465" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="carDisplay" parent="1" style="fillColor=#80DEEA;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="31" width="66" x="472" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="wheel" parent="1" style="ellipse;fillColor=none;strokeColor=#455A64;strokeWidth=3;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="30" width="30" x="490" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="linuxIcon" parent="1" style="ellipse;fillColor=#F57C00;strokeColor=none;fontColor=#FFFFFF;fontSize=22;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="&gt;_" vertex="1">
+          <mxGeometry height="60" width="60" x="665" y="135" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" parent="1" style="text;html=1;fontSize=13;fontColor=#607D8B;align=center;verticalAlign=middle;whiteSpace=wrap;" value="桌面 · 移动 · 车载 · 服务器" vertex="1">
+          <mxGeometry height="30" width="720" x="40" y="300" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

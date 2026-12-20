@@ -1,0 +1,43 @@
+<mxfile host="localhost">
+  <diagram id="zupe6d03-fgkx" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="note" parent="1" style="rounded=1;fillColor=#EAF3FB;strokeColor=#2F5597;strokeWidth=2;fontColor=#263238;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=10;whiteSpace=wrap;html=1;" value="难点：虚拟机的网络连接三种形式的说明" vertex="1">
+          <mxGeometry height="45" width="740" x="30" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudNode" parent="1" style="ellipse;fillColor=#EAF3FB;strokeColor=#2F5597;strokeWidth=2;fontColor=#1F4E79;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="教室网络环境" vertex="1">
+          <mxGeometry height="100" width="190" x="170" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="hostLi" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontColor=#263238;fontSize=12;fontStyle=1;align=center;verticalAlign=top;spacing=6;whiteSpace=wrap;html=1;" value="李四&lt;br&gt;Windows&lt;br&gt;192.168.0.20" vertex="1">
+          <mxGeometry height="110" width="140" x="30" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="linuxLi" parent="1" style="rounded=1;fillColor=#F8CECC;strokeColor=#C5221F;strokeWidth=2;fontColor=#3C1D1D;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Linux 系统&lt;br&gt;192.168.0.30" vertex="1">
+          <mxGeometry height="40" width="110" x="45" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="hostWang" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontColor=#263238;fontSize=12;fontStyle=1;align=center;verticalAlign=top;spacing=6;whiteSpace=wrap;html=1;" value="王五&lt;br&gt;Windows&lt;br&gt;192.168.100.200&lt;br&gt;192.168.0.40" vertex="1">
+          <mxGeometry height="130" width="140" x="320" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="linuxWang" parent="1" style="rounded=1;fillColor=#F8CECC;strokeColor=#C5221F;strokeWidth=2;fontColor=#3C1D1D;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Linux 系统&lt;br&gt;192.168.100.50" vertex="1">
+          <mxGeometry height="40" width="110" x="335" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="hostZhang" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontColor=#263238;fontSize=12;fontStyle=1;align=center;verticalAlign=top;spacing=6;whiteSpace=wrap;html=1;" value="张三&lt;br&gt;Windows&lt;br&gt;192.168.0.10" vertex="1">
+          <mxGeometry height="80" width="140" x="175" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="modes" parent="1" style="rounded=1;fillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=2;align=left;verticalAlign=top;fontSize=13;fontColor=#263238;spacing=12;whiteSpace=wrap;html=1;" value="1. 桥接：Linux 可以和其它系统通信，但可能造成 IP 冲突。&lt;br&gt;&lt;br&gt;2. NAT：网络地址转换方式，Linux 可以访问外网，不会造成 IP 冲突。&lt;br&gt;&lt;br&gt;3. 主机模式：Linux 是一个独立的主机，不能访问外网。" vertex="1">
+          <mxGeometry height="220" width="270" x="500" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="linuxLi" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.2;entryY=1;html=1;" target="cloudNode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="linuxWang" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0;exitY=0.5;entryX=0.8;entryY=1;html=1;" target="cloudNode">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="cloudNode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;html=1;entryX=0.64286;entryY=0;entryDx=0;entryDy=0;" target="hostZhang">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

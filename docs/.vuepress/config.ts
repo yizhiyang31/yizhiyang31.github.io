@@ -270,7 +270,6 @@ const mysqlAdvancedArticles: { text: string; link: string }[] = [
   { text: "第17章 其它数据库日志", link: "/posts/backend/mysql-advanced/17-other-database-logs.html" },
   { text: "第18章 主从复制", link: "/posts/backend/mysql-advanced/18-master-slave-replication.html" },
   { text: "第19章 数据库备份与恢复", link: "/posts/backend/mysql-advanced/19-backup-and-recovery.html" },
-  { text: "写在最后", link: "/posts/backend/mysql-advanced/99-final-words.html" },
 ];
 
 const mysqlSidebar = {

@@ -1,0 +1,49 @@
+<mxfile host="localhost">
+  <diagram id="qvfucirg-1hex" name="Page-1">
+    <mxGraphModel dx="1538" dy="770" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="kernel" parent="1" style="ellipse;fillColor=#2F5597;strokeColor=#1F3B6E;fontColor=#FFFFFF;fontSize=16;fontStyle=1;whiteSpace=wrap;html=1;" value="Linux 内核" vertex="1">
+          <mxGeometry height="60" width="180" x="310" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="redhat" parent="1" style="rounded=1;fillColor=#F4CCCC;strokeColor=#C5221F;fontColor=#3C1D1D;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;" value="Red Hat" vertex="1">
+          <mxGeometry height="70" width="150" x="40" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="ubuntu" parent="1" style="rounded=1;fillColor=#FCE5CD;strokeColor=#F29900;fontColor=#5A3C00;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;" value="Ubuntu" vertex="1">
+          <mxGeometry height="70" width="150" x="230" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="suse" parent="1" style="rounded=1;fillColor=#D9EAD3;strokeColor=#38761D;fontColor=#274E13;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;" value="SUSE" vertex="1">
+          <mxGeometry height="70" width="150" x="420" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="flaglinux" parent="1" style="rounded=1;fillColor=#CFE2F3;strokeColor=#1A73E8;fontColor=#0B3D66;fontSize=14;fontStyle=1;whiteSpace=wrap;html=1;" value="红旗 Linux" vertex="1">
+          <mxGeometry height="70" width="150" x="610" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="centos" parent="1" style="rounded=1;fillColor=#E6F4EA;strokeColor=#34A853;fontColor=#1E4620;fontSize=13;fontStyle=1;whiteSpace=wrap;html=1;" value="CentOS" vertex="1">
+          <mxGeometry height="70" width="150" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="rhel" parent="1" style="rounded=1;fillColor=#E6F4EA;strokeColor=#34A853;fontColor=#1E4620;fontSize=13;fontStyle=1;whiteSpace=wrap;html=1;" value="Red Hat" vertex="1">
+          <mxGeometry height="70" width="150" x="230" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.2;exitY=1;entryX=0.5;entryY=0;html=1;" target="redhat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.4;exitY=1;entryX=0.5;entryY=0;html=1;" target="ubuntu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.6;exitY=1;entryX=0.5;entryY=0;html=1;" target="suse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=0.5;entryY=0;html=1;" target="flaglinux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="redhat" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.3;exitY=1;entryX=0.5;entryY=0;html=1;" target="centos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="redhat" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#34A853;strokeWidth=2;endArrow=block;endFill=1;exitX=0.7;exitY=1;entryX=0.5;entryY=0;html=1;" target="rhel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

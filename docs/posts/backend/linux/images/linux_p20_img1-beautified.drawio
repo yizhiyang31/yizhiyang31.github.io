@@ -1,0 +1,106 @@
+<mxfile host="localhost">
+  <diagram id="0cs5it39-3jbm" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="unix" parent="1" style="rounded=1;fillColor=#2E75B6;strokeColor=#1F4E79;strokeWidth=2;fontColor=#FFFFFF;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Unix" vertex="1">
+          <mxGeometry height="50" width="140" x="330" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="bsd" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="BSD" vertex="1">
+          <mxGeometry height="50" width="130" x="60" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="solaris" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Sun Solaris" vertex="1">
+          <mxGeometry height="50" width="130" x="210" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="aix" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="IBM AIX" vertex="1">
+          <mxGeometry height="50" width="130" x="360" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="sysv" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="AT&amp;T System V" vertex="1">
+          <mxGeometry height="50" width="140" x="510" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="freebsd" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="FreeBSD" vertex="1">
+          <mxGeometry height="50" width="130" x="60" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="minix" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Minix" vertex="1">
+          <mxGeometry height="50" width="140" x="330" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="kernel" parent="1" style="rounded=1;fillColor=#D9EAD3;strokeColor=#34A853;strokeWidth=2;fontColor=#1E4620;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="GNU/Linux 内核" vertex="1">
+          <mxGeometry height="50" width="180" x="300" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ubuntu" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Ubuntu" vertex="1">
+          <mxGeometry height="50" width="130" x="60" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="redhat" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Redhat" vertex="1">
+          <mxGeometry height="50" width="130" x="210" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="suse" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="SUSE" vertex="1">
+          <mxGeometry height="50" width="130" x="360" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="fedora" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Fedora" vertex="1">
+          <mxGeometry height="50" width="130" x="510" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="noteServer" parent="1" style="rounded=1;fillColor=#FFF4E5;strokeColor=#F57C00;strokeWidth=1;fontColor=#5A3C00;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="针对大型主机和服务器" vertex="1">
+          <mxGeometry height="35" width="120" x="660" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="notePc" parent="1" style="rounded=1;fillColor=#FFF4E5;strokeColor=#F57C00;strokeWidth=1;fontColor=#5A3C00;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="适用于 x86 的个人计算机" vertex="1">
+          <mxGeometry height="40" width="160" x="520" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="ken" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=1;fontColor=#263238;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Ken Thompson" vertex="1">
+          <mxGeometry height="35" width="140" x="640" y="15" as="geometry" />
+        </mxCell>
+        <mxCell id="dennis" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=1;fontColor=#263238;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Dennis Ritchie" vertex="1">
+          <mxGeometry height="35" width="140" x="640" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="linus" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=1;fontColor=#263238;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="Linus Torvalds" vertex="1">
+          <mxGeometry height="50" width="100" x="680" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="rhel" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="RHEL" vertex="1">
+          <mxGeometry height="40" width="120" x="180" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="centos" parent="1" style="rounded=1;fillColor=#5B9BD5;strokeColor=#2E75B6;strokeWidth=2;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="CentOS" vertex="1">
+          <mxGeometry height="40" width="120" x="330" y="505" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="unix" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.2;exitY=1;entryX=0.5;entryY=0;html=1;" target="bsd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="unix" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.4;exitY=1;entryX=0.5;entryY=0;html=1;" target="solaris">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="unix" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.6;exitY=1;entryX=0.5;entryY=0;html=1;" target="aix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="unix" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.8;exitY=1;entryX=0.5;entryY=0;html=1;" target="sysv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="bsd" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="freebsd">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="sysv" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;html=1;" target="minix">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="1" source="minix" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.5;exitY=1;html=1;entryX=0.55556;entryY=0;entryDx=0;entryDy=0;" target="kernel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.15;exitY=1;entryX=0.5;entryY=0;html=1;" target="ubuntu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.38;exitY=1;entryX=0.5;entryY=0;html=1;" target="redhat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.62;exitY=1;entryX=0.5;entryY=0;html=1;" target="suse">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" edge="1" parent="1" source="kernel" style="edgeStyle=none;curved=1;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.85;exitY=1;entryX=0.5;entryY=0;html=1;" target="fedora">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" edge="1" parent="1" source="redhat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;entryX=0.5;entryY=0;html=1;exitX=0.23077;exitY=1;exitDx=0;exitDy=0;" target="rhel">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" edge="1" parent="1" source="redhat" style="edgeStyle=orthogonalEdgeStyle;rounded=0;strokeColor=#5B9BD5;strokeWidth=2;endArrow=block;endFill=1;exitX=0.7;exitY=1;entryX=0.5;entryY=0;html=1;" target="centos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

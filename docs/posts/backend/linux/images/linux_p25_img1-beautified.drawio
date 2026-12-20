@@ -1,0 +1,25 @@
+<mxfile host="localhost">
+  <diagram id="dh553ur6-4pe1" name="Page-1">
+    <mxGraphModel dx="768" dy="816" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="host" parent="1" style="rounded=1;fillColor=#F1F3F4;strokeColor=#607D8B;strokeWidth=2;fontColor=#263238;fontSize=14;fontStyle=1;align=left;verticalAlign=top;spacing=10;whiteSpace=wrap;html=1;" value="Windows 操作系统" vertex="1">
+          <mxGeometry height="250" width="720" x="40" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="shareBox" parent="1" style="rounded=1;fillColor=#D9E2F3;strokeColor=#2F5597;strokeWidth=2;fontColor=#1F4E79;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="共享文件夹&lt;br&gt;d:/myshare&lt;br&gt;hello.txt" vertex="1">
+          <mxGeometry height="130" width="160" x="180" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="centosBox" parent="1" style="rounded=1;fillColor=#F8CECC;strokeColor=#C5221F;strokeWidth=2;fontColor=#3C1D1D;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="CentOS 系统" vertex="1">
+          <mxGeometry height="130" width="160" x="440" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="arrow" edge="1" parent="1" source="shareBox" style="edgeStyle=none;rounded=0;strokeColor=#C0392B;strokeWidth=4;startArrow=block;startFill=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="centosBox">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="rounded=1;fillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=2;fontColor=#263238;fontSize=14;align=left;verticalAlign=middle;spacing=12;whiteSpace=wrap;html=1;" value="为了实现上面的功能，我们可以安装 vmtools 工具。" vertex="1">
+          <mxGeometry height="60" width="720" x="40" y="320" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
