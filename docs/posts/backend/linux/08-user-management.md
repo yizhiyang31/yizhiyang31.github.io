@@ -16,7 +16,7 @@ tag:
 ## 8.1 基本介绍
 
 给大家画一个示意图，帮助大家理解用户管理的规则。  
-![第 43 页图片 1](./images/linux_p43_img1.jpeg)
+![Linux 用户与用户组示意图](./images/linux_p43_user-groups-beautified.drawio.svg)
 
 说明  
 1) Linux 系统是一个多用户多任务的操作系统，任何一个要使用系统资源的用户，都必须首先向  
@@ -29,11 +29,10 @@ tag:
 `useradd` [选项] 用户名  
 ### 8.2.2实际案例
 
-
-<!-- PDF 第 44 页 -->
-
 添加一个用户xm.  
-![第 44 页图片 1](./images/linux_p44_img1.jpeg)
+```bash
+[root@hadoop1 ~]# useradd xm
+```
 
 特别说明：  
 `cd` 表示`change directory`, 切换目录.  
@@ -41,7 +40,9 @@ tag:
 
 1) 当创建用户成功后，会自动的创建和用户同名的家目录  
 2) 也可以通过`useradd -d` 指定目录 新的用户名，给新创建的用户指定家目录  
-![第 44 页图片 2](./images/linux_p44_img2.jpeg)
+```bash
+[root@hadoop1 ~]# useradd -d /home/dog xq
+```
 
 ## 8.3 给用户指定或者修改密码
 
@@ -49,8 +50,6 @@ tag:
 `passwd` 用户名  
 应用案例  
 1) 给xiaoming 指定密码  
-
-<!-- PDF 第 45 页 -->
 
 ![第 45 页图片 1](./images/linux_p45_img1.jpeg)
 
@@ -62,10 +61,14 @@ tag:
 ### 8.4.2应用案例
 
 1) 删除用户xm，但是要保留家目录  
-![第 45 页图片 2](./images/linux_p45_img2.jpeg)
+```bash
+[root@hadoop1 ~]# userdel xm
+```
 
 2) 删除用户xh 以及用户主目录  
-![第 45 页图片 3](./images/linux_p45_img3.jpeg)
+```bash
+[root@hadoop1 home]# userdel -r xq
+```
 
 ### 8.4.3思考题
 
@@ -75,8 +78,6 @@ tag:
 ### 8.5.1基本语法
 
 id 用户名  
-
-<!-- PDF 第 46 页 -->
 
 ### 8.5.2应用实例
 
@@ -99,13 +100,10 @@ id 用户名
 1) 创建一个用户zf, ，指定密码，然后切换到zf.  
 ![第 46 页图片 2](./images/linux_p46_img2.jpeg)
 
-
-<!-- PDF 第 47 页 -->
-
 ### 8.6.4细节说明
 
-1)从权限高的用户切换到权限低的用户，不需要输入密码，反之需要。  
-2)当需要返回到原来用户时，使用`exit` 指令  
+1) 从权限高的用户切换到权限低的用户，不需要输入密码，反之需要。  
+2) 当需要返回到原来用户时，使用`exit` 指令  
 ## 8.7 用户组
 
 ### 8.7.1介绍
@@ -116,7 +114,9 @@ id 用户名
 `groupadd` 组名  
 ### 8.7.3案例演示
 
-![第 47 页图片 1](./images/linux_p47_img1.jpeg)
+```bash
+[root@hadoop1 ~]# groupadd wudang
+```
 
 ### 8.7.4删除组
 
@@ -124,10 +124,9 @@ id 用户名
 `groupdel` 组名  
 ### 8.7.5案例演示
 
-![第 47 页图片 2](./images/linux_p47_img2.jpeg)
-
-
-<!-- PDF 第 48 页 -->
+```bash
+[root@hadoop1 ~]# groupdel wudang
+```
 
 ## 8.8 增加用户时直接加上组
 
@@ -150,9 +149,6 @@ id 用户名
 创建一个shaolin 组，让将zwj 用户修改到shaolin  
 ![第 48 页图片 2](./images/linux_p48_img2.jpeg)
 
-
-<!-- PDF 第 49 页 -->
-
 ## 8.10 /etc/passwd 文件
 
 用户（user）的配置文件，记录用户的各种信息  
@@ -170,5 +166,3 @@ id 用户名
 每行含义：组名:口令:组标识号:组内用户列表  
 ![第 49 页图片 2](./images/linux_p49_img2.jpeg)
 
-
-<!-- PDF 第 50 页 -->

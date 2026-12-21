@@ -33,8 +33,6 @@ Linux 的分发版本都有采用（suse,redhat, centos 等等），可以算是
 名称:firefox  
 版本号：45.0.1-1  
 
-<!-- PDF 第 127 页 -->
-
 适用操作系统: el6.centos.x86_64  
 表示centos6.x 的64 位系统  
 如果是i686、i386 表示32 位系统，noarch 表示通用。。  
@@ -54,8 +52,6 @@ rpm -q firefox
 ```
 
 `rpm -qi` 软件包名：查询软件包信息  
-
-<!-- PDF 第 128 页 -->
 
 ![第 128 页图片 1](./images/linux_p128_img1.jpeg)
 
@@ -77,9 +73,6 @@ rpm -qf /root/install.log
 ```
 
 ![第 128 页图片 3](./images/linux_p128_img3.jpeg)
-
-
-<!-- PDF 第 129 页 -->
 
 ### 15.1.5 卸载rpm 包：
 
@@ -105,8 +98,6 @@ removing these packages would break dependencies:foo is needed by bar-1.0-1
 •基本语法  
 `rpm -ivh RPM` 包全路径名称  
 
-<!-- PDF 第 130 页 -->
-
 •参数说明  
 `i=install` 安装  
 `v=verbose` 提示  
@@ -129,8 +120,6 @@ cp firefox-45.0.1-1.el6.centos.x86_64.rpm /opt/
 并且安装，可以自动处理依赖性关系，并且一次安装所有依赖的软件包。使用`yum` 的前提是可以联  
 网。  
 
-<!-- PDF 第 131 页 -->
-
 ![第 131 页图片 1](./images/linux_p131_img1.jpeg)
 
 ### 15.2.2 yum 的基本指令
@@ -150,12 +139,7 @@ cp firefox-45.0.1-1.el6.centos.x86_64.rpm /opt/
 yum install firefox
 ```
 
-
-<!-- PDF 第 132 页 -->
-
 会安装最新版本的软件。  
 成功！  
 ![第 132 页图片 1](./images/linux_p132_img1.jpeg)
 
-
-<!-- PDF 第 133 页 -->

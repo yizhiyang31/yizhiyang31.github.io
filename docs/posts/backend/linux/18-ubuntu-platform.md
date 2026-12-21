@@ -39,8 +39,6 @@ Ubuntu 下载地址：http://cn.ubuntu.com/download/
 语言包。  
 安装中文支持步骤：  
 
-<!-- PDF 第 161 页 -->
-
 1.单击左侧图标栏打开`System Settings`（系统设置）菜单，点击打开`Language Support`（语言支  
 持）选项卡。  
 2.点击`Install / Remove Languages`，在弹出的选项卡中下拉找到Chinese(Simplified)，即中文简体，  
@@ -53,9 +51,6 @@ ubuntu 是联网的）。
 ![第 161 页图片 1](./images/linux_p161_img1.jpeg)
 
 ## 18.3 Ubuntu 的roo 用户
-
-
-<!-- PDF 第 162 页 -->
 
 ### 18.3.1 介绍
 
@@ -78,8 +73,6 @@ ubuntu 是联网的）。
 
 安装好Ubuntu 后，默认就已经安装好`Python` 的开发环境[Python2.7 和 Python3.5]。  
 
-<!-- PDF 第 163 页 -->
-
 ![第 163 页图片 1](./images/linux_p163_img1.jpeg)
 
 ### 18.4.2 在Ubuntu 下开发一个Python 程序
@@ -95,5 +88,3 @@ apt install vim
 2) `python3 hello.py` [运行hello.py]  
 ![第 163 页图片 3](./images/linux_p163_img3.jpeg)
 
-
-<!-- PDF 第 164 页 -->

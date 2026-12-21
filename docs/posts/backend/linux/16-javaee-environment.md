@@ -31,8 +31,6 @@ tag:
 0) 先将软件通过xftp5 上传到/opt 下  
 1) 解压缩到/opt  
 
-<!-- PDF 第 134 页 -->
-
 2) 配置环境变量的配置文件`vim /etc/profile`  
 ![第 134 页图片 1](./images/linux_p134_img1.jpeg)
 
@@ -53,9 +51,6 @@ export JAVA_HOME PATH
 编写一个简单的Hello.java 输出"hello,world!"  
 ![第 134 页图片 3](./images/linux_p134_img3.jpeg)
 
-
-<!-- PDF 第 135 页 -->
-
 ![第 135 页图片 1](./images/linux_p135_img1.jpeg)
 
 ## 16.3 安装tomcat
@@ -70,9 +65,6 @@ export JAVA_HOME PATH
 ![第 135 页图片 3](./images/linux_p135_img3.jpeg)
 
 ![第 135 页图片 4](./images/linux_p135_img4.jpeg)
-
-
-<!-- PDF 第 136 页 -->
 
 使用Linux 本地的浏览是可以访问到tomcat  
 3) 开放端口8080 ,这样外网才能访问到tomcat  
@@ -89,8 +81,6 @@ vim /etc/sysconfig/iptables
 
 在windows、Linux 下访问 http://linuxip:8080  
 
-<!-- PDF 第 137 页 -->
-
 ![第 137 页图片 1](./images/linux_p137_img1.jpeg)
 
 ## 16.4 Eclipse 的安装
@@ -106,9 +96,6 @@ vim /etc/sysconfig/iptables
 3) 编写jsp 页面,并测试成功!  
 ![第 137 页图片 3](./images/linux_p137_img3.jpeg)
 
-
-<!-- PDF 第 138 页 -->
-
 ## 16.5 mysql 的安装和配置
 
 ### 16.5.1 安装的步骤和文档
@@ -123,4 +110,3 @@ vim /etc/sysconfig/iptables
 
 请同学们一定要按照老师的文档一步一步的安装成功。  
 
-<!-- PDF 第 139 页 -->

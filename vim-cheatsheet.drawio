@@ -1,0 +1,426 @@
+<mxfile host="localhost" agent="drawio-mcp" pages="2">
+  <diagram id="vim-keyboard" name="键盘图">
+    <mxGraphModel dx="2133" dy="1602" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="html=1;fillColor=#F8FAFC;strokeColor=none;rounded=0;" value="" vertex="1">
+          <mxGeometry height="600" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="html=1;fillColor=#0F172A;strokeColor=none;fontColor=#FFFFFF;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;rounded=1;spacing=0;" value="&lt;b&gt;vi / vim 快捷键速查图&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:11px&#39; color=&#39;#94A3B8&#39;&gt;Command Mode Keyboard Map  ·  2020-05-22&lt;/font&gt;" vertex="1">
+          <mxGeometry height="56" width="720" x="40" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:18px&#39;&gt;Esc&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;命令模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="72" width="72" x="40" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="72" width="634" x="126" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:11px&#39;&gt;动作&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:8px&#39;&gt;移动 / 定义范围&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="104" x="206" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:11px&#39;&gt;命令&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:8px&#39;&gt;直接执行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="104" x="316" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:11px&#39;&gt;操作&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:8px&#39;&gt;后跟操作范围&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="104" x="426" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:11px&#39;&gt;extra&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:8px&#39;&gt;需要额外输入&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="104" x="536" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:11px&#39;&gt;q·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:8px&#39;&gt;后跟字符参数&lt;/font&gt;" vertex="1">
+          <mxGeometry height="28" width="104" x="646" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" value="&lt;b&gt;组合示例&lt;/b&gt;　2p 重复粘贴　·　d2w 删除两个单词　·　&gt;&gt; 行首缩进　·　&quot;ay$ 拷至寄存器 a" vertex="1">
+          <mxGeometry height="20" width="610" x="136" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;~&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;大小写转换&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="40" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;!&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;1 · 过滤器&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="95.3" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;@&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;2 · 运行宏&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="150.6" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;#&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;3 · 上标识&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="205.9" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;$&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;4 · 行尾&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="261.2" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;%&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;5 · 括号匹配&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="316.5" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;^&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;6 · 软行首&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="371.8" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;&amp;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;7 · 重复s&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="427.1" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;*&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;8 · 下标识&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="482.4" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;(&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;9 · 句首&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="537.7" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;)&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;0 · 下句首&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="593" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;&quot;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;- · 硬行首&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="648.3" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:15px&#39;&gt;+&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;= · 格式化&lt;/font&gt;" vertex="1">
+          <mxGeometry height="64" width="54.3" x="703.6" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;Q&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;切换 ex 模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="40" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;q&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;录制宏&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="40" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;W&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;下一单词&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="100.2" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;w&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;下一单词&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="100.2" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;E&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;词尾&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="160.4" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;e&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;词尾&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="160.4" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;R&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;替换模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="220.6" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;r&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;转换字符&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="220.6" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;T&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;back till&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="280.8" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;t&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;till&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="280.8" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;Y&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;拷贝行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="341" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;y&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;拷贝&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="341" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;U&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;撤消行内命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="401.2" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;u&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;撤消命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="401.2" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;I&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;到行首插入&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="461.4" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;i&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;插入模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="461.4" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;O&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;分段(前)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="521.6" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;o&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;分段(后)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="521.6" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;P&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;粘贴(前)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="581.8" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;p&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;粘贴(后)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="581.8" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;{&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;段首&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="642" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="46" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;{·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;杂项&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="642" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="47" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;}&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;段尾&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="702.2" y="248" as="geometry" />
+        </mxCell>
+        <mxCell id="48" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;}·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;杂项&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="702.2" y="289" as="geometry" />
+        </mxCell>
+        <mxCell id="49" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;A&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;在行末附加&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="40" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="50" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;a&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;附加&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="40" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="51" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;S&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;删行并插入&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="100.2" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="52" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;s&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;删字符并插入&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="100.2" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="53" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;D&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;删除至行末&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="160.4" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="54" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;d&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;删除&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="160.4" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="55" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;F&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;行内反向查找&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="220.6" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="56" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;f&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;行内字符查找&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="220.6" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="57" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;G&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;文尾 / 行号&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="280.8" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="58" parent="1" style="html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;g·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;附加命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="280.8" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="59" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;H&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;屏幕顶行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="341" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="60" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;h&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;←&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="341" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="61" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;J&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;合并两行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="401.2" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="62" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;j&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;↓&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="401.2" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="63" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;K&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;帮助&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="461.4" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="64" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;k&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;↑&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="461.4" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="65" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;L&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;屏幕底行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="521.6" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="66" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;l&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;→&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="521.6" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="67" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;:&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;ex 命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="581.8" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="68" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;重复命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="581.8" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="69" parent="1" style="html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;&quot;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;寄存器标记&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="642" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="70" parent="1" style="html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;&#39;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;跳到标注行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="642" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="71" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;|&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;行首 / 列&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="702.2" y="342" as="geometry" />
+        </mxCell>
+        <mxCell id="72" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;\&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;未使用!&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="58.2" x="702.2" y="383" as="geometry" />
+        </mxCell>
+        <mxCell id="73" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;Z&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;退出&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="40" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="74" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;Z·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;附加命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="40" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="75" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;X&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;退格&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="112.3" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="76" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;X&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;删除(字符)&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="112.3" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="77" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;C&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;修改至行末&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="184.6" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="78" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;c&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;修改&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="184.6" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="79" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;V&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;可视行模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="256.9" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="80" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;v&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;可视模式&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="256.9" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="81" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;B&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;前一单词&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="329.2" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="82" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;b&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;前一单词&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="329.2" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="83" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;N&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;查找上一处&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="401.5" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="84" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;n&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;查找下一处&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="401.5" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="85" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;M&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;屏幕中间行&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="473.8" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="86" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;m·&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;设置标注&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="473.8" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="87" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;&lt;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;反缩进&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="546.1" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="88" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;,&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;反向 t/T/f/F&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="546.1" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="89" parent="1" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;&gt;&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;缩进&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="618.4" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="90" parent="1" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;.&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;重复命令&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="618.4" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="91" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;?&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;向前搜索&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="690.7" y="436" as="geometry" />
+        </mxCell>
+        <mxCell id="92" parent="1" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" value="&lt;b style=&#39;font-size:13px&#39;&gt;/&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:9px&#39;&gt;向后搜索&lt;/font&gt;" vertex="1">
+          <mxGeometry height="41" width="70.3" x="690.7" y="477" as="geometry" />
+        </mxCell>
+        <mxCell id="93" parent="1" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" value="" vertex="1">
+          <mxGeometry height="54" width="720" x="40" y="534" as="geometry" />
+        </mxCell>
+        <mxCell id="94" parent="1" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" value="&lt;b&gt;组合语法&lt;/b&gt;　[数字] + 命令 = 重复次数　|　命令 + 动作 = 操作范围　|　&quot; + 字符 = 指定寄存器" vertex="1">
+          <mxGeometry height="22" width="696" x="52" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="95" parent="1" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" value="&lt;b&gt;模式切换&lt;/b&gt;　Esc 回命令模式　|　i 插入　|　a 附加　|　o 新行　|　v 可视　|　: ex 命令" vertex="1">
+          <mxGeometry height="22" width="696" x="52" y="560" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="vim-commands" name="命令速查">
+    <mxGraphModel dx="1000" dy="800" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="820" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="" style="html=1;fillColor=#F8FAFC;strokeColor=none;rounded=0;" vertex="1" parent="1">
+          <mxGeometry x="0.0" y="0.0" width="800.0" height="600.0" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;vi / vim 速查与备注&lt;/b&gt;&lt;br&gt;&lt;font style=&#39;font-size:11px&#39; color=&#39;#94A3B8&#39;&gt;Commands, Registers &amp; Notes&lt;/font&gt;" style="html=1;fillColor=#0F172A;strokeColor=none;fontColor=#FFFFFF;fontSize=24;fontStyle=1;align=center;verticalAlign=middle;rounded=1;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="24.0" width="720.0" height="56.0" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="96.0" width="350.0" height="176.0" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;颜色图例&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="102.0" width="200.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="动作" style="html=1;fillColor=#D1FAE5;strokeColor=#10B981;fontColor=#065F46;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="132.0" width="64.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="移动光标，或定义操作的范围" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="124.0" y="132.0" width="254.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="命令" style="html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;fontColor=#78350F;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="158.0" width="64.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="直接执行；红色命令进入编辑模式" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="124.0" y="158.0" width="254.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="操作" style="html=1;fillColor=#FFEDD5;strokeColor=#F97316;fontColor=#7C2D12;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="184.0" width="64.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="后面跟随表示操作范围的指令" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="124.0" y="184.0" width="254.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="extra" style="html=1;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="210.0" width="64.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="特殊功能，需要额外的输入" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="124.0" y="210.0" width="254.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="q·" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;rounded=1;spacing=1;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="236.0" width="64.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="后跟字符参数" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="124.0" y="236.0" width="254.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="284.0" width="350.0" height="120.0" as="geometry" />
+        </mxCell>
+        <mxCell id="17" value="&lt;b&gt;w / e / b 命令&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="290.0" width="240.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="18" value="&lt;b&gt;小写 w / e / b&lt;/b&gt;　按“单词”移动，标点可作边界" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="318.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="19" value="&lt;b&gt;大写 W / E / B&lt;/b&gt;　按空白分隔的“词”移动" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="346.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="20" value="&lt;font style=&#39;font-family:Courier New;font-size:11px&#39;&gt;quux (foo, bar, baz);&lt;/font&gt;　标点的处理不同" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="374.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="21" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="416.0" width="350.0" height="72.0" as="geometry" />
+        </mxCell>
+        <mxCell id="22" value="&lt;b&gt;可视模式&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="422.0" width="200.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="23" value="漫游后对选中的区域执行操作（vim only）" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="450.0" width="326.0" height="30.0" as="geometry" />
+        </mxCell>
+        <mxCell id="24" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="40.0" y="500.0" width="350.0" height="88.0" as="geometry" />
+        </mxCell>
+        <mxCell id="25" value="&lt;b&gt;其它重要命令&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="504.0" width="240.0" height="22.0" as="geometry" />
+        </mxCell>
+        <mxCell id="26" value="CTRL-R　重复（vim）" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="525.0" width="326.0" height="15.0" as="geometry" />
+        </mxCell>
+        <mxCell id="27" value="CTRL-F / CTRL-B　上翻 / 下翻" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="540.0" width="326.0" height="15.0" as="geometry" />
+        </mxCell>
+        <mxCell id="28" value="CTRL-E / CTRL-Y　上滚 / 下滚" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="555.0" width="326.0" height="15.0" as="geometry" />
+        </mxCell>
+        <mxCell id="29" value="CTRL-V　块可视模式（vim only）" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="52.0" y="570.0" width="326.0" height="15.0" as="geometry" />
+        </mxCell>
+        <mxCell id="30" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410.0" y="96.0" width="350.0" height="150.0" as="geometry" />
+        </mxCell>
+        <mxCell id="31" value="&lt;b&gt;主要 ex 命令&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="102.0" width="240.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="32" value="&lt;b&gt;:w&lt;/b&gt; 保存　&lt;b&gt;:q&lt;/b&gt; 退出　&lt;b&gt;:q!&lt;/b&gt; 不保存退出" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="128.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="33" value="&lt;b&gt;:e f&lt;/b&gt; 打开文件 f" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="154.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="34" value="&lt;b&gt;:%s/x/y/g&lt;/b&gt; 全局替换 x → y" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="180.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="35" value="&lt;b&gt;:h&lt;/b&gt; 帮助 (vim)　&lt;b&gt;:new&lt;/b&gt; 新建文件 (vim)" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="206.0" width="326.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="36" value="" style="html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;rounded=1;strokeWidth=1;" vertex="1" parent="1">
+          <mxGeometry x="410.0" y="258.0" width="350.0" height="330.0" as="geometry" />
+        </mxCell>
+        <mxCell id="37" value="&lt;b&gt;备注&lt;/b&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="264.0" width="200.0" height="24.0" as="geometry" />
+        </mxCell>
+        <mxCell id="38" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(1)&lt;/font&gt;&lt;/b&gt; 拷贝 / 粘贴 / 删除前用 &lt;b&gt;&quot;x&lt;/b&gt;（x=a..z, *）指定寄存器&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;如：&quot;ay$ 拷贝剩余行内容至寄存器 a&lt;/font&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="292.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="39" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(2)&lt;/font&gt;&lt;/b&gt; 命令前加数字，多遍重复操作&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;如：2p、d2w、5i、d4j&lt;/font&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="340.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="40" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(3)&lt;/font&gt;&lt;/b&gt; 重复本字符在光标所在行执行操作&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;dd = 删除本行，&gt;&gt; = 行首缩进&lt;/font&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="388.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="41" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(4)&lt;/font&gt;&lt;/b&gt; ZZ 保存退出，ZQ 不保存退出" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="436.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="42" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(5)&lt;/font&gt;&lt;/b&gt; zt 屏幕顶端 · zb 底端 · zz 中间" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="484.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+        <mxCell id="43" value="&lt;b&gt;&lt;font color=&#39;#EF4444&#39;&gt;(6)&lt;/font&gt;&lt;/b&gt; gg 文首 (vim only)&lt;br&gt;&lt;font style=&#39;font-size:10px&#39;&gt;gf 打开光标处的文件名 (vim only)&lt;/font&gt;" style="html=1;fillColor=none;strokeColor=none;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="422.0" y="532.0" width="326.0" height="46.0" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -25,8 +25,6 @@ tag:
 任务调度：是指系统在某个时间执行的特定的命令或程序。  
 任务调度分类：1.系统工作：有些重要的工作必须周而复始地执行。如病毒扫描等  
 
-<!-- PDF 第 94 页 -->
-
 2.个别用户工作：个别用户可能希望执行某些程序，比如对`mysql` 数据库的备份。  
 ## 11.3 基本语法
 
@@ -55,9 +53,6 @@ tag:
 4) 在每一分钟都会自动的调用`ls -l /etc` >> /`tmp/to.txt`  
 ### 11.4.3 参数细节说明
 
-
-<!-- PDF 第 95 页 -->
-
 ![第 95 页图片 1](./images/linux_p95_img1.jpeg)
 
 ![第 95 页图片 2](./images/linux_p95_img2.jpeg)
@@ -65,9 +60,6 @@ tag:
 ![第 95 页图片 3](./images/linux_p95_img3.jpeg)
 
 ## 11.5任务调度的几个应用实例
-
-
-<!-- PDF 第 96 页 -->
 
 ### 11.5.1 案例1：每隔1 分钟，就将当前的日期信息，追加到 /tmp/mydate 文件
 
@@ -115,8 +107,6 @@ chmod 744 /home/mytask2.sh
 
 2) 给mytask3.sh 一个可以执行权限  
 
-<!-- PDF 第 97 页 -->
-
 ```bash
 chmod 744 /home/mytask3.sh
 3) crontab -e
@@ -130,4 +120,3 @@ chmod 744 /home/mytask3.sh
 2) `crontab` –l：列出当前有那些任务调度  
 3) `service crond restart` [重启任务调度]  
 
-<!-- PDF 第 98 页 -->
