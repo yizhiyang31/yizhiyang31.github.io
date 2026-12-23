@@ -15,7 +15,7 @@ tag:
 
 ## 5.1【准备一个效果】
 
-![Pinia 示例效果](../images/vue3/vue3-p052-01.png)
+![Pinia 示例效果](./images/vue3-p052-01.png)
 
 ## 5.2【搭建 pinia 环境】
 
@@ -41,7 +41,7 @@ app.mount('#app')
 
 此时开发者工具中已经有了`pinia`选项
 
-![Vue DevTools 中的 Pinia 选项](../images/vue3/vue3-p053-01.png)
+![Vue DevTools 中的 Pinia 选项](./images/vue3-p053-01.png)
 
 ## 5.3【存储+读取数据】
 

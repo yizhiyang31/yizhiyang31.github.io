@@ -81,13 +81,13 @@ tag:
 
 ### 1.2. 初识Vue
 
-![第 3 页截图](./images/vue2/vue2_p03_img1.png)
+![第 3 页截图](./images/vue2_p03_img1.png)
 
 ### 1.3. 模板语法
 
 #### 1.3.1. 效果
 
-![第 3 页截图](./images/vue2/vue2_p03_img2.png)
+![第 3 页截图](./images/vue2_p03_img2.png)
 
 #### 1.3.2. 模板的理解
 
@@ -118,7 +118,7 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 #### 1.4.1. 效果
 
-![第 4 页截图](./images/vue2/vue2_p04_img1.png)
+![第 4 页截图](./images/vue2_p04_img1.png)
 
 
 <!-- PDF 第 5 页 -->
@@ -143,7 +143,7 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 3. VM：视图模型(ViewModel)：Vue 实例对象
 
-![第 5 页截图](./images/vue2/vue2_p05_img1.png)
+![第 5 页截图](./images/vue2_p05_img1.png)
 
 
 <!-- PDF 第 6 页 -->
@@ -152,7 +152,7 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 #### 1.6.1. 效果
 
-![第 6 页截图](./images/vue2/vue2_p06_img1.png)
+![第 6 页截图](./images/vue2_p06_img1.png)
 
 #### 1.6.2. 绑定监听
 
@@ -185,7 +185,7 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 #### 1.7.1. 效果
 
-![第 7 页截图](./images/vue2/vue2_p07_img1.png)
+![第 7 页截图](./images/vue2_p07_img1.png)
 
 #### 1.7.2. 计算属性-computed
 
@@ -200,7 +200,7 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 #### 1.7.3. 监视属性-watch
 
-![第 8 页截图](./images/vue2/vue2_p08_img1.png)
+![第 8 页截图](./images/vue2_p08_img1.png)
 
 1. 通过通过vm 对象的$watch()或watch 配置来监视指定的属性
 
@@ -254,11 +254,11 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 #### 1.10.1. 效果
 
-![第 10 页截图](./images/vue2/vue2_p10_img1.png)
+![第 10 页截图](./images/vue2_p10_img1.png)
 
-![第 10 页截图](./images/vue2/vue2_p10_img2.png)
+![第 10 页截图](./images/vue2_p10_img2.png)
 
-![第 10 页截图](./images/vue2/vue2_p10_img3.png)
+![第 10 页截图](./images/vue2_p10_img3.png)
 
 #### 1.10.2. 列表显示指令
 
@@ -271,13 +271,13 @@ html 中包含了一些JS 语法代码，语法分为两种，分别为：
 
 ### 1.11. 收集表单数据
 
-![第 11 页截图](./images/vue2/vue2_p11_img1.png)
+![第 11 页截图](./images/vue2_p11_img1.png)
 
 ### 1.12. 过滤器
 
 #### 1.12.1. 效果
 
-![第 11 页截图](./images/vue2/vue2_p11_img2.png)
+![第 11 页截图](./images/vue2_p11_img2.png)
 
 
 <!-- PDF 第 12 页 -->
@@ -349,14 +349,14 @@ v-my-directive='xxx'
 
 #### 1.14.1. 效果
 
-![第 13 页截图](./images/vue2/vue2_p13_img1.png)
+![第 13 页截图](./images/vue2_p13_img1.png)
 
 
 <!-- PDF 第 14 页 -->
 
 #### 1.14.2. 生命周期流程图
 
-![第 14 页截图](./images/vue2/vue2_p14_img1.png)
+![第 14 页截图](./images/vue2_p14_img1.png)
 
 #### 1.14.3. vue 生命周期分析
 
@@ -745,7 +745,7 @@ Vue.mixin(....)
 
 ### 3.5Todo-list 案例
 
-![第 23 页截图](./images/vue2/vue2_p23_img1.png)
+![第 23 页截图](./images/vue2_p23_img1.png)
 
 #### 组件化编码流程（通用）
 
@@ -1090,7 +1090,7 @@ this.pid=pubsub.subscribe('xxx',this.demo) //订阅消息
 
 #### 3.9.1效果
 
-![第 30 页截图](./images/vue2/vue2_p30_img1.png)
+![第 30 页截图](./images/vue2_p30_img1.png)
 
 #### 3.9.2vue 动画的理解
 
@@ -1178,7 +1178,7 @@ pathRewrite: {'^/api2': ''}
 
 <!-- PDF 第 32 页 -->
 
-![第 32 页截图](./images/vue2/vue2_p32_img1.png)
+![第 32 页截图](./images/vue2_p32_img1.png)
 
 #### 3.9.3基本过渡动画的编码
 
@@ -1203,7 +1203,7 @@ b)指定隐藏时的样式: opacity/其它
 
 ### 4.2.1 效果
 
-![第 33 页截图](./images/vue2/vue2_p33_img1.png)
+![第 33 页截图](./images/vue2_p33_img1.png)
 
 ### 4.2.2 接口地址
 
@@ -1228,22 +1228,22 @@ vue 插件库, vue1.x 使用广泛，官方已不维护。
 
 效果一（不使用插槽）：
 
-![第 34 页截图](./images/vue2/vue2_p34_img1.png)
+![第 34 页截图](./images/vue2_p34_img1.png)
 
 效果二（默认插槽）：
 
-![第 34 页截图](./images/vue2/vue2_p34_img2.png)
+![第 34 页截图](./images/vue2_p34_img2.png)
 
 效果三（具名插槽）：
 
-![第 34 页截图](./images/vue2/vue2_p34_img3.png)
+![第 34 页截图](./images/vue2_p34_img3.png)
 
 效果三（作用域插槽）：
 
 
 <!-- PDF 第 35 页 -->
 
-![第 35 页截图](./images/vue2/vue2_p35_img1.png)
+![第 35 页截图](./images/vue2_p35_img1.png)
 
 #### 4.4.1 理解
 
@@ -1352,14 +1352,14 @@ slot 技术，注意：插槽内容是在父组件中编译后, 再传递给子�
 
 #### 5.1.3 案例
 
-![第 37 页截图](./images/vue2/vue2_p37_img1.png)
+![第 37 页截图](./images/vue2_p37_img1.png)
 
 
 <!-- PDF 第 38 页 -->
 
 #### 5.1.4 Vuex 工作原理图
 
-![第 38 页截图](./images/vue2/vue2_p38_img1.png)
+![第 38 页截图](./images/vue2_p38_img1.png)
 
 ### 5.2vuex 核心概念和API
 
@@ -1371,7 +1371,7 @@ slot 技术，注意：插槽内容是在父组件中编译后, 再传递给子�
 
 3. 示例代码：
 
-![第 38 页截图](./images/vue2/vue2_p38_img2.png)
+![第 38 页截图](./images/vue2_p38_img2.png)
 
 ### 5.2.2 actions
 
@@ -1390,7 +1390,7 @@ slot 技术，注意：插槽内容是在父组件中编译后, 再传递给子�
 
 5. 示例代码：
 
-![第 39 页截图](./images/vue2/vue2_p39_img1.png)
+![第 39 页截图](./images/vue2_p39_img1.png)
 
 ### 5.2.3 mutations
 
@@ -1404,7 +1404,7 @@ slot 技术，注意：插槽内容是在父组件中编译后, 再传递给子�
 
 4. 示例代码：
 
-![第 39 页截图](./images/vue2/vue2_p39_img2.png)
+![第 39 页截图](./images/vue2_p39_img2.png)
 
 ### 5.2.4 getters
 
@@ -1712,7 +1712,7 @@ this.$store.dispatch('personAbout/addPersonWang',person)
 
 <!-- PDF 第 45 页 -->
 
-![第 45 页截图](./images/vue2/vue2_p45_img1.png)
+![第 45 页截图](./images/vue2_p45_img1.png)
 
 ### 5.2.5 modules
 
@@ -1774,7 +1774,7 @@ vue 的一个插件库，专门用来实现SPA 应用
 
 #### 6.2.1 效果
 
-![第 47 页截图](./images/vue2/vue2_p47_img1.png)
+![第 47 页截图](./images/vue2_p47_img1.png)
 
 #### 6.2.2 总结: 编写使用路由的3 步
 
@@ -1789,18 +1789,18 @@ vue 的一个插件库，专门用来实现SPA 应用
 
 ### 6.3 嵌套（多级）路由
 
-![第 48 页截图](./images/vue2/vue2_p48_img1.png)
+![第 48 页截图](./images/vue2_p48_img1.png)
 
 ### 6.4 路由传参
 
-![第 48 页截图](./images/vue2/vue2_p48_img2.png)
+![第 48 页截图](./images/vue2_p48_img2.png)
 
 
 <!-- PDF 第 49 页 -->
 
 ### 6.5 编程式路由导航
 
-![第 49 页截图](./images/vue2/vue2_p49_img1.png)
+![第 49 页截图](./images/vue2_p49_img1.png)
 
 ##### 相关API：
 

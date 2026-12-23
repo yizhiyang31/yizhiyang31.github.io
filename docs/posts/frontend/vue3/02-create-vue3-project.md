@@ -51,9 +51,9 @@ npm run serve
 
 - `webpack`构建 与 `vite`构建对比图如下
 
-![webpack 构建与 Vite 构建对比：Bundle based dev server](../images/vue3/vue3-p006-01.png)
+![webpack 构建与 Vite 构建对比：Bundle based dev server](./images/vue3-p006-01.png)
 
-![webpack 构建与 Vite 构建对比：Native ESM based dev server](../images/vue3/vue3-p006-02.png)
+![webpack 构建与 Vite 构建对比：Native ESM based dev server](./images/vue3-p006-02.png)
 
 - 具体操作如下（点击查看官方文档）
 
@@ -107,9 +107,9 @@ npm create vue@latest
 
 安装官方推荐的`vscode`插件：
 
-![Vue Language Features（Volar）插件](../images/vue3/vue3-p008-01.png)
+![Vue Language Features（Volar）插件](./images/vue3-p008-01.png)
 
-![TypeScript Vue Plugin（Volar）插件](../images/vue3/vue3-p008-02.png)
+![TypeScript Vue Plugin（Volar）插件](./images/vue3-p008-02.png)
 
 总结：
 

@@ -15,7 +15,7 @@ tag:
 
 ## 4.1. 【对路由的理解】
 
-![Vue Router 路由理解示意图](../images/vue3/vue3-p042-01.png)
+![Vue Router 路由理解示意图](./images/vue3-p042-01.png)
 
 ## 4.2. 【基本切换效果】
 

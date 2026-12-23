@@ -560,7 +560,7 @@ import emitter from "@/utils/emitter";
 
 ### 1. 默认插槽
 
-![默认插槽示例效果](../images/vue3/vue3-p073-01.png)
+![默认插槽示例效果](./images/vue3-p073-01.png)
 
 ```vue
 <!-- 父组件中： -->

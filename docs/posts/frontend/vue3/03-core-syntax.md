@@ -27,15 +27,15 @@ tag:
 
 改：`data`、`methods`、`computed`，不便于维护和复用。
 
-![Options API 与 Composition API 对比示意一](../images/vue3/vue3-p010-01.png)
+![Options API 与 Composition API 对比示意一](./images/vue3-p010-01.png)
 
 ### Composition API 的优势
 
 可以用函数的方式，更加优雅的组织代码，让相关功能的代码更加有序的组织在一起。
 
-![Options API 示意图](../images/vue3/vue3-p010-02.png)
+![Options API 示意图](./images/vue3-p010-02.png)
 
-![Composition API 示意图](../images/vue3/vue3-p010-03.png)
+![Composition API 示意图](./images/vue3-p010-03.png)
 
 说明：以上四张动图原创作者：大帅老猿
 
