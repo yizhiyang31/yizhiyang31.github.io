@@ -16,28 +16,28 @@ tag:
 ## 13.1 Linux 网络配置原理图(含虚拟机)
 
 目前我们的网络配置采用的是NAT。  
-![第 107 页图片 1](./images/linux_p107_img1.jpeg)
+![第 107 页图片 1](./images/ch13-001.jpeg)
 
 ## 13.2 查看网络IP 和网关
 
 ### 13.2.1 查看虚拟网络编辑器
 
-![第 107 页图片 2](./images/linux_p107_img2.jpeg)
+![第 107 页图片 2](./images/ch13-002.jpeg)
 
 ### 13.2.2 修改ip 地址(修改虚拟网络的ip)
 
-![第 108 页图片 1](./images/linux_p108_img1.jpeg)
+![第 108 页图片 1](./images/ch13-003.jpeg)
 
 ### 13.2.3 查看网关
 
-![第 108 页图片 2](./images/linux_p108_img2.jpeg)
+![第 108 页图片 2](./images/ch13-004.jpeg)
 
 ### 13.2.4 查看windows 环境的中VMnet8 网络配置 (ipconfig 指令)
 
 1) 使用ipconfig 查看  
 2) 界面查看  
 
-![第 109 页图片 1](./images/linux_p109_img1.jpeg)
+![第 109 页图片 1](./images/ch13-005.jpeg)
 
 ## 13.3 ping 测试主机之间网络连通
 
@@ -52,7 +52,7 @@ tag:
 
 ### 13.4.1 第一种方法(自动获取)
 
-![第 110 页图片 1](./images/linux_p110_img1.jpeg)
+![第 110 页图片 1](./images/ch13-006.jpeg)
 
 缺点: linux 启动后会自动获取IP,缺点是每次自动获取的ip 地址可能不一样。这个不适用于做服  
 务器，因为我们的服务器的ip 需要时固定的。  
@@ -66,7 +66,7 @@ tag:
 
 要求：将ip 地址配置的静态的，ip 地址为192.168.184.130  
 
-![第 111 页图片 1](./images/linux_p111_img1.jpeg)
+![第 111 页图片 1](./images/ch13-007.jpeg)
 
 修改后，一定要重启服务  
 ```bash
@@ -74,5 +74,5 @@ tag:
 ```
 
 2) `reboot` 重启系统  
-![第 111 页图片 2](./images/linux_p111_img2.jpeg)
+![第 111 页图片 2](./images/ch13-008.jpeg)
 

@@ -25,7 +25,7 @@ Linux 的分发版本都有采用（suse,redhat, centos 等等），可以算是
 
 查询已安装的`rpm` 列表 `rpm` –qa|`grep xx`  
 请查询看一下，当前的Linux 有没有安装`firefox .`  
-![第 126 页图片 1](./images/linux_p126_img1.jpeg)
+![第 126 页图片 1](./images/ch15-001.jpeg)
 
 ### 15.1.3 rpm 包名基本格式：
 
@@ -44,7 +44,7 @@ Linux 的分发版本都有采用（suse,redhat, centos 等等），可以算是
 rpm -qa | grep X [rpm -qa | grep firefox ]
 ```
 
-![第 127 页图片 1](./images/linux_p127_img1.jpeg)
+![第 127 页图片 1](./images/ch15-002.jpeg)
 
 `rpm -q` 软件包名:查询软件包是否安装  
 ```bash
@@ -53,7 +53,7 @@ rpm -q firefox
 
 `rpm -qi` 软件包名：查询软件包信息  
 
-![第 128 页图片 1](./images/linux_p128_img1.jpeg)
+![第 128 页图片 1](./images/ch15-003.jpeg)
 
 ```bash
 rpm -qi file
@@ -64,7 +64,7 @@ rpm -qi file
 rpm -ql firefox
 ```
 
-![第 128 页图片 2](./images/linux_p128_img2.jpeg)
+![第 128 页图片 2](./images/ch15-004.jpeg)
 
 `rpm -qf` 文件全路径名查询文件所属的软件包  
 ```bash
@@ -72,7 +72,7 @@ rpm -qf /etc/passwd
 rpm -qf /root/install.log
 ```
 
-![第 128 页图片 3](./images/linux_p128_img3.jpeg)
+![第 128 页图片 3](./images/ch15-005.jpeg)
 
 ### 15.1.5 卸载rpm 包：
 
@@ -80,7 +80,7 @@ rpm -qf /root/install.log
 `rpm -e RPM` 包的名称  
 •应用案例  
 1) 删除firefox 软件包  
-![第 129 页图片 1](./images/linux_p129_img1.jpeg)
+![第 129 页图片 1](./images/ch15-006.jpeg)
 
 •细节问题  
 1) 如果其它软件包依赖于您要卸载的软件包，卸载时则会产生错误信息。  
@@ -110,7 +110,7 @@ removing these packages would break dependencies:foo is needed by bar-1.0-1
 cp firefox-45.0.1-1.el6.centos.x86_64.rpm /opt/
 ```
 
-![第 130 页图片 1](./images/linux_p130_img1.jpeg)
+![第 130 页图片 1](./images/ch15-007.jpeg)
 
 ## 15.2 yum
 
@@ -120,7 +120,7 @@ cp firefox-45.0.1-1.el6.centos.x86_64.rpm /opt/
 并且安装，可以自动处理依赖性关系，并且一次安装所有依赖的软件包。使用`yum` 的前提是可以联  
 网。  
 
-![第 131 页图片 1](./images/linux_p131_img1.jpeg)
+![第 131 页图片 1](./images/ch15-008.jpeg)
 
 ### 15.2.2 yum 的基本指令
 
@@ -132,7 +132,7 @@ cp firefox-45.0.1-1.el6.centos.x86_64.rpm /opt/
 
 案例：请使用`yum` 的方式来安装firefox  
 1) 先查看一下`firefox rpm` 在`yum` 服务器有没有  
-![第 131 页图片 2](./images/linux_p131_img2.jpeg)
+![第 131 页图片 2](./images/ch15-009.jpeg)
 
 2) 安装  
 ```bash
@@ -141,5 +141,5 @@ yum install firefox
 
 会安装最新版本的软件。  
 成功！  
-![第 132 页图片 1](./images/linux_p132_img1.jpeg)
+![第 132 页图片 1](./images/ch15-010.jpeg)
 

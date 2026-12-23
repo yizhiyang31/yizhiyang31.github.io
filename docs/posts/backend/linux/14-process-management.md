@@ -25,9 +25,9 @@ tag:
 ### 14.2.1 说明：
 
 查看进行使用的指令是 `ps` ,一般来说使用的参数是`ps -aux`  
-![第 112 页图片 1](./images/linux_p112_img1.jpeg)
+![第 112 页图片 1](./images/ch14-001.jpeg)
 
-![第 113 页图片 1](./images/linux_p113_img1.jpeg)
+![第 113 页图片 1](./images/ch14-002.jpeg)
 
 ### 14.2.2 ps 指令详解
 
@@ -50,7 +50,7 @@ tag:
 ### 14.2.3 应用实例
 
 要求：以全格式显示当前所有的进程，查看进程的父进程。  
-![第 114 页图片 1](./images/linux_p114_img1.jpeg)
+![第 114 页图片 1](./images/ch14-003.jpeg)
 
 •`ps -ef` 是以全格式显示当前所有的进程  
 •-e 显示所有进程。-f 全格式。  
@@ -70,7 +70,7 @@ tag:
 •CMD：启动进程所用的命令和参数  
 思考题，如果我们希望查看sshd 进程的父进程号是多少，应该怎样查询？  
 
-![第 115 页图片 1](./images/linux_p115_img1.jpeg)
+![第 115 页图片 1](./images/ch14-004.jpeg)
 
 ## 14.3 终止进程kill 和killall
 
@@ -90,17 +90,17 @@ tag:
 
 案例1：踢掉某个非法登录用户  
 
-![第 116 页图片 1](./images/linux_p116_img1.jpeg)
+![第 116 页图片 1](./images/ch14-005.jpeg)
 
 案例2: 终止远程登录服务sshd, 在适当时候再次重启sshd 服务  
-![第 116 页图片 2](./images/linux_p116_img2.jpeg)
+![第 116 页图片 2](./images/ch14-006.jpeg)
 
 案例3: 终止多个gedit 编辑器【`killall` , 通过进程名称来终止进程】  
-![第 116 页图片 3](./images/linux_p116_img3.jpeg)
+![第 116 页图片 3](./images/ch14-007.jpeg)
 
 案例4：强制杀掉一个终端  
 
-![第 117 页图片 1](./images/linux_p117_img1.jpeg)
+![第 117 页图片 1](./images/ch14-008.jpeg)
 
 ## 14.4 查看进程树pstree
 
@@ -114,7 +114,7 @@ pstree [选项] ,可以更加直观的来看进程信息
 ### 14.4.3 应用实例：
 
 案例1：请你树状的形式显示进程的pid  
-![第 117 页图片 2](./images/linux_p117_img2.jpeg)
+![第 117 页图片 2](./images/ch14-009.jpeg)
 
 案例2：请你树状的形式进程的用户id  
 `pstree -u` 即可。  
@@ -125,7 +125,7 @@ pstree [选项] ,可以更加直观的来看进程信息
 服务(`service`) 本质就是进程，但是是运行在后台的，通常都会监听某个端口，等待其它程序的请  
 求，比如(`mysql` , sshd 防火墙等)，因此我们又称为守护进程，是Linux 中非常重要的知识点。【原  
 理图】  
-![第 118 页图片 1](./images/linux_p118_img1.jpeg)
+![第 118 页图片 1](./images/ch14-010.jpeg)
 
 ### 14.5.2 service 管理指令：
 
@@ -135,14 +135,14 @@ pstree [选项] ,可以更加直观的来看进程信息
 
 1) 查看当前防火墙的状况，关闭防火墙和重启防火墙。  
 
-![第 119 页图片 1](./images/linux_p119_img1.jpeg)
+![第 119 页图片 1](./images/ch14-011.jpeg)
 
-![第 119 页图片 2](./images/linux_p119_img2.jpeg)
+![第 119 页图片 2](./images/ch14-012.jpeg)
 
 ### 14.5.4 细节讨论：
 
 1) 关闭或者启用防火墙后，立即生效。[telnet 测试 某个端口即可]  
-![第 119 页图片 3](./images/linux_p119_img3.jpeg)
+![第 119 页图片 3](./images/ch14-013.jpeg)
 
 2)这种方式只是临时生效，当重启系统后，还是回归以前对服务的设置。  
 如果希望设置某个服务自启动或关闭永久生效，要使用chkconfig 指令，马上讲  
@@ -150,10 +150,10 @@ pstree [选项] ,可以更加直观的来看进程信息
 
 方式1：使用`setup -`> 系统服务就可以看到。  
 
-![第 120 页图片 1](./images/linux_p120_img1.jpeg)
+![第 120 页图片 1](./images/ch14-014.jpeg)
 
 方式2: /`etc/init.d/`服务名称  
-![第 120 页图片 2](./images/linux_p120_img2.jpeg)
+![第 120 页图片 2](./images/ch14-015.jpeg)
 
 ### 14.5.6 服务的运行级别(runlevel):
 
@@ -169,7 +169,7 @@ Linux 系统有7 种运行级别(runlevel)：常用的是级别3 和5
 
 ### 14.5.7 开机的流程说明
 
-![第 121 页图片 1](./images/linux_p121_img1.jpeg)
+![第 121 页图片 1](./images/ch14-016.jpeg)
 
 ### 14.5.8 chkconfig 指令
 
@@ -181,18 +181,18 @@ Linux 系统有7 种运行级别(runlevel)：常用的是级别3 和5
 
 ### 1) 查看服务 chkconfig --list|grep xxx
 
-![第 121 页图片 2](./images/linux_p121_img2.jpeg)
+![第 121 页图片 2](./images/ch14-017.jpeg)
 
-![第 121 页图片 3](./images/linux_p121_img3.jpeg)
+![第 121 页图片 3](./images/ch14-018.jpeg)
 
 ### 2) chkconfig 服务名 --list
 
-![第 121 页图片 4](./images/linux_p121_img4.jpeg)
+![第 121 页图片 4](./images/ch14-019.jpeg)
 
 ### 3) chkconfig --level 5 服务名 on/off
 
 请将sshd 服务在运行级别为 5 的情况下，不要自启动。  
-![第 122 页图片 1](./images/linux_p122_img1.jpeg)
+![第 122 页图片 1](./images/ch14-020.jpeg)
 
 ### 14.5.9 应用实例：
 
@@ -241,9 +241,9 @@ bash> chkconfig iptables on
 `top` [选项]  
 ### 14.6.3 选项说明：
 
-![第 123 页图片 1](./images/linux_p123_img1.jpeg)
+![第 123 页图片 1](./images/ch14-021.jpeg)
 
-![第 123 页图片 2](./images/linux_p123_img2.jpeg)
+![第 123 页图片 2](./images/ch14-022.jpeg)
 
 ### 14.6.4 应用实例：
 
@@ -251,12 +251,12 @@ bash> chkconfig iptables on
 `top`：输入此命令，按回车键，查看执行的进程。  
 u：然后输入“u”回车，再输入用户名，即可  
 
-![第 124 页图片 1](./images/linux_p124_img1.jpeg)
+![第 124 页图片 1](./images/ch14-023.jpeg)
 
 案例2：终止指定的进程。  
 `top`：输入此命令，按回车键，查看执行的进程。  
 k：然后输入“k”回车，再输入要结束的进程ID 号  
-![第 124 页图片 2](./images/linux_p124_img2.jpeg)
+![第 124 页图片 2](./images/ch14-024.jpeg)
 
 案例3:指定系统状态更新的时间(每隔10 秒自动更新，默认是3 秒)：  
 ```bash
@@ -276,8 +276,8 @@ netstat -anp
 -p 显示哪个进程在调用  
 •应用案例  
 查看系统所有的网络服务  
-![第 125 页图片 1](./images/linux_p125_img1.jpeg)
+![第 125 页图片 1](./images/ch14-025.jpeg)
 
 请查看服务名为sshd 的服务的信息。  
-![第 125 页图片 2](./images/linux_p125_img2.jpeg)
+![第 125 页图片 2](./images/ch14-026.jpeg)
 

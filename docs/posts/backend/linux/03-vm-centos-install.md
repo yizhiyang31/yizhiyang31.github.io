@@ -22,7 +22,7 @@ tag:
 2) 再安装 Linux 系统（`CentOS 7`）。
 3) 原理示意图：Windows 宿主机 → VMware 虚拟机 → CentOS 系统。
 
-![Windows、VM 与 CentOS 的关系](./images/linux_p22_img1-beautified.png)
+![Windows、VM 与 CentOS 的关系](./images/ch03-001.png)
 
 ## 3.2 VM 软件和 CentOS 的安装软件
 
@@ -41,7 +41,7 @@ CentOS 7 镜像可从以下地址下载（7.9.2009 为最终版本）：
 
 常用镜像为 `CentOS-7-x86_64-DVD-2009.iso`（4.4 GB，含常用软件），下载后可用 `sha256sum -c sha256sum.txt` 校验镜像完整性。
 
-![CentOS 镜像下载地址](./images/linux_p23_img1.jpeg)
+![CentOS 镜像下载地址](./images/ch03-002.jpeg)
 
 ## 3.3 VM 安装的步骤
 
@@ -53,7 +53,7 @@ CentOS 7 镜像可从以下地址下载（7.9.2009 为最终版本）：
 1) 创建虚拟机（分配磁盘空间、内存等）。
 2) 配置网络连接时，有三种形式需要注意：
 
-![虚拟机网络连接三种形式](./images/linux_p23_img2-beautified.png)
+![虚拟机网络连接三种形式](./images/ch03-003.png)
 
 | 模式 | 说明 |
 | --- | --- |
@@ -69,13 +69,13 @@ CentOS 7 镜像可从以下地址下载（7.9.2009 为最终版本）：
 
 在 CentOS 桌面点击鼠标右键，选择“在终端中打开”即可进入命令行终端。
 
-![CentOS 终端使用](./images/linux_p24_terminal-beautified.drawio.svg)
+![CentOS 终端使用](./images/ch03-004.drawio.svg)
 
 ### 3.5.2 配置网络，连接外网
 
 点击桌面右上角的网络图标（两个小电脑），启用对应网卡即可连接到网络并上网。CentOS 7 采用可预测网卡命名，如 `ens33`、`ens160`，不再使用 `eth0`；可在终端执行 `ip addr` 查看实际网卡名。
 
-![CentOS 启用网络](./images/linux_p24_network-beautified.drawio.svg)
+![CentOS 启用网络](./images/ch03-005.drawio.svg)
 
 ## 3.6 vmtools 安装
 
@@ -87,7 +87,7 @@ vmtools 是 VMware 提供的增强工具，安装后可以：
 2) 设置 Windows 和 CentOS 的共享文件夹，实现双向文件传输。
 3) 示意图：Windows ↔ 共享文件夹（`d:/myshare`）↔ CentOS。
 
-![Windows 与 CentOS 共享文件夹](./images/linux_p25_img1-beautified.png)
+![Windows 与 CentOS 共享文件夹](./images/ch03-006.png)
 
 ## 3.7 vmtools 的安装和使用
 

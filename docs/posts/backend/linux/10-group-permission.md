@@ -21,7 +21,7 @@ tag:
 2) 所在组  
 3) 其它组  
 4) 改变用户所在的组  
-![第 80 页图片 1](./images/linux_p80_img1.jpeg)
+![第 80 页图片 1](./images/ch10-001.jpeg)
 
 ## 10.2文件/目录所有者
 
@@ -32,9 +32,9 @@ tag:
 2) 应用实例：创建一个组police,再创建一个用户tom,将tom 放在police 组,然后使用tom 来创  
 建一个文件ok.txt，看看情况如何  
 
-![第 81 页图片 1](./images/linux_p81_img1.jpeg)
+![第 81 页图片 1](./images/ch10-002.jpeg)
 
-![第 81 页图片 2](./images/linux_p81_img2.jpeg)
+![第 81 页图片 2](./images/ch10-003.jpeg)
 
 ### 10.2.2 修改文件所有者
 
@@ -42,7 +42,7 @@ tag:
 •应用案例  
 要求：使用root 创建一个文件apple.txt ，然后将其所有者修改成tom  
 
-![第 82 页图片 1](./images/linux_p82_img1.jpeg)
+![第 82 页图片 1](./images/ch10-004.jpeg)
 
 ## 10.3组的创建
 
@@ -80,7 +80,7 @@ ls –ahl
 •应用实例  
 使用root 用户创建文件orange.txt ,看看当前这个文件属于哪个组，然后将这个文件所在组，修改  
 到police 组。  
-![第 83 页图片 1](./images/linux_p83_img1.jpeg)
+![第 83 页图片 1](./images/ch10-005.jpeg)
 
 ## 10.5其它组
 
@@ -96,7 +96,7 @@ ls –ahl
 ### 10.6.2 应用实例
 
 创建一个土匪组（bandit）将tom 这个用户从原来所在的police 组，修改到bandit(土匪) 组  
-![第 84 页图片 1](./images/linux_p84_img1.jpeg)
+![第 84 页图片 1](./images/ch10-006.jpeg)
 
 ## 10.7权限的基本介绍
 
@@ -111,7 +111,7 @@ ls –ahl
 3)第4-6 位确定所属组（同用户组的）拥有该文件的权限，---Group  
 4)第7-9 位确定其他用户拥有该文件的权限---Other  
 
-![第 85 页图片 1](./images/linux_p85_img1.jpeg)
+![第 85 页图片 1](./images/ch10-007.jpeg)
 
 ## 10.8rwx 权限详解
 
@@ -160,13 +160,13 @@ abc 文件名
 • 案例演示  
 1) 给abc 文件的所有者读写执行的权限，给所在组读执行权限，给其它组读执行权限。  
 
-![第 87 页图片 1](./images/linux_p87_img1.jpeg)
+![第 87 页图片 1](./images/ch10-008.jpeg)
 
 2) 给abc 文件的所有者除去执行的权限，增加组写的权限  
-![第 87 页图片 2](./images/linux_p87_img2.jpeg)
+![第 87 页图片 2](./images/ch10-009.jpeg)
 
 3) 给abc 文件的所有用户添加读的权限  
-![第 87 页图片 3](./images/linux_p87_img3.jpeg)
+![第 87 页图片 3](./images/ch10-010.jpeg)
 
 ### 10.10.3 第二种方式：通过数字变更权限
 
@@ -205,7 +205,7 @@ r-x = 4+1 =5
 
 2) 请将/`home/kkk` 目录下所有的文件和目录的所有者都修改成tom  
 首选我们应该使用root 操作。  
-![第 88 页图片 2](./images/linux_p88_img2.jpeg)
+![第 88 页图片 2](./images/ch10-011.jpeg)
 
 ## 10.12 修改文件所在组-chgrp
 
@@ -279,7 +279,7 @@ bash> groupadd bandit
 ```
 
 (4) jack 修改该文件，让其它组人可以读, 本组人可以读写  
-![第 90 页图片 4](./images/linux_p90_img4.jpeg)
+![第 90 页图片 4](./images/ch10-012.jpeg)
 
 (5) xh 投靠警察，看看是否可以读写.  
 先用root 修改xh 的组：  
@@ -300,7 +300,7 @@ rwx-------. 5 zwj  wudang 4096 3月  18 16:3…
 ```
 
 xh 需要重新注销在到jack 目录就可以操作 jack 的文件  
-![第 91 页图片 2](./images/linux_p91_img2.jpeg)
+![第 91 页图片 2](./images/ch10-013.jpeg)
 
 ## 10.14 课后练习
 

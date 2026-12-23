@@ -29,7 +29,7 @@ Linux 通过**账户（Account）**实现多用户环境下的身份认证（Aut
 | 登录 Shell | 用户登录后启动的命令解释器，默认为 `/bin/bash` |
 
 给大家画一个示意图，帮助大家理解用户管理的规则。  
-![Linux 用户与用户组示意图](./images/linux_p43_user-groups-beautified.drawio.svg)
+![Linux 用户与用户组示意图](./images/ch08-001.drawio.svg)
 
 说明  
 1) Linux 系统是一个多用户多任务的操作系统，任何一个要使用系统资源的用户，都必须首先向系统管理员申请一个账号，然后以这个账号的身份进入系统。  
@@ -87,7 +87,7 @@ Linux 通过**账户（Account）**实现多用户环境下的身份认证（Aut
 应用案例  
 1) 给xiaoming 指定密码  
 
-![给用户指定或修改密码 · passwd 命令](./images/linux_p45_img1-beautified.drawio.svg)
+![给用户指定或修改密码 · passwd 命令](./images/ch08-002.drawio.svg)
 
 ## 8.4 删除用户
 
@@ -124,7 +124,7 @@ id 用户名
 ### 8.5.2应用实例
 
 案例1：请查询root 信息  
-![查询用户信息 · id 命令](./images/linux_p46_img1-beautified.drawio.svg)
+![查询用户信息 · id 命令](./images/ch08-003.drawio.svg)
 
 ### 8.5.3细节说明
 
@@ -144,7 +144,7 @@ id 用户名
 ### 8.6.3应用实例
 
 1) 创建一个用户zf, ，指定密码，然后切换到zf.  
-![切换用户 · su 与 exit](./images/linux_p46_img2-beautified.drawio.svg)
+![切换用户 · su 与 exit](./images/ch08-004.drawio.svg)
 
 ### 8.6.4细节说明
 
@@ -197,7 +197,7 @@ id 用户名
 ### 8.8.2案例演示
 
 增加一个用户zwj, 直接将他指定到wudang  
-![增加用户时直接加上组 · useradd -g](./images/linux_p48_img1-beautified.drawio.svg)
+![增加用户时直接加上组 · useradd -g](./images/ch08-005.drawio.svg)
 
 ## 8.9 修改用户的组
 
@@ -210,7 +210,7 @@ id 用户名
 ### 8.9.2案例演示
 
 创建一个shaolin 组，让将zwj 用户修改到shaolin  
-![修改用户的组 · usermod -g](./images/linux_p48_img2-beautified.drawio.svg)
+![修改用户的组 · usermod -g](./images/ch08-006.drawio.svg)
 
 ## 8.10 /etc/passwd 文件
 
@@ -229,7 +229,7 @@ id 用户名
 | 主目录 | `/root` | 用户登录后的初始工作目录 |
 | 登录 Shell | `/bin/bash` | 登录时启动的命令解释器；`/sbin/nologin` 表示禁止交互式登录，常用于系统服务账户 |
 
-![/etc/passwd 文件 · 字段解析](./images/linux_p49_img1-beautified.drawio.svg)
+![/etc/passwd 文件 · 字段解析](./images/ch08-007.drawio.svg)
 
 ## 8.11 /etc/shadow 文件
 
@@ -259,4 +259,4 @@ id 用户名
 每行含义：组名:口令:组标识号:组内用户列表  
 
 每行以冒号分隔为 4 个字段：`组名:组口令:GID:组内用户列表`。其中组口令通常为 `x`，实际加密口令存放于 `/etc/gshadow`；第 4 个字段列出以该组作为**附属组**的成员用户名（多个用户以逗号分隔），而以该组作为主组的用户并不会出现在此列表中，其归属需通过 `/etc/passwd` 的 GID 字段判断。因此查询某账户的完整组归属应使用 `id` 命令，而不能仅查看 `/etc/group` 的最后一列。  
-![/etc/group 文件 · 字段解析](./images/linux_p49_img2-beautified.drawio.svg)
+![/etc/group 文件 · 字段解析](./images/ch08-008.drawio.svg)

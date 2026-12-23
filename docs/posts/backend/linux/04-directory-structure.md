@@ -21,7 +21,7 @@ Linux 的文件系统采用层级式的树状目录结构，最上层是根目�
 
 记住一句经典的话：**在 Linux 世界里，一切皆文件。**
 
-![Linux 目录树结构](./images/linux_p27_img1-beautified.png)
+![Linux 目录树结构](./images/ch04-001.png)
 
 ## 4.2 目录结构的具体介绍
 

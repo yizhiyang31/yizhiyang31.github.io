@@ -22,7 +22,7 @@ tag:
 ## 17.2 Shell 是什么
 
 画一个示意图：  
-![第 139 页图片 1](./images/linux_p139_img1.jpeg)
+![第 139 页图片 1](./images/ch17-001.jpeg)
 
 Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核发送请求以便运行程序的界面系统  
 级程序，用户可以用Shell 来启动、挂起、停止甚至是编写一些程序.  
@@ -38,18 +38,18 @@ Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核�
 •需求说明  
 创建一个Shell 脚本，输出`hello world`!  
 看案例：  
-![第 140 页图片 1](./images/linux_p140_img1.jpeg)
+![第 140 页图片 1](./images/ch17-002.jpeg)
 
 ### 17.3.3 脚本的常用执行方式
 
 •方式1(输入脚本的绝对路径或相对路径)  
 1)首先要赋予helloworld.sh 脚本的+x 权限  
 2)执行脚本  
-![第 140 页图片 2](./images/linux_p140_img2.jpeg)
+![第 140 页图片 2](./images/ch17-003.jpeg)
 
 •方式2(sh+脚本)，不推荐  
 说明：不用赋予脚本+x 权限，直接执行即可  
-![第 140 页图片 3](./images/linux_p140_img3.jpeg)
+![第 140 页图片 3](./images/ch17-004.jpeg)
 
 ## 17.4 shell 的变量
 
@@ -58,7 +58,7 @@ Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核�
 1）`Linux Shell` 中的变量分为，系统变量和用户自定义变量。  
 2）系统变量：\$HOME、\$`PWD`、\$SHELL、\$USER 等等  
 比如：`echo $HOME` 等等..  
-![第 141 页图片 1](./images/linux_p141_img1.jpeg)
+![第 141 页图片 1](./images/ch17-005.jpeg)
 
 3）显示当前shell 中所有变量：set  
 ### 17.4.2 shell 变量的定义
@@ -71,10 +71,10 @@ Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核�
 案例1：定义变量A  
 案例2：撤销变量A  
 
-![第 142 页图片 1](./images/linux_p142_img1.jpeg)
+![第 142 页图片 1](./images/ch17-006.jpeg)
 
 案例3：声明静态的变量`B=2`，不能unset  
-![第 142 页图片 2](./images/linux_p142_img2.jpeg)
+![第 142 页图片 2](./images/ch17-007.jpeg)
 
 案例4：可把变量提升为全局环境变量，可供其他shell 程序使用【一会举例。】  
 ### 17.4.3 •定义变量的规则
@@ -87,7 +87,7 @@ Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核�
 1）A=`ls -la` 反引号，运行里面的命令，并把结果返回给变量A  
 2）`A=$`(`ls -la`) 等价于反引号  
 
-![第 143 页图片 1](./images/linux_p143_img1.jpeg)
+![第 143 页图片 1](./images/ch17-008.jpeg)
 
 ## 17.5 设置环境变量
 
@@ -96,12 +96,12 @@ Shell 是一个命令行解释器，它为用户提供了一个向Linux 内核�
 1) `export` 变量名=变量值（功能描述：将shell 变量输出为环境变量）  
 2) `source` 配置文件 （功能描述：让修改后的配置信息立即生效）  
 3) `echo $`变量名 （功能描述：查询环境变量的值）  
-![第 143 页图片 2](./images/linux_p143_img2.jpeg)
+![第 143 页图片 2](./images/ch17-009.jpeg)
 
 ### 17.5.2 快速入门
 
 1) 在/`etc/profile` 文件中定义TOMCAT_HOME 环境变量  
-![第 144 页图片 1](./images/linux_p144_img1.jpeg)
+![第 144 页图片 1](./images/ch17-010.jpeg)
 
 2) 查看环境变量TOMCAT_HOME 的值  
 ```bash
@@ -109,7 +109,7 @@ echo $TOMCAT_HOME
 ```
 
 3) 在另外一个shell 程序中使用TOMCAT_HOME  
-![第 144 页图片 2](./images/linux_p144_img2.jpeg)
+![第 144 页图片 2](./images/ch17-011.jpeg)
 
 注意：在输出TOMCAT_HOME 环境变量前，需要让其生效  
 ```bash
@@ -133,9 +133,9 @@ source /etc/profile
 ### 17.6.3 位置参数变量应用实例
 
 案例：编写一个shell 脚本positionPara.sh ，在脚本中获取到命令行的各个参数信息  
-![第 145 页图片 1](./images/linux_p145_img1.jpeg)
+![第 145 页图片 1](./images/ch17-012.jpeg)
 
-![第 145 页图片 2](./images/linux_p145_img2.jpeg)
+![第 145 页图片 2](./images/ch17-013.jpeg)
 
 ## 17.7 预定义变量
 
@@ -152,7 +152,7 @@ source /etc/profile
 ### 17.7.3 应用实例
 
 在一个shell 脚本中简单使用一下预定义变量  
-![第 146 页图片 1](./images/linux_p146_img1.jpeg)
+![第 146 页图片 1](./images/ch17-014.jpeg)
 
 ## 17.8 运算符
 
@@ -175,20 +175,20 @@ source /etc/profile
 •应用实例  
 案例1：计算（2+3）X4 的值  
 1) \$((运算式))  
-![第 147 页图片 1](./images/linux_p147_img1.jpeg)
+![第 147 页图片 1](./images/ch17-015.jpeg)
 
 2) \$[运算式]  
-![第 147 页图片 2](./images/linux_p147_img2.jpeg)
+![第 147 页图片 2](./images/ch17-016.jpeg)
 
 ```bash
 3) expr
 ```
 
-![第 147 页图片 3](./images/linux_p147_img3.jpeg)
+![第 147 页图片 3](./images/ch17-017.jpeg)
 
 案例2：请求出命令行的两个参数[整数]的和  
 
-![第 148 页图片 1](./images/linux_p148_img1.jpeg)
+![第 148 页图片 1](./images/ch17-018.jpeg)
 
 ## 17.9 条件判断
 
@@ -225,16 +225,16 @@ source /etc/profile
 
 案例1："ok"是否等于"ok"  
 判断语句：  
-![第 149 页图片 1](./images/linux_p149_img1.jpeg)
+![第 149 页图片 1](./images/ch17-019.jpeg)
 
 案例2：23 是否大于等于22  
 判断语句：  
 
-![第 150 页图片 1](./images/linux_p150_img1.jpeg)
+![第 150 页图片 1](./images/ch17-020.jpeg)
 
 案例3：/`root/install.log` 目录中的文件是否存在  
 判断语句：  
-![第 150 页图片 2](./images/linux_p150_img2.jpeg)
+![第 150 页图片 2](./images/ch17-021.jpeg)
 
 ## 17.10流程控制
 
@@ -257,7 +257,7 @@ fi
 •应用实例  
 案例：请编写一个shell 程序，如果输入的参数，大于等于60，则输出"及格了"，如果小于60,  
 则输出"不及格"  
-![第 151 页图片 1](./images/linux_p151_img1.jpeg)
+![第 151 页图片 1](./images/ch17-022.jpeg)
 
 ### 17.10.2 case 语句
 
@@ -289,7 +289,7 @@ fi
 esac  
 •应用实例  
 案例1 ：当命令行参数是1 时，输出"周一", 是2 时，就输出"周二"，其它情况输出 "other"  
-![第 152 页图片 1](./images/linux_p152_img1.jpeg)
+![第 152 页图片 1](./images/ch17-023.jpeg)
 
 ### 17.10.3 for 循环
 
@@ -301,7 +301,7 @@ done
 •应用实例  
 案例1 ：打印命令行输入的参数 【会使用到\$* \$@】  
 
-![第 153 页图片 1](./images/linux_p153_img1.jpeg)
+![第 153 页图片 1](./images/ch17-024.jpeg)
 
 •基本语法2  
 for (( 初始值;循环控制条件;变量变化))  
@@ -310,7 +310,7 @@ do
 done  
 •应用实例  
 案例1 ：从1 加到100 的值输出显示  
-![第 153 页图片 2](./images/linux_p153_img2.jpeg)
+![第 153 页图片 2](./images/ch17-025.jpeg)
 
 ### 17.10.4 while 循环
 
@@ -321,7 +321,7 @@ do
 done  
 •应用实例  
 案例1 ：从命令行输入一个数n，统计从1+..+ n 的值是多少？  
-![第 154 页图片 1](./images/linux_p154_img1.jpeg)
+![第 154 页图片 1](./images/ch17-026.jpeg)
 
 ## 17.11read 读取控制台输入
 
@@ -338,7 +338,7 @@ read(选项)(参数)
 
 案例1：读取控制台输入一个num 值  
 案例2：读取控制台输入一个num 值，在10 秒内输入。  
-![第 155 页图片 1](./images/linux_p155_img1.jpeg)
+![第 155 页图片 1](./images/ch17-027.jpeg)
 
 ## 17.12函数
 
@@ -365,10 +365,10 @@ dirname 文件绝对路径（功能描述：从给定的包含绝对路径的文
 ### 17.12.3 •应用实例
 
 案例1：请返回/`home/aaa/test.txt` 的"test.txt" 部分  
-![第 156 页图片 1](./images/linux_p156_img1.jpeg)
+![第 156 页图片 1](./images/ch17-028.jpeg)
 
 案例2：请返回/`home/aaa/test.txt` 的/`home/aaa`  
-![第 156 页图片 2](./images/linux_p156_img2.jpeg)
+![第 156 页图片 2](./images/ch17-029.jpeg)
 
 ### 17.12.4 自定义函数
 
@@ -387,7 +387,7 @@ Action;
 调用直接写函数名：funname [值]  
 •应用实例  
 案例1：计算输入两个参数的和（read），getSum  
-![第 157 页图片 1](./images/linux_p157_img1.jpeg)
+![第 157 页图片 1](./images/ch17-030.jpeg)
 
 ## 17.13Shell 编程综合案例
 
@@ -403,12 +403,12 @@ Action;
 
 编写一个shell 脚本。  
 思路分析：  
-![第 158 页图片 1](./images/linux_p158_img1.jpeg)
+![第 158 页图片 1](./images/ch17-031.jpeg)
 
 代码实现：  
-![第 158 页图片 2](./images/linux_p158_img2.jpeg)
+![第 158 页图片 2](./images/ch17-032.jpeg)
 
-![第 158 页图片 3](./images/linux_p158_img3.jpeg)
+![第 158 页图片 3](./images/ch17-033.jpeg)
 
-![第 159 页图片 1](./images/linux_p159_img1.jpeg)
+![第 159 页图片 1](./images/ch17-034.jpeg)
 

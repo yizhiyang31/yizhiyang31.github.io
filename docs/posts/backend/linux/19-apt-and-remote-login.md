@@ -18,7 +18,7 @@ tag:
 `apt` 是`Advanced Packaging Tool` 的简称，是一款安装包管理工具。在Ubuntu 下，我们可以使用`apt`  
 命令可用于软件包的安装、删除、清理等，类似于Windows 中的软件管理工具。  
 unbuntu 软件管理的原理示意图：  
-![第 164 页图片 1](./images/linux_p164_img1.jpeg)
+![第 164 页图片 1](./images/ch19-001.jpeg)
 
 ## 19.2 Ubuntu 软件操作的相关命令
 
@@ -41,7 +41,7 @@ unbuntu 软件管理的原理示意图：
 
 ### 19.3.1 原理示意图
 
-![第 165 页图片 1](./images/linux_p165_img1.jpeg)
+![第 165 页图片 1](./images/ch19-002.jpeg)
 
 ### 19.3.2 寻找国内镜像源
 
@@ -50,11 +50,11 @@ https://mirrors.tuna.tsinghua.edu.cn/
 软件的地方，比如Android 手机上可以  
 下载软件的安卓市场；iOS 手机上可  
 以下载软件的AppStore  
-![第 166 页图片 1](./images/linux_p166_img1.jpeg)
+![第 166 页图片 1](./images/ch19-003.jpeg)
 
-![第 166 页图片 2](./images/linux_p166_img2.jpeg)
+![第 166 页图片 2](./images/ch19-004.jpeg)
 
-![第 167 页图片 1](./images/linux_p167_img1.jpeg)
+![第 167 页图片 1](./images/ch19-005.jpeg)
 
 ### 19.3.3 备份Ubuntu 默认的源地址
 
@@ -62,13 +62,13 @@ https://mirrors.tuna.tsinghua.edu.cn/
 sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup
 ```
 
-![第 167 页图片 2](./images/linux_p167_img2.jpeg)
+![第 167 页图片 2](./images/ch19-006.jpeg)
 
-![第 168 页图片 1](./images/linux_p168_img1.jpeg)
+![第 168 页图片 1](./images/ch19-007.jpeg)
 
 ### 19.3.4 更新源服务器列表
 
-![第 168 页图片 2](./images/linux_p168_img2.jpeg)
+![第 168 页图片 2](./images/ch19-008.jpeg)
 
 ## 19.4 Ubuntu 软件安装，卸载的最佳实践
 
@@ -80,19 +80,19 @@ sudo cp /etc/apt/sources.list /etc/apt/sources.list.backup
 sudo apt-get remove vim
 ```
 
-![第 169 页图片 1](./images/linux_p169_img1.jpeg)
+![第 169 页图片 1](./images/ch19-009.jpeg)
 
 ```bash
 sudo apt-get install vim
 ```
 
-![第 169 页图片 2](./images/linux_p169_img2.jpeg)
+![第 169 页图片 2](./images/ch19-010.jpeg)
 
 ```bash
 sudo apt-cache show vim
 ```
 
-![第 169 页图片 3](./images/linux_p169_img3.jpeg)
+![第 169 页图片 3](./images/ch19-011.jpeg)
 
 ## 19.5 使用ssh 远程登录Ubuntu
 
@@ -108,7 +108,7 @@ Irix，以及其他平台，都可运行`SSH`。
 和CentOS 不一样，Ubuntu 默认没有安装SSHD 服务，因此，我们不能进行远程登录。  
 ### 19.5.2 原理示意图：
 
-![第 170 页图片 1](./images/linux_p170_img1.jpeg)
+![第 170 页图片 1](./images/ch19-012.jpeg)
 
 ## 19.6 使用ssh 远程登录Ubuntu
 
@@ -124,14 +124,14 @@ service sshd restart
 ```
 
 执行上面的指令，就启动了sshd 服务。会监听端口22  
-![第 171 页图片 1](./images/linux_p171_img1.jpeg)
+![第 171 页图片 1](./images/ch19-013.jpeg)
 
 ### 19.6.2 在Windows 使用XShell5/XFTP5 登录Ubuntu
 
 前面我们已经安装了XShell5，直接使用即可。  
 注意：使用atguigu 用户登录，需要的时候再`su -` 切换成root 用户  
 
-![第 172 页图片 1](./images/linux_p172_img1.jpeg)
+![第 172 页图片 1](./images/ch19-014.jpeg)
 
 ### 19.6.3 从linux 系统客户机远程登陆linux 系统服务机
 

@@ -25,7 +25,7 @@ tag:
 6：系统重启  
 常用运行级别是3 和5 ，要修改默认的运行级别可改文件 /`etc/inittab` 的`id:5:initdefault:`这一行中的数字  
 运行级别的示意图：  
-![Linux 系统运行级别示意图](./images/linux_p50_img1-beautified.drawio.svg)
+![Linux 系统运行级别示意图](./images/ch09-001.drawio.svg)
 
 ## 9.2 切换到指定运行级别的指令
 
@@ -35,7 +35,7 @@ tag:
 init [012356]
 ```
 
-![设置默认运行级别 · /etc/inittab](./images/linux_p51_initdefault-beautified.drawio.svg)
+![设置默认运行级别 · /etc/inittab](./images/ch09-002.drawio.svg)
   
 
 ### 9.2.2应用实例
@@ -105,7 +105,7 @@ cd: cd [-L|-P] [dir]
 
 百度帮助更直, 虽然上面两个都可以来获取指令帮助，但是需要英语功底，如果英语不太好的，我还是推荐大家  
 直接百度靠谱。`ifconfig`  
-![第 53 页图片 2](./images/linux_p53_img2.jpeg)
+![第 53 页图片 2](./images/ch09-003.jpeg)
 
 ## 9.4 文件目录类
 
@@ -115,7 +115,7 @@ cd: cd [-L|-P] [dir]
 `pwd` (功能描述：显示当前工作目录的绝对路径)  
 - 应用实例  
 案例：显示当前工作目录的绝对路径  
-![第 54 页图片 1](./images/linux_p54_img1.jpeg)
+![第 54 页图片 1](./images/ch09-004.jpeg)
 
 
 ### 9.4.2ls 指令
@@ -127,9 +127,9 @@ ls [选项] [目录或是文件]
   - l ：以列表的方式显示信息  
 - 应用实例  
 案例:查看当前目录的所有内容信息  
-![第 54 页图片 2](./images/linux_p54_img2.jpeg)
+![第 54 页图片 2](./images/ch09-005.jpeg)
 
-![第 55 页图片 1](./images/linux_p55_img1.jpeg)
+![第 55 页图片 1](./images/ch09-006.jpeg)
 
 
 ### 9.4.3cd 指令
@@ -139,7 +139,7 @@ ls [选项] [目录或是文件]
 - 常用参数  
 绝对路径和相对路径  
 如何理解绝对路径和相对路径：  
-![绝对路径与相对路径 · cd 指令](./images/linux_p55_img2-beautified.drawio.svg)
+![绝对路径与相对路径 · cd 指令](./images/ch09-007.drawio.svg)
 
 `cd` ~ 或者`cd` ：回到自己的家目录  
 `cd ..` 回到当前目录的上一级目录  
@@ -176,11 +176,11 @@ cd ~
 -p ：创建多级目录  
 - 应用实例  
 案例1:创建一个目录/`home/dog`  
-![第 56 页图片 1](./images/linux_p56_img1.jpeg)
+![第 56 页图片 1](./images/ch09-008.jpeg)
 
 案例2:创建多级目录/`home/animal/tiger`  
 
-![第 57 页图片 1](./images/linux_p57_img1.jpeg)
+![第 57 页图片 1](./images/ch09-009.jpeg)
   
 
 ### 9.4.5rmdir 指令
@@ -205,7 +205,7 @@ animal  hello  tiger  xf  xm  zwj
 - 使用细节  
 `rmdir` 删除的是空目录，如果目录下有内容时无法删除的。  
 提示：如果需要删除非空目录，需要使用 `rm -rf` 要删除的目录  
-![第 57 页图片 3](./images/linux_p57_img3.jpeg)
+![第 57 页图片 3](./images/ch09-010.jpeg)
   
 
 ### 9.4.6touch 指令
@@ -215,9 +215,9 @@ animal  hello  tiger  xf  xm  zwj
 `touch` 文件名称  
 - 应用实例  
 案例1: 创建一个空文件hello.txt  
-![第 58 页图片 1](./images/linux_p58_img1.jpeg)
+![第 58 页图片 1](./images/ch09-011.jpeg)
 
-![第 58 页图片 2](./images/linux_p58_img2.jpeg)
+![第 58 页图片 2](./images/ch09-012.jpeg)
   
 
 ### 9.4.7cp 指令[重要]
@@ -230,15 +230,15 @@ animal  hello  tiger  xf  xm  zwj
 - 应用实例  
 案例1: 将/`home/aaa.txt` 拷贝到 /`home/bbb` 目录下[拷贝单个文件]  
 
-![第 59 页图片 1](./images/linux_p59_img1.jpeg)
+![第 59 页图片 1](./images/ch09-013.jpeg)
 
 案例2: 递归复制整个文件夹，举例  
 将/`home/test` 整个目录拷贝到/`home/zwj` 目录  
-![第 59 页图片 2](./images/linux_p59_img2.jpeg)
+![第 59 页图片 2](./images/ch09-014.jpeg)
 
 - 使用细节  
 强制覆盖不提示的方法：\`cp`  
-![第 59 页图片 3](./images/linux_p59_img3.jpeg)
+![第 59 页图片 3](./images/ch09-015.jpeg)
   
 
 技术小技巧：  
@@ -254,15 +254,15 @@ animal  hello  tiger  xf  xm  zwj
 -f ：强制删除不提示  
 - 应用实例  
 案例1: 将/`home/aaa.txt` 删除  
-![第 60 页图片 1](./images/linux_p60_img1.jpeg)
+![第 60 页图片 1](./images/ch09-016.jpeg)
 
 案例2: 递归删除整个文件夹/`home/bbb`  
-![第 60 页图片 2](./images/linux_p60_img2.jpeg)
+![第 60 页图片 2](./images/ch09-017.jpeg)
 
 
 - 使用细节  
 强制删除不提示的方法：带上-f 参数即可  
-![第 60 页图片 3](./images/linux_p60_img3.jpeg)
+![第 60 页图片 3](./images/ch09-018.jpeg)
 
 
 ### 9.4.9mv 指令
@@ -273,10 +273,10 @@ animal  hello  tiger  xf  xm  zwj
 `mv /temp/movefile /targetFolder` (功能描述：移动文件)  
 - 应用实例  
 案例1: 将/`home/aaa.txt` 文件重新命名为pig.txt  
-![第 61 页图片 1](./images/linux_p61_img1.jpeg)
+![第 61 页图片 1](./images/ch09-019.jpeg)
 
 案例2:将/`home/pig.txt` 文件移动到/root 目录下  
-![第 61 页图片 2](./images/linux_p61_img2.jpeg)
+![第 61 页图片 2](./images/ch09-020.jpeg)
 
 
 ### 9.4.10 cat 指令
@@ -289,7 +289,7 @@ animal  hello  tiger  xf  xm  zwj
 
 - 应用实例  
 案例1: /`etc/profile` 文件内容，并显示行号  
-![第 62 页图片 1](./images/linux_p62_img1.jpeg)
+![第 62 页图片 1](./images/ch09-021.jpeg)
 
 - 使用细节  
 `cat` 只能浏览文件，而不能修改文件，为了浏览方便，一般会带上 管道命令| `more`  
@@ -338,7 +338,7 @@ animal  hello  tiger  xf  xm  zwj
 - 操作说明  
 - 应用实例  
 案例: 采用`less` 查看一个大文件文件/`opt/`金庸-射雕英雄传txt 精校版.txt  
-![第 63 页图片 2](./images/linux_p63_img2.jpeg)
+![第 63 页图片 2](./images/ch09-022.jpeg)
 
 
 快捷键  
@@ -362,21 +362,21 @@ animal  hello  tiger  xf  xm  zwj
 \>> 追加：不会覆盖原来文件的内容，而是追加到文件的尾部。  
 - 基本语法  
 1) `ls -l` >文件 （功能描述：列表的内容写入文件a.txt 中（覆盖写））  
-![第 64 页图片 2](./images/linux_p64_img2.jpeg)
+![第 64 页图片 2](./images/ch09-023.jpeg)
 
 说明：`ls -l` > a.txt , 将`ls -l` 的显示的内容覆盖写入到a.txt 文件，如果该文件不存在，就创建该文  
 件。  
 
 2) `ls -al` >>文件 （功能描述：列表的内容追加到文件aa.txt 的末尾）  
-![第 65 页图片 1](./images/linux_p65_img1.jpeg)
+![第 65 页图片 1](./images/ch09-024.jpeg)
 
 3) `cat` 文件1 > 文件2 （功能描述：将文件1 的内容覆盖到文件2）  
-![第 65 页图片 2](./images/linux_p65_img2.jpeg)
+![第 65 页图片 2](./images/ch09-025.jpeg)
 
 4) `echo` "内容" >> 文件  
 - 应用实例  
 案例1: 将/home 目录下的文件列表写入到/`home/info.txt` 中  
-![第 65 页图片 3](./images/linux_p65_img3.jpeg)
+![第 65 页图片 3](./images/ch09-026.jpeg)
 
 案例2: 将当前日历信息追加到 /`home/mycal` 文件中[提示`cal` ]  
 
@@ -394,7 +394,7 @@ animal  hello  tiger  xf  xm  zwj
 `echo` [选项] [输出内容]  
 - 应用实例  
 案例: 使用`echo` 指令输出环境变量,输出当前的环境路径。  
-![第 66 页图片 2](./images/linux_p66_img2.jpeg)
+![第 66 页图片 2](./images/ch09-027.jpeg)
 
 案例: 使用`echo` 指令输出hello,world!  
 ### 9.4.15 head 指令
@@ -406,7 +406,7 @@ animal  hello  tiger  xf  xm  zwj
 - 应用实例  
 案例: 查看/`etc/profile` 的前面5 行代码  
 
-![第 67 页图片 1](./images/linux_p67_img1.jpeg)
+![第 67 页图片 1](./images/ch09-028.jpeg)
 
 ### 9.4.16 tail 指令
 
@@ -417,11 +417,11 @@ animal  hello  tiger  xf  xm  zwj
 3) `tail -f` 文件 （功能描述：实时追踪该文档的所有更新，工作经常使用）  
 - 应用实例  
 案例1: 查看/`etc/profile` 最后5 行的代码  
-![第 67 页图片 2](./images/linux_p67_img2.jpeg)
+![第 67 页图片 2](./images/ch09-029.jpeg)
 
 案例2: 实时监控mydate.txt , 看看到文件有变化时，是否看到，实时的追加日期  
 
-![第 68 页图片 1](./images/linux_p68_img1.jpeg)
+![第 68 页图片 1](./images/ch09-030.jpeg)
 
 ### 9.4.17 ln 指令
 
@@ -430,10 +430,10 @@ animal  hello  tiger  xf  xm  zwj
 `ln -s` [原文件或目录] [软链接名] （功能描述：给原文件创建一个软链接）  
 - 应用实例  
 案例1: 在/home 目录下创建一个软连接linkToRoot，连接到/root 目录  
-![第 68 页图片 2](./images/linux_p68_img2.jpeg)
+![第 68 页图片 2](./images/ch09-031.jpeg)
 
 案例2: 删除软连接linkToRoot  
-![第 68 页图片 3](./images/linux_p68_img3.jpeg)
+![第 68 页图片 3](./images/ch09-032.jpeg)
 
 - 细节说明  
 当我们使用`pwd` 指令查看目录时，仍然看到的是软链接所在目录。  
@@ -470,7 +470,7 @@ animal  hello  tiger  xf  xm  zwj
 
 案例3：执行历史编号为5 的指令  
 
-![第 70 页图片 1](./images/linux_p70_img1.jpeg)
+![第 70 页图片 1](./images/ch09-033.jpeg)
 
 ## 9.5时间日期类
 
@@ -505,7 +505,7 @@ animal  hello  tiger  xf  xm  zwj
 
 案例3: 显示当前时间年月日时分秒  
 
-![第 71 页图片 1](./images/linux_p71_img1.jpeg)
+![第 71 页图片 1](./images/ch09-034.jpeg)
 
 ### 9.5.2date 指令-设置日期
 
@@ -513,7 +513,7 @@ animal  hello  tiger  xf  xm  zwj
 `date -s` 字符串时间  
 - 应用实例  
 案例1: 设置系统当前时间，比如设置成2018-10-10 11:22:22  
-![第 71 页图片 2](./images/linux_p71_img2.jpeg)
+![第 71 页图片 2](./images/ch09-035.jpeg)
 
 ### 9.5.3cal 指令
 
@@ -537,7 +537,7 @@ animal  hello  tiger  xf  xm  zwj
 说明：`cal` 不带选项时显示本月的日历，方框标出的 10 即当天（今日高亮）。
 
 案例2: 显示2020 年日历  
-![第 72 页图片 2](./images/linux_p72_img2.jpeg)
+![第 72 页图片 2](./images/ch09-036.jpeg)
 
 ## 9.6搜索查找类
 
@@ -559,27 +559,27 @@ animal  hello  tiger  xf  xm  zwj
 - 应用实例  
 案例1: 按文件名：根据名称查找/home 目录下的hello.txt 文件  
 
-![第 73 页图片 1](./images/linux_p73_img1.jpeg)
+![第 73 页图片 1](./images/ch09-037.jpeg)
 
 案例2：按拥有者：查找/opt 目录下，用户名称为nobody 的文件  
-![第 73 页图片 2](./images/linux_p73_img2.jpeg)
+![第 73 页图片 2](./images/ch09-038.jpeg)
 
 案例3：查找整个linux 系统下大于20m 的文件（+n 大于 -n 小于 n 等于）  
-![第 73 页图片 3](./images/linux_p73_img3.jpeg)
+![第 73 页图片 3](./images/ch09-039.jpeg)
 
-![第 73 页图片 4](./images/linux_p73_img4.jpeg)
+![第 73 页图片 4](./images/ch09-040.jpeg)
 
-![第 73 页图片 5](./images/linux_p73_img5.jpeg)
+![第 73 页图片 5](./images/ch09-041.jpeg)
 
 ```bash
 1m = 1024k
 ```
 
-![第 73 页图片 6](./images/linux_p73_img6.jpeg)
+![第 73 页图片 6](./images/ch09-042.jpeg)
 
 查询 / 目录下，所有.txt 的文件  
 
-![第 74 页图片 1](./images/linux_p74_img1.jpeg)
+![第 74 页图片 1](./images/ch09-043.jpeg)
 
 ### 9.6.2locate 指令
 
@@ -593,7 +593,7 @@ locate 搜索文件
 据库。  
 - 应用实例  
 案例1: 请使用locate 指令快速定位hello.txt 文件所在目录  
-![第 74 页图片 2](./images/linux_p74_img2.jpeg)
+![第 74 页图片 2](./images/ch09-044.jpeg)
 
 ### 9.6.3 grep 指令和管道符号 |
 
@@ -611,7 +611,7 @@ locate 搜索文件
 
 - 应用实例  
 案例1: 请在hello.txt 文件中，查找 "yes" 所在行，并且显示行号  
-![第 75 页图片 2](./images/linux_p75_img2.jpeg)
+![第 75 页图片 2](./images/ch09-045.jpeg)
 
 ## 9.7压缩和解压类
 
@@ -624,10 +624,10 @@ locate 搜索文件
 gunzip 文件.gz （功能描述：解压缩文件命令）  
 - 应用实例  
 案例1: `gzip` 压缩，将/home 下的hello.txt 文件进行压缩  
-![第 76 页图片 1](./images/linux_p76_img1.jpeg)
+![第 76 页图片 1](./images/ch09-046.jpeg)
 
 案例2: gunzip 压缩，将/home 下的hello.txt.gz 文件进行解压缩  
-![第 76 页图片 2](./images/linux_p76_img2.jpeg)
+![第 76 页图片 2](./images/ch09-047.jpeg)
 
 细节说明  
 当我们使用`gzip` 对文件进行压缩后，不会保留原来的文件。  
@@ -644,12 +644,12 @@ gunzip 文件.gz （功能描述：解压缩文件命令）
 -d<目录> ：指定解压后文件的存放目录  
 - 应用实例  
 案例1: 将/home 下的所有文件进行压缩成mypackage.zip  
-![第 77 页图片 1](./images/linux_p77_img1.jpeg)
+![第 77 页图片 1](./images/ch09-048.jpeg)
 
-![第 77 页图片 2](./images/linux_p77_img2.jpeg)
+![第 77 页图片 2](./images/ch09-049.jpeg)
 
 案例2: 将mypackge.zip 解压到/`opt/tmp` 目录下  
-![第 77 页图片 3](./images/linux_p77_img3.jpeg)
+![第 77 页图片 3](./images/ch09-050.jpeg)
 
 ### 9.7.3 tar 指令
 
@@ -671,17 +671,17 @@ gunzip 文件.gz （功能描述：解压缩文件命令）
 
 - 应用实例  
 案例1: 压缩多个文件，将/`home/a1.txt` 和/`home/a2.txt` 压缩成 a.tar.gz  
-![第 78 页图片 2](./images/linux_p78_img2.jpeg)
+![第 78 页图片 2](./images/ch09-051.jpeg)
 
 案例2: 将/home 的文件夹压缩成myhome.tar.gz  
-![第 78 页图片 3](./images/linux_p78_img3.jpeg)
+![第 78 页图片 3](./images/ch09-052.jpeg)
 
 案例3: 将a.tar.gz 解压到当前目录  
-![第 78 页图片 4](./images/linux_p78_img4.jpeg)
+![第 78 页图片 4](./images/ch09-053.jpeg)
 
 案例4: 将myhome.tar.gz 解压到/`opt/` 目录下  
 
-![第 79 页图片 1](./images/linux_p79_img1.jpeg)
+![第 79 页图片 1](./images/ch09-054.jpeg)
 
 指定解压到的那个目录，事先要存在才能成功，否则会报错。  
 

@@ -24,13 +24,13 @@ Ubuntu 和Centos 都是基于`GNU/Linux` 内核的，因此基本使用和Centos
 的各种指令可以通用，同学们在学习和使用Ubuntu 的过程中，会发现各种操作指令在前面学习CentOS  
 都使用过。只是界面和预安装的软件有所差别。  
 Ubuntu 下载地址：http://cn.ubuntu.com/download/  
-![第 160 页图片 1](./images/linux_p160_img1.jpeg)
+![第 160 页图片 1](./images/ch18-001.jpeg)
 
 ## 18.2 Ubuntu 的安装
 
 ### 18.2.1 安装的步骤
 
-![第 160 页图片 2](./images/linux_p160_img2.jpeg)
+![第 160 页图片 2](./images/ch18-002.jpeg)
 
 尚硅谷`Python`安装Ubuntu.zip  
 ### 18.2.2 设置Ubuntu 支持中文
@@ -48,7 +48,7 @@ ubuntu 是联网的）。
 们如果希望默认显示用中文，则应该将“汉语（中国）”设置为第一位。设置方法是拖动，鼠标单击  
 “汉语（中国）”，当底色变化（表示选中了）后，按住鼠标左键不松手，向上拖动放置到第一位。  
 4.设置后不会即刻生效，需要下一次登录时才会生效。  
-![第 161 页图片 1](./images/linux_p161_img1.jpeg)
+![第 161 页图片 1](./images/ch18-003.jpeg)
 
 ## 18.3 Ubuntu 的roo 用户
 
@@ -65,7 +65,7 @@ ubuntu 是联网的）。
 提示符\$代表一般用户，提示符#代表root 用户。  
 3) 输入`exit` 命令，退出root 并返回一般用户  
 4) 以后就可以使用root 用户了  
-![第 162 页图片 1](./images/linux_p162_img1.jpeg)
+![第 162 页图片 1](./images/ch18-004.jpeg)
 
 ## 18.4 Ubuntu 下开发Python
 
@@ -73,7 +73,7 @@ ubuntu 是联网的）。
 
 安装好Ubuntu 后，默认就已经安装好`Python` 的开发环境[Python2.7 和 Python3.5]。  
 
-![第 163 页图片 1](./images/linux_p163_img1.jpeg)
+![第 163 页图片 1](./images/ch18-005.jpeg)
 
 ### 18.4.2 在Ubuntu 下开发一个Python 程序
 
@@ -83,8 +83,8 @@ ubuntu 是联网的）。
 apt install vim
 ```
 
-![第 163 页图片 2](./images/linux_p163_img2.jpeg)
+![第 163 页图片 2](./images/ch18-006.jpeg)
 
 2) `python3 hello.py` [运行hello.py]  
-![第 163 页图片 3](./images/linux_p163_img3.jpeg)
+![第 163 页图片 3](./images/ch18-007.jpeg)
 

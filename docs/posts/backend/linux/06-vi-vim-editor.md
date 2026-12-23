@@ -71,7 +71,7 @@ tag:
 2) 按 `i` 进入插入模式，输入 Java 代码。
 3) 按 `Esc` 回到正常模式，再输入 `:wq` 保存并退出。
 
-![在 vim 中编辑 Hello.java 的界面](./images/linux_p38_vim-java-beautified.drawio.svg)
+![在 vim 中编辑 Hello.java 的界面](./images/ch06-001.drawio.svg)
 
 输入的 Java 代码如下：
 
@@ -87,7 +87,7 @@ public class Hello {
 
 三种模式的转换关系：正常模式按 `i`/`a`/`o` 等进入插入模式，按 `:` 进入命令行模式；插入模式和命令行模式均可通过 `Esc` 返回正常模式。插入模式与命令行模式之间不能直接切换，必须先回到正常模式。
 
-![第 39 页图片 1](./images/linux_p39_img1.png)
+![第 39 页图片 1](./images/ch06-002.png)
 
 ## 6.5 快捷键的使用案例
 
@@ -106,6 +106,6 @@ public class Hello {
 
 ## 6.6 vim 和 vi 的快捷键键盘一览图
 
-![vi / vim 快捷键速查图 · 键盘图](./images/vim-cheatsheet-page1.png)
+![vi / vim 快捷键速查图 · 键盘图](./images/ch06-003.png)
 
-![vi / vim 快捷键速查图 · 命令与备注](./images/vim-cheatsheet-page2.png)
+![vi / vim 快捷键速查图 · 命令与备注](./images/ch06-004.png)
