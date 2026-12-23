@@ -4,7 +4,7 @@
 
 ### 1.1 如何提升数据库并发能力
 
-![图 1-1](./images/18-master-slave-replication/p01_001.png)
+![图 1-1](./images/ch18-001.png)
 
 此外，一般应用对数据库而言都是“ 读多写少 ”，也就说对数据库读取数据的压力比较大，有一个思路就是采用数据库集群的方案，做 主从架构 、进行 读写分离 ，这样同样可以提升数据库的并发处理能力。但并不是所有的应用都需要对数据库进行主从架构的设置，毕竟设置架构本身是有成本的。
 
@@ -16,7 +16,7 @@
 
 **第1个作用：读写分离。**
 
-![图 2-2](./images/18-master-slave-replication/p02_002.png)
+![图 2-2](./images/ch18-002.png)
 
 **第2个作用就是数据备份。**
 
@@ -32,7 +32,7 @@
 
 实际上主从同步的原理就是基于 binlog 进行数据同步的。在主从复制过程中，会基于`3`个线程 来操作，一个主库线程，两个从库线程。
 
-![图 2-3](./images/18-master-slave-replication/p02_003.png)
+![图 2-3](./images/ch18-003.png)
 
 二进制日志转储线程 （Binlog dump thread）是一个主库线程。当从库线程连接的时候， 主库可以将二进制日志发送给从库，当主库读取事件（Event）的时候，会在 Binlog 上 加锁 ，读取完成之后，再将锁释放掉。
 
@@ -40,7 +40,7 @@
 
 从库` SQL`线程 会读取从库中的中继日志，并且执行日志中的事件，将从库中的数据与主库保持同步。
 
-![图 3-4](./images/18-master-slave-replication/p03_004.png)
+![图 3-4](./images/ch18-004.png)
 
 **复制三步骤**
 
@@ -68,7 +68,7 @@
 
 一台 主机 用于处理所有 写请求 ，一台 从机 负责所有 读请求 ，架构图如下：
 
-![图 3-5](./images/18-master-slave-replication/p03_005.png)
+![图 3-5](./images/ch18-005.png)
 
 ### 3.1 准备工作
 
@@ -260,7 +260,7 @@ Last_IO_Error: error connecting to master 'slave1@192.168.1.150:3306' - retry-ti
 show master status;
 ```
 
-![图 7-6](./images/18-master-slave-replication/p07_006.png)
+![图 7-6](./images/ch18-006.png)
 
 记录下File和Position的值
 
@@ -287,9 +287,9 @@ MASTER_HOST='192.168.1.150',MASTER_USER='slave1',MASTER_PASSWORD='123456',MASTER
 ILE='atguigu-bin.000007',MASTER_LOG_POS=154;
 ```
 
-![图 7-7](./images/18-master-slave-replication/p07_007.png)
+![图 7-7](./images/ch18-007.png)
 
-![图 7-8](./images/18-master-slave-replication/p07_008.png)
+![图 7-8](./images/ch18-008.png)
 
 **步骤2：**
 
@@ -298,11 +298,11 @@ ILE='atguigu-bin.000007',MASTER_LOG_POS=154;
 START SLAVE;
 ```
 
-![图 7-9](./images/18-master-slave-replication/p07_009.png)
+![图 7-9](./images/ch18-009.png)
 
 如果报错：
 
-![图 8-10](./images/18-master-slave-replication/p08_010.png)
+![图 8-10](./images/ch18-010.png)
 
 可以执行如下操作，删除之前的relay_log信息。然后重新执行 CHANGE MASTER TO ...语句即可。
 
@@ -316,7 +316,7 @@ START SLAVE;
 SHOW SLAVE STATUS\G;
 ```
 
-![图 8-11](./images/18-master-slave-replication/p08_011.png)
+![图 8-11](./images/ch18-011.png)
 
 上面两个参数都是Yes，则说明主从配置成功！
 
@@ -331,7 +331,7 @@ SHOW SLAVE STATUS\G;
   6. 主服务器mysql权限
 ```
 
-![图 9-12](./images/18-master-slave-replication/p09_012.png)
+![图 9-12](./images/ch18-012.png)
 
 ### 3.6 测试
 
@@ -356,7 +356,7 @@ stop slave;
 
 如果停止从服务器复制功能，再使用需要重新配置主从。否则会报错如下：
 
-![图 9-13](./images/18-master-slave-replication/p09_013.png)
+![图 9-13](./images/ch18-013.png)
 
 重新配置主从，需要在从机上执行：
 
@@ -369,9 +369,9 @@ stop slave;
 
 **搭建主从复制：双主双从**
 
-![图 10-14](./images/18-master-slave-replication/p10_014.png)
+![图 10-14](./images/ch18-014.png)
 
-![图 10-15](./images/18-master-slave-replication/p10_015.png)
+![图 10-15](./images/ch18-015.png)
 
 ## 4. 同步数据一致性问题
 
@@ -427,17 +427,17 @@ stop slave;
 
 如果操作的数据存储在同一个数据库中，那么对数据进行更新的时候，可以对记录加写锁，这样在读取的时候就不会发生数据不一致的情况。但这时从库的作用就是 备份 ，并没有起到 读写分离 ，分担主库读压力 的作用。
 
-![图 11-16](./images/18-master-slave-replication/p11_016.png)
+![图 11-16](./images/ch18-016.png)
 
 读写分离情况下，解决主从同步中数据不一致的问题， 就是解决主从之间 数据复制方式 的问题，如果按照数据一致性 从弱到强 来进行划分，有以下 3 种复制方式。
 
 #### 方法 1：异步复制
 
-![图 12-17](./images/18-master-slave-replication/p12_017.png)
+![图 12-17](./images/ch18-017.png)
 
 #### 方法 2：半同步复制
 
-![图 12-18](./images/18-master-slave-replication/p12_018.png)
+![图 12-18](./images/ch18-018.png)
 
 #### 方法 3：组复制
 
@@ -451,7 +451,7 @@ stop slave;
 
 在一个复制组内有多个节点组成，它们各自维护了自己的数据副本，并且在一致性协议层实现了原子消息和全局有序消息，从而保证组内数据的一致性。
 
-![图 13-19](./images/18-master-slave-replication/p13_019.png)
+![图 13-19](./images/ch18-019.png)
 
 MGR 将 MySQL 带入了数据强一致性的时代，是一个划时代的创新，其中一个重要的原因就是MGR 是基于 Paxos 协议的。Paxos 算法是由 2013 年的图灵奖获得者 Leslie Lamport 于 1990 年提出的，有关这个算法的决策机制可以搜一下。事实上，Paxos 算法提出来之后就作为 分布式一致性算法 被广泛应用，比如Apache 的 ZooKeeper 也是基于 Paxos 实现的。
 
@@ -463,7 +463,7 @@ MGR 将 MySQL 带入了数据强一致性的时代，是一个划时代的创新
 
 采用中间件的方法有很明显的优势， 功能强大 ， 使用简单 。但因为在客户端和数据库之间增加了中间件层会有一些 性能损耗 ，同时商业中间件也是有使用成本的。我们也可以考虑采取一些优秀的开源工具。
 
-![图 13-20](./images/18-master-slave-replication/p13_020.png)
+![图 13-20](./images/ch18-020.png)
 
 ①`Cobar`属于阿里B2B事业群，始于2008年，在阿里服役3年多，接管3000+个MySQL数据库的schema,集群日处理在线SQL请求50亿次以上。由于Cobar发起人的离职，Cobar停止维护。
 
@@ -481,13 +481,13 @@ MGR 将 MySQL 带入了数据强一致性的时代，是一个划时代的创新
 
 ⑧`MySQLRoute`是MySQL官方Oracle公司发布的中间件
 
-![图 14-21](./images/18-master-slave-replication/p14_021.png)
+![图 14-21](./images/ch18-021.png)
 
-![图 14-22](./images/18-master-slave-replication/p14_022.png)
+![图 14-22](./images/ch18-022.png)
 
 主备切换：
 
-![图 15-23](./images/18-master-slave-replication/p15_023.png)
+![图 15-23](./images/ch18-023.png)
 
 主动切换
 

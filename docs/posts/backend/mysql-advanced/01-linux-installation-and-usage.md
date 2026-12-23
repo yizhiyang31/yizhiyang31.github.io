@@ -1,6 +1,6 @@
 # 第01章_Linux下MySQL的安装与使用
 
-![图 1-1](./images/01-linux-installation-and-usage/p01_001.png)
+![图 1-1](./images/ch01-001.png)
 
 ## 1. 安装前说明
 
@@ -43,11 +43,11 @@ systemctl status mysqld.service
 
 如果存在mysql-libs的旧版本包，显示如下：
 
-![图 2-2](./images/01-linux-installation-and-usage/p02_002.png)
+![图 2-2](./images/ch01-002.png)
 
 如果不存在mysql-lib的版本，显示如下：
 
-![图 2-3](./images/01-linux-installation-and-usage/p02_003.png)
+![图 2-3](./images/ch01-003.png)
 
 ### 1.3 MySQL的卸载
 
@@ -123,17 +123,17 @@ rm -rf /etc/my.cnf
 然后，点击 MySQL Community(GPL) Downloads
 ```
 
-![图 3-4](./images/01-linux-installation-and-usage/p03_004.png)
+![图 3-4](./images/ch01-004.png)
 
 **3. 点击 MySQL Community Server**
 
-![图 4-5](./images/01-linux-installation-and-usage/p04_005.png)
+![图 4-5](./images/ch01-005.png)
 
 **4. 在General Availability(GA) Releases中选择适合的版本**
 
 如果安装Windows 系统下MySQL ，推荐下载`MSI`安装程序 ；点击`Go to Download Page`进行下载即可
 
-![图 4-6](./images/01-linux-installation-and-usage/p04_006.png)
+![图 4-6](./images/ch01-006.png)
 
 Windows下的MySQL安装有两种安装程序
 
@@ -151,7 +151,7 @@ Windows下的MySQL安装有两种安装程序
 
 .rpm包的一般格式：
 
-![图 5-7](./images/01-linux-installation-and-usage/p05_007.png)
+![图 5-7](./images/ch01-007.png)
 
 **方式2：yum命令**
 
@@ -178,15 +178,15 @@ Windows下的MySQL安装有两种安装程序
 
 包。包括了所有下面的组件。不需要一个一个下载了。
 
-![图 5-8](./images/01-linux-installation-and-usage/p05_008.png)
+![图 5-8](./images/ch01-008.png)
 
 **6. 下载的tar包，用压缩工具打开**
 
-![图 5-9](./images/01-linux-installation-and-usage/p05_009.png)
+![图 5-9](./images/ch01-009.png)
 
 解压后rpm安装包 （红框为抽取出来的安装包）
 
-![图 6-10](./images/01-linux-installation-and-usage/p06_010.png)
+![图 6-10](./images/ch01-010.png)
 
 ### 2.3 CentOS7下检查MySQL依赖
 
@@ -198,7 +198,7 @@ Windows下的MySQL安装有两种安装程序
 chmod -R 777 /tmp
 ```
 
-![图 6-11](./images/01-linux-installation-and-usage/p06_011.png)
+![图 6-11](./images/ch01-011.png)
 
 #### 2. 安装前，检查依赖
 
@@ -208,7 +208,7 @@ rpm -qa|grep libaio
 
 如果存在libaio包如下：
 
-![图 6-12](./images/01-linux-installation-and-usage/p06_012.png)
+![图 6-12](./images/ch01-012.png)
 
 ```shell
 rpm -qa|grep net-tools
@@ -216,7 +216,7 @@ rpm -qa|grep net-tools
 
 如果存在net-tools包如下：
 
-![图 6-13](./images/01-linux-installation-and-usage/p06_013.png)
+![图 6-13](./images/ch01-013.png)
 
 ```shell
 rpm -qa|grep net-tools
@@ -248,15 +248,15 @@ rpm -ivh mysql-community-server-8.0.25-1.el7.x86_64.rpm
 
 -`h`, --hash 软件包安装的时候列出哈希标记 (和 -v 一起使用效果更好)，展示进度条
 
-![图 7-14](./images/01-linux-installation-and-usage/p07_014.png)
+![图 7-14](./images/ch01-014.png)
 
 #### 2. 安装过程截图
 
-![图 7-15](./images/01-linux-installation-and-usage/p07_015.png)
+![图 7-15](./images/ch01-015.png)
 
 安装过程中可能的报错信息：
 
-![图 7-16](./images/01-linux-installation-and-usage/p07_016.png)
+![图 7-16](./images/ch01-016.png)
 
 一个命令：**yum remove mysql-libs** 解决，清除之前安装过的依赖即可
 
@@ -270,7 +270,7 @@ mysql --version
 mysqladmin --version
 ```
 
-![图 8-17](./images/01-linux-installation-and-usage/p08_017.png)
+![图 8-17](./images/ch01-017.png)
 
 执行如下命令，查看是否安装成功。需要增加 -i 不用去区分大小写，否则搜索不到。
 
@@ -278,7 +278,7 @@ mysqladmin --version
 rpm -qa|grep -i mysql
 ```
 
-![图 8-18](./images/01-linux-installation-and-usage/p08_018.png)
+![图 8-18](./images/ch01-018.png)
 
 #### 4. 服务的初始化
 
@@ -296,7 +296,7 @@ mysqld --initialize --user=mysql
 cat /var/log/mysqld.log
 ```
 
-![图 8-19](./images/01-linux-installation-and-usage/p08_019.png)
+![图 8-19](./images/ch01-019.png)
 
 root@localhost: 后面就是初始化的密码
 
@@ -312,7 +312,7 @@ root@localhost: 后面就是初始化的密码
 
 `mysqld`这个可执行文件就代表着`MySQL`服务器程序，运行这个可执行文件就可以直接启动一个服务器进程。
 
-![图 9-20](./images/01-linux-installation-and-usage/p09_020.png)
+![图 9-20](./images/ch01-020.png)
 
 查看进程：
 
@@ -320,7 +320,7 @@ root@localhost: 后面就是初始化的密码
 ps -ef | grep -i mysql
 ```
 
-![图 9-21](./images/01-linux-installation-and-usage/p09_021.png)
+![图 9-21](./images/ch01-021.png)
 
 #### 6. 查看MySQL服务是否自启动
 
@@ -328,7 +328,7 @@ ps -ef | grep -i mysql
 systemctl list-unit-files|grep mysqld.service
 ```
 
-![图 9-22](./images/01-linux-installation-and-usage/p09_022.png)
+![图 9-22](./images/ch01-022.png)
 
 默认是enabled。
 
@@ -338,7 +338,7 @@ systemctl list-unit-files|grep mysqld.service
 systemctl enable mysqld.service
 ```
 
-![图 9-23](./images/01-linux-installation-and-usage/p09_023.png)
+![图 9-23](./images/ch01-023.png)
 
 如果希望不进行自启动，运行如下命令设置
 
@@ -346,7 +346,7 @@ systemctl enable mysqld.service
 systemctl disable mysqld.service
 ```
 
-![图 9-24](./images/01-linux-installation-and-usage/p09_024.png)
+![图 9-24](./images/ch01-024.png)
 
 ## 3. MySQL登录
 
@@ -354,7 +354,7 @@ systemctl disable mysqld.service
 
 通过`mysql`-`hlocalhost`-`P3306`-`uroot`-`p`进行登录，在Enter password：录入初始化密码
 
-![图 10-25](./images/01-linux-installation-and-usage/p10_025.png)
+![图 10-25](./images/ch01-025.png)
 
 ### 3.2 修改密码
 
@@ -368,11 +368,11 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
 
 5.7版本之后（不含5.7），mysql加入了全新的密码安全机制。设置新密码太简单会报错。
 
-![图 10-26](./images/01-linux-installation-and-usage/p10_026.png)
+![图 10-26](./images/ch01-026.png)
 
 改为更复杂的密码规则之后，设置成功，可以正常使用数据库了
 
-![图 10-27](./images/01-linux-installation-and-usage/p10_027.png)
+![图 10-27](./images/ch01-027.png)
 
 ### 3.3 设置远程登录
 
@@ -380,7 +380,7 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
 
 在用SQLyog或Navicat中配置远程连接Mysql数据库时遇到如下报错信息，这是由于Mysql配置了不支持远程连接引起的。
 
-![图 11-28](./images/01-linux-installation-and-usage/p11_028.png)
+![图 11-28](./images/ch01-028.png)
 
 #### 2. 确认网络
 
@@ -394,11 +394,11 @@ ALTER USER 'root'@'localhost' IDENTIFIED BY 'new_password';
 
 拓展：`telnet`命令开启 :
 
-![图 11-29](./images/01-linux-installation-and-usage/p11_029.png)
+![图 11-29](./images/ch01-029.png)
 
-![图 11-30](./images/01-linux-installation-and-usage/p11_030.png)
+![图 11-30](./images/ch01-030.png)
 
-![图 12-31](./images/01-linux-installation-and-usage/p12_031.png)
+![图 12-31](./images/ch01-031.png)
 
 #### 3. 关闭防火墙或开放端口
 
@@ -452,7 +452,7 @@ use mysql;
 select Host,User from user;
 ```
 
-![图 13-32](./images/01-linux-installation-and-usage/p13_032.png)
+![图 13-32](./images/ch01-032.png)
 
 可以看到root用户的当前主机配置信息为localhost。
 
@@ -468,7 +468,7 @@ update user set host = '%' where user ='root';
 
 Host设置了“%”后便可以允许远程访问。
 
-![图 13-33](./images/01-linux-installation-and-usage/p13_033.png)
+![图 13-33](./images/ch01-033.png)
 
 Host修改完成后记得执行flush privileges使配置立即生效：
 
@@ -482,7 +482,7 @@ flush privileges;
 
 如果是 MySQL8 版本，连接时还会出现如下问题：
 
-![图 14-34](./images/01-linux-installation-and-usage/p14_034.png)
+![图 14-34](./images/ch01-034.png)
 
 配置新连接报错：错误号码 2058，分析是 mysql 密码加密方法变了。
 
@@ -699,21 +699,21 @@ show variables like '%char%';
 
 MySQL8.0中执行：
 
-![图 19-35](./images/01-linux-installation-and-usage/p19_035.png)
+![图 19-35](./images/ch01-035.png)
 
 MySQL5.7中执行：
 
 MySQL 5.7 默认的客户端和服务器都用了`latin1`，不支持中文，保存中文会报错。MySQL5.7截图如下：
 
-![图 20-36](./images/01-linux-installation-and-usage/p20_036.png)
+![图 20-36](./images/ch01-036.png)
 
 在MySQL5.7中添加中文数据时，报错：
 
-![图 20-37](./images/01-linux-installation-and-usage/p20_037.png)
+![图 20-37](./images/ch01-037.png)
 
 因为默认情况下，创建表使用的是`latin1`。如下：
 
-![图 20-38](./images/01-linux-installation-and-usage/p20_038.png)
+![图 20-38](./images/ch01-038.png)
 
 **操作2：修改字符集**
 
@@ -727,7 +727,7 @@ vim /etc/my.cnf
 character_set_server=utf8
 ```
 
-![图 21-39](./images/01-linux-installation-and-usage/p21_039.png)
+![图 21-39](./images/ch01-039.png)
 
 **操作3：重新启动MySQL服务**
 
@@ -741,7 +741,7 @@ systemctl restart mysqld
 
 MySQL5.7版本中，以前创建的库，创建的表字符集还是latin1。
 
-![图 21-40](./images/01-linux-installation-and-usage/p21_040.png)
+![图 21-40](./images/ch01-040.png)
 
 修改已创建数据库的字符集
 
@@ -755,7 +755,7 @@ alter database dbtest1 character set 'utf8';
 alter table t_emp convert to character set 'utf8';
 ```
 
-![图 22-41](./images/01-linux-installation-and-usage/p22_041.png)
+![图 22-41](./images/ch01-041.png)
 
 注意：但是原有的数据如果是用非'utf8'编码的话，数据本身编码不会发生改变。已有数据需要导出或删除，然后重新插入。
 
@@ -777,7 +777,7 @@ MySQL有4个级别的字符集和比较规则，分别是：
 show variables like 'character%';
 ```
 
-![图 23-42](./images/01-linux-installation-and-usage/p23_042.png)
+![图 23-42](./images/ch01-042.png)
 
 character_set_server：服务器级别的字符集
 
@@ -946,7 +946,7 @@ ALTER TABLE emp1 DEFAULT CHARACTER SET 'utf8' COLLATE 'utf8_general_ci';
 
 这几个系统变量在我的计算机上的默认值如下（不同操作系统的默认值可能不同）：
 
-![图 26-43](./images/01-linux-installation-and-usage/p26_043.png)
+![图 26-43](./images/ch01-043.png)
 
 为了体现出字符集在请求处理过程中的变化，我们这里特意修改一个系统变量的值：
 
@@ -1001,7 +1001,7 @@ Query OK, 0 rows affected (0.00 sec)
 
 总结图示如下：
 
-![图 27-44](./images/01-linux-installation-and-usage/p27_044.png)
+![图 27-44](./images/ch01-044.png)
 
 ## 6. SQL大小写规范
 
@@ -1019,11 +1019,11 @@ SHOW VARIABLES LIKE '%lower_case_table_names%'
 
 Windows系统下：
 
-![图 28-45](./images/01-linux-installation-and-usage/p28_045.png)
+![图 28-45](./images/ch01-045.png)
 
 Linux系统下：
 
-![图 28-46](./images/01-linux-installation-and-usage/p28_046.png)
+![图 28-46](./images/ch01-046.png)
 
 lower_case_table_names参数值的设置：
 
@@ -1116,19 +1116,19 @@ set sql_mode = ONLY_FULL_GROUP_BY;
 select * from employees group by department_id limit 10;
 ```
 
-![图 30-47](./images/01-linux-installation-and-usage/p30_047.png)
+![图 30-47](./images/ch01-047.png)
 
 **宽松模式举例2：**
 
-![图 30-48](./images/01-linux-installation-and-usage/p30_048.png)
+![图 30-48](./images/ch01-048.png)
 
-![图 30-49](./images/01-linux-installation-and-usage/p30_049.png)
+![图 30-49](./images/ch01-049.png)
 
-![图 31-50](./images/01-linux-installation-and-usage/p31_050.png)
+![图 31-50](./images/ch01-050.png)
 
 设置 sql_mode 模式为 STRICT_TRANS_TABLES ，然后插入数据：
 
-![图 31-51](./images/01-linux-installation-and-usage/p31_051.png)
+![图 31-51](./images/ch01-051.png)
 
 ### 7.3 模式查看和设置
 
@@ -1141,9 +1141,9 @@ select @@global.sql_mode
 show variables like 'sql_mode';
 ```
 
-![图 31-52](./images/01-linux-installation-and-usage/p31_052.png)
+![图 31-52](./images/ch01-052.png)
 
-![图 31-53](./images/01-linux-installation-and-usage/p31_053.png)
+![图 31-53](./images/ch01-053.png)
 
 **临时设置方式：设置当前窗口中设置sql_mode**
 

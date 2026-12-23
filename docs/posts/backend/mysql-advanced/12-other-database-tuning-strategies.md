@@ -54,15 +54,15 @@
 
 **1、读写分离**
 
-![图 2-1](./images/12-other-database-tuning-strategies/p02_001.png)
+![图 2-1](./images/ch12-001.png)
 
-![图 2-2](./images/12-other-database-tuning-strategies/p02_002.png)
+![图 2-2](./images/ch12-002.png)
 
 **2、数据分片**
 
-![图 3-3](./images/12-other-database-tuning-strategies/p03_003.png)
+![图 3-3](./images/ch12-003.png)
 
-![图 3-4](./images/12-other-database-tuning-strategies/p03_004.png)
+![图 3-4](./images/ch12-004.png)
 
 但需要注意的是，分拆在提升数据库性能的同时，也会增加维护和使用成本。
 
@@ -376,7 +376,7 @@ CHANGED。各个选项的意义分别是：
 
 option只对MyISAM类型的表有效，对InnoDB类型的表无效。比如：
 
-![图 9-5](./images/12-other-database-tuning-strategies/p09_005.png)
+![图 9-5](./images/ch12-005.png)
 
 该语句对于检查的表可能会产生多行信息。最后一行有一个状态的 Msg_type 值，Msg_text 通常为 OK。
 
@@ -400,7 +400,7 @@ OPTIMIZE [LOCAL | NO_WRITE_TO_BINLOG] TABLE tbl_name [, tbl_name] ...
 
 LOCAL | NO_WRITE_TO_BINLOG关键字的意义和分析表相同，都是指定不写入二进制日志。
 
-![图 10-6](./images/12-other-database-tuning-strategies/p10_006.png)
+![图 10-6](./images/ch12-006.png)
 
 执行完毕，Msg_text显示
 
@@ -442,17 +442,17 @@ analyze instead’
 
 一主一从模式：
 
-![图 11-7](./images/12-other-database-tuning-strategies/p11_007.png)
+![图 11-7](./images/ch12-007.png)
 
 双主双从模式：
 
-![图 11-8](./images/12-other-database-tuning-strategies/p11_008.png)
+![图 11-8](./images/ch12-008.png)
 
 ### 4.3 垂直拆分
 
 当数据量级达到 千万级 以上时，有时候我们需要把一个数据库切成多份，放到不同的数据库服务器上，减少对单一数据库服务器的访问压力。
 
-![图 11-9](./images/12-other-database-tuning-strategies/p11_009.png)
+![图 11-9](./images/ch12-009.png)
 
 **垂直拆分的优点：** 可以使得列数据变小，在查询时减少读取的Block数，减少I/O次数。此外，垂直分区可以简化表的结构，易于维护。
 
@@ -460,7 +460,7 @@ analyze instead’
 
 ### 4.4 水平拆分
 
-![图 12-10](./images/12-other-database-tuning-strategies/p12_010.png)
+![图 12-10](./images/ch12-010.png)
 
 下面补充一下数据库分片的两种常见方案：
 

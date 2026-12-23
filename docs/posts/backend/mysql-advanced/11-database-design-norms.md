@@ -12,7 +12,7 @@
 
 目前关系型数据库有六种常见范式，按照范式级别，从低到高分别是：**第一范式（1NF）、第二范式（2NF）、第三范式（3NF）、巴斯-科德范式（BCNF）、第四范式(4NF）和第五范式（5NF，又称完美范式）**。
 
-![图 1-1](./images/11-database-design-norms/p01_001.png)
+![图 1-1](./images/ch11-001.png)
 
 ### 2.3 键和相关属性的概念
 
@@ -40,13 +40,13 @@
 
 假设一家公司要存储员工的姓名和联系方式。它创建一个如下表：
 
-![图 2-2](./images/11-database-design-norms/p02_002.png)
+![图 2-2](./images/ch11-002.png)
 
 该表不符合 1NF ，因为规则说“表的每个属性必须具有原子（单个）值”，lisi和zhaoliu员工的
 
 emp_mobile 值违反了该规则。为了使表符合 1NF ，我们应该有如下表数据：
 
-![图 2-3](./images/11-database-design-norms/p02_003.png)
+![图 2-3](./images/ch11-003.png)
 
 **举例2：**
 
@@ -135,7 +135,7 @@ user 表的设计不符合第一范式
 
 定义了一个名为 Orders 的关系，表示订单和订单行的信息：
 
-![图 4-4](./images/11-database-design-norms/p04_004.png)
+![图 4-4](./images/ch11-004.png)
 
 违反了第二范式，因为有非主键属性仅依赖于候选键（或主键）的一部分。例如，可以仅通过orderid找到订单的 orderdate，以及 customerid 和 companyname，而没有必要再去使用productid。
 
@@ -143,7 +143,7 @@ user 表的设计不符合第一范式
 
 Orders表和OrderDetails表如下，此时符合第二范式。
 
-![图 4-5](./images/11-database-design-norms/p04_005.png)
+![图 4-5](./images/ch11-005.png)
 
 ### 2.6 第三范式(3rd NF)
 
@@ -191,7 +191,7 @@ Orders表和OrderDetails表如下，此时符合第二范式。
 
 球员`player`表 ：球员编号、姓名、球队名称和球队主教练。现在，我们把属性之间的依赖关系画出来，如下图所示：
 
-![图 6-6](./images/11-database-design-norms/p06_006.png)
+![图 6-6](./images/ch11-006.png)
 
 你能看到球员编号决定了球队名称，同时球队名称决定了球队主教练，非主属性球队主教练就会传递依赖于球员编号，因此不符合 3NF 的要求。
 
@@ -210,7 +210,7 @@ Orders表和OrderDetails表如下，此时符合第二范式。
 
 customerid 和companyname均依赖于主键——orderid。例如，你需要通过orderid主键来查找代表订单中客户的customerid，同样，你需要通过 orderid 主键查找订单中客户的公司名称（companyname）。然而， customerid和companyname也是互相依靠的。为满足第三范式，可以改写如下：
 
-![图 6-7](./images/11-database-design-norms/p06_007.png)
+![图 6-7](./images/ch11-007.png)
 
 符合3NF后的数据模型通俗地讲，2NF和3NF通常以这句话概括：“每个非键属性依赖于键，依赖于整个键，并且除了键别无他物”。
 
@@ -260,25 +260,25 @@ on e.department_id = d.department_id;
 
 商品流水表：
 
-![图 7-8](./images/11-database-design-norms/p07_008.png)
+![图 7-8](./images/ch11-008.png)
 
 商品信息表：
 
-![图 8-9](./images/11-database-design-norms/p08_009.png)
+![图 8-9](./images/ch11-009.png)
 
 新的商品流水表如下所示：
 
-![图 8-10](./images/11-database-design-norms/p08_010.png)
+![图 8-10](./images/ch11-010.png)
 
 **举例4：**
 
 课程评论表` class_comment`，对应的字段名称及含义如下：
 
-![图 8-11](./images/11-database-design-norms/p08_011.png)
+![图 8-11](./images/ch11-011.png)
 
 学生表` student`，对应的字段名称及含义如下：
 
-![图 8-12](./images/11-database-design-norms/p08_012.png)
+![图 8-12](./images/ch11-012.png)
 
 在实际应用中，我们在显示课程评论的时候，通常会显示这个学生的昵称，而不是学生 ID，因此当我们想要查询某个课程的前 1000 条评论时，需要关联 class_comment 和 student这两张表来进行查询。
 
@@ -301,7 +301,7 @@ LIMIT 1000;
 
 运行结果（1000 条数据行）：
 
-![图 9-13](./images/11-database-design-norms/p09_013.png)
+![图 9-13](./images/ch11-013.png)
 
 运行时长为`0.395` 秒，对于网站的响应来说，这已经很慢了，用户体验会非常差。
 
@@ -318,7 +318,7 @@ ORDER BY class_id DESC LIMIT 1000;
 
 运行结果（1000 条数据）：
 
-![图 9-14](./images/11-database-design-norms/p09_014.png)
+![图 9-14](./images/ch11-014.png)
 
 优化之后只需要扫描一次聚集索引即可，运行时间为`0.039` 秒，查询时间是之前的 1/10。 你能看到，在数据量大的情况下，查询效率会有显著的提升。
 
@@ -348,7 +348,7 @@ ORDER BY class_id DESC LIMIT 1000;
 
 我们分析如下表的范式情况：
 
-![图 10-15](./images/11-database-design-norms/p10_015.png)
+![图 10-15](./images/ch11-015.png)
 
 在这个表中，一个仓库只有一个管理员，同时一个管理员也只管理一个仓库。我们先来梳理下这些属性之间的依赖关系。
 
@@ -532,7 +532,7 @@ ER 模型看起来比较麻烦，但是对我们把控项目整体非常重要�
 
 其中， 用户 和 商品分类 是强实体，因为它们不需要依赖其他任何实体。而其他属于弱实体，因为它们虽然都可以独立存在，但是它们都依赖用户这个实体，因此都是弱实体。知道了这些要素，我们就可以给电商业务创建 ER 模型了，如图：
 
-![图 15-16](./images/11-database-design-norms/p15_016.png)
+![图 15-16](./images/ch11-016.png)
 
 在这个图中，地址和用户之间的添加关系，是一对多的关系，而商品和商品详情示一对1的关系，商品和订单是多对多的关系。 这个 ER 模型，包括了 8个实体之间的 8种关系。
 
@@ -578,7 +578,7 @@ ER 模型看起来比较麻烦，但是对我们把控项目整体非常重要�
 
 这样细分之后，我们就可以重新设计电商业务了，ER 模型如图：
 
-![图 16-17](./images/11-database-design-norms/p16_017.png)
+![图 16-17](./images/ch11-017.png)
 
 ### 8.5 ER 模型图转换成数据表
 
@@ -598,7 +598,7 @@ ER 模型看起来比较麻烦，但是对我们把控项目整体非常重要�
 
 其实，任何一个基于数据库的应用项目，都可以通过这种 先建立` ER`模型 ，再 转换成数据表 的方式，完成数据库的设计工作。创建 ER 模型不是目的，目的是把业务逻辑梳理清楚，设计出优秀的数据库。我建议你不是为了建模而建模，要利用创建 ER 模型的过程来整理思路，这样创建 ER 模型才有意义。
 
-![图 17-18](./images/11-database-design-norms/p17_018.png)
+![图 17-18](./images/ch11-018.png)
 
 ## 9. 数据表的设计原则
 
@@ -764,7 +764,7 @@ PowerDesigner是一款开发人员常用的数据库建模工具，用户利用�
 
 当前使用的PowerDesigner版本是16.5的。打开软件即是此页面，可选择Create Model,也可以选择Do NotShow page Again,自行在打开软件后创建也可以！完全看个人的喜好，在此我在后面的学习中不在显示此页面。
 
-![图 20-19](./images/11-database-design-norms/p20_019.png)
+![图 20-19](./images/ch11-019.png)
 
 “Create Model”的作用类似于普通的一个文件，该文件可以单独存放也可以归类存放。
 
@@ -783,17 +783,17 @@ Data Model） ， 面向对象的模型（OOM Objcet Oriented Model） 和 业�
 
 `Process Model`） ，我们先创建概念数据模型。
 
-![图 21-20](./images/11-database-design-norms/p21_020.png)
+![图 21-20](./images/ch11-020.png)
 
 点击上面的ok，即可出现下图左边的概念模型1，可以自定义概念模型的名字，在概念模型中使用最多的就是如图所示的Entity(实体),Relationship(关系)
 
-![图 21-21](./images/11-database-design-norms/p21_021.png)
+![图 21-21](./images/ch11-021.png)
 
 #### Entity实体
 
 选中右边框中Entity这个功能，即可出现下面这个方框，需要注意的是书写name的时候，code自行补全，name可以是英文的也可以是中文的，但是code必须是英文的。
 
-![图 22-22](./images/11-database-design-norms/p22_022.png)
+![图 22-22](./images/ch11-022.png)
 
 #### 填充实体字段
 
@@ -815,23 +815,23 @@ P:Primary Identifer是否是主标识符，表示实体唯一标识符
 
 D:Displayed显示出来，默认全部勾选
 
-![图 23-23](./images/11-database-design-norms/p23_023.png)
+![图 23-23](./images/ch11-023.png)
 
 在此上图说明name和code的起名方法
 
-![图 23-24](./images/11-database-design-norms/p23_024.png)
+![图 23-24](./images/ch11-024.png)
 
 #### 设置主标识符
 
 如果不希望系统自动生成标识符而是手动设置的话，那么切换到Identifiers选项卡，添加一行Identifier，然后单击左上角的“属性”按钮，然后弹出的标识属性设置对话框中单击“添加行”按钮，选择该标识中使用的属性。例如将学号设置为学生实体的标识。
 
-![图 24-25](./images/11-database-design-norms/p24_025.png)
+![图 24-25](./images/ch11-025.png)
 
 #### 放大模型
 
 创建好概念数据模型如图所示，但是创建好的字体很小，读者可以按着ctrl键同时滑动鼠标的可滑动按钮即可放大缩写字体，同时也可以看到主标识符有一个*号的标志，同时也显示出来了，name,Data type和length这些可见的属性
 
-![图 24-26](./images/11-database-design-norms/p24_026.png)
+![图 24-26](./images/ch11-026.png)
 
 #### 实体关系
 
@@ -839,33 +839,33 @@ D:Displayed显示出来，默认全部勾选
 
 如图所示
 
-![图 25-27](./images/11-database-design-norms/p25_027.png)
+![图 25-27](./images/ch11-027.png)
 
 需要注意的是点击Relationship这个按钮，就把班级和学生联系起来了，就是一条线，然后双击这条线进行编辑，在General这块起name和code
 
-![图 26-28](./images/11-database-design-norms/p26_028.png)
+![图 26-28](./images/ch11-028.png)
 
 上面的name和code起好后就可以在Cardinalities这块查看班级和学生的关系，可以看到班级的一端是一条线，学生的一端是三条，代表班级对学生是一对多的关系即one对many的关系，点击应用，然后确定即可
 
-![图 27-29](./images/11-database-design-norms/p27_029.png)
+![图 27-29](./images/ch11-029.png)
 
 一对多和多对一练习完还有多对多的练习，如下图操作所示，老师实体和上面介绍的一样，自己将name，data type等等修改成自己需要的即可，满足项目开发需求即可。（comment是解释说明，自己可以写相关的介绍和说明）
 
-![图 28-30](./images/11-database-design-norms/p28_030.png)
+![图 28-30](./images/ch11-030.png)
 
 多对多需要注意的是自己可以手动点击按钮将关系调整称为多对多的关系many对many的关系，然后点击应用和确定即可
 
-![图 29-31](./images/11-database-design-norms/p29_031.png)
+![图 29-31](./images/ch11-031.png)
 
 综上即可完成最简单的学生，班级，教师这种概念数据模型的设计，需要考虑数据的类型和主标识码，是否为空。关系是一对一还是一对多还是多对多的关系，自己需要先规划好再设计，然后就ok了。
 
-![图 29-32](./images/11-database-design-norms/p29_032.png)
+![图 29-32](./images/ch11-032.png)
 
 ### 11.3 物理数据模型
 
 上面是概念数据模型，下面介绍一下物理数据模型，以后 经常使用 的就是物理数据模型。打开PowerDesigner，然后点击File-->New Model然后选择如下图所示的物理数据模型，物理数据模型的名字自己起，然后选择自己所使用的数据库即可。
 
-![图 30-33](./images/11-database-design-norms/p30_033.png)
+![图 30-33](./images/ch11-033.png)
 
 创建好主页面如图所示，但是右边的按钮和概念模型略有差别，物理模型最常用的三个是
 
@@ -873,118 +873,118 @@ D:Displayed显示出来，默认全部勾选
  table(表) ， view(视图) ， reference(关系) ；
 ```
 
-![图 31-34](./images/11-database-design-norms/p31_034.png)
+![图 31-34](./images/ch11-034.png)
 
 鼠标先点击右边table这个按钮然后在新建的物理模型点一下，即可新建一个表，然后双击新建如下图所示，在General的name和code填上自己需要的，点击应用即可），如下图：
 
-![图 31-35](./images/11-database-design-norms/p31_035.png)
+![图 31-35](./images/ch11-035.png)
 
 然后点击Columns,如下图设置，非常简单，需要注意的就是P（primary主键） , F （foreign key外键） ,M（mandatory强制性的，代表不可为空） 这三个。
 
-![图 32-36](./images/11-database-design-norms/p32_036.png)
+![图 32-36](./images/ch11-036.png)
 
 在此设置学号的自增（MYSQL里面的自增是这个AUTO_INCREMENT），班级编号同理，不多赘述！
 
-![图 32-37](./images/11-database-design-norms/p32_037.png)
+![图 32-37](./images/ch11-037.png)
 
 在下面的这个点上对号即可，就设置好了自增
 
-![图 33-38](./images/11-database-design-norms/p33_038.png)
+![图 33-38](./images/ch11-038.png)
 
 全部完成后如下图所示。
 
-![图 33-39](./images/11-database-design-norms/p33_039.png)
+![图 33-39](./images/ch11-039.png)
 
 班级物理模型同理如下图所示创建即可
 
-![图 34-40](./images/11-database-design-norms/p34_040.png)
+![图 34-40](./images/ch11-040.png)
 
-![图 34-41](./images/11-database-design-norms/p34_041.png)
+![图 34-41](./images/ch11-041.png)
 
 完成后如下图所示
 
-![图 35-42](./images/11-database-design-norms/p35_042.png)
+![图 35-42](./images/ch11-042.png)
 
 上面的设置好如上图所示，然后下面是关键的地方，点击右边按钮Reference这个按钮，因为是班级对学生是一对多的，所以鼠标从学生拉到班级如下图所示，学生表将发生变化，学生表里面增加了一行，这行是班级表的主键作为学生表的外键，将班级表和学生表联系起来。（仔细观察即可看到区别。）
 
-![图 35-43](./images/11-database-design-norms/p35_043.png)
+![图 35-43](./images/ch11-043.png)
 
 做完上面的操作，就可以双击中间的一条线，显示如下图，修改name和code即可
 
-![图 36-44](./images/11-database-design-norms/p36_044.png)
+![图 36-44](./images/ch11-044.png)
 
 但是需要注意的是，修改完毕后显示的结果却如下图所示，并没有办法直接像概念模型那样，修改过后显示在中间的那条线上面，自己明白即可。
 
-![图 37-45](./images/11-database-design-norms/p37_045.png)
+![图 37-45](./images/ch11-045.png)
 
 学习了多对一或者一对多的关系，接下来学习多对对的关系，同理自己建好老师表，这里不在叙述，记得老师编号自增，建好如下图所示
 
-![图 37-46](./images/11-database-design-norms/p37_046.png)
+![图 37-46](./images/ch11-046.png)
 
 下面是多对多关系的关键，由于物理模型多对多的关系需要一个中间表来连接，如下图，只设置一个字段，主键，自增
 
-![图 38-47](./images/11-database-design-norms/p38_047.png)
+![图 38-47](./images/ch11-047.png)
 
 点击应用，然后设置Columns，只添加一个字段
 
-![图 38-48](./images/11-database-design-norms/p38_048.png)
+![图 38-48](./images/ch11-048.png)
 
 这是设置字段递增，前面已经叙述过好几次
 
-![图 39-49](./images/11-database-design-norms/p39_049.png)
+![图 39-49](./images/ch11-049.png)
 
 设置好后如下图所示，需要注意的是有箭头的一方是一，无箭头的一方是多，即一对多的多对一的关系需要搞清楚，学生也可以有很多老师，老师也可以有很多学生，所以学生和老师都可以是主体；
 
-![图 39-50](./images/11-database-design-norms/p39_050.png)
+![图 39-50](./images/ch11-050.png)
 
 可以看到添加关系以后学生和教师的关系表前后发生的变化
 
-![图 40-51](./images/11-database-design-norms/p40_051.png)
+![图 40-51](./images/ch11-051.png)
 
 ### 11.4 概念模型转为物理模型
 
 1：如下图所示先打开概念模型图，然后点击Tool,如下图所示
 
-![图 40-52](./images/11-database-design-norms/p40_052.png)
+![图 40-52](./images/ch11-052.png)
 
 点开的页面如下所示，name和code已经从概念模型1改成物理模型1了
 
-![图 41-53](./images/11-database-design-norms/p41_053.png)
+![图 41-53](./images/ch11-053.png)
 
 完成后如下图所示，将自行打开修改的物理模型，需要注意的是这些表的数据类型已经自行改变了，而且中间表出现两个主键，即双主键，
 
-![图 41-54](./images/11-database-design-norms/p41_054.png)
+![图 41-54](./images/ch11-054.png)
 
 ### 11.5 物理模型转为概念模型
 
 上面介绍了概念模型转物理模型，下面介绍一下物理模型转概念模型（如下图点击操作即可）
 
-![图 42-55](./images/11-database-design-norms/p42_055.png)
+![图 42-55](./images/ch11-055.png)
 
 然后出现如下图所示界面，然后将物理修改为概念 ，点击应用确认即可
 
-![图 42-56](./images/11-database-design-norms/p42_056.png)
+![图 42-56](./images/ch11-056.png)
 
 点击确认后将自行打开如下图所示的页面，自己观察有何变化，如果转换为oracle的，数据类型会发生变化，比如Varchar2等等）；
 
-![图 43-57](./images/11-database-design-norms/p43_057.png)
+![图 43-57](./images/ch11-057.png)
 
 ### 11.6 物理模型导出SQL语句
 
 下面介绍一下物理模型导出SQL语句（点击Database按钮的Generate Database或者按ctrl+G）
 
-![图 43-58](./images/11-database-design-norms/p43_058.png)
+![图 43-58](./images/ch11-058.png)
 
 打开之后如图所示，修改好存在sql语句的位置和生成文件的名称即可
 
-![图 44-59](./images/11-database-design-norms/p44_059.png)
+![图 44-59](./images/ch11-059.png)
 
 在Selection中选择需要导出的表，然后点击应用和确认即可
 
-![图 44-60](./images/11-database-design-norms/p44_060.png)
+![图 44-60](./images/ch11-060.png)
 
 完成以后出现如下图所示，可以点击Edit或者close按钮
 
-![图 45-61](./images/11-database-design-norms/p45_061.png)
+![图 45-61](./images/ch11-061.png)
 
 自此，就完成了导出sql语句，就可以到自己指定的位置查看导出的sql语句了；PowerDesigner在以后在项目开发过程中用来做需求分析和数据库的设计非常的方便和快捷。

@@ -40,11 +40,11 @@ SELECT * FROM player WHERE ...
 
 我们知道事务有 4 个隔离级别，可能存在三种并发问题：
 
-![图 2-1](./images/16-mvcc/p02_001.png)
+![图 2-1](./images/ch16-001.png)
 
 另图：
 
-![图 2-2](./images/16-mvcc/p02_002.png)
+![图 2-2](./images/ch16-002.png)
 
 ### 3.2 隐藏字段、Undo Log版本链
 
@@ -54,7 +54,7 @@ SELECT * FROM player WHERE ...
 
 `roll_pointer`：每次对某条聚簇索引记录进行改动时，都会把旧的版本写入到`undo`日志 中，然后这个隐藏列就相当于一个指针，可以通过它来找到该记录修改前的信息。
 
-![图 2-3](./images/16-mvcc/p02_003.png)
+![图 2-3](./images/ch16-003.png)
 
 insert undo只在事务回滚时起作用，当事务提交后，该类型的undo日志就没用了，它占用的UndoLog Segment也会被系统回收（也就是该undo日志占用的Undo页面链表要么被重用，要么被释放）。
 
@@ -73,7 +73,7 @@ insert undo只在事务回滚时起作用，当事务提交后，该类型的und
 
 每次对记录进行改动，都会记录一条undo日志，每条undo日志也都有一个`roll_pointer`属性（`INSERT`操作对应的undo日志没有该属性，因为该记录并没有更早的版本），可以将这些`undo`日志都连起来，串成一个链表：
 
-![图 3-4](./images/16-mvcc/p03_004.png)
+![图 3-4](./images/ch16-004.png)
 
 对该记录每次更新后，都会将旧值放到一条`undo`日志 中，就算是该记录的一个旧版本，随着更新次数的增多，所有的版本都会被`roll_pointer`属性连接成一个链表，我们把这个链表称之为 版本链 ，版本链的头节点就是当前记录最新的值。
 
@@ -153,7 +153,7 @@ MVCC 的实现依赖于：**隐藏字段、Undo Log、Read View**。
 
 当隔离级别为可重复读的时候，就避免了不可重复读，这是因为一个事务只在第一次 SELECT 的时候会获取一次 Read View，而后面所有的 SELECT 都会复用这个 Read View，如下表所示：
 
-![图 5-5](./images/16-mvcc/p05_005.png)
+![图 5-5](./images/ch16-005.png)
 
 ## 5. 举例说明
 
@@ -176,7 +176,7 @@ BEGIN;
 
 此刻，表student 中`id`为`1`的记录得到的版本链表如下所示：
 
-![图 6-6](./images/16-mvcc/p06_006.png)
+![图 6-6](./images/ch16-006.png)
 
 假设现在有一个使用`READ COMMITTED`隔离级别的事务开始执行：
 
@@ -210,7 +210,7 @@ BEGIN;
 
 此刻，表student中`id`为`1`的记录的版本链就长这样：
 
-![图 7-7](./images/16-mvcc/p07_007.png)
+![图 7-7](./images/ch16-007.png)
 
 然后再到刚才使用`READ COMMITTED`隔离级别的事务中继续查找这个`id`为`1`的记录，如下：
 
@@ -242,7 +242,7 @@ BEGIN;
 
 此刻，表student 中`id`为`1`的记录得到的版本链表如下所示：
 
-![图 7-8](./images/16-mvcc/p07_008.png)
+![图 7-8](./images/ch16-008.png)
 
 假设现在有一个使用`REPEATABLE READ`隔离级别的事务开始执行：
 
@@ -276,7 +276,7 @@ BEGIN;
 
 此刻，表student 中`id`为`1`的记录的版本链长这样：
 
-![图 8-9](./images/16-mvcc/p08_009.png)
+![图 8-9](./images/ch16-009.png)
 
 然后再到刚才使用`REPEATABLE READ`隔离级别的事务中继续查找这个`id`为`1`的记录，如下：
 
@@ -295,7 +295,7 @@ BEGIN;
 
 假设现在表 student 中只有一条数据，数据内容中，主键 id=1，隐藏的 trx_id=10，它的 undo log 如下图所示。
 
-![图 9-10](./images/16-mvcc/p09_010.png)
+![图 9-10](./images/ch16-010.png)
 
 假设现在有事务 A 和事务 B 并发执行， 事务` A` 的事务 id 为`20`， 事务` B` 的事务 id 为`30`。
 
@@ -324,7 +324,7 @@ select * from student where id >= 1;
 
 此时表student 中就有三条数据了，对应的 undo 如下图所示：
 
-![图 9-11](./images/16-mvcc/p09_011.png)
+![图 9-11](./images/ch16-011.png)
 
 步骤3：接着事务 A 开启第二次查询，根据可重复读隔离级别的规则，此时事务 A 并不会再重新生成ReadView。此时表 student 中的 3 条数据都满足 where id>=1 的条件，因此会先查出来。然后根据ReadView 机制，判断每条数据是不是都可以被事务 A 看到。
 
@@ -334,7 +334,7 @@ select * from student where id >= 1;
 
 3）同理，id=3 的这条数据，trx_id 也为 30，因此也不能被事务 A 看见。
 
-![图 10-12](./images/16-mvcc/p10_012.png)
+![图 10-12](./images/ch16-012.png)
 
 结论：最终事务 A 的第二次查询，只能查询出 id=1 的这条数据。这和事务 A 的第一次查询的结果是一样的，因此没有出现幻读现象，所以说在 MySQL 的可重复读隔离级别下，不存在幻读问题。
 

@@ -961,7 +961,7 @@ MySQL迁移到Oracle时，需要使用mysqldump命令导出sql文件，然后，
 
 ### 7.4 迁移小结
 
-![图 19-1](./images/19-backup-and-recovery/p19_001.png)
+![图 19-1](./images/ch19-001.png)
 
 ## 8. 删库了不敢跑，能干点啥？
 
@@ -1057,7 +1057,7 @@ mysql [options] [database]
 mysql -uroot -p db01 -e "select * from tb_book";
 ```
 
-![图 21-2](./images/19-backup-and-recovery/p21_002.png)
+![图 21-2](./images/ch19-002.png)
 
 ### 9.2 mysqladmin
 
@@ -1065,7 +1065,7 @@ mysqladmin 是一个执行管理操作的客户端程序。可以用它来检查
 
 可以通过 ： mysqladmin --help 指令查看帮助文档
 
-![图 21-3](./images/19-backup-and-recovery/p21_003.png)
+![图 21-3](./images/ch19-003.png)
 
 ```sql
   #示例 ：
@@ -1130,7 +1130,7 @@ skip-add-drop-table)
     mysqldump -uroot -p -T /tmp test city
 ```
 
-![图 23-4](./images/19-backup-and-recovery/p23_004.png)
+![图 23-4](./images/ch19-004.png)
 
 ### 9.5 mysqlimport/source
 

@@ -230,7 +230,7 @@ error logging.'
 
 官网提示：
 
-![图 5-1](./images/17-other-database-logs/p05_001.png)
+![图 5-1](./images/ch17-001.png)
 
 补充操作：
 
@@ -250,7 +250,7 @@ binlog主要应用场景：
 
 二是用于 数据复制
 
-![图 5-2](./images/17-other-database-logs/p05_002.png)
+![图 5-2](./images/ch17-002.png)
 
 ### 5.1 查看默认情况
 
@@ -583,17 +583,17 @@ PURGE MASTER LOGS语法如下：
 
 binlog的写入时机也非常简单，事务执行过程中，先把日志写到`binlog cache`，事务提交的时候，再把binlog cache写到binlog文件中。因为一个事务的binlog不能被拆开，无论这个事务多大，也要确保一次性写入，所以系统会给每个线程分配一个块内存作为binlog cache。
 
-![图 12-3](./images/17-other-database-logs/p12_003.png)
+![图 12-3](./images/ch17-003.png)
 
 write和fsync的时机，可以由参数`sync_binlog`控制，默认是`0`。为0的时候，表示每次提交事务都只write，由系统自行判断什么时候执行fsync。虽然性能得到提升，但是机器宕机，page cache里面的binglog 会丢失。如下图：
 
-![图 12-4](./images/17-other-database-logs/p12_004.png)
+![图 12-4](./images/ch17-004.png)
 
 为了安全起见，可以设置为`1`，表示每次提交事务都会执行fsync，就如同**redo log 刷盘流程**一样。
 
 最后还有一种折中方式，可以设置为N(N>1)，表示每次提交事务都write，但累积N个事务后才fsync。
 
-![图 13-5](./images/17-other-database-logs/p13_005.png)
+![图 13-5](./images/ch17-005.png)
 
 在出现IO瓶颈的场景里，将sync_binlog设置成一个比较大的值，可以提升性能。同样的，如果机器宕机，会丢失最近N个事务的binlog日志。
 
@@ -607,27 +607,27 @@ redo log 它是 物理日志 ，记录内容是“在某个数据页上做了什
 
 在执行更新语句过程，会记录redo log与binlog两块日志，以基本的事务为单位，redo log在事务执行过程中可以不断写入，而binlog只有在提交事务时才写入，所以redo log与binlog的 写入时机 不一样。
 
-![图 14-6](./images/17-other-database-logs/p14_006.png)
+![图 14-6](./images/ch17-006.png)
 
 **redo log与binlog两份日志之间的逻辑不一致，会出现什么问题？**
 
-![图 15-7](./images/17-other-database-logs/p15_007.png)
+![图 15-7](./images/ch17-007.png)
 
 由于binlog没写完就异常，这时候binlog里面没有对应的修改记录。
 
-![图 16-8](./images/17-other-database-logs/p16_008.png)
+![图 16-8](./images/ch17-008.png)
 
 为了解决两份日志之间的逻辑一致问题，InnoDB存储引擎使用**两阶段提交**方案。
 
-![图 17-9](./images/17-other-database-logs/p17_009.png)
+![图 17-9](./images/ch17-009.png)
 
 使用**两阶段提交**后，写入binlog时发生异常也不会有影响
 
-![图 17-10](./images/17-other-database-logs/p17_010.png)
+![图 17-10](./images/ch17-010.png)
 
 另一个场景，redo log设置commit阶段发生异常，那会不会回滚事务呢？
 
-![图 18-11](./images/17-other-database-logs/p18_011.png)
+![图 18-11](./images/ch17-011.png)
 
 并不会回滚事务，它会执行上图框住的逻辑，虽然redo log是处于prepare阶段，但是能通过事务id找到对应的binlog日志，所以MySQL认为是完整的，就会提交事务恢复数据。
 

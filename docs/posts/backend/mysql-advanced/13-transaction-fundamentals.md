@@ -6,7 +6,7 @@
 
 `SHOW ENGINES` 命令来查看当前 MySQL 支持的存储引擎都有哪些，以及这些存储引擎是否支持事务。
 
-![图 1-1](./images/13-transaction-fundamentals/p01_001.png)
+![图 1-1](./images/ch13-001.png)
 
 能看出在 MySQL 中，只有InnoDB 是支持事务的。
 
@@ -41,7 +41,7 @@ UPDATE accounts SET money = money - 50 WHERE NAME = 'AA';
 UPDATE accounts SET money = money + 50 WHERE NAME = 'BB';
 ```
 
-![图 2-2](./images/13-transaction-fundamentals/p02_002.png)
+![图 2-2](./images/ch13-002.png)
 
 **持久性（durability）：**
 
@@ -82,7 +82,7 @@ UPDATE accounts SET money = money + 50 WHERE NAME = 'BB';
 
 一个基本的状态转换图如下所示：
 
-![图 3-3](./images/13-transaction-fundamentals/p03_003.png)
+![图 3-3](./images/ch13-003.png)
 
 ## 2. 如何使用事务
 
@@ -357,13 +357,13 @@ Session A中的事务先根据条件 studentno > 0这个条件查询表student�
 
 `SQL`标准 中规定，针对不同的隔离级别，并发事务可以发生不同严重程度的问题，具体情况如下：
 
-![图 9-4](./images/13-transaction-fundamentals/p09_004.png)
+![图 9-4](./images/ch13-004.png)
 
 脏写 怎么没涉及到？因为脏写这个问题太严重了，不论是哪种隔离级别，都不允许脏写的情况发生。
 
 不同的隔离级别有不同的现象，并有不同的锁和并发机制，隔离级别越高，数据库的并发性能就越差，4种事务隔离级别与并发性能的关系如下：
 
-![图 9-5](./images/13-transaction-fundamentals/p09_005.png)
+![图 9-5](./images/ch13-005.png)
 
 ### 3.4 MySQL支持的四种隔离级别
 
@@ -457,23 +457,23 @@ SET SESSION TRANSACTION_ISOLATION = 'SERIALIZABLE';
 
 设置隔离级别为未提交读：
 
-![图 11-6](./images/13-transaction-fundamentals/p11_006.png)
+![图 11-6](./images/ch13-006.png)
 
 事务1和事务2的执行流程如下：
 
-![图 11-7](./images/13-transaction-fundamentals/p11_007.png)
+![图 11-7](./images/ch13-007.png)
 
 **演示2：读已提交**
 
-![图 11-8](./images/13-transaction-fundamentals/p11_008.png)
+![图 11-8](./images/ch13-008.png)
 
 设置隔离级别为可重复读，事务的执行流程如下：
 
-![图 12-9](./images/13-transaction-fundamentals/p12_009.png)
+![图 12-9](./images/ch13-009.png)
 
 **演示4：幻读**
 
-![图 12-10](./images/13-transaction-fundamentals/p12_010.png)
+![图 12-10](./images/ch13-010.png)
 
 ## 4. 事务的常见分类
 

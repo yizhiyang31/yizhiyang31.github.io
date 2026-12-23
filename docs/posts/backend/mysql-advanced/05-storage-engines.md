@@ -8,7 +8,7 @@
 show engines;
 ```
 
-![图 1-1](./images/05-storage-engines/p01_001.png)
+![图 1-1](./images/ch05-001.png)
 
 ```sql
 show engines \G;
@@ -92,7 +92,7 @@ show variables like '%storage_engine%';
 SELECT @@default_storage_engine;
 ```
 
-![图 3-2](./images/05-storage-engines/p03_002.png)
+![图 3-2](./images/ch05-002.png)
 
 修改默认的存储引擎
 
@@ -249,7 +249,7 @@ mysql> SELECT * FROM test;
 
 创建CSV表还会创建相应的 元文件 ，用于 存储表的状态 和 表中存在的行数 。此文件的名称与表的名称相同，后缀为`CSM`。如图所示
 
-![图 6-3](./images/05-storage-engines/p06_003.png)
+![图 6-3](./images/ch05-003.png)
 
 如果检查`test.CSV`通过执行上述语句创建的数据库目录中的文件，其内容使用Notepad++打开如下：
 
@@ -260,7 +260,7 @@ mysql> SELECT * FROM test;
 
 这种格式可以被 Microsoft Excel 等电子表格应用程序读取，甚至写入。使用Microsoft Excel打开如图所示
 
-![图 6-4](./images/05-storage-engines/p06_004.png)
+![图 6-4](./images/ch05-004.png)
 
 ### 4.6 Memory 引擎：置于内存的表
 
@@ -437,7 +437,7 @@ MySQL5.5之前的默认存储引擎是MyISAM，5.5之后改为了InnoDB。
 
 ## 6. 阿里巴巴、淘宝用哪个
 
-![图 10-5](./images/05-storage-engines/p10_005.png)
+![图 10-5](./images/ch05-005.png)
 
 **Percona** 为 MySQL 数据库服务器进行了改进，在功能和性能上较 MySQL 有很显著的提升。
 

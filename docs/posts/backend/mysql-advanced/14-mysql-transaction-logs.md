@@ -24,7 +24,7 @@ UNDO LOG 称为 回滚日志 ，回滚行记录到某个特定版本，用来保
 
 另一个解决的思路 ：我们只是想让已经提交了的事务对数据库中数据所做的修改永久生效，即使后来系统崩溃，在重启后也能把这种修改恢复出来。所以我们其实没有必要在每次事务提交时就把该事务在内存中修改过的全部页面刷新到磁盘，只需要把 修改 了哪些东西 记录一下 就好。比如，某个事务将系统表空间中 第`10`号 页面中偏移量为`100`处的那个字节的值`1` 改成`2`。我们只需要记录一下：将第0号表空间的10号页面的偏移量为100处的值更新为 2 。
 
-![图 2-1](./images/14-mysql-transaction-logs/p02_001.png)
+![图 2-1](./images/ch14-001.png)
 
 ### 1.2 REDO日志的好处、特点
 
@@ -65,7 +65,7 @@ mysql> show variables like '%innodb_log_buffer_size%';
 
 以一个更新事务为例，redo log 流转过程，如下图所示：
 
-![图 3-2](./images/14-mysql-transaction-logs/p03_002.png)
+![图 3-2](./images/ch14-002.png)
 
 ```
   第1步：先将原始数据从磁盘中读入内存中来，修改数据的内存拷贝
@@ -83,7 +83,7 @@ Write-Ahead Log(预先日志持久化)：在持久化一个数据页之前，先
 
 redo log的写入并不是直接写入磁盘的，InnoDB引擎会在写redo log的时候先写redo log buffer，之后以 一定的频率 刷入到真正的redo log file 中。这里的一定频率怎么看待呢？这就是我们要说的刷盘策略。
 
-![图 3-3](./images/14-mysql-transaction-logs/p03_003.png)
+![图 3-3](./images/ch14-003.png)
 
 注意，redo log buffer刷盘到redo log file的过程并不是真正的刷到磁盘中去，只是刷入到 文件系统缓存（page cache）中去（这是现代操作系统为了提高文件写入效率做的一个优化），真正的写入会交给系统自己来决定（比如page cache足够大了）。那么对于InnoDB来说就存在一个问题，如果交给系统来同步，同样如果系统宕机，那么数据也丢失了（虽然整个系统宕机的概率还是比较小的）。
 
@@ -99,11 +99,11 @@ redo log的写入并不是直接写入磁盘的，InnoDB引擎会在写redo log�
 
 #### 1. 流程图
 
-![图 4-4](./images/14-mysql-transaction-logs/p04_004.png)
+![图 4-4](./images/ch14-004.png)
 
-![图 5-5](./images/14-mysql-transaction-logs/p05_005.png)
+![图 5-5](./images/ch14-005.png)
 
-![图 5-6](./images/14-mysql-transaction-logs/p05_006.png)
+![图 5-6](./images/ch14-006.png)
 
 #### 2. 举例
 
@@ -113,25 +113,25 @@ redo log的写入并不是直接写入磁盘的，InnoDB引擎会在写redo log�
 
 一个事务可以包含若干条语句，每一条语句其实是由若干个`mtr`组成，每一个`mtr`又可以包含若干条redo日志，画个图表示它们的关系就是这样：
 
-![图 6-7](./images/14-mysql-transaction-logs/p06_007.png)
+![图 6-7](./images/ch14-007.png)
 
 #### 2. redo 日志写入log buffer
 
-![图 6-8](./images/14-mysql-transaction-logs/p06_008.png)
+![图 6-8](./images/ch14-008.png)
 
 每个mtr都会产生一组redo日志，用示意图来描述一下这些mtr产生的日志情况：
 
-![图 7-9](./images/14-mysql-transaction-logs/p07_009.png)
+![图 7-9](./images/ch14-009.png)
 
 不同的事务可能是 并发 执行的，所以`T1`、`T2`之间的`mtr`可能是 交替执行 的。
 
-![图 7-10](./images/14-mysql-transaction-logs/p07_010.png)
+![图 7-10](./images/ch14-010.png)
 
 #### 3. redo log block的结构图
 
-![图 7-11](./images/14-mysql-transaction-logs/p07_011.png)
+![图 7-11](./images/ch14-011.png)
 
-![图 8-12](./images/14-mysql-transaction-logs/p08_012.png)
+![图 8-12](./images/ch14-012.png)
 
 ### 1.8 redo log file
 
@@ -176,7 +176,7 @@ innodb_log_file_size=200M
 
 #### 2. 日志文件组
 
-![图 9-13](./images/14-mysql-transaction-logs/p09_013.png)
+![图 9-13](./images/ch14-013.png)
 
 ```
 总共的redo日志文件大小其实就是： innodb_log_file_size × innodb_log_files_in_group 。
@@ -186,11 +186,11 @@ innodb_log_file_size=200M
 
 #### 3. checkpoint
 
-![图 9-14](./images/14-mysql-transaction-logs/p09_014.png)
+![图 9-14](./images/ch14-014.png)
 
 如果 write pos 追上 checkpoint ，表示**日志文件组**满了，这时候不能再写入新的 redo log记录，MySQL 得停下来，清空一些记录，把 checkpoint 推进一下。
 
-![图 10-15](./images/14-mysql-transaction-logs/p10_015.png)
+![图 10-15](./images/ch14-015.png)
 
 ## 2. Undo日志
 
@@ -270,15 +270,15 @@ update undo log
 
 **只有Buffer Pool的流程：**
 
-![图 11-16](./images/14-mysql-transaction-logs/p11_016.png)
+![图 11-16](./images/ch14-016.png)
 
 **有了Redo Log和Undo Log之后：**
 
-![图 12-17](./images/14-mysql-transaction-logs/p12_017.png)
+![图 12-17](./images/ch14-017.png)
 
 #### 2. 详细生成过程
 
-![图 12-18](./images/14-mysql-transaction-logs/p12_018.png)
+![图 12-18](./images/ch14-018.png)
 
 **当我们执行INSERT时：**
 
@@ -287,17 +287,17 @@ begin;
 INSERT INTO user (name) VALUES ("tom");
 ```
 
-![图 12-19](./images/14-mysql-transaction-logs/p12_019.png)
+![图 12-19](./images/ch14-019.png)
 
 **当我们执行UPDATE时：**
 
-![图 13-20](./images/14-mysql-transaction-logs/p13_020.png)
+![图 13-20](./images/ch14-020.png)
 
 ```sql
 UPDATE user SET id=2 WHERE id=1;
 ```
 
-![图 13-21](./images/14-mysql-transaction-logs/p13_021.png)
+![图 13-21](./images/ch14-021.png)
 
 #### 3. undo log是如何回滚的
 
@@ -323,7 +323,7 @@ UPDATE user SET id=2 WHERE id=1;
 
 ### 2.6 小结
 
-![图 14-22](./images/14-mysql-transaction-logs/p14_022.png)
+![图 14-22](./images/ch14-022.png)
 
 undo log是逻辑日志，对事务回滚时，只是将数据库逻辑地恢复到原来的样子。
 

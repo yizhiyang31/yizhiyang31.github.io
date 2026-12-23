@@ -6,11 +6,11 @@
 
 那服务器进程对客户端进程发送的请求做了什么处理，才能产生最后的处理结果呢？这里以查询请求为例展示：
 
-![图 1-1](./images/04-logical-architecture/p01_001.png)
+![图 1-1](./images/ch04-001.png)
 
 下面具体展开看一下：
 
-![图 2-2](./images/04-logical-architecture/p02_002.png)
+![图 2-2](./images/ch04-002.png)
 
 ### 1.2 Connectors
 
@@ -76,7 +76,7 @@ MySQL内部维持着一些Cache和Buffer，比如Query Cache用来缓存一条SE
 
 MySQL 8.0.25默认支持的存储引擎如下：
 
-![图 3-3](./images/04-logical-architecture/p03_003.png)
+![图 3-3](./images/ch04-003.png)
 
 ### 1.6 存储层
 
@@ -86,7 +86,7 @@ MySQL 8.0.25默认支持的存储引擎如下：
 
 MySQL架构图本节开篇所示。下面为了熟悉SQL执行流程方便，我们可以简化如下：
 
-![图 4-4](./images/04-logical-architecture/p04_004.png)
+![图 4-4](./images/ch04-004.png)
 
 简化为三层结构：
 
@@ -100,7 +100,7 @@ MySQL架构图本节开篇所示。下面为了熟悉SQL执行流程方便，我
 
 ### 2.1 MySQL 中的 SQL执行流程
 
-![图 4-5](./images/04-logical-architecture/p04_005.png)
+![图 4-5](./images/ch04-005.png)
 
 **MySQL的查询流程：**
 
@@ -124,7 +124,7 @@ information_schema、 performance_schema 数据库中的表，那这个请求就
 
 **2. 解析器**：在解析器中对 SQL 语句进行语法分析、语义分析。
 
-![图 5-6](./images/04-logical-architecture/p05_006.png)
+![图 5-6](./images/ch04-006.png)
 
 分析器先做“ 词法分析 ”。你输入的是由多个字符串和空格组成的一条 SQL 语句，MySQL 需要识别出里面的字符串分别是什么，代表什么。 MySQL 从你输入的"select"这个关键字识别出来，这是一个查询语句。它也要把字符串“T”识别成“表名 T”，把字符串“ID”识别成“列 ID”。
 
@@ -134,7 +134,7 @@ select department_id,job_id,avg(salary) from employees group by department_id;
 
 如果SQL语句正确，则会生成一个这样的语法树：
 
-![图 6-7](./images/04-logical-architecture/p06_007.png)
+![图 6-7](./images/ch04-007.png)
 
 **3. 优化器**：在优化器中会确定 SQL 语句的执行路径，比如是根据 全表检索 ，还是根据 索引检索 等。
 
@@ -158,7 +158,7 @@ select * from test1 join test2 using(ID)
 
 截止到现在，还没有真正去读写真实的表，仅仅只是产出了一个执行计划。于是就进入了 执行器阶段 。
 
-![图 7-8](./images/04-logical-architecture/p07_008.png)
+![图 7-8](./images/ch04-008.png)
 
 在执行之前需要判断该用户是否 具备权限 。如果没有，就会返回权限错误。如果具备权限，就执行 SQL查询并返回结果。在 MySQL8.0 以下的版本，如果设置了查询缓存，这时会将查询结果进行缓存。
 
@@ -178,7 +178,7 @@ select * from test where id=1;
 
 SQL 语句在 MySQL 中的流程是：`SQL`语句→查询缓存→解析器→优化器→执行器 。
 
-![图 7-9](./images/04-logical-architecture/p07_009.png)
+![图 7-9](./images/ch04-009.png)
 
 ### 2.2 MySQL8中SQL执行原理
 
@@ -189,9 +189,9 @@ mysql> select @@profiling;
 mysql> show variables like 'profiling';
 ```
 
-![图 8-10](./images/04-logical-architecture/p08_010.png)
+![图 8-10](./images/ch04-010.png)
 
-![图 8-11](./images/04-logical-architecture/p08_011.png)
+![图 8-11](./images/ch04-011.png)
 
 profiling=0 代表关闭，我们需要把 profiling 打开，即设置为 1：
 
@@ -215,7 +215,7 @@ mysql> select * from employees;
   mysql> show profiles; # 显示最近的几次查询
 ```
 
-![图 8-12](./images/04-logical-architecture/p08_012.png)
+![图 8-12](./images/ch04-012.png)
 
 #### 4. 查看profile
 
@@ -225,7 +225,7 @@ mysql> select * from employees;
 mysql> show profile;
 ```
 
-![图 9-13](./images/04-logical-architecture/p09_013.png)
+![图 9-13](./images/ch04-013.png)
 
 当然你也可以查询指定的 Query ID，比如：
 
@@ -241,7 +241,7 @@ mysql> show profile for query 7;
 mysql> show profile cpu,block io for query 6;
 ```
 
-![图 9-14](./images/04-logical-architecture/p09_014.png)
+![图 9-14](./images/ch04-014.png)
 
 继续：
 
@@ -249,7 +249,7 @@ mysql> show profile cpu,block io for query 6;
 mysql> show profile cpu,block io for query 7;
 ```
 
-![图 10-15](./images/04-logical-architecture/p10_015.png)
+![图 10-15](./images/ch04-015.png)
 
 ### 2.3 MySQL5.7中SQL执行原理
 
@@ -286,7 +286,7 @@ mysql> select * from locations;
 
 #### 5. 查看profiles
 
-![图 10-16](./images/04-logical-architecture/p10_016.png)
+![图 10-16](./images/ch04-016.png)
 
 #### 6. 查看profile
 
@@ -296,13 +296,13 @@ mysql> select * from locations;
 mysql> show profile for query 1;
 ```
 
-![图 11-17](./images/04-logical-architecture/p11_017.png)
+![图 11-17](./images/ch04-017.png)
 
 ```sql
 mysql> show profile for query 2;
 ```
 
-![图 11-18](./images/04-logical-architecture/p11_018.png)
+![图 11-18](./images/ch04-018.png)
 
 结论不言而喻。执行编号2时，比执行编号1时少了很多信息，从截图中可以看出查询语句直接从缓存中获取数据。
 
@@ -312,7 +312,7 @@ mysql> show profile for query 2;
 
 需求：查询每个部门年龄高于20岁的人数且高于20岁人数不能少于2人，显示人数最多的第一名部门信息下面是经常出现的查询顺序：
 
-![图 12-19](./images/04-logical-architecture/p12_019.png)
+![图 12-19](./images/ch04-019.png)
 
 ### 2.5 Oracle中的SQL执行流程(了解)
 
@@ -320,7 +320,7 @@ Oracle 中采用了 共享池 来判断 SQL 语句是否存在缓存和执行计
 
 我们先来看下 SQL 在 Oracle 中的执行过程：
 
-![图 12-20](./images/04-logical-architecture/p12_020.png)
+![图 12-20](./images/ch04-020.png)
 
 从上面这张图中可以看出，SQL 语句在 Oracle 中经历了以下的几个步骤。
 
@@ -366,11 +366,11 @@ SQL> select * from player where player_id = :player_id;
 
 **Oracle的架构图：**
 
-![图 14-21](./images/04-logical-architecture/p14_021.png)
+![图 14-21](./images/ch04-021.png)
 
 **简图：**
 
-![图 14-22](./images/04-logical-architecture/p14_022.png)
+![图 14-22](./images/ch04-022.png)
 
 小结：
 
@@ -392,7 +392,7 @@ Oracle 和 MySQL 在进行 SQL 的查询上面有软件实现层面的差异。O
 
 在 InnoDB 存储引擎中有一部分数据会放到内存中，缓冲池则占了这部分内存的大部分，它用来存储各种数据的缓存，如下图所示：
 
-![图 15-23](./images/04-logical-architecture/p15_023.png)
+![图 15-23](./images/ch04-023.png)
 
 从图中，你能看到 InnoDB 缓冲池包括了数据页、索引页、插入缓冲、锁信息、自适应 Hash 和数据字典信息等。
 
@@ -420,7 +420,7 @@ Oracle 和 MySQL 在进行 SQL 的查询上面有软件实现层面的差异。O
 
 缓存在数据库中的结构和作用如下图所示：
 
-![图 16-24](./images/04-logical-architecture/p16_024.png)
+![图 16-24](./images/ch04-024.png)
 
 **如果我们执行 SQL 语句的时候更新了缓存池中的数据，那么这些数据会马上同步到磁盘上吗？**
 
@@ -432,7 +432,7 @@ Oracle 和 MySQL 在进行 SQL 的查询上面有软件实现层面的差异。O
 show variables like 'innodb_buffer_pool_size';
 ```
 
-![图 16-25](./images/04-logical-architecture/p16_025.png)
+![图 16-25](./images/ch04-025.png)
 
 你能看到此时 InnoDB 的缓冲池大小只有 134217728/1024/1024=128MB。我们可以修改缓冲池大小，比如改为256MB，方法如下：
 
@@ -440,7 +440,7 @@ show variables like 'innodb_buffer_pool_size';
 set global innodb_buffer_pool_size = 268435456;
 ```
 
-![图 17-26](./images/04-logical-architecture/p17_026.png)
+![图 17-26](./images/ch04-026.png)
 
 或者：
 
@@ -451,7 +451,7 @@ innodb_buffer_pool_size = 268435456
 
 然后再来看下修改后的缓冲池大小，此时已成功修改成了 256 MB：
 
-![图 17-27](./images/04-logical-architecture/p17_027.png)
+![图 17-27](./images/ch04-027.png)
 
 ### 3.4 多个Buffer Pool实例
 
@@ -468,7 +468,7 @@ innodb_buffer_pool_instances = 2
 show variables like 'innodb_buffer_pool_instances';
 ```
 
-![图 17-28](./images/04-logical-architecture/p17_028.png)
+![图 17-28](./images/ch04-028.png)
 
 那每个`Buffer Pool`实例实际占多少内存空间呢？其实使用这个公式算出来的：
 
@@ -484,7 +484,7 @@ Buffer Pool是MySQL内存结构中十分核心的一个组成，你可以先把�
 
 **黑盒下的更新数据流程**
 
-![图 18-29](./images/04-logical-architecture/p18_029.png)
+![图 18-29](./images/ch04-029.png)
 
 我更新到一半突然发生错误了，想要回滚到更新之前的版本，该怎么办？连数据持久化的保证、事务回滚都做不到还谈什么崩溃恢复？
 

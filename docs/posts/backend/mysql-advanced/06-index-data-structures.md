@@ -2,11 +2,11 @@
 
 ## 1. 为什么使用索引
 
-![图 1-1](./images/06-index-data-structures/p01_001.png)
+![图 1-1](./images/ch06-001.png)
 
 假如给数据使用 二叉树 这样的数据结构进行存储，如下图所示
 
-![图 1-2](./images/06-index-data-structures/p01_002.png)
+![图 1-2](./images/ch06-002.png)
 
 ## 2. 索引及其优缺点
 
@@ -56,7 +56,7 @@ MySQL官方对索引的定义为：**索引（Index）是帮助MySQL高效获取
 
 在没有索引的情况下，不论是根据主键列或者其他列的值进行查找，由于我们并不能快速的定位到记录所在的页，所以只能 从第一个页 沿着 双向链表 一直往下找，在每一个页中根据我们上面的查找方式去查找指定的记录。因为要遍历所有的数据页，所以这种方式显然是 超级耗时 的。如果一个表有一亿条记录呢？此时 索引 应运而生。
 
-![图 3-3](./images/06-index-data-structures/p03_003.png)
+![图 3-3](./images/ch06-003.png)
 
 ### 3.2 设计索引
 
@@ -73,7 +73,7 @@ mysql> CREATE TABLE index_demo(
 
 这个新建的`index_demo`表中有2个INT类型的列，1个CHAR(1)类型的列，而且我们规定了c1列为主键，这个表使用`Compact`行格式来实际存储记录的。这里我们简化了index_demo表的行格式示意图：
 
-![图 3-4](./images/06-index-data-structures/p03_004.png)
+![图 3-4](./images/ch06-004.png)
 
 我们只在示意图里展示记录的这几个部分：
 
@@ -87,11 +87,11 @@ mysql> CREATE TABLE index_demo(
 
 将记录格式示意图的其他信息项暂时去掉并把它竖起来的效果就是这样：
 
-![图 4-5](./images/06-index-data-structures/p04_005.png)
+![图 4-5](./images/ch06-005.png)
 
 把一些记录放到页里的示意图就是：
 
-![图 4-6](./images/06-index-data-structures/p04_006.png)
+![图 4-6](./images/ch06-006.png)
 
 #### 1. 一个简单的索引设计方案
 
@@ -103,7 +103,7 @@ mysql> CREATE TABLE index_demo(
 
 所以我们为上边几个页做好的目录就像这样子：
 
-![图 5-7](./images/06-index-data-structures/p05_007.png)
+![图 5-7](./images/ch06-007.png)
 
 以 页`28`为例，它对应 目录项`2`，这个目录项中包含着该页的页号`28`以及该页中用户记录的最小主键值`5`。我们只需要把几个目录项在物理存储器上连续存储（比如：数组），就可以实现根据主键值快速查找某条记录的功能了。比如：查找主键值为`20`的记录，具体查找过程分两步：
 
@@ -117,7 +117,7 @@ mysql> CREATE TABLE index_demo(
 
 **① 迭代1次：目录项纪录的页**我们把前边使用到的目录项放到数据页中的样子就是这样：
 
-![图 5-8](./images/06-index-data-structures/p05_008.png)
+![图 5-8](./images/ch06-008.png)
 
 从图中可以看出来，我们新分配了一个编号为30的页来专门存储目录项记录。这里再次强调 目录项记录和普通的 用户记录 的**不同点**：
 
@@ -137,7 +137,7 @@ mysql> CREATE TABLE index_demo(
 
 **② 迭代2次：多个目录项纪录的页**
 
-![图 6-9](./images/06-index-data-structures/p06_009.png)
+![图 6-9](./images/ch06-009.png)
 
 从图中可以看出，我们插入了一条主键值为320的用户记录之后需要两个新的数据页：
 
@@ -159,13 +159,13 @@ mysql> CREATE TABLE index_demo(
 
 **③ 迭代3次：目录项记录页的目录页**
 
-![图 7-10](./images/06-index-data-structures/p07_010.png)
+![图 7-10](./images/ch06-010.png)
 
 如图，我们生成了一个存储更高级目录项的 页`33`，这个页中的两条记录分别代表页30和页32，如果用户记录的主键值在`[1, 320)`之间，则到页30中查找更详细的目录项记录，如果主键值 不小于`320`的话，就到页32中查找更详细的目录项记录。
 
 我们可以用下边这个图来描述它：
 
-![图 7-11](./images/06-index-data-structures/p07_011.png)
+![图 7-11](./images/ch06-011.png)
 
 这个数据结构，它的名称是`B+`树 。
 
@@ -219,13 +219,13 @@ mysql> CREATE TABLE index_demo(
 
 #### 2. 二级索引（辅助索引、非聚簇索引）
 
-![图 9-12](./images/06-index-data-structures/p09_012.png)
+![图 9-12](./images/ch06-012.png)
 
 **概念：回表** 我们根据这个以c2列大小排序的B+树只能确定我们要查找记录的主键值，所以如果我们想根据c2列的值查找到完整的用户记录的话，仍然需要到 聚簇索引 中再查一遍，这个过程称为 回表 。也就是根据c2列的值查询一条完整的用户记录需要使用到`2`棵B+树！
 
 **问题：**为什么我们还需要一次 回表 操作呢？直接把完整的用户记录放到叶子节点不OK吗？
 
-![图 9-13](./images/06-index-data-structures/p09_013.png)
+![图 9-13](./images/ch06-013.png)
 
 #### 3. 联合索引
 
@@ -265,11 +265,11 @@ MyISAM引擎使用`B+Tree`作为索引结构，叶子节点的data域存放的�
 
 下图是MyISAM索引的原理图。
 
-![图 11-14](./images/06-index-data-structures/p11_014.png)
+![图 11-14](./images/ch06-014.png)
 
 如果我们在Col2上建立一个二级索引，则此索引的结构如下图所示：
 
-![图 11-15](./images/06-index-data-structures/p11_015.png)
+![图 11-15](./images/ch06-015.png)
 
 ### 4.3 MyISAM 与 InnoDB对比
 
@@ -285,7 +285,7 @@ MyISAM引擎使用`B+Tree`作为索引结构，叶子节点的data域存放的�
 
 ⑤ InnoDB要求表 必须有主键 （`MyISAM`可以没有 ）。如果没有显式指定，则MySQL系统会自动选择一个可以非空且唯一标识数据记录的列作为主键。如果不存在这种列，则MySQL自动为InnoDB表生成一个隐含字段作为主键，这个字段长度为6个字节，类型为长整型。
 
-![图 12-16](./images/06-index-data-structures/p12_016.png)
+![图 12-16](./images/ch06-016.png)
 
 ## 5. 索引的代价
 
@@ -307,13 +307,13 @@ MyISAM引擎使用`B+Tree`作为索引结构，叶子节点的data域存放的�
 
 ### 6.2 Hash结构
 
-![图 13-17](./images/06-index-data-structures/p13_017.png)
+![图 13-17](./images/ch06-017.png)
 
-![图 13-18](./images/06-index-data-structures/p13_018.png)
+![图 13-18](./images/ch06-018.png)
 
 上图中哈希函数h有可能将两个不同的关键字映射到相同的位置，这叫做 碰撞 ，在数据库中一般采用 链接法 来解决。在链接法中，将散列到同一槽位的元素放在一个链表中，如下图所示：
 
-![图 14-19](./images/06-index-data-structures/p14_019.png)
+![图 14-19](./images/ch06-019.png)
 
 实验：体会数组和hash表的查找方面的效率区别
 
@@ -364,7 +364,7 @@ public void test2(){
 
 **Hash索引的适用性：**
 
-![图 15-20](./images/06-index-data-structures/p15_020.png)
+![图 15-20](./images/ch06-020.png)
 
 采用自适应 Hash 索引目的是方便根据 SQL 的查询条件加速定位到叶子节点，特别是当 B+ 树比较深的时候，通过自适应 Hash 索引可以明显提高数据的检索效率。
 
@@ -374,7 +374,7 @@ public void test2(){
 mysql> show variables like '%adaptive_hash_index';
 ```
 
-![图 15-21](./images/06-index-data-structures/p15_021.png)
+![图 15-21](./images/ch06-021.png)
 
 ### 6.3 二叉搜索树
 
@@ -384,27 +384,27 @@ mysql> show variables like '%adaptive_hash_index';
 
 **2. 查找规则**
 
-![图 16-22](./images/06-index-data-structures/p16_022.png)
+![图 16-22](./images/ch06-022.png)
 
 创造出来的二分搜索树如下图所示：
 
-![图 16-23](./images/06-index-data-structures/p16_023.png)
+![图 16-23](./images/ch06-023.png)
 
 为了提高查询效率，就需要 减少磁盘`IO`数 。为了减少磁盘IO的次数，就需要尽量 降低树的高度 ，需要把原来“瘦高”的树结构变的“矮胖”，树的每层的分叉越多越好。
 
 ### 6.4 AVL树
 
-![图 17-24](./images/06-index-data-structures/p17_024.png)
+![图 17-24](./images/ch06-024.png)
 
 针对同样的数据，如果我们把二叉树改成`M`叉树 （M>2）呢？当 M=3 时，同样的 31 个节点可以由下面的三叉树来进行存储：
 
-![图 17-25](./images/06-index-data-structures/p17_025.png)
+![图 17-25](./images/ch06-025.png)
 
 ### 6.5 B-Tree
 
 B 树的结构如下图所示：
 
-![图 17-26](./images/06-index-data-structures/p17_026.png)
+![图 17-26](./images/ch06-026.png)
 
 一个 M 阶的 B 树（M>2）有以下的特性：
 
@@ -434,13 +434,13 @@ P[k]，其中 P[1] 指向关键字小于 Key[1] 的子树，P[i] 指向关键字
 
 **再举例1：**
 
-![图 18-27](./images/06-index-data-structures/p18_027.png)
+![图 18-27](./images/ch06-027.png)
 
 ### 6.6 B+Tree
 
 MySQL官网说明：
 
-![图 18-28](./images/06-index-data-structures/p18_028.png)
+![图 18-28](./images/ch06-028.png)
 
 **B+ 树和 B 树的差异：**
 
@@ -478,4 +478,4 @@ R-Tree在MySQL很少使用，仅支持`geometry`数据类型 ，支持该类型�
 
 同一问题可用不同算法解决，而一个算法的质量优劣将影响到算法乃至程序的效率。算法分析的目的在于选择合适算法和改进算法。
 
-![图 19-29](./images/06-index-data-structures/p19_029.png)
+![图 19-29](./images/ch06-029.png)

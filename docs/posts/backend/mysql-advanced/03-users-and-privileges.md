@@ -60,7 +60,7 @@ UPDATE mysql.user SET USER='li4' WHERE USER='wang5';
 FLUSH PRIVILEGES;
 ```
 
-![图 2-1](./images/03-users-and-privileges/p02_001.png)
+![图 2-1](./images/ch03-001.png)
 
 ### 1.4 删除用户
 
@@ -79,7 +79,7 @@ DROP USER user[,user]…;
 DROP USER 'kangshifu'@'localhost';
 ```
 
-![图 2-2](./images/03-users-and-privileges/p02_002.png)
+![图 2-2](./images/ch03-002.png)
 
 **方式2：使用DELETE方式删除**
 
@@ -207,7 +207,7 @@ ALTER USER 'kangshifu'@'localhost' PASSWORD EXPIRE DEFAULT;
       SET PERSIST password_reuse_interval = 365; #设置不能选择最近一年内的密码
 ```
 
-![图 4-3](./images/03-users-and-privileges/p04_003.png)
+![图 4-3](./images/ch03-003.png)
 
 **方式②：my.cnf配置文件**
 
@@ -352,7 +352,7 @@ REVOKE SELECT,INSERT,UPDATE,DELETE ON mysql.* FROM joe@localhost;
 
 user表是MySQL中最重要的一个权限表， 记录用户账号和权限信息 ，有49个字段。如下图：
 
-![图 7-4](./images/03-users-and-privileges/p07_004.png)
+![图 7-4](./images/ch03-004.png)
 
 这些字段可以分成4类，分别是范围列（或用户列）、权限列、安全列和资源控制列。
 
@@ -425,7 +425,7 @@ SELECT host,user,authentication_string,select_priv,insert_priv,drop_priv
 FROM mysql.user;
 ```
 
-![图 9-5](./images/03-users-and-privileges/p09_005.png)
+![图 9-5](./images/ch03-005.png)
 
 ### 3.2 db表
 
@@ -473,7 +473,7 @@ procs_priv表可以对 存储过程和存储函数设置操作权限 ，表结�
 desc mysql.procs_priv;
 ```
 
-![图 9-6](./images/03-users-and-privileges/p09_006.png)
+![图 9-6](./images/ch03-006.png)
 
 ## 4. 访问控制(了解)
 
@@ -497,7 +497,7 @@ desc mysql.procs_priv;
 
 引入角色的目的是 方便管理拥有相同权限的用户 。**恰当的权限设定，可以确保数据的安全性，这是至关重要的**。
 
-![图 10-7](./images/03-users-and-privileges/p10_007.png)
+![图 10-7](./images/ch03-007.png)
 
 ### 5.2 创建角色
 
@@ -529,9 +529,9 @@ GRANT privileges ON table_name TO 'role_name'[@'host_name'];
 SHOW PRIVILEGES\G;
 ```
 
-![图 11-8](./images/03-users-and-privileges/p11_008.png)
+![图 11-8](./images/ch03-008.png)
 
-![图 11-9](./images/03-users-and-privileges/p11_009.png)
+![图 11-9](./images/ch03-009.png)
 
 练习1：我们现在想给经理角色授予商品信息表、盘点表和应付账款表的只读权限，就可以用下面的代码来实现：
 
@@ -629,7 +629,7 @@ SHOW GRANTS FOR 'kangshifu'@'localhost';
 SELECT CURRENT_ROLE();
 ```
 
-![图 13-10](./images/03-users-and-privileges/p13_010.png)
+![图 13-10](./images/ch03-010.png)
 
 ### 5.8 激活角色
 

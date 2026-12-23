@@ -183,11 +183,11 @@ CALL proc_drop_index("dbname","tablename");
 
 ### 2.3 主键插入顺序
 
-![图 4-1](./images/10-index-optimization-and-query-optimization/p04_001.png)
+![图 4-1](./images/ch10-001.png)
 
 如果此时再插入一条主键值为`9`的记录，那它插入的位置就如下图：
 
-![图 4-2](./images/10-index-optimization-and-query-optimization/p04_002.png)
+![图 4-2](./images/ch10-002.png)
 
 可这个数据页已经满了，再插进来咋办呢？我们需要把当前 页面分裂 成两个页面，把本页中的一些记录移动到新创建的这个页中。页面分裂和记录移位意味着什么？意味着： 性能损耗 ！所以如果我们想尽量避免这样无谓的性能损耗，最好让插入的记录的 主键值依次递增 ，这样就不会发生这样的性能损耗了。
 
@@ -263,7 +263,7 @@ mysql>  SELECT SQL_NO_CACHE * FROM student WHERE student.name LIKE 'abc%';
 mysql> EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE LEFT(student.name,3) = 'abc';
 ```
 
-![图 5-3](./images/10-index-optimization-and-query-optimization/p05_003.png)
+![图 5-3](./images/ch10-003.png)
 
 ```sql
 mysql>   SELECT SQL_NO_CACHE * FROM student WHERE LEFT(student.name,3) = 'abc';
@@ -311,7 +311,7 @@ EXPLAIN SELECT SQL_NO_CACHE id, stuno, NAME FROM student WHERE stuno+1 = 900001;
 
 运行结果：
 
-![图 6-4](./images/10-index-optimization-and-query-optimization/p06_004.png)
+![图 6-4](./images/ch10-004.png)
 
 索引优化生效：
 
@@ -328,13 +328,13 @@ CREATE INDEX idx_name ON student(NAME);
 EXPLAIN SELECT id, stuno, name FROM student WHERE SUBSTRING(name, 1,3)='abc';
 ```
 
-![图 7-5](./images/10-index-optimization-and-query-optimization/p07_005.png)
+![图 7-5](./images/ch10-005.png)
 
 ```sql
 EXPLAIN SELECT id, stuno, NAME FROM student WHERE NAME LIKE 'abc%';
 ```
 
-![图 7-6](./images/10-index-optimization-and-query-optimization/p07_006.png)
+![图 7-6](./images/ch10-006.png)
 
 ### 2.5 类型转换导致索引失效
 
@@ -345,14 +345,14 @@ EXPLAIN SELECT id, stuno, NAME FROM student WHERE NAME LIKE 'abc%';
 EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE name=123;
 ```
 
-![图 7-7](./images/10-index-optimization-and-query-optimization/p07_007.png)
+![图 7-7](./images/ch10-007.png)
 
 ```sql
   # 使用到索引
 EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE name='123';
 ```
 
-![图 7-8](./images/10-index-optimization-and-query-optimization/p07_008.png)
+![图 7-8](./images/ch10-008.png)
 
 name=123发生类型转换，索引失效。
 
@@ -366,7 +366,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student
 WHERE student.age=30 AND student.classId>20 AND student.name = 'abc' ;
 ```
 
-![图 7-9](./images/10-index-optimization-and-query-optimization/p07_009.png)
+![图 7-9](./images/ch10-009.png)
 
 ```sql
 create index idx_age_name_classid on student(age,name,classid);
@@ -379,7 +379,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE student.age=30 AND student.name
 'abc' AND student.classId>20 ;
 ```
 
-![图 8-10](./images/10-index-optimization-and-query-optimization/p08_010.png)
+![图 8-10](./images/ch10-010.png)
 
 ### 2.7 不等于(!= 或者<>)索引失效
 
@@ -392,7 +392,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age IS NOT NULL;
 
 ### 2.9 like以通配符%开头索引失效
 
-![图 8-11](./images/10-index-optimization-and-query-optimization/p08_011.png)
+![图 8-11](./images/ch10-011.png)
 
 **拓展：Alibaba《Java开发手册》**
 
@@ -405,14 +405,14 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age IS NOT NULL;
 EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age = 10 OR classid = 100;
 ```
 
-![图 8-12](./images/10-index-optimization-and-query-optimization/p08_012.png)
+![图 8-12](./images/ch10-012.png)
 
 ```sql
   #使用到索引
 EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age = 10 OR name = 'Abel';
 ```
 
-![图 8-13](./images/10-index-optimization-and-query-optimization/p08_013.png)
+![图 8-13](./images/ch10-013.png)
 
 ### 2.11 数据库和表的字符集统一使用utf8mb4
 
@@ -430,7 +430,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age = 10 OR name = 'Abel';
 EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.card;
 ```
 
-![图 9-14](./images/10-index-optimization-and-query-optimization/p09_014.png)
+![图 9-14](./images/ch10-014.png)
 
 结论：type 有All
 
@@ -441,7 +441,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.car
 EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.card;
 ```
 
-![图 9-15](./images/10-index-optimization-and-query-optimization/p09_015.png)
+![图 9-15](./images/ch10-015.png)
 
 可以看到第二行的 type 变为了 ref，rows 也变成了优化比较明显。这是由左连接特性决定的。LEFT JOIN条件用于确定如何从右表搜索行，左边一定都有，所以 右边是我们的关键点`,`一定需要建立索引 。
 
@@ -450,7 +450,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.car
 EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.card;
 ```
 
-![图 9-16](./images/10-index-optimization-and-query-optimization/p09_016.png)
+![图 9-16](./images/ch10-016.png)
 
 接着：
 
@@ -459,7 +459,7 @@ DROP INDEX Y ON book;
 EXPLAIN SELECT SQL_NO_CACHE * FROM `type` LEFT JOIN book ON type.card = book.card;
 ```
 
-![图 9-17](./images/10-index-optimization-and-query-optimization/p09_017.png)
+![图 9-17](./images/ch10-017.png)
 
 ### 3.3 采用内连接
 
@@ -474,7 +474,7 @@ drop index X on type;
 EXPLAIN  SELECT SQL_NO_CACHE * FROM  type INNER JOIN book ON type.card=book.card;
 ```
 
-![图 10-18](./images/10-index-optimization-and-query-optimization/p10_018.png)
+![图 10-18](./images/ch10-018.png)
 
 添加索引优化
 
@@ -483,14 +483,14 @@ ALTER  TABLE book ADD INDEX Y ( card);
 EXPLAIN  SELECT SQL_NO_CACHE * FROM  type INNER JOIN book ON type.card=book.card;
 ```
 
-![图 10-19](./images/10-index-optimization-and-query-optimization/p10_019.png)
+![图 10-19](./images/ch10-019.png)
 
 ```sql
 ALTER  TABLE type ADD INDEX X (card);
 EXPLAIN  SELECT SQL_NO_CACHE * FROM  type INNER JOIN book ON type.card=book.card;
 ```
 
-![图 10-20](./images/10-index-optimization-and-query-optimization/p10_020.png)
+![图 10-20](./images/ch10-020.png)
 
 接着：
 
@@ -499,7 +499,7 @@ DROP INDEX X ON `type`;
 EXPLAIN  SELECT SQL_NO_CACHE * FROM  TYPE INNER JOIN book ON type.card=book.card;
 ```
 
-![图 10-21](./images/10-index-optimization-and-query-optimization/p10_021.png)
+![图 10-21](./images/ch10-021.png)
 
 接着：
 
@@ -508,7 +508,7 @@ ALTER  TABLE `type` ADD INDEX X (card);
 EXPLAIN  SELECT SQL_NO_CACHE * FROM  `type` INNER JOIN book ON type.card=book.card;
 ```
 
-![图 10-22](./images/10-index-optimization-and-query-optimization/p10_022.png)
+![图 10-22](./images/ch10-022.png)
 
 ### 3.4 join语句原理
 
@@ -522,7 +522,7 @@ EXPLAIN SELECT * FROM t1 STRAIGHT_JOIN t2 ON (t1.a=t2.a);
 
 如果直接使用join语句，MySQL优化器可能会选择表t1或t2作为驱动表，这样会影响我们分析SQL语句的执行过程。所以，为了便于分析执行过程中的性能问题，我改用`straight_join`让MySQL使用固定的连接方式执行查询，这样优化器只会按照我们指定的方式去join。在这个语句里，t1 是驱动表，t2是被驱动表。
 
-![图 11-23](./images/10-index-optimization-and-query-optimization/p11_023.png)
+![图 11-23](./images/ch10-023.png)
 
 可以看到，在这条语句里，被驱动表t2的字段a上有索引，join过程用上了这个索引，因此这个语句的执行流程是这样的：
 
@@ -538,7 +538,7 @@ EXPLAIN SELECT * FROM t1 STRAIGHT_JOIN t2 ON (t1.a=t2.a);
 
 它对应的流程图如下所示：
 
-![图 11-24](./images/10-index-optimization-and-query-optimization/p11_024.png)
+![图 11-24](./images/ch10-024.png)
 
 在这个流程里：
 
@@ -566,11 +566,11 @@ EXPLAIN SELECT * FROM t1 STRAIGHT_JOIN t2 ON (t1.a=t2.a);
 
 这个过程的流程图如下：
 
-![图 12-25](./images/10-index-optimization-and-query-optimization/p12_025.png)
+![图 12-25](./images/ch10-025.png)
 
 执行流程图也就变成这样：
 
-![图 13-26](./images/10-index-optimization-and-query-optimization/p13_026.png)
+![图 13-26](./images/ch10-026.png)
 
 **总结1：能不能使用xxx join语句？**
 
@@ -669,7 +669,7 @@ EXPLAIN SELECT SQL_NO_CACHE * FROM student WHERE age = 30 AND stuno <101000 ORDE
 NAME ;
 ```
 
-![图 15-27](./images/10-index-optimization-and-query-optimization/p15_027.png)
+![图 15-27](./images/ch10-027.png)
 
 查询结果如下：
 
@@ -808,7 +808,7 @@ a
 WHERE t.id = a.id;
 ```
 
-![图 18-28](./images/10-index-optimization-and-query-optimization/p18_028.png)
+![图 18-28](./images/ch10-028.png)
 
 **优化思路二**
 
@@ -818,7 +818,7 @@ WHERE t.id = a.id;
 EXPLAIN SELECT * FROM student WHERE id > 2000000 LIMIT 10;
 ```
 
-![图 18-29](./images/10-index-optimization-and-query-optimization/p18_029.png)
+![图 18-29](./images/ch10-029.png)
 
 ## 8. 优先考虑覆盖索引
 
@@ -874,11 +874,11 @@ mysql> alter table teacher add index index2(email(6));
 
 这两种不同的定义在数据结构和存储上有什么区别呢？下图就是这两个索引的示意图。
 
-![图 19-30](./images/10-index-optimization-and-query-optimization/p19_030.png)
+![图 19-30](./images/ch10-030.png)
 
 以及
 
-![图 19-31](./images/10-index-optimization-and-query-optimization/p19_031.png)
+![图 19-31](./images/ch10-031.png)
 
 **如果使用的是index1**（即email整个字符串的索引结构），执行顺序是这样的：
 
@@ -920,9 +920,9 @@ storage层：只将满足index key条件的索引记录对应的整行记录取�
 
 server 层：对返回的数据，使用后面的where条件过滤，直至返回最后一行。
 
-![图 20-32](./images/10-index-optimization-and-query-optimization/p20_032.png)
+![图 20-32](./images/ch10-032.png)
 
-![图 21-33](./images/10-index-optimization-and-query-optimization/p21_033.png)
+![图 21-33](./images/ch10-033.png)
 
 **使用ICP扫描的过程：**
 
@@ -934,9 +934,9 @@ server 层：
 
 对返回的数据，使用table filter条件做最后的过滤。
 
-![图 21-34](./images/10-index-optimization-and-query-optimization/p21_034.png)
+![图 21-34](./images/ch10-034.png)
 
-![图 22-35](./images/10-index-optimization-and-query-optimization/p22_035.png)
+![图 22-35](./images/ch10-035.png)
 
 **使用前后的成本差别**
 
@@ -973,13 +973,13 @@ AND age = 10
 AND ismale = 1;
 ```
 
-![图 23-36](./images/10-index-optimization-and-query-optimization/p23_036.png)
+![图 23-36](./images/ch10-036.png)
 
-![图 23-37](./images/10-index-optimization-and-query-optimization/p23_037.png)
+![图 23-37](./images/ch10-037.png)
 
 **案例2**
 
-![图 24-38](./images/10-index-optimization-and-query-optimization/p24_038.png)
+![图 24-38](./images/ch10-038.png)
 
 ## 11. 普通索引 vs 唯一索引
 
@@ -1124,7 +1124,7 @@ redo / undo log buffer 中的空间
 
 表数据如下：
 
-![图 27-39](./images/10-index-optimization-and-query-optimization/p27_039.png)
+![图 27-39](./images/ch10-039.png)
 
 在这个表里，哪个字段比较合适呢？
 
@@ -1156,7 +1156,7 @@ Query OK, 0 rows affected (0.06 sec)
 
 比如，我们有一个销售流水表（trans），记录了所有的销售流水明细。2020 年 12 月 01 日，张三在门店购买了一本书，消费了 89 元。那么，系统中就有了张三买书的流水记录，如下所示：
 
-![图 28-40](./images/10-index-optimization-and-query-optimization/p28_040.png)
+![图 28-40](./images/ch10-040.png)
 
 接着，我们查询一下 2020 年 12 月 01 日的会员销售记录：
 
@@ -1210,7 +1210,7 @@ mysql> SELECT b.membername,c.goodsname,a.quantity,a.salesvalue,a.transdate
 
 打开淘宝，看一下订单信息：
 
-![图 30-41](./images/10-index-optimization-and-query-optimization/p30_041.png)
+![图 30-41](./images/ch10-041.png)
 
 从上图可以发现，订单号不是自增ID！我们详细看下上述4个订单号：
 
@@ -1259,7 +1259,7 @@ MySQL数据库的UUID组成如下所示：
 
 我们以UUID值e0ea12d4-6473-11eb-943c-00155dbaa39d举例：
 
-![图 31-42](./images/10-index-optimization-and-query-optimization/p31_042.png)
+![图 31-42](./images/ch10-042.png)
 
 为什么`UUID`是全局唯一的？
 
@@ -1290,7 +1290,7 @@ SET @uuid = UUID();
 SELECT @uuid,uuid_to_bin(@uuid),uuid_to_bin(@uuid,TRUE);
 ```
 
-![图 31-43](./images/10-index-optimization-and-query-optimization/p31_043.png)
+![图 31-43](./images/ch10-043.png)
 
 **通过函数uuid_to_bin(@uuid,true)将UUID转化为有序UUID**了。全局唯一 + 单调递增，这不就是我们想要的主键！
 
@@ -1300,7 +1300,7 @@ SELECT @uuid,uuid_to_bin(@uuid),uuid_to_bin(@uuid,TRUE);
 
 我们来做一个测试，插入1亿条数据，每条数据占用500字节，含有3个二级索引，最终的结果如下所示：
 
-![图 32-44](./images/10-index-optimization-and-query-optimization/p32_044.png)
+![图 32-44](./images/ch10-044.png)
 
 从上图可以看到插入1亿条数据有序UUID是最快的，而且在实际业务使用中有序UUID在 业务端就可以生成 。还可以进一步减少SQL的交互次数。
 

@@ -6,13 +6,13 @@
 
 整个流程划分成了 观察（`Show status`） 和 行动（`Action`） 两个部分。字母 S 的部分代表观察（会使用相应的分析工具），字母 A 代表的部分是行动（对应分析可以采取的行动）。
 
-![图 2-1](./images/09-performance-analysis-tools/p02_001.png)
+![图 2-1](./images/ch09-001.png)
 
-![图 3-2](./images/09-performance-analysis-tools/p03_002.png)
+![图 3-2](./images/ch09-002.png)
 
 **小结：**
 
-![图 3-3](./images/09-performance-analysis-tools/p03_003.png)
+![图 3-3](./images/ch09-003.png)
 
 ## 2. 查看系统性能参数
 
@@ -110,7 +110,7 @@ mysql > set global slow_query_log='ON';
 
 然后我们再来查看下慢查询日志是否开启，以及慢查询日志文件的位置：
 
-![图 5-4](./images/09-performance-analysis-tools/p05_004.png)
+![图 5-4](./images/ch09-004.png)
 
 你能看到这时慢查询分析已经开启，同时文件保存在`/var/lib/mysql/atguigu02`-`slow.log`文件中。
 
@@ -122,7 +122,7 @@ mysql > set global slow_query_log='ON';
 mysql > show variables like '%long_query_time%';
 ```
 
-![图 5-5](./images/09-performance-analysis-tools/p05_005.png)
+![图 5-5](./images/ch09-005.png)
 
 这里如果我们想把时间缩短，比如设置为 1 秒，可以这样设置：
 
@@ -135,7 +135,7 @@ mysql> set long_query_time=1;
 mysql> show variables like '%long_query_time%';
 ```
 
-![图 5-6](./images/09-performance-analysis-tools/p05_006.png)
+![图 5-6](./images/ch09-006.png)
 
 ### 4.2 查看慢查询数目
 
@@ -287,7 +287,7 @@ mysqldumpslow 。
 mysqldumpslow --help
 ```
 
-![图 8-7](./images/09-performance-analysis-tools/p08_007.png)
+![图 8-7](./images/ch09-007.png)
 
 mysqldumpslow 命令的具体参数如下：
 
@@ -390,7 +390,7 @@ SHOW VARIABLES LIKE '%long_query_time%';
 mysql > show variables like 'profiling';
 ```
 
-![图 10-8](./images/09-performance-analysis-tools/p10_008.png)
+![图 10-8](./images/ch09-008.png)
 
 通过设置`profiling='ON’`来开启 show profile：
 
@@ -398,7 +398,7 @@ mysql > show variables like 'profiling';
 mysql > set profiling = 'ON';
 ```
 
-![图 10-9](./images/09-performance-analysis-tools/p10_009.png)
+![图 10-9](./images/ch09-009.png)
 
 然后执行相关的查询语句。接着看下当前会话都有哪些 profiles，使用下面这条命令：
 
@@ -406,7 +406,7 @@ mysql > set profiling = 'ON';
 mysql > show profiles;
 ```
 
-![图 10-10](./images/09-performance-analysis-tools/p10_010.png)
+![图 10-10](./images/ch09-010.png)
 
 你能看到当前会话一共有 2 个查询。如果我们想要查看最近一次查询的开销，可以使用：
 
@@ -414,13 +414,13 @@ mysql > show profiles;
 mysql > show profile;
 ```
 
-![图 11-11](./images/09-performance-analysis-tools/p11_011.png)
+![图 11-11](./images/ch09-011.png)
 
 ```sql
 mysql> show profile cpu,block io for query 2;
 ```
 
-![图 11-12](./images/09-performance-analysis-tools/p11_012.png)
+![图 11-12](./images/ch09-012.png)
 
 **show profile的常用查询参数：**
 
@@ -436,7 +436,7 @@ mysql> show profile cpu,block io for query 2;
 
 **https://dev.mysql.com/doc/refman/8.0/en/explain-output.html**
 
-![图 12-13](./images/09-performance-analysis-tools/p12_013.png)
+![图 12-13](./images/ch09-013.png)
 
 **版本情况**
 
@@ -444,7 +444,7 @@ MySQL 5.6.3以前只能`EXPLAIN SELECT`；MYSQL 5.6.3以后就可以`EXPLAIN SEL
 
 在5.7以前的版本中，想要显示`partitions`需要使用`explain partitions`命令；想要显示`filtered`需要使用`explain extended`命令。在5.7版本后，默认explain直接显示partitions和filtered中的信息。
 
-![图 12-14](./images/09-performance-analysis-tools/p12_014.png)
+![图 12-14](./images/ch09-014.png)
 
 ### 6.2 基本语法
 
@@ -637,38 +637,38 @@ WHERE s1.common_field = 'a';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a';
 ```
 
-![图 16-15](./images/09-performance-analysis-tools/p16_015.png)
+![图 16-15](./images/ch09-015.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2;
 ```
 
-![图 16-16](./images/09-performance-analysis-tools/p16_016.png)
+![图 16-16](./images/ch09-016.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key1 FROM s2) OR key3 = 'a';
 ```
 
-![图 16-17](./images/09-performance-analysis-tools/p16_017.png)
+![图 16-17](./images/ch09-017.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key2 FROM s2 WHERE common_field
 = 'a');
 ```
 
-![图 16-18](./images/09-performance-analysis-tools/p16_018.png)
+![图 16-18](./images/ch09-018.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 UNION SELECT * FROM s2;
 ```
 
-![图 16-19](./images/09-performance-analysis-tools/p16_019.png)
+![图 16-19](./images/ch09-019.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1  UNION ALL SELECT * FROM s2;
 ```
 
-![图 16-20](./images/09-performance-analysis-tools/p16_020.png)
+![图 16-20](./images/ch09-020.png)
 
 **小结:**
 
@@ -716,7 +716,7 @@ Second or later SELECT statement in a UNION, dependent on outer query`UNION`
 mysql> EXPLAIN SELECT * FROM s1;
 ```
 
-![图 17-21](./images/09-performance-analysis-tools/p17_021.png)
+![图 17-21](./images/ch09-021.png)
 
 当然，连接查询也算是`SIMPLE`类型，比如：
 
@@ -724,7 +724,7 @@ mysql> EXPLAIN SELECT * FROM s1;
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2;
 ```
 
-![图 17-22](./images/09-performance-analysis-tools/p17_022.png)
+![图 17-22](./images/ch09-022.png)
 
 `PRIMARY`
 
@@ -732,7 +732,7 @@ mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2;
 mysql> EXPLAIN SELECT * FROM s1 UNION SELECT * FROM s2;
 ```
 
-![图 18-23](./images/09-performance-analysis-tools/p18_023.png)
+![图 18-23](./images/ch09-023.png)
 
 `UNION`
 
@@ -744,7 +744,7 @@ mysql> EXPLAIN SELECT * FROM s1 UNION SELECT * FROM s2;
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key1 FROM s2) OR key3 = 'a';
 ```
 
-![图 18-24](./images/09-performance-analysis-tools/p18_024.png)
+![图 18-24](./images/ch09-024.png)
 
 `DEPENDENT SUBQUERY`
 
@@ -753,7 +753,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key1 FROM s2 WHERE s1.key2
 s2.key2) OR key3 = 'a';
 ```
 
-![图 18-25](./images/09-performance-analysis-tools/p18_025.png)
+![图 18-25](./images/ch09-025.png)
 
 `DEPENDENT UNION`
 
@@ -762,7 +762,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key1 FROM s2 WHERE key1 =
 'a' UNION SELECT key1 FROM s1 WHERE key1 = 'b');
 ```
 
-![图 18-26](./images/09-performance-analysis-tools/p18_026.png)
+![图 18-26](./images/ch09-026.png)
 
 `DERIVED`
 
@@ -771,7 +771,7 @@ mysql> EXPLAIN SELECT * FROM (SELECT key1, count(*) as c FROM s1 GROUP BY key1) 
 derived_s1 where c > 1;
 ```
 
-![图 18-27](./images/09-performance-analysis-tools/p18_027.png)
+![图 18-27](./images/ch09-027.png)
 
 `MATERIALIZED`
 
@@ -779,7 +779,7 @@ derived_s1 where c > 1;
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN (SELECT key1 FROM s2);
 ```
 
-![图 19-28](./images/09-performance-analysis-tools/p19_028.png)
+![图 19-28](./images/ch09-028.png)
 
 `UNCACHEABLE SUBQUERY`
 
@@ -804,7 +804,7 @@ CREATE TABLE user_partitions (id INT auto_increment,
     );
 ```
 
-![图 19-29](./images/09-performance-analysis-tools/p19_029.png)
+![图 19-29](./images/ch09-029.png)
 
 ```sql
 DESC SELECT * FROM user_partitions WHERE id>200;
@@ -812,7 +812,7 @@ DESC SELECT * FROM user_partitions WHERE id>200;
 
 查询id大于200（200>100，p1分区）的记录，查看执行计划，partitions是p1，符合我们的分区规则
 
-![图 19-30](./images/09-performance-analysis-tools/p19_030.png)
+![图 19-30](./images/ch09-030.png)
 
 #### 5. type ☆
 
@@ -838,7 +838,7 @@ Query OK, 1 row affected (0.01 sec)
 mysql> EXPLAIN SELECT * FROM t;
 ```
 
-![图 20-31](./images/09-performance-analysis-tools/p20_031.png)
+![图 20-31](./images/ch09-031.png)
 
 `const`
 
@@ -846,7 +846,7 @@ mysql> EXPLAIN SELECT * FROM t;
 mysql> EXPLAIN SELECT * FROM s1 WHERE id = 10005;
 ```
 
-![图 20-32](./images/09-performance-analysis-tools/p20_032.png)
+![图 20-32](./images/ch09-032.png)
 
 `eq_ref`
 
@@ -854,7 +854,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE id = 10005;
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s1.id = s2.id;
 ```
 
-![图 20-33](./images/09-performance-analysis-tools/p20_033.png)
+![图 20-33](./images/ch09-033.png)
 
 从执行计划的结果中可以看出，MySQL打算将s2作为驱动表，s1作为被驱动表，重点关注s1的访问方法是`eq_ref`，表明在访问s1表的时候可以 通过主键的等值匹配 来进行访问。
 
@@ -864,7 +864,7 @@ mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s1.id = s2.id;
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a';
 ```
 
-![图 20-34](./images/09-performance-analysis-tools/p20_034.png)
+![图 20-34](./images/ch09-034.png)
 
 `fulltext`
 
@@ -876,7 +876,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' OR key1 IS NULL;
 ```
 
-![图 20-35](./images/09-performance-analysis-tools/p20_035.png)
+![图 20-35](./images/ch09-035.png)
 
 `index_merge`
 
@@ -884,7 +884,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' OR key1 IS NULL;
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' OR key3 = 'a';
 ```
 
-![图 21-36](./images/09-performance-analysis-tools/p21_036.png)
+![图 21-36](./images/ch09-036.png)
 
 从执行计划的`type`列的值是`index_merge`就可以看出，MySQL 打算使用索引合并的方式来执行对`s1`表的查询。
 
@@ -895,7 +895,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key2 IN (SELECT id FROM s2 where s1.key1 =
 s2.key1) OR key3 = 'a';
 ```
 
-![图 21-37](./images/09-performance-analysis-tools/p21_037.png)
+![图 21-37](./images/ch09-037.png)
 
 `index_subquery`
 
@@ -904,7 +904,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE common_field IN (SELECT key3 FROM s2 where
 s1.key1 = s2.key1) OR key3 = 'a';
 ```
 
-![图 21-38](./images/09-performance-analysis-tools/p21_038.png)
+![图 21-38](./images/ch09-038.png)
 
 `range`
 
@@ -912,7 +912,7 @@ s1.key1 = s2.key1) OR key3 = 'a';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN ('a', 'b', 'c');
 ```
 
-![图 21-39](./images/09-performance-analysis-tools/p21_039.png)
+![图 21-39](./images/ch09-039.png)
 
 或者：
 
@@ -920,7 +920,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 IN ('a', 'b', 'c');
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'a' AND key1 < 'b';
 ```
 
-![图 21-40](./images/09-performance-analysis-tools/p21_040.png)
+![图 21-40](./images/ch09-040.png)
 
 `index`
 
@@ -928,7 +928,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'a' AND key1 < 'b';
 mysql> EXPLAIN SELECT key_part2 FROM s1 WHERE key_part3 = 'a';
 ```
 
-![图 21-41](./images/09-performance-analysis-tools/p21_041.png)
+![图 21-41](./images/ch09-041.png)
 
 `ALL`
 
@@ -936,7 +936,7 @@ mysql> EXPLAIN SELECT key_part2 FROM s1 WHERE key_part3 = 'a';
 mysql> EXPLAIN SELECT * FROM s1;
 ```
 
-![图 22-42](./images/09-performance-analysis-tools/p22_042.png)
+![图 22-42](./images/ch09-042.png)
 
 **小结：**
 
@@ -948,7 +948,7 @@ mysql> EXPLAIN SELECT * FROM s1;
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z' AND key3 = 'a';
 ```
 
-![图 22-43](./images/09-performance-analysis-tools/p22_043.png)
+![图 22-43](./images/ch09-043.png)
 
 #### 7. key_len ☆
 
@@ -956,31 +956,31 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z' AND key3 = 'a';
 mysql> EXPLAIN SELECT * FROM s1 WHERE id = 10005;
 ```
 
-![图 22-44](./images/09-performance-analysis-tools/p22_044.png)
+![图 22-44](./images/ch09-044.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key2 = 10126;
 ```
 
-![图 22-45](./images/09-performance-analysis-tools/p22_045.png)
+![图 22-45](./images/ch09-045.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a';
 ```
 
-![图 22-46](./images/09-performance-analysis-tools/p22_046.png)
+![图 22-46](./images/ch09-046.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key_part1 = 'a';
 ```
 
-![图 22-47](./images/09-performance-analysis-tools/p22_047.png)
+![图 22-47](./images/ch09-047.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key_part1 = 'a' AND key_part2 = 'b';
 ```
 
-![图 23-48](./images/09-performance-analysis-tools/p23_048.png)
+![图 23-48](./images/ch09-048.png)
 
 **练习：**
 
@@ -1000,19 +1000,19 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key_part1 = 'a' AND key_part2 = 'b';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a';
 ```
 
-![图 23-49](./images/09-performance-analysis-tools/p23_049.png)
+![图 23-49](./images/ch09-049.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s1.id = s2.id;
 ```
 
-![图 23-50](./images/09-performance-analysis-tools/p23_050.png)
+![图 23-50](./images/ch09-050.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s2.key1 = UPPER(s1.key1);
 ```
 
-![图 23-51](./images/09-performance-analysis-tools/p23_051.png)
+![图 23-51](./images/ch09-051.png)
 
 #### 9. rows ☆
 
@@ -1020,7 +1020,7 @@ mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s2.key1 = UPPER(s1.key1);
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z';
 ```
 
-![图 24-52](./images/09-performance-analysis-tools/p24_052.png)
+![图 24-52](./images/ch09-052.png)
 
 #### 10. filtered
 
@@ -1028,14 +1028,14 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z' AND common_field = 'a';
 ```
 
-![图 24-53](./images/09-performance-analysis-tools/p24_053.png)
+![图 24-53](./images/ch09-053.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s1.key1 = s2.key1 WHERE
 s1.common_field = 'a';
 ```
 
-![图 24-54](./images/09-performance-analysis-tools/p24_054.png)
+![图 24-54](./images/ch09-054.png)
 
 #### 11. Extra ☆
 
@@ -1043,7 +1043,7 @@ s1.common_field = 'a';
 mysql> EXPLAIN SELECT 1;
 ```
 
-![图 24-55](./images/09-performance-analysis-tools/p24_055.png)
+![图 24-55](./images/ch09-055.png)
 
 `Impossible WHERE`
 
@@ -1051,7 +1051,7 @@ mysql> EXPLAIN SELECT 1;
 mysql> EXPLAIN SELECT * FROM s1 WHERE 1 != 1;
 ```
 
-![图 24-56](./images/09-performance-analysis-tools/p24_056.png)
+![图 24-56](./images/ch09-056.png)
 
 `Using where`
 
@@ -1059,20 +1059,20 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE 1 != 1;
 mysql> EXPLAIN SELECT * FROM s1 WHERE common_field = 'a';
 ```
 
-![图 25-57](./images/09-performance-analysis-tools/p25_057.png)
+![图 25-57](./images/ch09-057.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' AND common_field = 'a';
 ```
 
-![图 25-58](./images/09-performance-analysis-tools/p25_058.png)
+![图 25-58](./images/ch09-058.png)
 
 ```sql
 No matching min/max row
 mysql> EXPLAIN SELECT MIN(key1) FROM s1 WHERE key1 = 'abcdefg';
 ```
 
-![图 25-59](./images/09-performance-analysis-tools/p25_059.png)
+![图 25-59](./images/ch09-059.png)
 
 `Using index`
 
@@ -1080,7 +1080,7 @@ mysql> EXPLAIN SELECT MIN(key1) FROM s1 WHERE key1 = 'abcdefg';
 mysql> EXPLAIN SELECT key1 FROM s1 WHERE key1 = 'a';
 ```
 
-![图 25-60](./images/09-performance-analysis-tools/p25_060.png)
+![图 25-60](./images/ch09-060.png)
 
 `Using index condition`
 
@@ -1089,7 +1089,7 @@ SELECT * FROM s1 WHERE key1 > 'z' AND key1 LIKE '%a';
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 > 'z' AND key1 LIKE '%b';
 ```
 
-![图 25-61](./images/09-performance-analysis-tools/p25_061.png)
+![图 25-61](./images/ch09-061.png)
 
 ```sql
 Using join buffer (Block Nested Loop)
@@ -1097,7 +1097,7 @@ mysql> EXPLAIN SELECT * FROM s1 INNER JOIN s2 ON s1.common_field =
 s2.common_field;
 ```
 
-![图 25-62](./images/09-performance-analysis-tools/p25_062.png)
+![图 25-62](./images/ch09-062.png)
 
 `Not exists`
 
@@ -1106,14 +1106,14 @@ mysql> EXPLAIN SELECT * FROM s1 LEFT JOIN s2 ON s1.key1 = s2.key1 WHERE s2.id IS
 NULL;
 ```
 
-![图 26-63](./images/09-performance-analysis-tools/p26_063.png)
+![图 26-63](./images/ch09-063.png)
 
 ```sql
      Using intersect(...) 、 Using union(...) 和 Using sort_union(...)
 mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' OR key3 = 'a';
 ```
 
-![图 26-64](./images/09-performance-analysis-tools/p26_064.png)
+![图 26-64](./images/ch09-064.png)
 
 `Zero limit`
 
@@ -1121,7 +1121,7 @@ mysql> EXPLAIN SELECT * FROM s1 WHERE key1 = 'a' OR key3 = 'a';
 mysql> EXPLAIN SELECT * FROM s1 LIMIT 0;
 ```
 
-![图 26-65](./images/09-performance-analysis-tools/p26_065.png)
+![图 26-65](./images/ch09-065.png)
 
 `Using filesort`
 
@@ -1129,13 +1129,13 @@ mysql> EXPLAIN SELECT * FROM s1 LIMIT 0;
 mysql> EXPLAIN SELECT * FROM s1 ORDER BY key1 LIMIT 10;
 ```
 
-![图 26-66](./images/09-performance-analysis-tools/p26_066.png)
+![图 26-66](./images/ch09-066.png)
 
 ```sql
 mysql> EXPLAIN SELECT * FROM s1 ORDER BY common_field LIMIT 10;
 ```
 
-![图 26-67](./images/09-performance-analysis-tools/p26_067.png)
+![图 26-67](./images/ch09-067.png)
 
 `Using temporary`
 
@@ -1143,7 +1143,7 @@ mysql> EXPLAIN SELECT * FROM s1 ORDER BY common_field LIMIT 10;
 mysql> EXPLAIN SELECT DISTINCT common_field FROM s1;
 ```
 
-![图 26-68](./images/09-performance-analysis-tools/p26_068.png)
+![图 26-68](./images/ch09-068.png)
 
 再比如：
 
@@ -1152,13 +1152,13 @@ mysql> EXPLAIN SELECT common_field, COUNT(*) AS amount FROM s1 GROUP BY
 common_field;
 ```
 
-![图 27-69](./images/09-performance-analysis-tools/p27_069.png)
+![图 27-69](./images/ch09-069.png)
 
 ```sql
 mysql> EXPLAIN SELECT key1, COUNT(*) AS amount FROM s1 GROUP BY key1;
 ```
 
-![图 27-70](./images/09-performance-analysis-tools/p27_070.png)
+![图 27-70](./images/ch09-070.png)
 
 从`Extra`的`Using index`的提示里我们可以看出，上述查询只需要扫描`idx_key1`索引就可以搞定了，不再需要临时表了。
 
@@ -1191,7 +1191,7 @@ mysql> EXPLAIN SELECT s1.key1, s2.key1 FROM s1 LEFT JOIN s2 ON s1.key1 = s2.key1
 s2.common_field IS NOT NULL;
 ```
 
-![图 27-71](./images/09-performance-analysis-tools/p27_071.png)
+![图 27-71](./images/ch09-071.png)
 
 #### 2. JSON格式
 
@@ -1281,7 +1281,7 @@ mysql> EXPLAIN SELECT s1.key1, s2.key1 FROM s1 LEFT JOIN s2 ON s1.key1 = s2.key1
 s2.common_field IS NOT NULL;
 ```
 
-![图 29-72](./images/09-performance-analysis-tools/p29_072.png)
+![图 29-72](./images/ch09-072.png)
 
 ```sql
 mysql> SHOW WARNINGS\G

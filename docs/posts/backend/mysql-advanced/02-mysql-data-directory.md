@@ -28,13 +28,13 @@ mysql> show variables like 'datadir';
 
 **相关命令目录：/usr/bin（mysqladmin、mysqlbinlog、mysqldump等命令）和/usr/sbin。**
 
-![图 1-1](./images/02-mysql-data-directory/p01_001.png)
+![图 1-1](./images/ch02-001.png)
 
 ### 1.3 配置文件目录
 
 **配置文件目录：/usr/share/mysql-8.0（命令及配置文件），/etc/mysql（如my.cnf）**
 
-![图 2-2](./images/02-mysql-data-directory/p02_002.png)
+![图 2-2](./images/ch02-002.png)
 
 ## 2. 数据库和文件系统的关系
 

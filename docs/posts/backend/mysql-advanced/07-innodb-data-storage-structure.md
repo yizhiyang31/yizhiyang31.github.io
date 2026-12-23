@@ -20,7 +20,7 @@ InnoDB将数据划分为若干个页，InnoDB中页的大小默认为`16KB`。
 
 ### 1.3 页的上层结构
 
-![image-20220330183814954](./images/07-innodb-data-storage-structure/p01-page-hierarchy.png)
+![image-20220330183814954](./images/ch07-001.png)
 
 区（Extent）是比页大一级的存储结构，在InnoDB存储引擎中，一个区会分配`64个连续的页`。因为InnoDB中的页大小默认是16KB，所以一个区的大小是64*16KB=`1MB`。
 
@@ -100,11 +100,11 @@ User Records中的这些记录按照`指定的行格式`一条一条摆在User R
 
 InnoDB规定的最小记录与最大记录这两条记录的构造十分简单，都是由5字节大小的记录头信息和8字节大小的一个固定的部分组成的。
 
-![image-20220330191335574](./images/07-innodb-data-storage-structure/p02-infimum-supremum-bytes.png)
+![image-20220330191335574](./images/ch07-002.png)
 
 这两条记录`不是我们自己定义的记录`，所以它们并不存放在页的User Records部分，他们被单独放在一个称为Infimum + Supremum的部分
 
-![image-20220330191446070](./images/07-innodb-data-storage-structure/p03-infimum-supremum-in-page.png)
+![image-20220330191446070](./images/ch07-003.png)
 
 ### 2.3 第3部分：页目录和页面头部
 
@@ -127,7 +127,7 @@ InnoDB规定的最小记录与最大记录这两条记录的构造十分简单�
 
 现在的page_demo表中正常的记录共有6条，InnoDB会把它们分成两组，第一组中只有一个最小记录，第二组中是剩余的5条记录。如下图：
 
-![image-20220330192130497](./images/07-innodb-data-storage-structure/p04-page-directory-slots.png)
+![image-20220330192130497](./images/ch07-004.png)
 
 从这个图中我们需要注意这么几点：
 
@@ -138,7 +138,7 @@ InnoDB规定的最小记录与最大记录这两条记录的构造十分简单�
 
 用箭头指向的方式替代数字，这样更易于我们理解，修改后如下
 
-![image-20220330192413776](./images/07-innodb-data-storage-structure/p05-page-directory-arrows.png)
+![image-20220330192413776](./images/ch07-005.png)
 
 **为什么最小记录的n_owned值为1，而最大记录的n_owned值为5呢？**
 
@@ -187,7 +187,7 @@ ALTER TABLE 表名 ROW_FORMAT=行格式名称
 
 在MySQL 5.1版本中，默认设置为Compact行格式。一条完整的记录其实可以被分为记录的额外信息和记录的真实数据两大部分。
 
-![image-20220330193949517](./images/07-innodb-data-storage-structure/p06-compact-row-format.png)
+![image-20220330193949517](./images/ch07-006.png)
 
 #### 3.2.1 变长字段长度列表
 
@@ -208,7 +208,7 @@ Compact行格式会把可以为NULL的列统一管理起来，存在一个标记
 
 #### 3.2.3 记录头信息（5字节）
 
-![image-20220330194534127](./images/07-innodb-data-storage-structure/p07-record-header.png)
+![image-20220330194534127](./images/ch07-007.png)
 
 | 名称            | 大小（单位：bit） | 描述                                                         |
 | --------------- | ----------------- | ------------------------------------------------------------ |

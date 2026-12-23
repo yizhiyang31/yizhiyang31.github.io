@@ -283,13 +283,13 @@ CREATE TABLE ts1(a int,b int,index idx_a_b(a,b desc));
 
 在MySQL 5.7版本中查看数据表ts1的结构，结果如下：
 
-![图 5-1](./images/08-index-creation-and-design/p05_001.png)
+![图 5-1](./images/ch08-001.png)
 
 从结果可以看出，索引仍然是默认的升序。
 
 在MySQL 8.0版本中查看数据表ts1的结构，结果如下：
 
-![图 5-2](./images/08-index-creation-and-design/p05_002.png)
+![图 5-2](./images/ch08-002.png)
 
 从结果可以看出，索引已经是降序了。下面继续测试降序索引在执行计划中的表现。
 
@@ -828,7 +828,7 @@ SELECT * FROM student_gender WHERE student_gender = 1
 
 运行结果（10 条数据，运行时间`0.696s`）：
 
-![图 14-3](./images/08-index-creation-and-design/p14_003.png)
+![图 14-3](./images/ch08-003.png)
 
 结论：当数据重复度大，比如 高于` 10%`的时候，也不需要对这个字段使用索引。
 
