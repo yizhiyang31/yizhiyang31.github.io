@@ -36,7 +36,7 @@ tag:
 
   * 这种语言本质上是计算机能识别的`唯一语言`，人类很难理解。可以大胆想象"`此时的程序员99.9%都是异类！`"
 
-    ![image-20220309223406537](./images/image-20220309223406537.png)
+    ![image-20220309223406537](./images/ch01-001.png)
 
 * **第二代：汇编语言（相当于人类的青铜&铁器时代）**
 
@@ -46,7 +46,7 @@ tag:
 
   * 缺点：汇编语言是`面向机器的`，不同计算机会有不同的汇编语言，程序不易移植。
 
-    ![1689152350231](./images/1689152350231.png)
+    ![1689152350231](./images/ch01-002.png)
 
   * 目前仍然应用于工业电子编程领域、软件的加密解密、计算机病毒分析等。
 
@@ -54,11 +54,11 @@ tag:
 
   * 高级语言，是一种`接近于人们使用习惯`的程序设计语言。它允许程序员使用`接近日常英语`的指令来编写程序，程序中的符号和算式也与`日常用的数学式子`差不多，接近于自然语言和数学语言，容易为人们掌握。比如：
 
-    ![1689152910950](./images/1689152910950.png)
+    ![1689152910950](./images/ch01-003.png)
 
   * 高级语言`独立于计算机硬件`，有一定的通用性；计算机不能直接识别和执行用高级语言编写的程序，需要使用**编译器或者解释器**，`转换为机器语言`才能被识别和执行。
 
-    ![1689153225780](./images/1689153225780.png)
+    ![1689153225780](./images/ch01-004.png)
 
   * 使用普遍的高级语言有Fortran、ALGOL、Basic、COBOL、LISP、Pascal、PROLOG、C、C++、VC、VB、Delphi、Java等。
 
@@ -74,11 +74,11 @@ tag:
 
 1973年，`整个 Unix 系统都使用 C 语言重写`。
 
-![image-20230821142911092](./images/image-20230821142911092.png)
+![image-20230821142911092](./images/ch01-005.png)
 
 此后，这种语言快速流传，广泛用于各种操作系统和系统软件的开发。如UNIX、MS-DOS、Microsoft Windows及Linux等。
 
-![image-20230808143350533](./images/image-20230808143350533.png)
+![image-20230808143350533](./images/ch01-006.png)
 
 1988年，美国国家标准协会（ANSI）正式将` C语言标准化`，标志着 C 语言开始稳定和规范化。
 
@@ -104,17 +104,17 @@ tag:
 
 TIOBE （https://www.tiobe.com/tiobe-index/）是一个流行编程语言排行，每月更新。排名权重基于世界范围内 工程师数量，Google、Bing、Yahoo! 、Wikipedia、Amazon、Youtube和百度这些主流的搜索引擎，也将作为排名权重的参考指标。
 
-![image-20230821142412443](./images/image-20230821142412443.png)
+![image-20230821142412443](./images/ch01-007.png)
 
 计算机走势图：
 
-![image-20230821142441945](./images/image-20230821142441945.png)
+![image-20230821142441945](./images/ch01-008.png)
 
 ### 2.4 网友一言话C
 
 https://www.nowcoder.com/stack/209
 
-![image-20230819162927908](./images/image-20230819162927908.png)
+![image-20230819162927908](./images/ch01-009.png)
 
 
 
@@ -192,7 +192,7 @@ GCC是一个跨平台的编译器集合，可用于多种操作系统和处理�
 > gcc Hello.c
 ```
 
-![使用 gcc 编译 Hello.c](./images/gcc-compile-hello.png){.img-border}
+![使用 gcc 编译 Hello.c](./images/ch01-010.png){.img-border}
 
 上面命令使用 gcc 编译器，将源文件 Hello.c 编译成二进制代码。
 
@@ -203,7 +203,7 @@ GCC是一个跨平台的编译器集合，可用于多种操作系统和处理�
 hello,world!!
 ```
 
-![运行 a.exe 输出 hello,world!!](./images/run-hello-exe.png){.img-border}
+![运行 a.exe 输出 hello,world!!](./images/ch01-011.png){.img-border}
 
 **GCC 的 -o 参数（output 的缩写）可以指定编译产物的文件名。**
 
@@ -211,7 +211,7 @@ hello,world!!
 > gcc -o Hello Hello.c
 ```
 
-![使用 gcc -o 生成 Hello.exe](./images/gcc-output-hello.png){.img-border}
+![使用 gcc -o 生成 Hello.exe](./images/ch01-012.png){.img-border}
 
 上面命令的 `-o Hello` 指定，编译得到的可执行文件名为 Hello.exe ，取代默认的 a.exe。执行该文件，也会得到同样的结果。
 
@@ -279,15 +279,15 @@ CLion是一款由JetBrains推出的跨平台C/C++集成开发环境（IDE），�
 
 CodingGround: https://tutorialspoint.com/compile_c_online.php
 
-![image-20230821153059391](./images/image-20230821153059391.png)
+![image-20230821153059391](./images/ch01-013.png)
 
 OnlineGDB: https://onlinegdb.com/online_c_compiler
 
-![image-20230821153146970](./images/image-20230821153146970.png)
+![image-20230821153146970](./images/ch01-014.png)
 
 Lightly：https://cde2f3ce.lightly.teamcode.com/
 
-![image-20230821153237900](./images/image-20230821153237900.png)
+![image-20230821153237900](./images/ch01-015.png)
 
 ### 4.2 CLion的下载与安装
 
@@ -297,27 +297,27 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 1）选择"New Project"：
 
-<img src="./images/1692686679397.png" alt="1692686679397" />
+<img src="./images/ch01-016.png" alt="1692686679397" />
 
 2）指定创建C可执行文件、工程目录，图中的“untitled1”需要修改为自己的工程名称。如下所示：
 
-<img src="./images/1692687949240.png" alt="1692687949240" />
+<img src="./images/ch01-017.png" alt="1692687949240" />
 
 3）选择C可执行文件，修改工程名称为demo1
 
-<img src="./images/1692687854607.png" alt="1692687854607"  />
+<img src="./images/ch01-018.png" alt="1692687854607"  />
 
 4）点击“Create”进行下一步，如图所示
 
-<img src="./images/1692688033686.png" alt="1692688033686"  />
+<img src="./images/ch01-019.png" alt="1692688033686"  />
 
 5）此处选择编译器，默认MinGW即可，点击“OK”按钮，如图所示，默认创建了main.c文件。
 
-<img src="./images/1692688090496.png" alt="1692688090496"  />
+<img src="./images/ch01-020.png" alt="1692688090496"  />
 
 6）点击执行按钮，如下所示
 
-<img src="./images/1692688278731.png" alt="1692688278731"  />
+<img src="./images/ch01-021.png" alt="1692688278731"  />
 
 ### 4.4 C 程序运行机制
 
@@ -343,7 +343,7 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 有了可执行的exe文件，我们可以在控制台下直接运行此exe文件。
 
-![image-20230810153413126](./images/image-20230810153413126.png)
+![image-20230810153413126](./images/ch01-022.png)
 
 `注意：对修改后的xxx.c源文件需要重新编译、链接，生成新的exe文件后，再执行，才能生效。`
 
@@ -389,7 +389,7 @@ Lightly：https://cde2f3ce.lightly.teamcode.com/
 
 - 不加注释的危害
 
-  ![](./images/新来的菜鸟程序员闯祸了。。。这段代码好多年都没人敢动过的.gif)
+  ![](./images/ch01-023.gif)
 
 - C语言中的注释类型：
 
@@ -703,7 +703,7 @@ printf() 是在标准库的头文件 `stdio.h` 中定义的。要想在程序中
 printf(格式控制字符串,输出列表);
 ```
 
-![image-20230822164051224](./images/image-20230822164051224.png)
+![image-20230822164051224](./images/ch01-024.png)
 
 其中，
 
@@ -926,27 +926,27 @@ int main() {
 
 1）在 File - Settings - Plugins 中搜索 `C/C++ Single File Execution` 插件并安装
 
-![image-20230823145107293](./images/image-20230823145107293.png)
+![image-20230823145107293](./images/ch01-025.png)
 
 2）在需要运行的代码中右键，点击 Add executable for single c/cpp file
 
-![1692774502830](./images/1692774502830.png)
+![1692774502830](./images/ch01-026.png)
 
 3）此时可以在 Cmakelists.text 文件中看到多出的这一行代码，这就是插件帮我们完成的事情
 
-![1692774556495](./images/1692774556495.png)
+![1692774556495](./images/ch01-027.png)
 
 4）右键项目文件夹，点击 Reload CMake Project 进行刷新
 
-![1692774575597](./images/1692774575597.png)
+![1692774575597](./images/ch01-028.png)
 
 5）此时右上角标签处已经增加了我们的文件选项，选择需要的标签
 
-![1692774598633](./images/1692774598633.png)
+![1692774598633](./images/ch01-029.png)
 
 6）点击小三角，或右键代码处点击 Run 选项，即可运行代码。
 
-![1692774678384](./images/1692774678384.png)
+![1692774678384](./images/ch01-030.png)
 
 7）在该工程下创建main2.c文件，文件中的代码如下所示，执行上面相同的步骤。
 

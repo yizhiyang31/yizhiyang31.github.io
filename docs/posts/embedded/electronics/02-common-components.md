@@ -23,9 +23,9 @@ tag:
 
 贴片封装
 
-![第 27 页插图 2](./images-electronics/p27_02.png)
+![第 27 页插图 2](./images/ch02-001.png)
 
-![第 27 页插图 1](./images-electronics/p27_01.png)
+![第 27 页插图 1](./images/ch02-002.png)
 
 外观
 
@@ -53,9 +53,9 @@ tag:
 
 工业控制设备、大功率设备、原型开发。
 
-![第 27 页插图 3](./images-electronics/p27_03.png)
+![第 27 页插图 3](./images/ch02-003.png)
 
-![第 27 页插图 4](./images-electronics/p27_04.png)
+![第 27 页插图 4](./images/ch02-004.png)
 
 适用场景
 
@@ -68,14 +68,14 @@ tag:
 
 <!-- PDF 第 28 页 -->
 
-![第 28 页插图 1](./images-electronics/p28_01.png)
+![第 28 页插图 1](./images/ch02-005.png)
 
 
 ## 3. 直流稳压电源
 
 直流稳压电源：将输入电源转换为稳定直流输出的设备，具备可调电压/电流、过载保护等功能，是电子维修调试与嵌入式系统供电的核心设备，具体的使用方式，请参考视频讲解。
 
-![第 28 页插图 2](./images-electronics/p28_02.png)
+![第 28 页插图 2](./images/ch02-006.png)
 
 
 ## 4. 电阻器
@@ -93,9 +93,9 @@ tag:
 
 特别注意：电阻的『外观大小』和『阻值大小』没有必然联系！但是『外观大小』往往和『功率』正相关，外观大的一般能承受住较大的功率。
 
-![第 29 页插图 1](./images-electronics/p29_01.png)
+![第 29 页插图 1](./images/ch02-007.png)
 
-![第 29 页插图 2](./images-electronics/p29_02.png)
+![第 29 页插图 2](./images/ch02-008.png)
 
 阻值相同，但功率不同的电阻，外观大小对比
 
@@ -122,9 +122,9 @@ tag:
 
 1. 线绕电阻
 
-![第 29 页插图 4](./images-electronics/p29_04.png)
+![第 29 页插图 4](./images/ch02-009.png)
 
-![第 29 页插图 3](./images-electronics/p29_03.png)
+![第 29 页插图 3](./images/ch02-010.png)
 
 图示
 
@@ -166,11 +166,11 @@ ppm(Part Per Million)，指每摄氏度的百万分率，例如：200ppm/℃的�
 
 适用
 
-![第 30 页插图 3](./images-electronics/p30_03.png)
+![第 30 页插图 3](./images/ch02-011.png)
 
-![第 30 页插图 2](./images-electronics/p30_02.png)
+![第 30 页插图 2](./images/ch02-012.png)
 
-![第 30 页插图 1](./images-electronics/p30_01.png)
+![第 30 页插图 1](./images/ch02-013.png)
 
 其他外观
 
@@ -192,9 +192,9 @@ ppm(Part Per Million)，指每摄氏度的百万分率，例如：200ppm/℃的�
 
 2. 碳膜电阻
 
-![第 31 页插图 2](./images-electronics/p31_02.png)
+![第 31 页插图 2](./images/ch02-014.png)
 
-![第 31 页插图 1](./images-electronics/p31_01.png)
+![第 31 页插图 1](./images/ch02-015.png)
 
 图示
 
@@ -230,9 +230,9 @@ ppm(Part Per Million)，指每摄氏度的百万分率，例如：200ppm/℃的�
 
 3. 金属膜电阻
 
-![第 31 页插图 4](./images-electronics/p31_04.png)
+![第 31 页插图 4](./images/ch02-016.png)
 
-![第 31 页插图 3](./images-electronics/p31_03.png)
+![第 31 页插图 3](./images/ch02-017.png)
 
 图示
 
@@ -282,9 +282,9 @@ ppm(Part Per Million)，指每摄氏度的百万分率，例如：200ppm/℃的�
 
 4. 贴片电阻（薄膜、厚膜）
 
-![第 32 页插图 2](./images-electronics/p32_02.png)
+![第 32 页插图 2](./images/ch02-018.png)
 
-![第 32 页插图 1](./images-electronics/p32_01.png)
+![第 32 页插图 1](./images/ch02-019.png)
 
 图示
 
@@ -342,13 +342,13 @@ TCR低：5ppm/℃ ~ 50ppm/℃。
 
 5. 金属箔电阻
 
-![第 33 页插图 1](./images-electronics/p33_01.png)
+![第 33 页插图 1](./images/ch02-020.png)
 
-![第 33 页插图 3](./images-electronics/p33_03.png)
+![第 33 页插图 3](./images/ch02-021.png)
 
-![第 33 页插图 4](./images-electronics/p33_04.png)
+![第 33 页插图 4](./images/ch02-022.png)
 
-![第 33 页插图 2](./images-electronics/p33_02.png)
+![第 33 页插图 2](./images/ch02-023.png)
 
 图示
 
@@ -395,19 +395,19 @@ https://item.szlcsc.com/4582269.html（ 45.3Ω ±0.1% 100mW）
 
 可调电阻的阻值，可以手动调节，相比于固定电阻，主要多了一个调节电阻的指针，常见的封装类型有：微调式，多转式，旋转式，滑动式等。
 
-![第 34 页插图 3](./images-electronics/p34_03.png)
+![第 34 页插图 3](./images/ch02-024.png)
 
-![第 34 页插图 4](./images-electronics/p34_04.png)
+![第 34 页插图 4](./images/ch02-025.png)
 
-![第 34 页插图 2](./images-electronics/p34_02.png)
+![第 34 页插图 2](./images/ch02-026.png)
 
-![第 34 页插图 1](./images-electronics/p34_01.png)
+![第 34 页插图 1](./images/ch02-027.png)
 
 图示
 
-![第 34 页插图 6](./images-electronics/p34_06.png)
+![第 34 页插图 6](./images/ch02-028.png)
 
-![第 34 页插图 5](./images-electronics/p34_05.png)
+![第 34 页插图 5](./images/ch02-029.png)
 
 结构图
 
@@ -438,9 +438,9 @@ https://item.szlcsc.com/120223.html
 
 1. 保险丝
 
-![第 35 页插图 2](./images-electronics/p35_02.png)
+![第 35 页插图 2](./images/ch02-030.png)
 
-![第 35 页插图 1](./images-electronics/p35_01.png)
+![第 35 页插图 1](./images/ch02-031.png)
 
 图示
 
@@ -480,9 +480,9 @@ https://item.szlcsc.com/190355.html
 
 2. 光敏电阻
 
-![第 36 页插图 1](./images-electronics/p36_01.png)
+![第 36 页插图 1](./images/ch02-032.png)
 
-![第 36 页插图 2](./images-electronics/p36_02.png)
+![第 36 页插图 2](./images/ch02-033.png)
 
 图示
 
@@ -520,9 +520,9 @@ https://item.szlcsc.com/10620.html
 
 3. 压敏电阻
 
-![第 36 页插图 3](./images-electronics/p36_03.png)
+![第 36 页插图 3](./images/ch02-034.png)
 
-![第 36 页插图 4](./images-electronics/p36_04.png)
+![第 36 页插图 4](./images/ch02-035.png)
 
 图示
 
@@ -544,7 +544,7 @@ https://item.szlcsc.com/10620.html
 
 3. 在高压发生的瞬间，压敏电阻可以快速导通，从而保护电路。
 
-![第 37 页插图 1](./images-electronics/p37_01.png)
+![第 37 页插图 1](./images/ch02-036.png)
 
 特点
 
@@ -581,21 +581,21 @@ https://item.szlcsc.com/9271.html
 
 直标法是将电阻器的：阻值、精度、额定功率等，直接标注在电阻器的外表面上。
 
-![第 38 页插图 1](./images-electronics/p38_01.png)
+![第 38 页插图 1](./images/ch02-037.png)
 
 标称阻值4Ω，误差J=±5%，RX表示绕线电阻，24是型号（具体含义需要查阅厂商的产品手册或数据表 ）。
 
-![第 38 页插图 2](./images-electronics/p38_02.png)
+![第 38 页插图 2](./images/ch02-038.png)
 
 阻值100Ω，误差J=±5%。
 
 直标法单位符号如下表：
 
-![第 38 页插图 3](./images-electronics/p38_03.png)
+![第 38 页插图 3](./images/ch02-039.png)
 
 精度代号如下表：
 
-![第 38 页插图 4](./images-electronics/p38_04.png)
+![第 38 页插图 4](./images/ch02-040.png)
 
 2. 三位数字代码
 
@@ -603,9 +603,9 @@ https://item.szlcsc.com/9271.html
 
 例如：151表示150Ω，101表示100Ω
 
-![第 38 页插图 6](./images-electronics/p38_06.png)
+![第 38 页插图 6](./images/ch02-041.png)
 
-![第 38 页插图 5](./images-electronics/p38_05.png)
+![第 38 页插图 5](./images/ch02-042.png)
 
 3. 四位数字代码
 
@@ -615,9 +615,9 @@ https://item.szlcsc.com/9271.html
 
 例如：1001表示1000Ω，10R0表示0.5Ω（500mΩ）。
 
-![第 39 页插图 1](./images-electronics/p39_01.png)
+![第 39 页插图 1](./images/ch02-043.png)
 
-![第 39 页插图 2](./images-electronics/p39_02.png)
+![第 39 页插图 2](./images/ch02-044.png)
 
 4. 精密标注法
 
@@ -625,15 +625,15 @@ https://item.szlcsc.com/9271.html
 
 例如，18D表示150KΩ，01C表示10KΩ
 
-![第 39 页插图 3](./images-electronics/p39_03.png)
+![第 39 页插图 3](./images/ch02-045.png)
 
-![第 39 页插图 4](./images-electronics/p39_04.png)
+![第 39 页插图 4](./images/ch02-046.png)
 
 精密电阻阻值对照表：
 
 <!-- PDF 第 40 页 -->
 
-![第 40 页插图 1](./images-electronics/p40_01.png)
+![第 40 页插图 1](./images/ch02-047.png)
 
 5. 色环法
 
@@ -643,7 +643,7 @@ https://item.szlcsc.com/9271.html
 
 <!-- PDF 第 41 页 -->
 
-![第 41 页插图 1](./images-electronics/p41_01.png)
+![第 41 页插图 1](./images/ch02-048.png)
 
 
 ### 4.6. 阻值标准
@@ -654,7 +654,7 @@ https://item.szlcsc.com/9271.html
 
 <!-- PDF 第 42 页 -->
 
-![第 42 页插图 1](./images-electronics/p42_01.png)
+![第 42 页插图 1](./images/ch02-049.png)
 
 
 ### 1 )
@@ -672,7 +672,7 @@ E12 系列：适用于精度为10%电阻，阻值分布为指数间距，具体�
 
 观察下表会发现：每个设计值之间的倍数，都大约为1.21倍。
 
-![第 42 页插图 2](./images-electronics/p42_02.png)
+![第 42 页插图 2](./images/ch02-050.png)
 
 E12系列
 
@@ -680,7 +680,7 @@ E12系列
 
 <!-- PDF 第 43 页 -->
 
-![第 43 页插图 1](./images-electronics/p43_01.png)
+![第 43 页插图 1](./images/ch02-051.png)
 
 
 ### 4.7. 元器件数据手册
@@ -730,7 +730,7 @@ D： 极板间的距离，单位：米（m）
 
 容器的容值就是1F。换算关系：进位为1000，例如：1F = 1000mF，1mF = 1000μF
 
-![第 44 页插图 1](./images-electronics/p44_01.png)
+![第 44 页插图 1](./images/ch02-052.png)
 
 特别注意：1法拉（F）很大！
 
@@ -747,7 +747,7 @@ D： 极板间的距离，单位：米（m）
 
 <!-- PDF 第 45 页 -->
 
-![第 45 页插图 1](./images-electronics/p45_01.png)
+![第 45 页插图 1](./images/ch02-053.png)
 
 要了解电容充电时的伏安特性曲线。
 
@@ -761,9 +761,9 @@ D： 极板间的距离，单位：米（m）
 
 2.隔直流、通交流
 
-![第 45 页插图 2](./images-electronics/p45_02.png)
+![第 45 页插图 2](./images/ch02-054.png)
 
-![第 45 页插图 3](./images-electronics/p45_03.png)
+![第 45 页插图 3](./images/ch02-055.png)
 
 3.阻抗的概念
 
@@ -779,9 +779,9 @@ D： 极板间的距离，单位：米（m）
 
 阻碍。
 
-![第 46 页插图 1](./images-electronics/p46_01.png)
+![第 46 页插图 1](./images/ch02-056.png)
 
-![第 46 页插图 2](./images-electronics/p46_02.png)
+![第 46 页插图 2](./images/ch02-057.png)
 
 表示材料或元器件对电流的固定阻碍，主要是能量的耗散（发热）。
 
@@ -839,9 +839,9 @@ C
 
 <!-- PDF 第 47 页 -->
 
-![第 47 页插图 1](./images-electronics/p47_01.png)
+![第 47 页插图 1](./images/ch02-058.png)
 
-![第 47 页插图 2](./images-electronics/p47_02.png)
+![第 47 页插图 2](./images/ch02-059.png)
 
 容值固定，频率越小，容抗越大
 
@@ -851,7 +851,7 @@ C
 
 电容并联在电源两端，电容会接替交流电的负半个周期进行放电，小灯牌一直处于常亮状态。
 
-![第 47 页插图 3](./images-electronics/p47_03.png)
+![第 47 页插图 3](./images/ch02-060.png)
 
 5.全波整流
 
@@ -861,16 +861,16 @@ C
 
 可以把交流电想象成一条双向车道（电流方向来回变），现在需要把这条路改成单行道（直流电），全波整流就像一座聪明的立交桥，能让两个方向的车流都变成同一个方向！全波整流比半波整流效率更高。
 
-![第 48 页插图 1](./images-electronics/p48_01.png)
+![第 48 页插图 1](./images/ch02-061.png)
 
 
 ### 5.4. 常见电容器
 
 1.陶瓷电容
 
-![第 48 页插图 2](./images-electronics/p48_02.png)
+![第 48 页插图 2](./images/ch02-062.png)
 
-![第 48 页插图 3](./images-electronics/p48_03.png)
+![第 48 页插图 3](./images/ch02-063.png)
 
 图示
 
@@ -888,7 +888,7 @@ C
 
 脚（插件）或焊盘（贴片形式）。
 
-![第 48 页插图 4](./images-electronics/p48_04.png)
+![第 48 页插图 4](./images/ch02-064.png)
 
 特点
 
@@ -906,7 +906,7 @@ MLCC：https://item.szlcsc.com/8438263.html
 
 2. 电解电容
 
-![第 49 页插图 1](./images-electronics/p49_01.png)
+![第 49 页插图 1](./images/ch02-065.png)
 
 图示
 
@@ -944,7 +944,7 @@ https://item.szlcsc.com/8575833.html接
 
 3. 空气电容
 
-![第 49 页插图 2](./images-electronics/p49_02.png)
+![第 49 页插图 2](./images/ch02-066.png)
 
 图示
 
@@ -970,7 +970,7 @@ https://item.szlcsc.com/8575833.html接
 
 4. 超级电容
 
-![第 50 页插图 1](./images-electronics/p50_01.png)
+![第 50 页插图 1](./images/ch02-067.png)
 
 图示
 
@@ -988,7 +988,7 @@ https://item.szlcsc.com/8575833.html接
 
 极限的缩短极板之间的距离，达到纳米级别。
 
-![第 50 页插图 2](./images-electronics/p50_02.png)
+![第 50 页插图 2](./images/ch02-068.png)
 
 对比电池
 
@@ -1007,25 +1007,25 @@ https://item.szlcsc.com/8575833.html接
 
 指标法常用于电解电容的标记，容值在表面直接标注：
 
-![第 51 页插图 1](./images-electronics/p51_01.png)
+![第 51 页插图 1](./images/ch02-069.png)
 
 2. 乘方数表示法
 
 一般陶瓷电容用三位数字表示容值。它的首位和二位为有效数字，第三位表示在有效数字后面所加“0”的个数。拼接完的容值单位是pF。
 
-![第 51 页插图 2](./images-electronics/p51_02.png)
+![第 51 页插图 2](./images/ch02-070.png)
 
 3. 字母表示法
 
 这是国际电工会推荐标注的方法，使用的标注字母有4个，即p、n、U、m，分别表示pF、nF、UF、mF，字母前为容量的整数，字母后为容量的小数。
 
-![第 51 页插图 3](./images-electronics/p51_03.png)
+![第 51 页插图 3](./images/ch02-071.png)
 
 4. 贴片电解电容
 
 <!-- PDF 第 52 页 -->
 
-![第 52 页插图 1](./images-electronics/p52_01.png)
+![第 52 页插图 1](./images/ch02-072.png)
 
 
 ## 6. 电感器
@@ -1037,11 +1037,11 @@ https://item.szlcsc.com/8575833.html接
 
 定则一：用右手握住通电直导线，让大拇指指向电流方向，那四指指向，就是通电导线周围的磁场方向。
 
-![第 52 页插图 2](./images-electronics/p52_02.png)
+![第 52 页插图 2](./images/ch02-073.png)
 
 定则二：用右手握住通电螺线管，让四指指向电流的方向，那么大拇指的指向，就是通电螺线管的N极。
 
-![第 52 页插图 3](./images-electronics/p52_03.png)
+![第 52 页插图 3](./images/ch02-074.png)
 
 2.法拉第电磁感应定律
 
@@ -1049,13 +1049,13 @@ https://item.szlcsc.com/8575833.html接
 
 <!-- PDF 第 53 页 -->
 
-![第 53 页插图 1](./images-electronics/p53_01.png)
+![第 53 页插图 1](./images/ch02-075.png)
 
 3.楞次定律
 
 定律内容：感应电流所形成的磁场，总要阻碍引起感应电流的磁通量变化。
 
-![第 53 页插图 2](./images-electronics/p53_02.png)
+![第 53 页插图 2](./images/ch02-076.png)
 
 
 ### 6.2. 概述
@@ -1079,7 +1079,7 @@ https://item.szlcsc.com/8575833.html接
 
 <!-- PDF 第 54 页 -->
 
-![第 54 页插图 1](./images-electronics/p54_01.png)
+![第 54 页插图 1](./images/ch02-077.png)
 
 特别注意：1亨（H）也是一个很大的单位！
 
@@ -1130,7 +1130,7 @@ https://item.szlcsc.com/8575833.html接
 
 电感储能：电感以磁场的方式储存电能。
 
-![第 54 页插图 2](./images-electronics/p54_02.png)
+![第 54 页插图 2](./images/ch02-078.png)
 
 、
 
@@ -1138,18 +1138,18 @@ https://item.szlcsc.com/8575833.html接
 
 <!-- PDF 第 55 页 -->
 
-![第 55 页插图 1](./images-electronics/p55_01.png)
+![第 55 页插图 1](./images/ch02-079.png)
 
 
 ### 6.5. 常见电感器
 
-![第 55 页插图 2](./images-electronics/p55_02.png)
+![第 55 页插图 2](./images/ch02-080.png)
 
-![第 55 页插图 3](./images-electronics/p55_03.png)
+![第 55 页插图 3](./images/ch02-081.png)
 
-![第 55 页插图 4](./images-electronics/p55_04.png)
+![第 55 页插图 4](./images/ch02-082.png)
 
-![第 55 页插图 5](./images-electronics/p55_05.png)
+![第 55 页插图 5](./images/ch02-083.png)
 
 图示
 
@@ -1188,11 +1188,11 @@ https://item.szlcsc.com/974868.html
 
 1. 电感量和允许误差采用三位数字和一位字母表示，前两位数字表示有效数字，第三位数字表示有效数字后几个0（倍乘数）。
 
-![第 56 页插图 1](./images-electronics/p56_01.png)
+![第 56 页插图 1](./images/ch02-084.png)
 
 2. 数字和“R”、“N”混合标注，常用于小功率电感（如一些贴片电感），如用“R”表示小数点是，电感量的单位通常为uH。如用“N”表示小数点，单位通常为nH。
 
-![第 56 页插图 2](./images-electronics/p56_02.png)
+![第 56 页插图 2](./images/ch02-085.png)
 
 
 ## 7. 蜂鸣器
@@ -1213,7 +1213,7 @@ https://item.szlcsc.com/974868.html
 
 概述
 
-![第 56 页插图 3](./images-electronics/p56_03.png)
+![第 56 页插图 3](./images/ch02-086.png)
 
 有源蜂鸣
 
@@ -1229,7 +1229,7 @@ https://item.szlcsc.com/974868.html
 
 概述
 
-![第 57 页插图 1](./images-electronics/p57_01.png)
+![第 57 页插图 1](./images/ch02-087.png)
 
 无源蜂鸣
 
@@ -1239,7 +1239,7 @@ https://item.szlcsc.com/974868.html
 
 路，所以个头会小一点。
 
-![第 57 页插图 2](./images-electronics/p57_02.png)
+![第 57 页插图 2](./images/ch02-088.png)
 
 电路符号
 
@@ -1273,9 +1273,9 @@ https://item.szlcsc.com/974868.html
 
 概述：电磁继电器是利用电磁感应原理制成的一种电磁开关，它能通过：低电压、低电流的电路，来控制高电压、高电流的电路。
 
-![第 57 页插图 3](./images-electronics/p57_03.png)
+![第 57 页插图 3](./images/ch02-089.png)
 
-![第 57 页插图 4](./images-electronics/p57_04.png)
+![第 57 页插图 4](./images/ch02-090.png)
 
 图示
 

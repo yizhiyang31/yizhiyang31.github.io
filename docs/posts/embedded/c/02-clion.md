@@ -19,7 +19,7 @@ tag:
 
 CLion，是 JetBrains (https://www.jetbrains.com/)公司的产品，该公司成立于2000年，总部位于捷克的布拉格，致力于为开发者打造最高效智能的开发工具。
 
-<img src="./images/1692692710108.png" alt="1692692710108" style="zoom:80%;" />
+<img src="./images/ch02-001.png" alt="1692692710108" style="zoom:80%;" />
 
 公司旗下的各种产品：
 
@@ -46,7 +46,7 @@ Clion是一款专门开发C以及C++所设计的跨平台的集成开发环境(I
 
 - Clion 目前没有 `社区版(Community)`。
 
-![1692685638894](./images/1692685638894.png)
+![1692685638894](./images/ch02-002.png)
 
 官网提供的详细使用文档：
 https://www.jetbrains.com.cn/clion/features/
@@ -62,59 +62,59 @@ https://www.jetbrains.com.cn/clion/features/
 
 ### 2.2 安装过程
 
-1、下载完安装包，双击直接安装![1692685747275](./images/1692685747275.png)
+1、下载完安装包，双击直接安装![1692685747275](./images/ch02-003.png)
 
 2、欢迎安装
 
-![1692685818554](./images/1692685818554.png)
+![1692685818554](./images/ch02-004.png)
 
 4、选择安装目录
 
-![1692685875043](./images/1692685875043.png)
+![1692685875043](./images/ch02-005.png)
 
 选择安装目录，目录中要避免中文和空格。
 
-![1692685853085](./images/1692685853085.png)
+![1692685853085](./images/ch02-006.png)
 
 5、创建桌面快捷图标等
 
-![1692686073729](./images/1692686073729.png)
+![1692686073729](./images/ch02-007.png)
 
 确认是否与.c、.h、.cpp格式文件进行关联。这里建议不关联。
 
 6、在【开始】菜单新建一个文件夹（这里需要确认文件夹的名称），来管理CLion的相关内容。
 
-![1692686114854](./images/1692686114854.png)
+![1692686114854](./images/ch02-008.png)
 
-![1692686134454](./images/1692686134454.png)
+![1692686134454](./images/ch02-009.png)
 
 7、完成安装
 
-![1692686267537](./images/1692686267537.png)
+![1692686267537](./images/ch02-010.png)
 
 8、双击打开
 
-![1692686314524](./images/1692686314524.png)
+![1692686314524](./images/ch02-011.png)
 
 9、选择“Do not import settings”，点击“OK”按钮
 
-<img src="./images/1692686365691.png" alt="1692686365691" style="zoom:80%;" />
+<img src="./images/ch02-012.png" alt="1692686365691" style="zoom:80%;" />
 
 10、如图所示，需要激活CLion
 
-<img src="./images/1692686434862.png" alt="1692686434862" style="zoom: 80%;" />
+<img src="./images/ch02-013.png" alt="1692686434862" style="zoom: 80%;" />
 
 ### 2.3 注册
 
 - 选择1：适用30天。在CLion版本中，需要先登录，才能开启试用。
 
-  <img src="./images/1692686513431.png" alt="1692686513431" style="zoom:80%;" />
+  <img src="./images/ch02-014.png" alt="1692686513431" style="zoom:80%;" />
 
 - 选择2：付费购买旗舰版
 
-  <img src="./images/1692686556166.png" alt="1692686556166" style="zoom:80%;" />
+  <img src="./images/ch02-015.png" alt="1692686556166" style="zoom:80%;" />
 
-  <img src="./images/1692686590056.png" alt="1692686590056" style="zoom: 67%;" />
+  <img src="./images/ch02-016.png" alt="1692686590056" style="zoom: 67%;" />
 
 - 选择3：（推荐）
 
@@ -127,35 +127,35 @@ https://www.jetbrains.com.cn/clion/features/
 
 选择"New Project"：
 
-<img src="./images/1692686679397.png" alt="1692686679397" style="zoom:80%;" />
+<img src="./images/ch01-016.png" alt="1692686679397" style="zoom:80%;" />
 
 指定创建C可执行文件、工程目录，图中的“untitled1”需要修改为自己的工程名称。如下所示：
 
-<img src="./images/1692687949240.png" alt="1692687949240" style="zoom:80%;" />
+<img src="./images/ch01-017.png" alt="1692687949240" style="zoom:80%;" />
 
 选择C可执行文件，修改工程名称为demo1
 
-<img src="./images/1692687854607.png" alt="1692687854607" style="zoom:80%;" />
+<img src="./images/ch01-018.png" alt="1692687854607" style="zoom:80%;" />
 
 点击“Create”进行下一步，如图所示
 
-<img src="./images/1692688033686.png" alt="1692688033686" style="zoom:80%;" />
+<img src="./images/ch01-019.png" alt="1692688033686" style="zoom:80%;" />
 
 此处选择编译器，默认MinGW即可，点击“OK”按钮，如图所示，默认创建了main.c文件。
 
-<img src="./images/1692688090496.png" alt="1692688090496" style="zoom:67%;" />
+<img src="./images/ch01-020.png" alt="1692688090496" style="zoom:67%;" />
 
 ### 3.2 运行
 
 点击执行按钮，如下所示
 
-<img src="./images/1692688278731.png" alt="1692688278731" style="zoom: 67%;" />
+<img src="./images/ch01-021.png" alt="1692688278731" style="zoom: 67%;" />
 
 
 
 ## 4. 详细设置
 
-![image-20230823143234863](./images/image-20230823143234863.png)
+![image-20230823143234863](./images/ch02-017.png)
 
 CLion的设置都在 File - Settings 中进行。
 
@@ -163,27 +163,27 @@ CLion的设置都在 File - Settings 中进行。
 
 #### 1、选择主题
 
-![image-20230823143412251](./images/image-20230823143412251.png)
+![image-20230823143412251](./images/ch02-018.png)
 
 #### 2、设置菜单和窗口字体和大小
 
-![image-20230823143554720](./images/image-20230823143554720.png)
+![image-20230823143554720](./images/ch02-019.png)
 
 ### 4.2 设置编辑器主题样式
 
 #### 1、字体大小
 
-![1655136907073](./images/1655136907073.png)
+![1655136907073](./images/ch02-020.png)
 
 更详细的字体与颜色如下：
 
-![image-20230823144141946](./images/image-20230823144141946.png)
+![image-20230823144141946](./images/ch02-021.png)
 
 > 温馨提示：如果选择某个font字体，中文乱码，可以在fallback font（备选字体）中选择一个支持中文的字体。
 
 #### 2、注释的字体颜色
 
-![image-20220616121435182](./images/image-20220616121435182.png)
+![image-20220616121435182](./images/ch02-022.png)
 
 - Block comment：修改多行注释的字体颜色
 - Doc Comment –> Text：修改文档注释的字体颜色
@@ -191,19 +191,19 @@ CLion的设置都在 File - Settings 中进行。
 
 ### 4.3 代码智能提示功能
 
-![1655137649491](./images/1655137649491.png)
+![1655137649491](./images/ch02-023.png)
 
 代码提示和补充功能有一个特性：`区分大小写`。 如果想不区分大小写的话，就把这个对勾去掉。`建议去掉勾选`。
 
 ### 4.4 设置项目文件编码（一定要改）
 
-![image-20220615190832482](./images/image-20220615190832482.png)
+![image-20220615190832482](./images/ch02-024.png)
 
 说明： Transparent native-to-ascii conversion主要用于转换ascii，显式原生内容。一般都要勾选。
 
 ### 4.5 设置控制台的字符编码
 
-![image-20230823144626692](./images/image-20230823144626692.png)
+![image-20230823144626692](./images/ch02-025.png)
 
 ## 5. 插件的使用(重要)
 
@@ -215,27 +215,27 @@ CLion的设置都在 File - Settings 中进行。
 
 1）在 File - Settings - Plugins 中搜索 `C/C++ Single File Execution` 插件并安装
 
-![image-20230823145107293](./images/image-20230823145107293.png)
+![image-20230823145107293](./images/ch01-025.png)
 
 2）在需要运行的代码中右键，点击 Add executable for single c/cpp file
 
-![1692774502830](./images/1692774502830.png)
+![1692774502830](./images/ch01-026.png)
 
 3）此时可以在 Cmakelists.text 文件中看到多出的这一行代码，这就是插件帮我们完成的事情
 
-![1692774556495](./images/1692774556495.png)
+![1692774556495](./images/ch01-027.png)
 
 4）右键项目文件夹，点击 Reload CMake Project 进行刷新
 
-![1692774575597](./images/1692774575597.png)
+![1692774575597](./images/ch01-028.png)
 
 5）此时右上角标签处已经增加了我们的文件选项，选择需要的标签
 
-![1692774598633](./images/1692774598633.png)
+![1692774598633](./images/ch01-029.png)
 
 6）点击小三角，或右键代码处点击 Run 选项，即可运行代码。
 
-![1692774678384](./images/1692774678384.png)
+![1692774678384](./images/ch01-030.png)
 
 7）在该工程下创建main2.c文件，文件中的代码如下所示，执行上面相同的步骤。
 
@@ -345,15 +345,15 @@ int main() {
 
 #### 1、已知快捷键操作名，未知快捷键
 
-<img src="./images/1692752261713.png" alt="1692752261713" style="zoom:80%;" />
+<img src="./images/ch02-026.png" alt="1692752261713" style="zoom:80%;" />
 
 #### 2、已知快捷键，不知道对应的操作名
 
-<img src="./images/1692752357783.png" alt="1692752357783" style="zoom: 70%;" />
+<img src="./images/ch02-027.png" alt="1692752357783" style="zoom: 70%;" />
 
 ### 6.3 自定义快捷键
 
-<img src="./images/1692752523743.png" alt="1692752523743" style="zoom:80%;" />
+<img src="./images/ch02-028.png" alt="1692752523743" style="zoom:80%;" />
 
 
 

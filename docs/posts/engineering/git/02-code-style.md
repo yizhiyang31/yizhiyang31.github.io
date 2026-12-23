@@ -262,8 +262,8 @@ EditorConfig 插件会自动在项目中寻找名为 .editorconfig 的配置文
 <!-- PDF 第 46 页 -->
 
 > —————————————————————————————
-![第 46 页图片 1](./images/git_p46_img2.png)
+![第 46 页图片 1](./images/ch02-001.png)
 
 ### 实例
-![第 46 页图片 2](./images/git_p46_img3.png)
+![第 46 页图片 2](./images/ch02-002.png)
 

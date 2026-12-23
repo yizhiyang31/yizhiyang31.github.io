@@ -111,7 +111,7 @@ GitHub 是最大的 Git 版本库托管商，是成千上万的开发者和项�
 如果想要专业地使用 Git，你将不可避免地与 GitHub 打交道。  
 地址：https://github.com/  注册成功之后邮箱内有份邮件一定要点！！！  
 ### 项目经理创建远程仓库
-![第 48 页图片 1](./images/git_p48_img2.png)
+![第 48 页图片 1](./images/ch03-001.png)
 
 通过点击面板右侧的“New repository”按钮，或者顶部工具条你用户名旁边  
 的 `+` 按钮。点击后会出现“new repository” 表单:  
@@ -119,7 +119,7 @@ GitHub 是最大的 Git 版本库托管商，是成千上万的开发者和项�
 <!-- PDF 第 49 页 -->
 
 > —————————————————————————————
-![第 49 页图片 1](./images/git_p49_img2.png)
+![第 49 页图片 1](./images/ch03-002.png)
 
 、  
 这里除了一个你必须要填的项目名，其他字段都是可选的。 现在只需要点  
@@ -188,12 +188,12 @@ git clone url （克隆时不需要 git init）
 你想给他们推送的权限，你可以将他们添加到你的项目。 这样做会给  
 他们 “推送” 权限，就是说他们对项目有读写的权限  
 点击边栏底部的 “Settings” 链接  
-![第 50 页图片 1](./images/git_p50_img2.png)
+![第 50 页图片 1](./images/ch03-003.png)
 
 然后从左侧菜单中选择 “Collaborators” 。 然后，在输入框中填写  
 用户名，点击 “Add collaborator.” 如果你想授权给多个人，你可以多次  
 重复这个步骤。 如果你想收回权限，点击他们同一行右侧的 “X”  
-![第 50 页图片 2](./images/git_p50_img3.png)
+![第 50 页图片 2](./images/ch03-004.png)
 
 ### 成员推送提交到远程仓库
 ```bash
@@ -234,7 +234,7 @@ git fetch [remote-name]
 指针，并且在本地将其命名为 `origin/master`。 Git 也会给你一个  
 与 `origin/master` 分支在指向同一个地方的本地 `master` 分支，  
 这样你就有工作的基础  
-![第 51 页图片 1](./images/git_p51_img2.png)
+![第 51 页图片 1](./images/ch03-005.png)
 
 如果你在本地的 `master` 分支做了一些工作，然而在同一时间，其  
 他人推送提交到 `git.ourcompany.com` 并更新了它  
@@ -244,7 +244,7 @@ git fetch [remote-name]
 
 > —————————————————————————————
 不与 origin 服务器连接，你的 `origin/master` 指针就不会移动  
-![第 52 页图片 1](./images/git_p52_img2.png)
+![第 52 页图片 1](./images/ch03-006.png)
 
 如果要同步你的工作，运行 `git fetch origin` 命令。 这个命令查  
 找 “origin” 是哪一个服务器（在本例中，它是 `git.ourcompany.com`），  
