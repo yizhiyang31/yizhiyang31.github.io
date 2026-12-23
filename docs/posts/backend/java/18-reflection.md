@@ -17,7 +17,7 @@ tag:
 
 ## 本章专题与脉络
 
-![第3阶段：Java高级应用-第17章](./images/第3阶段：Java高级应用-第17章.png)
+![第3阶段：Java高级应用-第17章](./images/ch18-001.png)
 
 ***
 
@@ -41,11 +41,11 @@ Reflection（反射）是被视为`动态语言`的关键，反射机制允许�
 
 加载完类之后，在堆内存的方法区中就产生了一个Class类型的对象（一个类只有一个Class对象），这个对象就包含了完整的类的结构信息。我们可以通过这个对象看到类的结构。`这个对象就像一面镜子，透过这个镜子看到类的结构，所以，我们形象的称之为：反射。`
 
-<img src="./images/image-20220417161529285.png" alt="image-20220417161529285" style="zoom:80%;" />
+<img src="./images/ch18-002.png" alt="image-20220417161529285" style="zoom:80%;" />
 
 **从内存加载上看反射：**
 
-![image-20220524101448625](./images/image-20220524101448625.png)
+![image-20220524101448625](./images/ch18-003.png)
 
 ### 1.3  Java反射机制研究及应用
 
@@ -103,7 +103,7 @@ public final Class getClass()
 
 以上的方法返回值的类型是一个Class类，此类是Java反射的源头，实际上所谓反射从程序的运行结果来看也很好理解，即：可以通过对象反射求出类的名称。
 
-<img src="./images/image-20220417162559217.png" alt="image-20220417162559217" style="zoom:80%;" />
+<img src="./images/ch18-004.png" alt="image-20220417162559217" style="zoom:80%;" />
 
 对象照镜子后可以得到的信息：某个类的属性、方法和构造器、某个类到底实现了哪些接口。对于每个类而言，JRE 都为其保留一个不变的 Class 类型的对象。一个 Class 对象包含了特定某个结构(class/interface/enum/annotation/primitive type/void/[])的有关信息。
 
@@ -117,7 +117,7 @@ public final Class getClass()
 
 #### 2.1.2 内存结构上
 
-<img src="./images/image-20220514180100176.png" alt="image-20220514180100176" style="zoom:80%;" />
+<img src="./images/ch18-005.png" alt="image-20220514180100176" style="zoom:80%;" />
 
 说明：上图中字符串常量池在JDK6中存储在方法区；JDK7及以后，存储在堆空间。
 
@@ -258,13 +258,13 @@ System.out.println(name);
 
 类在内存中完整的生命周期：加载-->使用-->卸载。其中加载过程又分为：装载、链接、初始化三个阶段。
 
-![image-20220417173459849](./images/image-20220417173459849.png)
+![image-20220417173459849](./images/ch18-006.png)
 
 ### 3.2 类的加载过程
 
 当程序主动使用某个类时，如果该类还未被加载到内存中，系统会通过加载、链接、初始化三个步骤来对该类进行初始化。如果没有意外，JVM将会连续完成这三个步骤，所以有时也把这三个步骤统称为类加载。
 
-<img src="./images/image-20220417171411631.png" alt="image-20220417171411631" style="zoom: 50%;" />
+<img src="./images/ch18-007.png" alt="image-20220417171411631" style="zoom: 50%;" />
 
 类的加载又分为三个阶段：
 
@@ -290,7 +290,7 @@ System.out.println(name);
 
 ### 3.3 类加载器（classloader)
 
-<img src="./images/image-20220417173647473.png" alt="image-20220417173647473" style="zoom:67%;" />
+<img src="./images/ch18-008.png" alt="image-20220417173647473" style="zoom:67%;" />
 
 #### 3.3.1 类加载器的作用
 
@@ -298,7 +298,7 @@ System.out.println(name);
 
 类缓存：标准的JavaSE类加载器可以按要求查找类，但一旦某个类被加载到类加载器中，它将维持加载（缓存）一段时间。不过JVM垃圾回收机制可以回收这些Class对象。
 
-<img src="./images/image-20220417173616344.png" alt="image-20220417173616344" style="zoom: 80%;" />
+<img src="./images/ch18-009.png" alt="image-20220417173616344" style="zoom: 80%;" />
 
 #### 3.3.2 类加载器的分类(JDK8为例)
 
@@ -306,7 +306,7 @@ JVM支持两种类型的类加载器，分别为`引导类加载器（Bootstrap 
 
 从概念上来讲，自定义类加载器一般指的是程序中由开发人员自定义的一类类加载器，但是Java虚拟机规范却没有这么定义，而是将所有派生于抽象类ClassLoader的类加载器都划分为自定义类加载器。无论类加载器的类型如何划分，在程序中我们最常见的类加载器结构主要是如下情况：
 
-<img src="./images/image-20220417173819953.png" alt="image-20220417173819953" style="zoom:80%;" />
+<img src="./images/ch18-010.png" alt="image-20220417173819953" style="zoom:80%;" />
 
 
 
@@ -325,7 +325,7 @@ JVM支持两种类型的类加载器，分别为`引导类加载器（Bootstrap 
 - 父类加载器为启动类加载器
 - 从java.ext.dirs系统属性所指定的目录中加载类库，或从JDK的安装目录的jre/lib/ext子目录下加载类库。如果用户创建的JAR放在此目录下，也会自动由扩展类加载器加载。
 
-![image-20220417174032702](./images/image-20220417174032702.png)
+![image-20220417174032702](./images/ch18-011.png)
 
 **（3）应用程序类加载器（系统类加载器，AppClassLoader）**
 
@@ -1060,7 +1060,7 @@ public class TestField {
 
 #### 4.3.2 调用指定的方法
 
-<img src="./images/image-20220417181700813.png" alt="image-20220417181700813" style="zoom:80%;" />
+<img src="./images/ch18-012.png" alt="image-20220417181700813" style="zoom:80%;" />
 
 （1）获取该类型的Class对象
 

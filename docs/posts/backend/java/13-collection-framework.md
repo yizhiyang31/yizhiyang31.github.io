@@ -17,7 +17,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="./images/第3阶段：Java高级应用-第12章.png" alt="第3阶段：Java高级应用-第12章" style="zoom:50%;" />
+<img src="./images/ch13-001.png" alt="第3阶段：Java高级应用-第12章" style="zoom:50%;" />
 
 ***
 
@@ -25,7 +25,7 @@ tag:
 
 ### 1.1 生活中的容器
 
-<img src="./images/image-20220523190743146.png" alt="image-20220523190743146" style="zoom: 67%;" />
+<img src="./images/ch13-002.png" alt="image-20220523190743146" style="zoom: 67%;" />
 
 ### 1.2 数组的特点与弊端
 
@@ -57,21 +57,21 @@ Java 集合可分为 Collection 和 Map 两大体系：
 - JDK提供的集合API位于java.util包内
 - 图示：集合框架全图
 
-![集合框架全图.png](./images/集合框架全图.png)
+![集合框架全图.png](./images/ch13-003.png)
 
 - 简图1：**Collection接口继承树**
 
-<img src="./images/image-20220407203244029.png" alt="image-20220407203244029" style="zoom: 67%;" />
+<img src="./images/ch13-004.png" alt="image-20220407203244029" style="zoom: 67%;" />
 
 - 简图2：**Map接口继承树**
 
-<img src="./images/image-20220407203412665.png" alt="image-20220407203412665" style="zoom: 67%;" />
+<img src="./images/ch13-005.png" alt="image-20220407203412665" style="zoom: 67%;" />
 
 ### 1.4 集合的使用场景
 
-![image-20220407202630027](./images/image-20220407202630027.png)
+![image-20220407202630027](./images/ch13-006.png)
 
-![第12章_集合的使用场景](./images/第12章_集合的使用场景.png)
+![第12章_集合的使用场景](./images/ch13-007.png)
 
 ## 2. Collection接口及方法
 
@@ -139,7 +139,7 @@ public class TestCollectionAdd {
 
 > 注意：coll.addAll(other);与coll.add(other);
 
-![](./images/1563548078274.png)
+![](./images/ch13-008.png)
 
 ### 2.2 判断
 
@@ -403,7 +403,7 @@ public class TestIterator {
 
 Iterator迭代器对象在遍历集合时，内部采用指针的方式来跟踪集合中的元素，接下来通过一个图例来演示Iterator对象迭代元素的过程：
 
-![image-20220407235130988](./images/image-20220407235130988.png)
+![image-20220407235130988](./images/ch13-009.png)
 
 使用Iterator迭代器删除元素：java.util.Iterator迭代器中有一个方法：void remove() ;
 
@@ -547,7 +547,7 @@ public class TestForeach {
 
 - 对于集合的遍历，增强for的内部原理其实是个Iterator迭代器。如下图。
 
-![image-20220128010114124](./images/image-20220128010114124.png)
+![image-20220128010114124](./images/ch13-010.png)
 
 - 它用于遍历Collection和数组。通常只进行遍历元素，不要在遍历的过程中对集合元素进行增删操作。
   - 练习：判断输出结果为何？
@@ -577,7 +577,7 @@ public class ForTest {
 
   - 举例：List集合存储数据，就像银行门口客服，给每一个来办理业务的客户分配序号：第一个来的是“张三”，客服给他分配的是0；第二个来的是“李四”，客服给他分配的1；以此类推，最后一个序号应该是“总人数-1”。
 
-![1563549818689](./images/1563549818689.png)
+![1563549818689](./images/ch13-011.png)
 
 - JDK API中List接口的实现类常用的有：`ArrayList`、`LinkedList`和`Vector`。
 
@@ -659,13 +659,13 @@ public class TestListMethod {
 
 - Arrays.asList(…) 方法返回的 List 集合，既不是 ArrayList 实例，也不是 Vector 实例。 Arrays.asList(…) 返回值是一个固定长度的 List 集合
 
-  ![image-20220408210743342](./images/image-20220408210743342.png)
+  ![image-20220408210743342](./images/ch13-012.png)
 
 ### 4.4 List的实现类之二：LinkedList
 
 - 对于频繁的插入或删除元素的操作，建议使用LinkedList类，效率较高。这是由底层采用链表（双向链表）结构存储数据决定的。
 
-![image-20220408225615829](./images/image-20220408225615829.png)
+![image-20220408225615829](./images/ch13-013.png)
 
 - 特有方法：
   - void addFirst(Object obj)
@@ -716,7 +716,7 @@ private static void updateList(List list) {
 
 * 代码实现，效果如图所示：
 
-  ![1559890098509](./images/1559890098509.png)
+  ![1559890098509](./images/ch13-014.png)
 
 ```java
 package com.atguigu.test01;
@@ -809,7 +809,7 @@ public class Student {
 
 ​	4、效果如下
 
-![1559896150606](./images/1559896150606.png)
+![1559896150606](./images/ch13-015.png)
 
 ```java
 package com.atguigu.test02;
@@ -1247,7 +1247,7 @@ System.out.println(set);
 - LinkedHashSet`插入性能略低`于 HashSet，但在`迭代访问` Set 里的全部元素时有很好的性能。
 
 
-<img src="./images/image-20220408235936404.png" alt="image-20220408235936404" style="zoom:67%;" />
+<img src="./images/ch13-016.png" alt="image-20220408235936404" style="zoom:67%;" />
 
 举例：
 
@@ -1756,17 +1756,17 @@ public class EmployeeTest {
 
 - Map接口的常用实现类：`HashMap`、`LinkedHashMap`、`TreeMap`和``Properties`。其中，HashMap是 Map 接口使用`频率最高`的实现类。
 
-  <img src="./images/image-20220409001015034.png" alt="image-20220409001015034" style="zoom:67%;" />
+  <img src="./images/ch13-017.png" alt="image-20220409001015034" style="zoom:67%;" />
 
 ### 6.2 Map中key-value特点
 
 这里主要以HashMap为例说明。HashMap中存储的key、value的特点如下：
 
-<img src="./images/image-20220409001213720.png" alt="image-20220409001213720" style="zoom:67%;" />
+<img src="./images/ch13-018.png" alt="image-20220409001213720" style="zoom:67%;" />
 
 - Map 中的 `key用Set来存放`，`不允许重复`，即同一个 Map 对象所对应的类，须重写hashCode()和equals()方法
 
-  <img src="./images/image-20220514190412763.png" alt="image-20220514190412763" style="zoom:67%;" />
+  <img src="./images/ch13-019.png" alt="image-20220514190412763" style="zoom:67%;" />
 
 - key 和 value 之间存在单向一对一关系，即通过指定的 key 总能找到唯一的、确定的 value，不同key对应的`value可以重复`。value所在的类要重写equals()方法。
 
@@ -1871,7 +1871,7 @@ public static void main(String[] args) {
 
 例如：
 
-![image-20220914190805362](./images/image-20220914190805362.png)
+![image-20220914190805362](./images/ch13-020.png)
 
 ```java
 //方式1
@@ -2049,7 +2049,7 @@ public class Singer implements Comparable{
 
 效果演示：
 
-![img](./images/clip_image001.png)
+![img](./images/ch13-021.png)
 
 ```java
 /**
@@ -2386,7 +2386,7 @@ Collections 中提供了一系列静态的方法对集合元素进行排序、�
 - Collections 类中提供了多个 synchronizedXxx() 方法，该方法可使将指定集合包装成线程同步的集合，从而可以解决多线程并发访问集合时的线程安全问题：
 
 
-![image-20220409003002526](./images/image-20220409003002526.png)
+![image-20220409003002526](./images/ch13-022.png)
 
 ### 7.2 举例
 
@@ -2573,7 +2573,7 @@ public class TestCollections {
 
 效果演示：
 
-![image-20220409011625061](./images/image-20220409011625061.png)
+![image-20220409011625061](./images/ch13-023.png)
 
 提示：
 
@@ -2643,7 +2643,7 @@ public class PokerTest {
 
 **练习3：**模拟斗地主洗牌和发牌并对牌进行排序的代码实现。
 
-![image-20220915002714578](./images/image-20220915002714578.png)
+![image-20220915002714578](./images/ch13-024.png)
 
 提示：考查HashMap、TreeSet、ArrayList、Collections
 

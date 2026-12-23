@@ -17,7 +17,7 @@ tag:
 
 ## 本章专题与脉络
 
-<img src="./images/第3阶段：Java高级应用-第13章.png" alt="第3阶段：Java高级应用-第13章" style="zoom: 67%;" />
+<img src="./images/ch14-001.png" alt="第3阶段：Java高级应用-第13章" style="zoom: 67%;" />
 
 ***
 
@@ -27,15 +27,15 @@ tag:
 
 - 举例1：中药店，每个抽屉外面贴着标签
 
-![image-20220411000757577](./images/image-20220411000757577.png)
+![image-20220411000757577](./images/ch14-002.png)
 
 - 举例2：超市购物架上很多瓶子，每个瓶子装的是什么，有标签
 
-<img src="./images/image-20220918230534965.png" alt="image-20220918230534965" style="zoom:67%;" />
+<img src="./images/ch14-003.png" alt="image-20220918230534965" style="zoom:67%;" />
 
 - 举例3：家庭厨房中：
 
-<img src="./images/image-20220514191533296.png" alt="image-20220514191533296" style="zoom:67%;" />
+<img src="./images/ch14-004.png" alt="image-20220514191533296" style="zoom:67%;" />
 
 > Java中的泛型，就类似于上述场景中的`标签`。
 >
@@ -44,7 +44,7 @@ tag:
 
 在Java中，我们在声明方法时，当在完成方法功能时如果有`未知的数据`需要参与，这些未知的数据需要在调用方法时才能确定，那么我们把这样的数据通过`形参`表示。在方法体中，用这个形参名来代表那个未知的数据，而调用者在调用时，对应的传入`实参`就可以了。
 
-![1563414367674](./images/1563414367674.png)
+![1563414367674](./images/ch14-005.png)
 
 受以上启发，JDK1.5设计了泛型的概念。泛型即为“`类型参数`”，这个类型参数在声明它的类、接口或方法中，代表未知的某种通用类型。
 
@@ -58,9 +58,9 @@ tag:
 
 `java.lang.Comparable`接口和`java.util.Comparator`接口，是用于比较对象大小的接口。这两个接口只是限定了当一个对象大于另一个对象时返回正整数，小于返回负整数，等于返回0，但是并不确定是什么类型的对象比较大小。JDK5.0之前只能用Object类型表示，使用时既麻烦又不安全，因此 JDK5.0 给它们增加了泛型。
 
-![image-20220923154058074](./images/image-20220923154058074.png)
+![image-20220923154058074](./images/ch14-006.png)
 
-![image-20220923154426871](./images/image-20220923154426871.png)
+![image-20220923154426871](./images/ch14-007.png)
 
 其中`<T>`就是类型参数，即泛型。
 
@@ -78,11 +78,11 @@ tag:
 
 **集合中没有使用泛型时：**
 
-<img src="./images/image-20220411001522636.png" alt="image-20220411001522636" style="zoom:80%;" />
+<img src="./images/ch14-008.png" alt="image-20220411001522636" style="zoom:80%;" />
 
 **集合中使用泛型时：**
 
-<img src="./images/image-20220411001549747.png" alt="image-20220411001549747" style="zoom:80%;" />
+<img src="./images/ch14-009.png" alt="image-20220411001549747" style="zoom:80%;" />
 
 > Java泛型可以保证如果程序在编译时没有发出警告，运行时就不会产生ClassCastException异常。即，把不安全的因素在编译期间就排除了，而不是运行期；既然通过了编译，那么类型一定是符合要求的，就避免了类型转换。
 >
@@ -999,7 +999,7 @@ public class Exer01 {
 
 比如：String是Object的子类，但是List&lt;String&gt;并不是List&lt;Object&gt;的子类。
 
-<img src="./images/image-20220411003422259.png" alt="image-20220411003422259" style="zoom:67%;" />
+<img src="./images/ch14-010.png" alt="image-20220411003422259" style="zoom:67%;" />
 
 ```java
 public void testGenericAndSubClass() {
@@ -1306,7 +1306,7 @@ public static void main(String[] args) {
 
 用户在设计类的时候往往会使用类的关联关系，例如，一个人中可以定义一个信息的属性，但是一个人可能有各种各样的信息（如联系方式、基本信息等），所以此信息属性的类型就可以通过泛型进行声明，然后只要设计相应的信息类即可。
 
-<img src="./images/image-20220411004301224.png" alt="image-20220411004301224" style="zoom:67%;" />
+<img src="./images/ch14-011.png" alt="image-20220411004301224" style="zoom:67%;" />
 
 ```java
 interface Info{		// 只有此接口的子类才是表示人的信息
