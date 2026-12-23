@@ -1,0 +1,25 @@
+<mxfile host="localhost">
+  <diagram id="vi048pyl-360l" name="Page-1">
+    <mxGraphModel dx="1042" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#F5F7FA;strokeColor=#D8DEE8;fontColor=#4A5568;fontSize=13;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;whiteSpace=wrap;html=1;" value="Linux" vertex="1">
+          <mxGeometry height="190" width="720" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;align=center;verticalAlign=middle;fontSize=15;fillColor=#D9EAD3;strokeColor=#38761D;fontColor=#274E13;whiteSpace=wrap;html=1;" value="&lt;b&gt;crontab&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:13px&#39;&gt;定时调度脚本 / 命令的机制&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="260" x="24" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;align=center;verticalAlign=middle;fontSize=15;fillColor=#F4CCCC;strokeColor=#C5221F;fontColor=#3C1D1D;whiteSpace=wrap;html=1;" value="&lt;b&gt;脚本 / 命令&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:13px&#39;&gt;执行指定任务&lt;/span&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px&#39;&gt;如：mysql 数据库备份&lt;/span&gt;" vertex="1">
+          <mxGeometry height="110" width="260" x="436" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="5" edge="1" parent="1" source="3" style="edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#2F6FEB;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F4E79;fontStyle=1;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="定时调用" vertex="1">
+          <mxGeometry height="24" width="96" x="332" y="78" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

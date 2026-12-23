@@ -53,7 +53,13 @@ tag:
 
 创建一个组, ,monster  
 创建一个用户fox ，并放入到 monster 组中  
-![第 82 页图片 2](./images/linux_p82_img2.jpeg)
+```bash
+[root@chadoop01 home]# groupadd monster
+[root@chadoop01 home]# useradd -g monster fox
+[root@chadoop01 home]# id fox
+uid=505(fox) gid=506(monster) 组=506(monster)
+[root@chadoop01 home]#
+```
 
 ## 10.4文件/目录所在组
 
@@ -187,7 +193,15 @@ r-x = 4+1 =5
 ### 10.11.2 案例演示：
 
 1) 请将/`home/abc .txt` 文件的所有者修改成tom  
-![第 88 页图片 1](./images/linux_p88_img1.jpeg)
+```bash
+[tom@hadoop01 ~]$ chown tom abc.txt
+[tom@hadoop01 ~]$ ls -l
+总用量 8
+-rw-rw-r-x. 1 tom police 0 3月   18 20:41 abc
+-rw-r--r--. 1 tom police 8 3月   18 20:32 ok2.txt
+-rw-r--r--. 1 tom police 9 3月   18 20:33 ok.txt
+[tom@hadoop01 ~]$
+```
 
 2) 请将/`home/kkk` 目录下所有的文件和目录的所有者都修改成tom  
 首选我们应该使用root 操作。  
@@ -210,7 +224,15 @@ chgrp bandit /home/abc.txt
 chgrp -R bandit /home/kkk
 ```
 
-![第 89 页图片 1](./images/linux_p89_img1.jpeg)
+```bash
+[root@hadoop01 home]# chgrp -R bandit kkk/
+[root@hadoop01 home]# cd kkk/
+[root@hadoop01 kkk]# ls -l
+总用量 0
+-rw-r--r--. 1 tom bandit 0 3月  18 20:55 a.txt
+-rw-r--r--. 1 tom bandit 0 3月  18 20:55 b.txt
+[root@hadoop01 kkk]#
+```
 
 ## 10.13 最佳实践-警察和土匪游戏
 
@@ -228,23 +250,54 @@ bash> groupadd bandit
 
 (2) 创建用户  
 
-![第 90 页图片 1](./images/linux_p90_img1.jpeg)
+```bash
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]# useradd -g police jack
+[root@hadoop01 kkk]# useradd -g police jerry
+[root@hadoop01 kkk]# useradd -g bandit xh
+[root@hadoop01 kkk]# useradd -g bandit xq
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]#
+```
 
-![第 90 页图片 2](./images/linux_p90_img2.jpeg)
+```bash
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]# passwd jack
+更改用户 jack 的密码 。
+新的 密码：
+无效的密码： WAY 过短
+```
 
 (3) jack 创建一个文件，自己可以读写，本组人可以读，其它组没人任何权限  
-![第 90 页图片 3](./images/linux_p90_img3.jpeg)
+```bash
+[jack@hadoop01 ~]$ chmod 640 jack01.txt
+[jack@hadoop01 ~]$ ls -l
+总用量 4
+-rw-r----- 1 jack police 6 3月  18 21:20 jack01.txt
+[jack@hadoop01 ~]$
+```
 
 (4) jack 修改该文件，让其它组人可以读, 本组人可以读写  
 ![第 90 页图片 4](./images/linux_p90_img4.jpeg)
 
 (5) xh 投靠警察，看看是否可以读写.  
 先用root 修改xh 的组：  
-![第 90 页图片 5](./images/linux_p90_img5.jpeg)
+```bash
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]#
+[root@hadoop01 kkk]# usermod -g police xh
+[root@hadoop01 kkk]#
+```
 
 使用jack 给他的家目录/`home/jack` 的所在组一个rx 的权限  
 
-![第 91 页图片 1](./images/linux_p91_img1.jpeg)
+```bash
+rwx-------. 5 zwj  wudang 4096 3月  18 16:3…
+[jack@hadoop01 home]$ chmod g=rx jack/
+[jack@hadoop01 home]$ ls -l
+总用量 92
+```
 
 xh 需要重新注销在到jack 目录就可以操作 jack 的文件  
 ![第 91 页图片 2](./images/linux_p91_img2.jpeg)

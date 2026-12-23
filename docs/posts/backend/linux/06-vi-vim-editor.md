@@ -106,6 +106,6 @@ public class Hello {
 
 ## 6.6 vim 和 vi 的快捷键键盘一览图
 
-![vi / vim 快捷键速查图 · 键盘图](./images/linux_p40_keyboard-map-beautified.drawio.svg)
+![vi / vim 快捷键速查图 · 键盘图](./images/vim-cheatsheet-page1.png)
 
-![vi / vim 快捷键速查图 · 命令与备注](./images/linux_p40_commands-notes-beautified.drawio.svg)
+![vi / vim 快捷键速查图 · 命令与备注](./images/vim-cheatsheet-page2.png)

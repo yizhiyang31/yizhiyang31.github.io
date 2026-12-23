@@ -123,14 +123,23 @@ const cSidebar = [
   },
 ];
 
-// 嵌入式栏目的统一侧边栏：C 语言基础与电子元器件两个平级分组
-const embeddedSidebar = [
-  ...cSidebar,
+const electronicsArticles = [
+  { text: "第 1 章 电学基础", link: "/posts/embedded/electronics/01-electricity-fundamentals.html" },
+  { text: "第 2 章 常见电子元器件", link: "/posts/embedded/electronics/02-common-components.html" },
+  { text: "第 3 章 半导体", link: "/posts/embedded/electronics/03-semiconductors.html" },
+];
+
+const electronicsSidebar = [
   {
     text: "电子元器件零基础入门",
-    link: "/posts/embedded/electronics/electronics-basics.html",
+    prefix: "/posts/embedded/electronics/",
+    collapsible: true,
+    children: electronicsArticles,
   },
 ];
+
+// 嵌入式栏目的统一侧边栏：C 语言基础与电子元器件零基础入门两个平级分组
+const embeddedSidebar = [...cSidebar, ...electronicsSidebar];
 
 const algorithmArticles = [
   {
@@ -1005,7 +1014,7 @@ export default defineUserConfig({
       },
       {
         text: "嵌入式",
-        link: "/posts/embedded/electronics/electronics-basics.html",
+        link: "/posts/embedded/c/01-c-intro.html",
         activeMatch: "^/posts/embedded/",
       },
       {

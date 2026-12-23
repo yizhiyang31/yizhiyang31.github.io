@@ -1,0 +1,31 @@
+<mxfile host="localhost">
+  <diagram id="4srni82a-c4ll" name="Page-1">
+    <mxGraphModel dx="1042" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=10;fillColor=#F5F7FA;strokeColor=#D8DEE8;fontColor=#4A5568;fontSize=13;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;whiteSpace=wrap;html=1;" value="Linux" vertex="1">
+          <mxGeometry height="258" width="740" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;align=center;verticalAlign=middle;fontSize=15;fillColor=#D9EAD3;strokeColor=#38761D;fontColor=#274E13;whiteSpace=wrap;html=1;" value="&lt;b&gt;crontab&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:13px&#39;&gt;定时调度脚本 / 命令的机制&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="290" x="24" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#EAF4E4;strokeColor=#38761D;fontColor=#274E13;fontSize=13;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;任务行示例&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-family:Consolas,monospace;font-size:11px&#39;&gt;*/1 * * * * ls -l /etc &gt;&gt; /tmp/to.txt&lt;br&gt;*/1 * * * * /home/mytask1.sh&lt;/span&gt;" vertex="1">
+          <mxGeometry height="100" width="290" x="24" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;align=center;verticalAlign=middle;fontSize=15;fillColor=#F4CCCC;strokeColor=#C5221F;fontColor=#3C1D1D;whiteSpace=wrap;html=1;" value="&lt;b&gt;mytask1.sh&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-family:Consolas,monospace;font-size:12px&#39;&gt;date &gt;&gt; /tmp/mydate&lt;/span&gt;" vertex="1">
+          <mxGeometry height="80" width="256" x="460" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="2" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FFFFFF;strokeColor=#9E9E9E;fontColor=#3C3C3C;fontSize=12;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="&lt;b&gt;1.&lt;/b&gt; 简单任务可直接写入 crontab。&lt;br&gt;&lt;b&gt;2.&lt;/b&gt; 复杂任务需封装为 Shell 脚本。" vertex="1">
+          <mxGeometry height="100" width="256" x="460" y="142" as="geometry" />
+        </mxCell>
+        <mxCell id="7" edge="1" parent="1" source="3" style="edgeStyle=none;rounded=0;strokeWidth=2;strokeColor=#2F6FEB;endArrow=block;endFill=1;endSize=8;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=center;verticalAlign=middle;fontSize=13;fontColor=#1F4E79;fontStyle=1;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="定时调用" vertex="1">
+          <mxGeometry height="24" width="96" x="339" y="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
