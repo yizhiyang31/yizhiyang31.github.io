@@ -53,7 +53,7 @@ Subquery代表子查询，子查询前使用WITH语句将结果集命名为cte_n
 
 12.窗口函数 MySQL 8开始支持窗口函数。在之前的版本中已存在的大部分聚合函数在MySQL 8中也可以作为窗口函数来使用。
 
-![图 18-1](./images/ch18/057f7c2a5ead.png)
+![图 18-1](./images/ch18-001.png)
 
 13.正则表达式支持 MySQL在8.0.4以后的版本中采用支持Unicode的国际化组件库实现正则表达式操作，这种方式不仅能提供完全的Unicode支持，而且是多字节安全编码。MySQL增加了REGEXP_LIKE()、EGEXP_INSTR()、REGEXP_REPLACE()和 REGEXP_SUBSTR()等函数来提升性能。另外，regexp_stack_limit和regexp_time_limit 系统变量能够通过匹配引擎来控制资源消耗。
 
@@ -234,7 +234,7 @@ MySQL官方网站窗口函数的网址为https://dev.mysql.com/doc/refman/8.0/en
 
 窗口函数总体上可以分为序号函数、分布函数、前后函数、首尾函数和其他函数，如下表：
 
-![图 18-2](./images/ch18/883badc4315f.png)
+![图 18-2](./images/ch18-002.png)
 
 ### 2.3 语法结构
 

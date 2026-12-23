@@ -20,11 +20,11 @@ tag:
 
 ### 1.1 案例说明
 
-![图 6-1](./images/ch06/814d35623acf.png)
+![图 6-1](./images/ch06-001.png)
 
 从多个表中获取数据：
 
-![图 6-2](./images/ch06/523d9b5ad584.png)
+![图 6-2](./images/ch06-002.png)
 
 ```sql
 #案例：查询员工的姓名及其部门名称
@@ -32,7 +32,7 @@ SELECT last_name, department_name
 FROM employees, departments;
 ```
 
-![图 6-3](./images/ch06/0e7d46ee42c9.png)
+![图 6-3](./images/ch06-003.png)
 
 查询结果：
 
@@ -83,7 +83,7 @@ SELECT 107*27 FROM dual;
 
 笛卡尔乘积是一个数学运算。假设我有两个集合 X 和 Y，那么 X 和 Y 的笛卡尔积就是 X 和 Y 的所有可能组合，也就是第一个对象来自于 X，第二个对象来自于 Y 的所有可能。组合的个数即为两个集合中元素个数的乘积数。
 
-![图 6-4](./images/ch06/7bf09987bad7.jpeg)
+![图 6-4](./images/ch06-004.jpeg)
 
 SQL92中，笛卡尔积也称为交叉连接，英文是 CROSS JOIN 。在 SQL99 中也是使用 CROSS JOIN表示交叉连接。它的作用就是可以把任意表进行连接，即使这两张表不相关。在MySQL中如下情况会出现笛卡尔积：
 
@@ -130,7 +130,7 @@ WHERE employees.department_id = departments.department_id;
 
 **等值连接**
 
-![图 6-5](./images/ch06/639f56df4713.png)
+![图 6-5](./images/ch06-005.png)
 
 ```sql
 SELECT employees.employee_id, employees.last_name,
@@ -140,13 +140,13 @@ FROM employees, departments
 WHERE employees.department_id = departments.department_id;
 ```
 
-![图 6-6](./images/ch06/d6136da3a8dd.png)
+![图 6-6](./images/ch06-006.png)
 
-![图 6-7](./images/ch06/b3cee08cb1a7.png)
+![图 6-7](./images/ch06-007.png)
 
 **拓展1：多个连接条件与 AND 操作符**
 
-![图 6-8](./images/ch06/c079dbc709e4.png)
+![图 6-8](./images/ch06-008.png)
 
 **拓展2：区分重复的列名**
 
@@ -186,7 +186,7 @@ WHERE e.department_id = d.department_id;
 
 **拓展4：连接多个表**
 
-![图 6-9](./images/ch06/0491af4b77ac.png)
+![图 6-9](./images/ch06-009.png)
 
 总结：连接 n个表,至少需要n-1个连接条件。比如，连接三个表，至少需要两个连接条件。
 
@@ -194,7 +194,7 @@ WHERE e.department_id = d.department_id;
 
 **非等值连接**
 
-![图 6-10](./images/ch06/9bad66f151be.png)
+![图 6-10](./images/ch06-010.png)
 
 ```sql
 SELECT e.last_name, e.salary, j.grade_level
@@ -202,13 +202,13 @@ FROM employees e, job_grades j
 WHERE e.salary BETWEEN j.lowest_sal AND j.highest_sal;
 ```
 
-![图 6-11](./images/ch06/47436d6b8925.png)
+![图 6-11](./images/ch06-011.png)
 
-![图 6-12](./images/ch06/1b4782b951cf.png)
+![图 6-12](./images/ch06-012.png)
 
 ### 分类2：自连接 vs 非自连接
 
-![图 6-13](./images/ch06/a1b318e867f1.png)
+![图 6-13](./images/ch06-013.png)
 
 - 当table1和table2本质上是同一张表，只是用取别名的方式虚拟成两张表以代表不同的意义。然后两个表再进行内连接，外连接等查询。
 
@@ -221,9 +221,9 @@ FROM employees worker, employees manager
 WHERE worker.manager_id = manager.employee_id ;
 ```
 
-![图 6-14](./images/ch06/600081513109.png)
+![图 6-14](./images/ch06-014.png)
 
-![图 6-15](./images/ch06/2da7e482bd79.png)
+![图 6-15](./images/ch06-015.png)
 
 练习：查询出last_name为 ‘Chen’ 的员工的 manager 的信息。
 
@@ -231,7 +231,7 @@ WHERE worker.manager_id = manager.employee_id ;
 
 除了查询满足条件的记录以外，外连接还可以查询某一方不满足条件的记录。
 
-![图 6-16](./images/ch06/fea3dfe8ebd0.png)
+![图 6-16](./images/ch06-016.png)
 
 - 内连接: 合并具有同一列的两个以上的表的行, 结果集中不包含一个表与另一个表不匹配的行
 - 外连接: 两个表在连接过程中除了返回满足连接条件的行以外还返回左（或右）表中不满足条件的行 ，这种连接称为左（或右） 外连接。没有匹配的行时, 结果表中相应的列为空(NULL)。
@@ -312,9 +312,9 @@ FROM employees e JOIN departments d
 ON (e.department_id = d.department_id);
 ```
 
-![图 6-17](./images/ch06/2e454e7837de.png)
+![图 6-17](./images/ch06-017.png)
 
-![图 6-18](./images/ch06/b10cd977b707.png)
+![图 6-18](./images/ch06-018.png)
 
 题目2：
 
@@ -327,9 +327,9 @@ JOIN locations l
 ON d.location_id = l.location_id;
 ```
 
-![图 6-19](./images/ch06/082cb106c7ac.png)
+![图 6-19](./images/ch06-019.png)
 
-![图 6-20](./images/ch06/33e3944207d5.png)
+![图 6-20](./images/ch06-020.png)
 
 ### 3.3 外连接(OUTER JOIN)的实现
 
@@ -354,7 +354,7 @@ LEFT OUTER JOIN departments d
 ON (e.department_id = d.department_id) ;
 ```
 
-![图 6-21](./images/ch06/921309c2eb79.png)
+![图 6-21](./images/ch06-021.png)
 
 **3.3.2 右外连接(RIGHT OUTER JOIN)**
 
@@ -377,7 +377,7 @@ RIGHT OUTER JOIN departments d
 ON (e.department_id = d.department_id) ;
 ```
 
-![图 6-22](./images/ch06/35395bf12854.png)
+![图 6-22](./images/ch06-022.png)
 
 需要注意的是，LEFT JOIN 和 RIGHT JOIN 只存在于 SQL99 及以后的标准中，在 SQL92 中不存在，只能用 (+) 表示。
 
@@ -401,13 +401,13 @@ SELECT column,... FROM table2
 
 **UNION操作符**
 
-![图 6-23](./images/ch06/23b429e6ef5f.png)
+![图 6-23](./images/ch06-023.png)
 
 UNION 操作符返回两个查询的结果集的并集，去除重复记录。
 
 **UNION ALL操作符**
 
-![图 6-24](./images/ch06/0f12e28d87f9.png)
+![图 6-24](./images/ch06-024.png)
 
 UNION ALL操作符返回两个查询的结果集的并集。对于两个结果集的重复部分，不去重。
 
@@ -435,7 +435,7 @@ SELECT id,tname FROM t_usmale WHERE tGender='male';
 
 ## 5. 7种SQL JOINS的实现
 
-![图 6-25](./images/ch06/816d0aff6252.png)
+![图 6-25](./images/ch06-025.png)
 
 ### 5.7.1 代码实现
 

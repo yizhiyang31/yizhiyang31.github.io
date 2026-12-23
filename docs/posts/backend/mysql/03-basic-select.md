@@ -23,13 +23,13 @@ tag:
 
 <!-- more -->
 
-![图 3-1](./images/ch03/46a1c6a63e26.png)
+![图 3-1](./images/ch03-001.png)
 
 ### 1.2 SQL语言排行榜
 
 自从 SQL 加入了 TIOBE 编程语言排行榜，就一直保持在 Top 10。
 
-![图 3-2](./images/ch03/cf8ed15dc229.png)
+![图 3-2](./images/ch03-002.png)
 
 ### 1.3 SQL 分类
 
@@ -169,7 +169,7 @@ SELECT *
 FROM departments;
 ```
 
-![图 3-3](./images/ch03/e8d8bbf6a133.png)
+![图 3-3](./images/ch03-003.png)
 
 一般情况下，除非需要使用表中所有的字段数据，最好不要使用通配符‘*’。使用通配符虽然可以节省输入查询语句的时间，但是获取不需要的列数据通常会降低查询和所使用的应用程序的效率。通配符的优势是，当不知道所需要的列的名称时，可以通过它获取它们。
 
@@ -182,7 +182,7 @@ SELECT department_id, location_id
 FROM departments;
 ```
 
-![图 3-4](./images/ch03/aaca3ccf5511.png)
+![图 3-4](./images/ch03-004.png)
 
 MySQL中的SQL语句是不区分大小写的，因此SELECT和select的作用是相同的，但是，许多开发人员习惯将关键字大写、数据列和表名小写，读者也应该养成一个良好的编程习惯，这样写出来的代码更容易阅读和维护。
 
@@ -200,18 +200,18 @@ SELECT last_name AS name, commission_pct comm
 FROM employees;
 ```
 
-![图 3-5](./images/ch03/27635bb99be6.png)
+![图 3-5](./images/ch03-005.png)
 
-![图 3-6](./images/ch03/c5f6b48b75b8.png)
+![图 3-6](./images/ch03-006.png)
 
 ```sql
 SELECT last_name "Name", salary*12 "Annual Salary"
 FROM employees;
 ```
 
-![图 3-7](./images/ch03/771a99937b2d.png)
+![图 3-7](./images/ch03-007.png)
 
-![图 3-8](./images/ch03/b22f85a77d21.png)
+![图 3-8](./images/ch03-008.png)
 
 ### 3.3 去除重复行
 
@@ -222,9 +222,9 @@ SELECT department_id
 FROM employees;
 ```
 
-![图 3-9](./images/ch03/e5bfbe16d472.png)
+![图 3-9](./images/ch03-009.png)
 
-![图 3-10](./images/ch03/6358749e517b.png)
+![图 3-10](./images/ch03-010.png)
 
 **在SELECT语句中使用关键字DISTINCT去除重复行**
 
@@ -233,9 +233,9 @@ SELECT DISTINCT department_id
 FROM employees;
 ```
 
-![图 3-11](./images/ch03/3704178c661d.png)
+![图 3-11](./images/ch03-011.png)
 
-![图 3-12](./images/ch03/f413f7d4d740.png)
+![图 3-12](./images/ch03-012.png)
 
 针对于：
 
@@ -358,7 +358,7 @@ mysql> desc employees;
 
 - 背景：
 
-![图 3-13](./images/ch03/c64f0cb0bad5.png)
+![图 3-13](./images/ch03-013.png)
 
 - 语法：
 
@@ -380,4 +380,4 @@ FROM employees
 WHERE department_id = 90 ;
 ```
 
-![图 3-14](./images/ch03/b85079741d34.png)
+![图 3-14](./images/ch03-014.png)

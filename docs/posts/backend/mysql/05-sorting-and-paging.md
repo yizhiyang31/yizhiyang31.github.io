@@ -32,9 +32,9 @@ FROM employees
 ORDER BY hire_date ;
 ```
 
-![图 5-1](./images/ch05/f53961406066.png)
+![图 5-1](./images/ch05-001.png)
 
-![图 5-2](./images/ch05/378b087a7bfa.png)
+![图 5-2](./images/ch05-002.png)
 
 ```sql
 SELECT last_name, job_id, department_id, hire_date
@@ -42,9 +42,9 @@ FROM employees
 ORDER BY hire_date DESC ;
 ```
 
-![图 5-3](./images/ch05/797ace565a11.png)
+![图 5-3](./images/ch05-003.png)
 
-![图 5-4](./images/ch05/bd2330bb7f40.png)
+![图 5-4](./images/ch05-004.png)
 
 ```sql
 SELECT employee_id, last_name, salary*12 annsal
@@ -52,9 +52,9 @@ FROM employees
 ORDER BY annsal;
 ```
 
-![图 5-5](./images/ch05/bb8f683a86f1.png)
+![图 5-5](./images/ch05-005.png)
 
-![图 5-6](./images/ch05/bd2330bb7f40.png)
+![图 5-6](./images/ch05-004.png)
 
 ### 1.3 多列排序
 
@@ -64,9 +64,9 @@ FROM employees
 ORDER BY department_id, salary DESC;
 ```
 
-![图 5-7](./images/ch05/0e3dfa69e3e3.png)
+![图 5-7](./images/ch05-006.png)
 
-![图 5-8](./images/ch05/bd2330bb7f40.png)
+![图 5-8](./images/ch05-004.png)
 
 - 可以使用不在SELECT列表中的列排序。
 - 在对多列进行排序的时候，首先排序的第一列必须有相同的列值，才会对第二列进行排序。如果第一列数据中所有值都是唯一的，将不再对第二列进行排序。

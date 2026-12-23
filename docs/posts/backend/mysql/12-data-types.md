@@ -182,7 +182,7 @@ BIGINT ：只有当你处理特别巨大的整数时才会用到。比如双十�
 - FLOAT 表示单精度浮点数；
 - DOUBLE 表示双精度浮点数；
 
-![图 12-1](./images/ch12/92b9dcaaabe3.png)
+![图 12-1](./images/ch12-001.png)
 
 - REAL默认就是 DOUBLE。如果你把 SQL 模式设定为启用“ REAL_AS_FLOAT ”，那 么，MySQL 就认为REAL 是 FLOAT。如果要启用“REAL_AS_FLOAT”，可以通过以下 SQL 语句实现：
 
@@ -713,7 +713,7 @@ mysql> SELECT UNIX_TIMESTAMP();
 
 MySQL中，文本字符串总体上分为CHAR 、VARCHAR 、TINYTEXT 、TEXT 、MEDIUMTEXT 、LONGTEXT 、ENUM 、SET 等类型。
 
-![图 12-2](./images/ch12/c24123830dd2.png)
+![图 12-2](./images/ch12-002.png)
 
 ### 7.1 CHAR与VARCHAR类型
 
@@ -1066,7 +1066,7 @@ mysql> SELECT *
 -> FROM test_json;
 ```
 
-![图 12-3](./images/ch12/8f7a83a3f841.png)
+![图 12-3](./images/ch12-003.png)
 
 当需要检索JSON类型的字段中数据的某个具体值时，可以使用“->”和“->>”符号。
 
@@ -1098,14 +1098,14 @@ MySQL的空间数据类型（Spatial Data Type）对应于OpenGIS类，包括单
 
 下面展示几种常见的几何图形元素：
 
-![图 12-4](./images/ch12/0de629eb0769.png)
+![图 12-4](./images/ch12-004.png)
 
 - MultiPoint、MultiLineString、MultiPolygon、GeometryCollection 这4种类型都是集合类，是多个
 - Point、LineString或Polygon组合而成。
 
 下面展示的是多个同类或异类几何图形元素的组合：
 
-![图 12-5](./images/ch12/162b0c747ab9.png)
+![图 12-5](./images/ch12-005.png)
 
 ## 13. 小结及选择建议
 

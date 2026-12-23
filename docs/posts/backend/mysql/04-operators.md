@@ -16,7 +16,7 @@ tag:
 
 <!-- more -->
 
-![图 4-1](./images/ch04/fe8a6d1c348f.png)
+![图 4-1](./images/ch04-001.png)
 
 **1．加法与减法运算符**
 
@@ -94,9 +94,9 @@ WHERE employee_id MOD 2 = 0;
 
 比较运算符经常被用来作为SELECT查询语句的条件来使用，返回符合条件的结果记录。
 
-![图 4-2](./images/ch04/c40f7771c133.png)
+![图 4-2](./images/ch04-002.png)
 
-![图 4-3](./images/ch04/c6057c7b1aba.png)
+![图 4-3](./images/ch04-003.png)
 
 **1．等号运算符**
 
@@ -170,11 +170,11 @@ mysql> SELECT 1 <> 1, 1 != 2, 'a' != 'b', (3+4) <> (2+6), 'a' != NULL, NULL <> N
 
 此外，还有非符号类型的运算符：
 
-![图 4-4](./images/ch04/9c107fe944ff.png)
+![图 4-4](./images/ch04-004.png)
 
-![图 4-5](./images/ch04/f1b2e4a13919.png)
+![图 4-5](./images/ch04-005.png)
 
-![图 4-6](./images/ch04/c46d00e35831.png)
+![图 4-6](./images/ch04-006.png)
 
 4. 空运算符 空运算符（IS NULL或者ISNULL）判断一个值是否为NULL，如果为NULL则返回1，否则返回0。 SQL语句示例如下：
 
@@ -376,7 +376,7 @@ mysql> SELECT 'atguigu' REGEXP 'gu.gu', 'atguigu' REGEXP '[ab]';
 
 MySQL中支持4种逻辑运算符如下：
 
-![图 4-7](./images/ch04/8fb5d7a135b4.png)
+![图 4-7](./images/ch04-007.png)
 
 1．逻辑非运算符 逻辑非（NOT或!）运算符表示当给定的值为0时返回1；当给定的值为非0值时返回0；当给定的值为NULL时，返回NULL。
 
@@ -464,7 +464,7 @@ where department_id in (10,20) XOR salary > 8000;
 
 MySQL支持的位运算符如下：
 
-![图 4-8](./images/ch04/4891051676e5.png)
+![图 4-8](./images/ch04-008.png)
 
 1．按位与运算符 按位与（&）运算符将给定值对应的二进制数逐位进行逻辑与运算。当给定值对应的二进制位的数值都为1时，则该位返回1，否则返回0。
 
@@ -520,7 +520,7 @@ mysql> SELECT 12 & 5, 12 | 5,12 ^ 5 FROM DUAL;
 1 row in set (0.00 sec)
 ```
 
-![图 4-9](./images/ch04/dcea7199c9f5.png)
+![图 4-9](./images/ch04-009.png)
 
 4. 按位取反运算符 按位取反（~）运算符将给定的值的二进制数逐位进行取反操作，即将1变为0，将0变为1。
 
@@ -566,9 +566,9 @@ mysql> SELECT 1 << 2, 4 << 2;
 
 ## 5. 运算符的优先级
 
-![图 4-10](./images/ch04/ba8df7186dad.png)
+![图 4-10](./images/ch04-010.png)
 
-![图 4-11](./images/ch04/75d1fe3d00df.png)
+![图 4-11](./images/ch04-011.png)
 
 数字编号越大，优先级越高，优先级高的运算符先进行计算。可以看到，赋值运算符的优先级最低，使用“()”括起来的表达式的优先级最高。
 
@@ -578,7 +578,7 @@ mysql> SELECT 1 << 2, 4 << 2;
 
 MySQL中使用REGEXP关键字指定正则表达式的字符匹配模式。下表列出了REGEXP操作符中常用字符匹配列表。
 
-![图 4-12](./images/ch04/4b0876a980e0.png)
+![图 4-12](./images/ch04-012.png)
 
 1. 查询以特定字符或字符串开头的记录 字符‘^’匹配以特定字符或者字符串开头的文本。
 

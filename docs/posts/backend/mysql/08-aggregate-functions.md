@@ -20,7 +20,7 @@ tag:
 
 聚合函数作用于一组数据，并对一组数据返回一个值。
 
-![图 8-1](./images/ch08/9c6bdbdb28f0.png)
+![图 8-1](./images/ch08-001.png)
 
 **聚合函数类型**
 
@@ -36,7 +36,7 @@ tag:
 
 - 聚合函数语法
 
-![图 8-2](./images/ch08/9bba68ecdcd1.png)
+![图 8-2](./images/ch08-002.png)
 
 - 聚合函数不能嵌套调用。比如不能出现类似“AVG(SUM(字段名称))”形式的调用。
 
@@ -50,7 +50,7 @@ FROM employees
 WHERE job_id LIKE '%REP%';
 ```
 
-![图 8-3](./images/ch08/e27ff66df20c.png)
+![图 8-3](./images/ch08-003.png)
 
 ### 1.2 MIN和MAX函数
 
@@ -61,7 +61,7 @@ SELECT MIN(hire_date), MAX(hire_date)
 FROM employees;
 ```
 
-![图 8-4](./images/ch08/3692eb8669dd.png)
+![图 8-4](./images/ch08-004.png)
 
 ### 1.3 COUNT函数
 
@@ -73,7 +73,7 @@ FROM employees
 WHERE department_id = 50;
 ```
 
-![图 8-5](./images/ch08/0d230a2ccb5c.png)
+![图 8-5](./images/ch08-005.png)
 
 - COUNT(expr) 返回expr不为空的记录总数。
 
@@ -83,7 +83,7 @@ FROM employees
 WHERE department_id = 50;
 ```
 
-![图 8-6](./images/ch08/d6f6a27c5872.png)
+![图 8-6](./images/ch08-006.png)
 
 **问题：用count(*)，count(1)，count(列名)谁好呢?**
 
@@ -99,7 +99,7 @@ WHERE department_id = 50;
 
 ### 2.1 基本使用
 
-![图 8-7](./images/ch08/53d32d3bedd6.png)
+![图 8-7](./images/ch08-007.png)
 
 **可以使用GROUP BY子句将表中的数据分成若干组**
 
@@ -121,9 +121,9 @@ FROM employees
 GROUP BY department_id ;
 ```
 
-![图 8-8](./images/ch08/bc0f51aefaab.png)
+![图 8-8](./images/ch08-008.png)
 
-![图 8-9](./images/ch08/a8f268b590ce.png)
+![图 8-9](./images/ch08-009.png)
 
 包含在 GROUP BY 子句中的列不必包含在SELECT 列表中
 
@@ -133,11 +133,11 @@ FROM employees
 GROUP BY department_id ;
 ```
 
-![图 8-10](./images/ch08/4384596d2d00.png)
+![图 8-10](./images/ch08-010.png)
 
 ### 2.2 使用多个列分组
 
-![图 8-11](./images/ch08/7487d68b28ee.png)
+![图 8-11](./images/ch08-011.png)
 
 ```sql
 SELECT department_id dept_id, job_id, SUM(salary)
@@ -145,9 +145,9 @@ FROM employees
 GROUP BY department_id, job_id ;
 ```
 
-![图 8-12](./images/ch08/2055b8db5d4e.png)
+![图 8-12](./images/ch08-012.png)
 
-![图 8-13](./images/ch08/380069f2fdb8.png)
+![图 8-13](./images/ch08-013.png)
 
 ### 2.3 GROUP BY中使用WITH ROLLUP
 
@@ -168,13 +168,13 @@ GROUP BY department_id WITH ROLLUP;
 
 ### 3.1 基本使用
 
-![图 8-14](./images/ch08/7bc8dede6ace.png)
+![图 8-14](./images/ch08-014.png)
 
 **过滤分组：HAVING子句**
 
 1. 行已经被分组。2. 使用了聚合函数。3. 满足HAVING 子句中条件的分组将被显示。4. HAVING 不能单独使用，必须要跟 GROUP BY 一起使用。
 
-![图 8-15](./images/ch08/6dee3ebb2819.png)
+![图 8-15](./images/ch08-015.png)
 
 ```sql
 SELECT department_id, MAX(salary)
@@ -183,7 +183,7 @@ GROUP BY department_id
 HAVING MAX(salary)>10000 ;
 ```
 
-![图 8-16](./images/ch08/ef0942eadc3e.png)
+![图 8-16](./images/ch08-016.png)
 
 **非法使用聚合函数 ： 不能在 WHERE 子句中使用聚合函数。如下：**
 
@@ -194,7 +194,7 @@ WHERE AVG(salary) > 8000
 GROUP BY department_id;
 ```
 
-![图 8-17](./images/ch08/c6584c34f23b.png)
+![图 8-17](./images/ch08-017.png)
 
 ### 3.2 WHERE和HAVING的对比
 
@@ -273,7 +273,7 @@ SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ... LIMIT...
 FROM -> WHERE -> GROUP BY -> HAVING -> SELECT 的字段 -> DISTINCT -> ORDER BY -> LIMIT
 ```
 
-![图 8-18](./images/ch08/e20e2b956e74.png)
+![图 8-18](./images/ch08-018.png)
 
 比如你写了一个 SQL 语句，那么它的关键字顺序和执行顺序是下面这样的：
 

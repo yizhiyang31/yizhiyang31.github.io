@@ -14,7 +14,7 @@ tag:
 
 ### 1.1 实际问题
 
-![图 11-1](./images/ch11/262bfa9ab12c.png)
+![图 11-1](./images/ch11-001.png)
 
 解决方式：使用 INSERT 语句向表中插入数据。
 
@@ -142,7 +142,7 @@ WHERE job_id LIKE '%REP%';
 
 ## 2. 更新数据
 
-![图 11-2](./images/ch11/eade773b43fb.png)
+![图 11-2](./images/ch11-002.png)
 
 - 使用 UPDATE 语句更新数据。语法如下：
 
@@ -177,17 +177,17 @@ SET department_id = 55
 WHERE department_id = 110;
 ```
 
-![图 11-3](./images/ch11/9c66aeab1d8a.png)
+![图 11-3](./images/ch11-003.png)
 
 说明：不存在 55 号部门
 
 ## 3. 删除数据
 
-![图 11-4](./images/ch11/19ee06be31db.png)
+![图 11-4](./images/ch11-004.png)
 
 - 使用 DELETE 语句从表中删除数据
 
-![图 11-5](./images/ch11/eb1fb5e2ac7a.png)
+![图 11-5](./images/ch11-005.png)
 
 ```sql
 DELETE FROM table_name [WHERE <condition>];
@@ -215,7 +215,7 @@ DELETE FROM departments
 WHERE department_id = 60;
 ```
 
-![图 11-6](./images/ch11/dacf80a14547.png)
+![图 11-6](./images/ch11-006.png)
 
 说明：You cannot delete a row that contains a primary key that is used as a foreign key in another table.
 

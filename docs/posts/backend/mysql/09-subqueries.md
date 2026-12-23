@@ -20,7 +20,7 @@ SQL 中子查询的使用大大增强了 SELECT 查询的能力，因为很多�
 
 ### 1.1 实际问题
 
-![图 9-1](./images/ch09/a1852d424081.png)
+![图 9-1](./images/ch09-001.png)
 
 现有解决方式：
 
@@ -50,13 +50,13 @@ WHERE last_name = 'Abel'
 );
 ```
 
-![图 9-2](./images/ch09/6fc572d5ac66.png)
+![图 9-2](./images/ch09-002.png)
 
 ### 1.2 子查询的基本使用
 
 - 子查询的基本语法结构：
 
-![图 9-3](./images/ch09/6e81bd5e3f6b.png)
+![图 9-3](./images/ch09-003.png)
 
 - 子查询（内查询）在主查询之前一次执行完成。
 - 子查询的结果被主查询（外查询）使用 。
@@ -75,11 +75,11 @@ WHERE last_name = 'Abel'
 
 - 单行子查询
 
-![图 9-4](./images/ch09/ac1bc8a64702.png)
+![图 9-4](./images/ch09-004.png)
 
 - 多行子查询
 
-![图 9-5](./images/ch09/419242d51a5b.png)
+![图 9-5](./images/ch09-005.png)
 
 **分类方式2：**
 
@@ -106,9 +106,9 @@ WHERE last_name = 'Abel'
 
 **题目：查询工资大于149号员工工资的员工的信息**
 
-![图 9-6](./images/ch09/0fa478975e12.png)
+![图 9-6](./images/ch09-006.png)
 
-![图 9-7](./images/ch09/524d9422eca4.png)
+![图 9-7](./images/ch09-007.png)
 
 **题目：返回job_id与141号员工相同，salary比143号员工多的员工姓名，job_id和工资**
 
@@ -125,7 +125,7 @@ FROM employees
 WHERE employee_id = 143);
 ```
 
-![图 9-8](./images/ch09/f93c0a0cd66c.png)
+![图 9-8](./images/ch09-008.png)
 
 **题目：返回公司工资最少的员工的last_name,job_id和salary**
 
@@ -137,7 +137,7 @@ WHERE salary =
 FROM employees);
 ```
 
-![图 9-9](./images/ch09/c964e78f2746.png)
+![图 9-9](./images/ch09-009.png)
 
 **题目：查询与141号或174号员工的manager_id和department_id相同的其他员工的employee_id，**
 
@@ -217,7 +217,7 @@ FROM employees
 WHERE last_name = 'Haas');
 ```
 
-![图 9-10](./images/ch09/603d6286a19b.png)
+![图 9-10](./images/ch09-010.png)
 
 **子查询不返回任何行**
 
@@ -232,7 +232,7 @@ FROM employees
 GROUP BY department_id);
 ```
 
-![图 9-11](./images/ch09/c4979f4c4ddf.png)
+![图 9-11](./images/ch09-011.png)
 
 **多行子查询使用单行比较符**
 
@@ -257,19 +257,19 @@ GROUP BY department_id);
 
 **题目：返回其它job_id中比job_id为‘IT_PROG’部门任一工资低的员工的员工号、姓名、job_id 以及salary**
 
-![图 9-12](./images/ch09/64c5917ae0d1.png)
+![图 9-12](./images/ch09-012.png)
 
-![图 9-13](./images/ch09/6ee8e9134741.png)
+![图 9-13](./images/ch09-013.png)
 
-![图 9-14](./images/ch09/ff3c7f915ca6.png)
+![图 9-14](./images/ch09-014.png)
 
 **题目：返回其它job_id中比job_id为‘IT_PROG’部门所有工资都低的员工的员工号、姓名、job_id以及**
 
 #### salary
 
-![图 9-15](./images/ch09/edc7ee0043f8.png)
+![图 9-15](./images/ch09-015.png)
 
-![图 9-16](./images/ch09/b8ce678447b1.png)
+![图 9-16](./images/ch09-016.png)
 
 **题目：查询平均工资最低的部门id**
 
@@ -309,7 +309,7 @@ FROM employees
 );
 ```
 
-![图 9-17](./images/ch09/c8c3e19a607e.png)
+![图 9-17](./images/ch09-017.png)
 
 ## 4. 相关子查询
 
@@ -319,9 +319,9 @@ FROM employees
 
 相关子查询按照一行接一行的顺序执行，主查询的每一行都执行一次子查询。
 
-![图 9-18](./images/ch09/935f6b44f963.png)
+![图 9-18](./images/ch09-018.png)
 
-![图 9-19](./images/ch09/fcd979cad8e0.png)
+![图 9-19](./images/ch09-019.png)
 
 说明：子查询中使用主查询中的列
 
@@ -331,7 +331,7 @@ FROM employees
 
 **方式一：相关子查询**
 
-![图 9-20](./images/ch09/a4a05b08eb2e.png)
+![图 9-20](./images/ch09-020.png)
 
 **方式二：在 FROM 中使用子查询**
 
@@ -429,7 +429,7 @@ FROM employees
 WHERE department_id = d.department_id);
 ```
 
-![图 9-21](./images/ch09/c53be01084ab.png)
+![图 9-21](./images/ch09-021.png)
 
 ### 4.4 相关更新
 

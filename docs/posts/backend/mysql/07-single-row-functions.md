@@ -18,7 +18,7 @@ tag:
 
 <!-- more -->
 
-![图 7-1](./images/ch07/03474e217ae6.png)
+![图 7-1](./images/ch07-001.png)
 
 从函数定义的角度出发，我们可以将函数分成内置函数和自定义函数。在 SQL 语言中，同样也包括了内置函数和自定义函数。内置函数是系统内置的通用函数，而自定义函数是我们根据自己的需要编写的，本章及下一章讲解的是 SQL 的内置函数。
 
@@ -34,7 +34,7 @@ MySQL提供的内置函数从实现的功能角度可以分为数值函数、字
 
 **两种SQL函数**
 
-![图 7-2](./images/ch07/77b9f072b090.png)
+![图 7-2](./images/ch07-002.png)
 
 **单行函数**
 
@@ -78,14 +78,14 @@ FLOOR(-43.23),MOD(12,5)
 FROM DUAL;
 ```
 
-![图 7-3](./images/ch07/167aa58d7b5e.png)
+![图 7-3](./images/ch07-003.png)
 
 ```sql
 SELECT RAND(),RAND(),RAND(10),RAND(10),RAND(-1),RAND(-1)
 FROM DUAL;
 ```
 
-![图 7-4](./images/ch07/eb93ef65b97c.png)
+![图 7-4](./images/ch07-004.png)
 
 ```sql
 SELECT
@@ -93,7 +93,7 @@ ROUND(12.33),ROUND(12.343,2),ROUND(12.324,-1),TRUNCATE(12.66,1),TRUNCATE(12.66,-
 FROM DUAL;
 ```
 
-![图 7-5](./images/ch07/384405120ec6.png)
+![图 7-5](./images/ch07-005.png)
 
 ### 2.2 角度与弧度互换函数
 
@@ -133,7 +133,7 @@ SIN(RADIANS(30)),DEGREES(ASIN(1)),TAN(RADIANS(45)),DEGREES(ATAN(1)),DEGREES(ATAN
 FROM DUAL;
 ```
 
-![图 7-6](./images/ch07/19ee6a6911c1.png)
+![图 7-6](./images/ch07-006.png)
 
 ### 2.4 指数与对数
 
@@ -256,7 +256,7 @@ CURDATE(),CURTIME(),NOW(),SYSDATE()+0,UTC_DATE(),UTC_DATE()+0,UTC_TIME(),UTC_TIM
 FROM DUAL;
 ```
 
-![图 7-7](./images/ch07/3fe20f353e8d.png)
+![图 7-7](./images/ch07-007.png)
 
 ### 4.2 日期与时间戳的转换
 
@@ -333,7 +333,7 @@ HOUR(CURTIME()),MINUTE(NOW()),SECOND(SYSDATE())
 FROM DUAL;
 ```
 
-![图 7-8](./images/ch07/e8b5122db1ac.png)
+![图 7-8](./images/ch07-008.png)
 
 ```sql
 SELECT MONTHNAME('2021-10-26'),DAYNAME('2021-10-26'),WEEKDAY('2021-10-26'),
@@ -342,7 +342,7 @@ DAYOFMONTH(NOW()),DAYOFWEEK(NOW())
 FROM DUAL;
 ```
 
-![图 7-9](./images/ch07/a74dab7cdb0f.png)
+![图 7-9](./images/ch07-009.png)
 
 ### 4.4 日期的操作函数
 
@@ -352,9 +352,9 @@ FROM DUAL;
 
 EXTRACT(type FROM date)函数中type的取值与含义：
 
-![图 7-10](./images/ch07/6664d8c34587.png)
+![图 7-10](./images/ch07-010.png)
 
-![图 7-11](./images/ch07/1c0f2fa6bf60.png)
+![图 7-11](./images/ch07-011.png)
 
 ```sql
 SELECT EXTRACT(MINUTE FROM NOW()),EXTRACT( WEEK FROM NOW()),
@@ -400,7 +400,7 @@ mysql> SELECT SEC_TO_TIME(78774);
 
 上述函数中type的取值：
 
-![图 7-12](./images/ch07/07bc497edf54.png)
+![图 7-12](./images/ch07-012.png)
 
 举例：
 
@@ -563,7 +563,7 @@ SELECT COUNT(*) as num FROM new_user WHERE TO_DAYS(NOW())-TO_DAYS(regist_time)<=
 
 GET_FORMAT函数中date_type和format_type参数取值如下：
 
-![图 7-13](./images/ch07/b6d4748197e3.png)
+![图 7-13](./images/ch07-013.png)
 
 举例：
 
@@ -694,7 +694,7 @@ ELSE salary END "REVISED_SALARY"
 FROM employees;
 ```
 
-![图 7-14](./images/ch07/cf75371f8f85.png)
+![图 7-14](./images/ch07-014.png)
 
 **练习：查询部门号为 10,20, 30 的员工信息, 若部门号为 10, 则打印其工资的 1.1 倍, 20 号部门, 则打印其**
 
