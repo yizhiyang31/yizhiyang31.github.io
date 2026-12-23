@@ -69,13 +69,13 @@ CentOS 7 镜像可从以下地址下载（7.9.2009 为最终版本）：
 
 在 CentOS 桌面点击鼠标右键，选择“在终端中打开”即可进入命令行终端。
 
-![CentOS 终端使用](./images/ch03-004.drawio.svg)
+![CentOS 终端使用](./images/ch03-004.png)
 
 ### 3.5.2 配置网络，连接外网
 
 点击桌面右上角的网络图标（两个小电脑），启用对应网卡即可连接到网络并上网。CentOS 7 采用可预测网卡命名，如 `ens33`、`ens160`，不再使用 `eth0`；可在终端执行 `ip addr` 查看实际网卡名。
 
-![CentOS 启用网络](./images/ch03-005.drawio.svg)
+![CentOS 启用网络](./images/ch03-005.png)
 
 ## 3.6 vmtools 安装
 

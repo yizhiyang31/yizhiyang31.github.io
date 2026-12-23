@@ -15,9 +15,9 @@ tag:
 
 ## 11.1 原理示意图
 
-![crontab 任务调度原理示意图](./images/ch11-001.drawio.svg)
+![crontab 任务调度原理示意图](./images/ch11-001.png)
 
-![crontab 任务调度应用示例](./images/ch11-002.drawio.svg)
+![crontab 任务调度应用示例](./images/ch11-002.png)
 
 `crontab` 用于配置周期性执行的定时任务：用户通过 `crontab -e` 编辑自己的**任务表（cron table）**，由常驻后台的 **`crond` 守护进程（daemon）** 按预设的时间规则（**cron 表达式**）定时唤醒，并调用对应的命令或 Shell 脚本（**作业，job**）。
 

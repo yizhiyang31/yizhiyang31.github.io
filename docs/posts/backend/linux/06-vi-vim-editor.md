@@ -71,7 +71,7 @@ tag:
 2) 按 `i` 进入插入模式，输入 Java 代码。
 3) 按 `Esc` 回到正常模式，再输入 `:wq` 保存并退出。
 
-![在 vim 中编辑 Hello.java 的界面](./images/ch06-001.drawio.svg)
+![在 vim 中编辑 Hello.java 的界面](./images/ch06-001.png)
 
 输入的 Java 代码如下：
 

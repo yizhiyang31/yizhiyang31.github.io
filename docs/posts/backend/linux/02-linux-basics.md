@@ -22,7 +22,7 @@ tag:
 4. Linux 的吉祥物  
 <div align="center">
 
-![Linux 吉祥物 Tux](./images/ch02-002.drawio.svg)
+![Linux 吉祥物 Tux](./images/ch02-002.png)
 
 </div>
 

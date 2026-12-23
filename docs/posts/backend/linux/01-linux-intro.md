@@ -21,9 +21,9 @@ tag:
 
 定制篇则面向具体开发场景，提供 Linux 之 JavaEE、大数据、Python 三大定制方向：包括 JDK / Eclipse / Tomcat / MySQL 的安装与环境搭建、Shell 编程（变量、运算符、条件判断、流程控制、函数及定时维护 MySQL 数据库），以及基于 Ubuntu 的 Python 专业开发平台、APT 软件管理与远程登录等内容。
 
-![Linux 课程内容介绍](./images/ch01-001.drawio.svg)
+![Linux 课程内容介绍](./images/ch01-001.png)
 
-![Linux 课程定制篇](./images/ch01-002.drawio.svg)
+![Linux 课程定制篇](./images/ch01-002.png)
 
 ## 1.2 Linux 的学习方向
 
@@ -33,7 +33,7 @@ tag:
 - **Linux 嵌入式工程师**：面向智能设备与底层系统，进行裁剪、移植与驱动开发，广泛应用于机顶盒、智能硬件、物联网等场景。
 - **Linux 下开发项目**：在 Linux 平台上进行应用开发，涵盖 JavaEE、大数据、Python、PHP、C/C++ 等主流技术栈，Linux 为其提供稳定、高效且接近生产环境的开发与运行支撑。
 
-![Linux 学习方向示意图](./images/ch01-003.drawio.svg)
+![Linux 学习方向示意图](./images/ch01-003.png)
 
 ## 1.3 Linux 的应用领域
 
@@ -42,7 +42,7 @@ Linux 凭借开源免费、稳定高效、安全性高和可定制性强等优�
 ### 1.3.1个人桌面应用领域
 
 此领域是传统linux 应用最薄弱的环节，传统linux 由于界面简单、操作复杂、应用软件少的缺点，  一直被windows 所压制，但近些年来随着ubuntu、fedora [fɪˈdɔ:rə] 等优秀桌面环境的兴起，同时各大硬件厂商对其支持的加大，linux 在个人桌面领域的占有率在逐渐的提高。  
-![Ubuntu 应用概览](./images/ch01-004.drawio.svg)
+![Ubuntu 应用概览](./images/ch01-004.png)
 
 ### 1.3.2服务器应用领域
 

@@ -17,7 +17,7 @@ tag:
 
 ### 5.1.1 示意图
 
-![远程登录 Linux 系统示意图](./images/ch05-001.drawio.svg)
+![远程登录 Linux 系统示意图](./images/ch05-001.png)
 
 ### 5.1.2 说明
 
@@ -47,7 +47,7 @@ Xshell 是一个强大的安全终端模拟软件，支持 SSH1、SSH2 以及 `M
 
 ### 5.3.2 Xshell 5 的关键配置
 
-![Xshell5 关键配置](./images/ch05-002.drawio.svg)
+![Xshell5 关键配置](./images/ch05-002.png)
 
 新建会话（`文件` → `新建`），在“连接”页填写：
 
@@ -78,7 +78,7 @@ Xftp 是一个基于 Windows 平台的功能强大的 SFTP、FTP 文件传输软
 
 ### 5.4.3 Xftp 5 的配置和使用
 
-![Xftp5 关键配置](./images/ch05-004.drawio.svg)
+![Xftp5 关键配置](./images/ch05-004.png)
 
 新建会话，在“常规”页填写：
 
@@ -94,10 +94,10 @@ Xftp 是一个基于 Windows 平台的功能强大的 SFTP、FTP 文件传输软
 
 连接成功后，左侧显示 Windows 本地文件，右侧显示 Linux 远程目录，通过拖拽即可完成上传和下载：
 
-![Xftp5 连接成功界面](./images/ch05-005.drawio.svg)
+![Xftp5 连接成功界面](./images/ch05-005.png)
 
 ### 5.4.4 解决 Xftp 5 中文乱码问题
 
-![Xftp5 中文乱码设置](./images/ch05-006.drawio.svg)
+![Xftp5 中文乱码设置](./images/ch05-006.png)
 
 说明：打开会话属性，切换到“选项”标签页，在“连接”区域勾选“使用 UTF-8 编码”，点击“确定”后刷新远程目录，即可解决中文乱码。

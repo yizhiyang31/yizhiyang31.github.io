@@ -22,6 +22,9 @@ const catalogTitles: Record<string, string> = {
   "/posts/backend/dbx/": "DBX",
   "/posts/backend/java/": "Java 基础",
   "/posts/backend/linux/": "Linux 课程",
+  "/posts/backend/redis-mindmap/": "Redis7 实战",
+  "/posts/backend/redis-mindmap/beginner/": "零基础小白",
+  "/posts/backend/redis-mindmap/advanced-topics/": "大厂高阶篇",
   "/posts/ai/": "人工智能",
   "/posts/ai/nlp/": "NLP",
   "/posts/ai/LangGraph/": "LangGraph",
@@ -390,6 +393,53 @@ const linuxSidebar = [
   },
 ];
 
+const redisBeginnerArticles = [
+  { text: "Redis入门概述", link: "/posts/backend/redis-mindmap/beginner/02-redis-introduction.html" },
+  { text: "Redis安装配置", link: "/posts/backend/redis-mindmap/beginner/03-redis-installation-and-config.html" },
+  { text: "Redis10大数据类型", link: "/posts/backend/redis-mindmap/beginner/04-redis-10-data-types.html" },
+  { text: "Redis持久化", link: "/posts/backend/redis-mindmap/beginner/05-redis-persistence.html" },
+  { text: "Redis事务", link: "/posts/backend/redis-mindmap/beginner/06-redis-transactions.html" },
+  { text: "Redis管道", link: "/posts/backend/redis-mindmap/beginner/07-redis-pipeline.html" },
+  { text: "Redis发布订阅", link: "/posts/backend/redis-mindmap/beginner/08-redis-pub-sub.html" },
+  { text: "Redis复制(replica)", link: "/posts/backend/redis-mindmap/beginner/09-redis-replication.html" },
+  { text: "Redis哨兵(sentinel)", link: "/posts/backend/redis-mindmap/beginner/10-redis-sentinel.html" },
+  { text: "Redis集群(cluster)", link: "/posts/backend/redis-mindmap/beginner/11-redis-cluster.html" },
+  { text: "SpringBoot集成Redis", link: "/posts/backend/redis-mindmap/beginner/12-spring-boot-integration.html" },
+];
+
+const redisAdvancedArticles = [
+  { text: "Redis单线程 VS 多线程(入门篇)", link: "/posts/backend/redis-mindmap/advanced-topics/01-redis-single-vs-multi-thread.html" },
+  { text: "BigKey", link: "/posts/backend/redis-mindmap/advanced-topics/02-BigKey.html" },
+  { text: "缓存双写一致性之更新策略探讨", link: "/posts/backend/redis-mindmap/advanced-topics/03-cache-double-write-update-strategies.html" },
+  { text: "Redis与MySQL数据双写一致性工程落地案例", link: "/posts/backend/redis-mindmap/advanced-topics/04-redis-mysql-double-write-consistency.html" },
+  { text: "案例落地实战bitmap/hyperloglog/GEO", link: "/posts/backend/redis-mindmap/advanced-topics/05-bitmap-hyperloglog-geo.html" },
+  { text: "布隆过滤器BloomFilter", link: "/posts/backend/redis-mindmap/advanced-topics/06-bloom-filter.html" },
+  { text: "缓存预热+缓存雪崩+缓存击穿+缓存穿透", link: "/posts/backend/redis-mindmap/advanced-topics/07-cache-warmup-avalanche-breakdown-penetration.html" },
+  { text: "手写Redis分布式锁", link: "/posts/backend/redis-mindmap/advanced-topics/08-redis-distributed-lock.html" },
+  { text: "Redlock算法和底层源码分析", link: "/posts/backend/redis-mindmap/advanced-topics/09-redlock-algorithm-and-source-analysis.html" },
+  { text: "Redis经典五大类型源码及底层实现", link: "/posts/backend/redis-mindmap/advanced-topics/10-redis-five-data-types-internals.html" },
+  { text: "Redis为什么快?高性能设计之epoll和IO多路复用深度解析", link: "/posts/backend/redis-mindmap/advanced-topics/11-redis-high-performance-epoll-io-multiplexing.html" },
+  { text: "终章の总结", link: "/posts/backend/redis-mindmap/advanced-topics/12-final-summary.html" },
+];
+
+const redisSidebar = {
+  text: "Redis7 实战",
+  prefix: "/posts/backend/redis-mindmap/",
+  collapsible: true,
+  children: [
+    {
+      text: "零基础小白",
+      collapsible: true,
+      children: redisBeginnerArticles,
+    },
+    {
+      text: "大厂高阶篇",
+      collapsible: true,
+      children: redisAdvancedArticles,
+    },
+  ],
+};
+
 const nodeArticles = [
   { text: "Buffer（缓冲器）", link: "/posts/frontend/node/01-buffer.html" },
   { text: "fs 模块", link: "/posts/frontend/node/02-fs-module.html" },
@@ -419,6 +469,7 @@ const backendSeriesSidebar = [
   { text: "DBX", prefix: "/posts/backend/dbx/", collapsible: true, children: dbxArticles },
   ...javaSidebar,
   ...linuxSidebar,
+  redisSidebar,
 ];
 
 const pythonArticles = [
@@ -946,6 +997,9 @@ export default defineUserConfig({
       "/star/": false,
       "/timeline/": false,
       "/posts/backend/": backendSeriesSidebar,
+      "/posts/backend/redis-mindmap/": backendSeriesSidebar,
+      "/posts/backend/redis-mindmap/beginner/": backendSeriesSidebar,
+      "/posts/backend/redis-mindmap/advanced-topics/": backendSeriesSidebar,
       "/posts/embedded/": embeddedSidebar,
       "/posts/embedded/c/": embeddedSidebar,
       "/posts/embedded/electronics/": embeddedSidebar,
@@ -1010,7 +1064,7 @@ export default defineUserConfig({
       {
         text: "后端",
         link: "/posts/backend/golang-core/01-golang-intro.html",
-        activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql-advanced|mysql|go-zero|goframe|dbx)/)",
+        activeMatch: "^/(category/backend/|posts/backend/(golang|golang-core|gin|mysql-advanced|mysql|go-zero|goframe|dbx|redis-mindmap)/)",
       },
       {
         text: "嵌入式",
