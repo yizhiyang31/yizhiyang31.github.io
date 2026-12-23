@@ -76,13 +76,13 @@ stylewx 是面向 Agent 的微信公众号排版 MCP：把 Markdown 排成可发
 
 公众平台 **设置与开发 → 账号设置** 只有公开资料。这里的 `gh_…` 是原始 ID / 微信号，**不是** AppID，也看不到 AppSecret。
 
-![账号设置页没有密钥](./images/01-account-settings.png)
+![账号设置页没有密钥](./images/ch01-001.png)
 
 ### 3.2 「开发接口管理」已迁移
 
 点 **开发接口管理** 会看到迁移通知：自 2025-12-01 起，开发管理迁到 **微信开发者平台**。
 
-![开发接口管理迁移通知](./images/02-dev-api-migrated.png)
+![开发接口管理迁移通知](./images/ch01-002.png)
 
 ### 3.3 去微信开发者平台拿密钥
 
@@ -93,11 +93,11 @@ stylewx 是面向 Agent 的微信公众号排版 MCP：把 Markdown 排成可发
 5. 在 **开发密钥** 里点 **启用**，按提示验证后拿到 **AppSecret**（只显示一次，立刻另存）
 6. 同一区域配置 **API IP 白名单**（本机公网 IP）
 
-![开发者平台基础信息与开发密钥入口](./images/03-developer-platform-basic.png)
+![开发者平台基础信息与开发密钥入口](./images/ch01-003.png)
 
 启用成功后会出现弹窗，平台提示密钥不再储存/展示：
 
-![启用 AppSecret 弹窗（敏感信息已马赛克）](./images/04-enable-appsecret.png)
+![启用 AppSecret 弹窗（敏感信息已马赛克）](./images/ch01-004.png)
 
 个人主体需完成管理员实名；非个人主体通常需微信认证，否则可能无法启用 AppSecret。
 
@@ -109,7 +109,7 @@ stylewx 是面向 Agent 的微信公众号排版 MCP：把 Markdown 排成可发
 
 报错类似：`could not determine executable to run` / `Server exited during startup`。
 
-![Cursor MCP 启动失败](./images/05-mcp-startup-error.png)
+![Cursor MCP 启动失败](./images/ch01-005.png)
 
 原因：包有两个 bin（`stylewx` / `stylewx-mcp`），裸跑包名时 npx 无法选定入口。
 
@@ -123,7 +123,7 @@ stylewx 是面向 Agent 的微信公众号排版 MCP：把 Markdown 排成可发
 
 ### 4.2 一直显示 Connecting…
 
-![MCP 一直连接中](./images/06-mcp-connecting.png)
+![MCP 一直连接中](./images/ch01-006.png)
 
 常见原因是 `npx` 首次拉包过慢或卡住。改为本机绝对路径直连后，通常可在秒级就绪。
 

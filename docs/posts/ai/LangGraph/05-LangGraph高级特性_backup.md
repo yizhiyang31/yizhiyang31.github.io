@@ -1790,7 +1790,7 @@ for chunk in graph.stream(
 
 `Pregel` 流即 `stream/astream` 的底层支持，上文 7 种 `stream_mode` 分别对应其中的 7 类流式数据。v3 并非 v1/v2 的封装——二者数据协议和内部管线独立，但共享同一组公开 API 入口和底层图运行时。
 
-![image-20260623180949275](./images/image-20260623180949275.png)
+![image-20260623180949275](./images/ch05-001.png)
 
 当前版本（**`LangGraph 1.1.2`**）仅支持 `astream_events` 的 **`v1/v2`**，默认版本为 **`v2`**。
 
@@ -2223,7 +2223,7 @@ display(
 LangGraph 真有意思。
 ```
 
-![image-20260625084145735](./images/image-20260625084145735.png)
+![image-20260625084145735](./images/ch05-002.png)
 
 **注意：**
 
@@ -2350,7 +2350,7 @@ display(
 LangGraph 真有意思。
 ```
 
-![image-20260625085408914](./images/image-20260625085408914.png)
+![image-20260625085408914](./images/ch05-003.png)
 
 #### 12.1.2.2. 查看子图
 
@@ -2464,7 +2464,7 @@ display(
 LangGraph 真有意思。
 ```
 
-![image-20260625085620495](./images/image-20260625085620495.png)
+![image-20260625085620495](./images/ch05-004.png)
 
 #### 12.2.1.1. 在父图检查点快照中查看子图信息
 
@@ -3134,7 +3134,7 @@ display(
 LangGraph 真有意思！
 ```
 
-![image-20260625094209973](./images/image-20260625094209973.png)
+![image-20260625094209973](./images/ch05-005.png)
 
 当前模式下，中断机制可以正常工作。
 
@@ -3289,7 +3289,7 @@ display(
 {'user_input': '我是谁？你是谁？', 'assistant_response': '你是用户，我是DeepSeek，一个由深度求索公司开发的AI助手。'}
 ```
 
-![image-20260625094339255](./images/image-20260625094339255.png)
+![image-20260625094339255](./images/ch05-006.png)
 
 显然，第二次调用时的子图 **`messages`** 被重置，无法获知第一次调用时传递的信息。
 
@@ -3480,7 +3480,7 @@ display(
 {'user_inputs': ['黄色的花又是什么原因？', '那深海为什么更蓝？'], 'assistant_responses': ['黄色花通常由花瓣细胞中的类胡萝卜素（如叶黄素、胡萝卜素）主导显色，也可能与黄酮类化合物（如花黄素）有关，具体因植物种类而异。', '深海看起来更蓝，是因为海水吸收了红光、橙光等波长较长的光线，而蓝光波长较短，更容易穿透并散射回我们的眼睛。水深越大，这种效应越明显，所以深海显得更蓝。']}
 ```
 
-![image-20260625094551009](./images/image-20260625094551009.png)
+![image-20260625094551009](./images/ch05-008.png)
 
 我们对父图进行了两轮调用，每次调用 **`call_subgraph`** 节点都会调用两次子图，一共产生了四次子图调用，由日志可知，每次调用子图时，其 **`messages`** 状态都是独立的。
 
@@ -4828,7 +4828,7 @@ display(
 LangGraph 真有意思！
 ```
 
-![image-20260625104200379](./images/image-20260625104200379.png)
+![image-20260625104200379](./images/ch05-021.png)
 
 显然，当前模式适用于启用中断机制的场景。
 
@@ -4993,7 +4993,7 @@ display(
 {'user_input': '我是谁？你是谁？', 'assistant_response': '老王。小王。'}
 ```
 
-![image-20260625104256756](./images/image-20260625104256756.png)
+![image-20260625104256756](./images/ch05-007.png)
 
 显然，多次调用时，历史消息被记录，上下文是连续的，当前模式适用于子图多轮对话场景。
 
@@ -7709,7 +7709,7 @@ display(
 {'fruit': '香蕉', 'vegetable': '西兰花', 'fruit_introduction': '黄色弯月形水果，软糯香甜。', 'vegetable_introduction': '西兰花，绿色花球状蔬菜，营养丰富。'}
 ```
 
-![image-20260625113908367](./images/image-20260625113908367.png)
+![image-20260625113908367](./images/ch05-009.png)
 
 本例在同一个节点中多次调用不同子图，虽然仍然是按照位置区分子图检查点历史，但通过专有状态保证了 **水果一定发送给第一个调用的 `fruit_subgraph`**，**蔬菜一定发送给第二个调用的 `vegetable_subgraph`**，一定程度上可以确保不同子图的检查点历史不相互干扰。
 
@@ -7975,7 +7975,7 @@ display(
 {'fruit': '香蕉', 'vegetable': '西兰花', 'fruit_introduction': '香蕉是软甜水果，富含钾，能缓解便秘。', 'vegetable_introduction': '一种绿色花状蔬菜，营养丰富。'}
 ```
 
-![image-20260625115935316](./images/image-20260625115935316.png)
+![image-20260625115935316](./images/ch05-010.png)
 
 本例用独立的节点调用不同的子图，确保其检查点历史完全独立。
 
@@ -8077,7 +8077,7 @@ display(
 {'input_texts': ['  Hello, LangGraph  ', '  Hello, LangChain '], 'output_texts': ['LangGraph 真有意思', '我喜欢 LangChain', 'Hello, LangGraph', 'Hello, LangChain']}
 ```
 
-![image-20260625121810977](./images/image-20260625121810977.png)
+![image-20260625121810977](./images/ch05-011.png)
 
 观察到，渲染的图结构中，调用子图的节点内部没有展开子图拓扑结构。这一点很好理解，无状态模式的子图内部状态是不可访问的，没有展开的必要。
 
@@ -8181,7 +8181,7 @@ display(
 {'input_texts': ['  Hello, LangGraph  ', '  Hello, LangChain '], 'output_texts': ['LangGraph 真有意思', '我喜欢 LangChain', 'LangGraph 真有意思', 'Hello, LangGraph', '我喜欢 LangChain', 'Hello, LangChain']}
 ```
 
-![image-20260625122230644](./images/image-20260625122230644.png)
+![image-20260625122230644](./images/ch05-012.png)
 
 拓扑结构中的 **`call_subgraph`** 节点内部展开了子图的拓扑结构
 
@@ -8341,7 +8341,7 @@ display(
 )
 ```
 
-![image-20260625143710651](./images/image-20260625143710651.png)
+![image-20260625143710651](./images/ch05-013.png)
 
 **流数据命名空间规则**：
 
@@ -8479,7 +8479,7 @@ display(
 
 实际测试可以看到模型返回的消息是 **逐`token`** 返回的。
 
-![image-20260625143740875](./images/image-20260625143740875.png)
+![image-20260625143740875](./images/ch05-014.png)
 
 ## 12.4. 子图动态路由
 
@@ -8789,7 +8789,7 @@ display(
 {'user_input': '介绍一下西兰苔和榴莲', 'fruits': ['榴莲'], 'vegetables': ['西兰苔'], 'fruit_introduction': ['苹果，是一种常见且营养丰富的水果，口感脆甜。', '榴莲，一种气味浓郁的热带水果，外有硬刺，果肉软糯香甜。'], 'vegetable_introduction': ['西兰苔是西兰花和芥兰的杂交蔬菜，口感脆嫩，营养丰富。']}
 ```
 
-![image-20260625162222754](./images/image-20260625162222754.png)
+![image-20260625162222754](./images/ch05-022.png)
 
 **要点**：
 
@@ -9002,7 +9002,7 @@ display(graph)
 }
 ```
 
-![image-20260625180419653](./images/image-20260625180419653.png)
+![image-20260625180419653](./images/ch05-015.png)
 
 ---
 
@@ -9134,7 +9134,7 @@ display(graph)
 }
 ```
 
-![image-20260625180443516](./images/image-20260625180443516.png)
+![image-20260625180443516](./images/ch05-016.png)
 
 ---
 
@@ -9322,7 +9322,7 @@ display(graph)
 （笑点解析：谐音梗，把“落汤猫”说成“落汤包”，而猫胖胖的确实有点像包子。）
 ```
 
-![image-20260625180521496](./images/image-20260625180521496.png)
+![image-20260625180521496](./images/ch05-017.png)
 
 ---
 
@@ -9525,7 +9525,7 @@ Markdown(state["final_report"])
 
 **运行结果如下**
 
-![image-20260625180543541](./images/image-20260625180543541.png)
+![image-20260625180543541](./images/ch05-018.png)
 
 ```markdown
 引言
@@ -9858,7 +9858,7 @@ display(graph)
 猫耸耸肩：“无所谓，反正我还有八条命去找下一份工作。”
 ```
 
-![image-20260625180812793](./images/image-20260625180812793.png)
+![image-20260625180812793](./images/ch05-019.png)
 
 ---
 
@@ -9982,5 +9982,5 @@ Name: get_weather
 请问还有其他需要帮忙的吗？😊
 ```
 
-![image-20260625180832289](./images/image-20260625180832289.png)
+![image-20260625180832289](./images/ch05-020.png)
 

@@ -473,20 +473,20 @@ const backendSeriesSidebar = [
 ];
 
 const pythonArticles = [
-  { text: "第 1 章 必备基础知识", link: "/posts/ai/python/01-fundamentals/01-fundamentals.html" },
-  { text: "第 2 章 初识 Python", link: "/posts/ai/python/02-first-python/02-first-python.html" },
-  { text: "第 3 章 Python 核心基础", link: "/posts/ai/python/03-core-basics/03-core-basics.html" },
-  { text: "第 4 章 流程控制语句", link: "/posts/ai/python/04-control-flow/04-control-flow.html" },
-  { text: "第 5 章 函数入门", link: "/posts/ai/python/05-functions/05-functions.html" },
-  { text: "第 6 章 数据容器", link: "/posts/ai/python/06-data-containers/06-data-containers.html" },
-  { text: "第 7 章 面向对象", link: "/posts/ai/python/07-oop/07-oop.html" },
-  { text: "第 8 章 函数进阶", link: "/posts/ai/python/08-advanced-functions/08-advanced-functions.html" },
-  { text: "第 9 章 错误与异常", link: "/posts/ai/python/09-errors/09-errors.html" },
-  { text: "第 10 章 模块与包", link: "/posts/ai/python/10-modules/10-modules.html" },
-  { text: "第 11 章 迭代器 vs 生成器", link: "/posts/ai/python/11-iterators-generators/11-iterators-generators.html" },
-  { text: "第 12 章 文件操作", link: "/posts/ai/python/12-file-io/12-file-io.html" },
-  { text: "第 13 章 进程与线程", link: "/posts/ai/python/13-process-thread/13-process-thread.html" },
-  { text: "第 14 章 协程", link: "/posts/ai/python/14-coroutine/14-coroutine.html" },
+  { text: "第 1 章 必备基础知识", link: "/posts/ai/python/01-fundamentals.html" },
+  { text: "第 2 章 初识 Python", link: "/posts/ai/python/02-first-python.html" },
+  { text: "第 3 章 Python 核心基础", link: "/posts/ai/python/03-core-basics.html" },
+  { text: "第 4 章 流程控制语句", link: "/posts/ai/python/04-control-flow.html" },
+  { text: "第 5 章 函数入门", link: "/posts/ai/python/05-functions.html" },
+  { text: "第 6 章 数据容器", link: "/posts/ai/python/06-data-containers.html" },
+  { text: "第 7 章 面向对象", link: "/posts/ai/python/07-oop.html" },
+  { text: "第 8 章 函数进阶", link: "/posts/ai/python/08-advanced-functions.html" },
+  { text: "第 9 章 错误与异常", link: "/posts/ai/python/09-errors.html" },
+  { text: "第 10 章 模块与包", link: "/posts/ai/python/10-modules.html" },
+  { text: "第 11 章 迭代器 vs 生成器", link: "/posts/ai/python/11-iterators-generators.html" },
+  { text: "第 12 章 文件操作", link: "/posts/ai/python/12-file-io.html" },
+  { text: "第 13 章 进程与线程", link: "/posts/ai/python/13-process-thread.html" },
+  { text: "第 14 章 协程", link: "/posts/ai/python/14-coroutine.html" },
 ];
 
 // 各分组使用实际目录前缀，避免所有分组同时被判定为 active
@@ -501,15 +501,15 @@ const pythonSidebar = [
 ];
 
 const nlpArticles = [
-  { text: "第 1 章 NLP 导论", link: "/posts/ai/nlp/01-nlp-intro/01-nlp-intro.html" },
-  { text: "第 2 章 环境准备", link: "/posts/ai/nlp/02-environment-setup/02-environment-setup.html" },
-  { text: "第 3 章 文本表示", link: "/posts/ai/nlp/03-text-representation/03-text-representation.html" },
-  { text: "第 4 章 传统序列模型", link: "/posts/ai/nlp/04-sequential-models/04-sequential-models.html" },
-  { text: "第 5 章 Seq2Seq 模型", link: "/posts/ai/nlp/05-seq2seq/05-seq2seq.html" },
-  { text: "第 6 章 Attention 机制", link: "/posts/ai/nlp/06-attention/06-attention.html" },
-  { text: "第 7 章 Transformer 模型", link: "/posts/ai/nlp/07-transformer/07-transformer.html" },
-  { text: "第 8 章 预训练模型", link: "/posts/ai/nlp/08-pretrained-models/08-pretrained-models.html" },
-  { text: "第 9 章 附录", link: "/posts/ai/nlp/09-appendix/09-appendix.html" },
+  { text: "第 1 章 NLP 导论", link: "/posts/ai/nlp/01-nlp-intro.html" },
+  { text: "第 2 章 环境准备", link: "/posts/ai/nlp/02-environment-setup.html" },
+  { text: "第 3 章 文本表示", link: "/posts/ai/nlp/03-text-representation.html" },
+  { text: "第 4 章 传统序列模型", link: "/posts/ai/nlp/04-sequential-models.html" },
+  { text: "第 5 章 Seq2Seq 模型", link: "/posts/ai/nlp/05-seq2seq.html" },
+  { text: "第 6 章 Attention 机制", link: "/posts/ai/nlp/06-attention.html" },
+  { text: "第 7 章 Transformer 模型", link: "/posts/ai/nlp/07-transformer.html" },
+  { text: "第 8 章 预训练模型", link: "/posts/ai/nlp/08-pretrained-models.html" },
+  { text: "第 9 章 附录", link: "/posts/ai/nlp/09-appendix.html" },
 ];
 
 const nlpSidebar = [
@@ -523,9 +523,9 @@ const nlpSidebar = [
 ];
 
 const mathArticles = [
-  { text: "第 1 章 高等数学", link: "/posts/ai/math/01-calculus/01-calculus.html" },
-  { text: "第 2 章 线性代数", link: "/posts/ai/math/02-linear-algebra/02-linear-algebra.html" },
-  { text: "第 3 章 概率论", link: "/posts/ai/math/03-probability/03-probability.html" },
+  { text: "第 1 章 高等数学", link: "/posts/ai/math/01-calculus.html" },
+  { text: "第 2 章 线性代数", link: "/posts/ai/math/02-linear-algebra.html" },
+  { text: "第 3 章 概率论", link: "/posts/ai/math/03-probability.html" },
 ];
 
 const mathSidebar = [
@@ -539,15 +539,15 @@ const mathSidebar = [
 ];
 
 const dlArticles = [
-  { text: "第 1 章 深度学习概述", link: "/posts/ai/dl/01-deep-learning-overview/01-deep-learning-overview.html" },
-  { text: "第 2 章 神经网络基础", link: "/posts/ai/dl/02-neural-network-basics/02-neural-network-basics.html" },
-  { text: "第 3 章 神经网络的学习", link: "/posts/ai/dl/03-neural-network-learning/03-neural-network-learning.html" },
-  { text: "第 4 章 反向传播算法", link: "/posts/ai/dl/04-backpropagation/04-backpropagation.html" },
-  { text: "第 5 章 学习的技巧", link: "/posts/ai/dl/05-learning-tricks/05-learning-tricks.html" },
-  { text: "第 6 章 PyTorch 简介", link: "/posts/ai/dl/06-pytorch-intro/06-pytorch-intro.html" },
-  { text: "第 7 章 用 PyTorch 进行深度学习", link: "/posts/ai/dl/07-deep-learning-with-pytorch/07-deep-learning-with-pytorch.html" },
-  { text: "第 8 章 卷积神经网络", link: "/posts/ai/dl/08-convolutional-neural-network/08-convolutional-neural-network.html" },
-  { text: "第 9 章 循环神经网络", link: "/posts/ai/dl/09-recurrent-neural-network/09-recurrent-neural-network.html" },
+  { text: "第 1 章 深度学习概述", link: "/posts/ai/dl/01-deep-learning-overview.html" },
+  { text: "第 2 章 神经网络基础", link: "/posts/ai/dl/02-neural-network-basics.html" },
+  { text: "第 3 章 神经网络的学习", link: "/posts/ai/dl/03-neural-network-learning.html" },
+  { text: "第 4 章 反向传播算法", link: "/posts/ai/dl/04-backpropagation.html" },
+  { text: "第 5 章 学习的技巧", link: "/posts/ai/dl/05-learning-tricks.html" },
+  { text: "第 6 章 PyTorch 简介", link: "/posts/ai/dl/06-pytorch-intro.html" },
+  { text: "第 7 章 用 PyTorch 进行深度学习", link: "/posts/ai/dl/07-deep-learning-with-pytorch.html" },
+  { text: "第 8 章 卷积神经网络", link: "/posts/ai/dl/08-convolutional-neural-network.html" },
+  { text: "第 9 章 循环神经网络", link: "/posts/ai/dl/09-recurrent-neural-network.html" },
 ];
 
 const dlSidebar = [
@@ -561,14 +561,14 @@ const dlSidebar = [
 ];
 
 const mlArticles = [
-  { text: "第 1 章 机器学习概述", link: "/posts/ai/ml/01-machine-learning-overview/01-machine-learning-overview.html" },
-  { text: "第 2 章 机器学习基本理论", link: "/posts/ai/ml/02-machine-learning-foundations/02-machine-learning-foundations.html" },
-  { text: "第 3 章 KNN 算法", link: "/posts/ai/ml/03-knn/03-knn.html" },
-  { text: "第 4 章 线性回归", link: "/posts/ai/ml/04-linear-regression/04-linear-regression.html" },
-  { text: "第 5 章 逻辑回归", link: "/posts/ai/ml/05-logistic-regression/05-logistic-regression.html" },
-  { text: "第 6 章 感知机", link: "/posts/ai/ml/06-perceptron/06-perceptron.html" },
-  { text: "第 7 章 其他监督学习算法（了解）", link: "/posts/ai/ml/07-other-supervised-learning/07-other-supervised-learning.html" },
-  { text: "第 8 章 无监督学习", link: "/posts/ai/ml/08-unsupervised-learning/08-unsupervised-learning.html" },
+  { text: "第 1 章 机器学习概述", link: "/posts/ai/ml/01-machine-learning-overview.html" },
+  { text: "第 2 章 机器学习基本理论", link: "/posts/ai/ml/02-machine-learning-foundations.html" },
+  { text: "第 3 章 KNN 算法", link: "/posts/ai/ml/03-knn.html" },
+  { text: "第 4 章 线性回归", link: "/posts/ai/ml/04-linear-regression.html" },
+  { text: "第 5 章 逻辑回归", link: "/posts/ai/ml/05-logistic-regression.html" },
+  { text: "第 6 章 感知机", link: "/posts/ai/ml/06-perceptron.html" },
+  { text: "第 7 章 其他监督学习算法（了解）", link: "/posts/ai/ml/07-other-supervised-learning.html" },
+  { text: "第 8 章 无监督学习", link: "/posts/ai/ml/08-unsupervised-learning.html" },
 ];
 
 const mlSidebar = [
@@ -644,10 +644,10 @@ const langGraphSidebar = [
 ];
 
 const dataAnalysisArticles = [
-  { text: "第 1 章 数据分析概述与环境搭建", link: "/posts/ai/data-analysis/01-overview-and-environment/01-overview-and-environment.html" },
-  { text: "第 2 章 Numpy科学计算", link: "/posts/ai/data-analysis/02-numpy-scientific-computing/02-numpy-scientific-computing.html" },
-  { text: "第 3 章 Pandas数据分析", link: "/posts/ai/data-analysis/03-pandas-data-analysis/03-pandas-data-analysis.html" },
-  { text: "第 4 章 数据可视化", link: "/posts/ai/data-analysis/04-data-visualization/04-data-visualization.html" },
+  { text: "第 1 章 数据分析概述与环境搭建", link: "/posts/ai/data-analysis/01-overview-and-environment.html" },
+  { text: "第 2 章 Numpy科学计算", link: "/posts/ai/data-analysis/02-numpy-scientific-computing.html" },
+  { text: "第 3 章 Pandas数据分析", link: "/posts/ai/data-analysis/03-pandas-data-analysis.html" },
+  { text: "第 4 章 数据可视化", link: "/posts/ai/data-analysis/04-data-visualization.html" },
 ];
 
 const dataAnalysisSidebar = [
@@ -1035,7 +1035,7 @@ export default defineUserConfig({
         },
         {
           text: "人工智能",
-          link: "/posts/ai/nlp/01-nlp-intro/01-nlp-intro.html",
+          link: "/posts/ai/nlp/01-nlp-intro.html",
           children: [
             ...pythonArticles,
             ...nlpArticles,
@@ -1078,7 +1078,7 @@ export default defineUserConfig({
       },
       {
         text: "AI",
-        link: "/posts/ai/nlp/01-nlp-intro/01-nlp-intro.html",
+        link: "/posts/ai/nlp/01-nlp-intro.html",
         activeMatch: "^/(category/ai/|posts/ai/)",
       },
       {

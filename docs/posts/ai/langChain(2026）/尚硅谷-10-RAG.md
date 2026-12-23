@@ -60,13 +60,13 @@ LLM 缺乏某些领域的相关知识，在面临这些领域的相关问题时�
 RAG（Retrieval-Augmented Generation，检索增强生成）是一种结合信息检索（Retrieval）与文本  
 生成（Generation）的技术，旨在提升大语言模型在回答专业问题时的准确性和可靠性。  
 典型的检索流程如下：（官方）  
-![第 2 页配图 1](./images/langchain_10_p002_img01.png)
+![第 2 页配图 1](./images/ch10-001.png)
 
 即：  
-![第 2 页配图 2](./images/langchain_10_p002_img02.png)
+![第 2 页配图 2](./images/ch10-002.png)
 
 简单举例：  
-![第 2 页配图 3](./images/langchain_10_p002_img03.png)
+![第 2 页配图 3](./images/ch10-003.png)
 
 如果说LangChain相当于给LLM这个“大脑”安装了“四肢和躯干”，RAG则是为LLM提供了接入“人类  
 知识图书馆”的能力。  
@@ -76,11 +76,11 @@ RAG的项目举例：
 
 <!-- PDF 第 3 页 -->
 
-![第 3 页配图 1](./images/langchain_10_p003_img01.png)
+![第 3 页配图 1](./images/ch10-004.png)
 
-![第 3 页配图 2](./images/langchain_10_p003_img02.png)
+![第 3 页配图 2](./images/ch10-005.png)
 
-![第 3 页配图 3](./images/langchain_10_p003_img03.jpg)
+![第 3 页配图 3](./images/ch10-006.jpg)
 
 
 <!-- PDF 第 4 页 -->
@@ -99,7 +99,7 @@ RAG的缺点
 
 ### 1.4 RAG工作流程
 
-![第 4 页配图 1](./images/langchain_10_p004_img01.jpg)
+![第 4 页配图 1](./images/ch10-007.jpg)
 
 环节1：Source（数据源）  
 指的是RAG架构中所外挂的知识库。这里有三点说明：  
@@ -115,7 +115,7 @@ RAG的缺点
 
 <!-- PDF 第 5 页 -->
 
-![第 5 页配图 1](./images/langchain_10_p005_img01.png)
+![第 5 页配图 1](./images/ch10-008.png)
 
 文档加载器还支持“ 延迟加载”模式，以缓解处理大文件时的内存压力。  
 LangChain封装好的loader地址：https://docs.langchain.com/oss/python/integrations/document_lo  
@@ -162,12 +162,12 @@ Markdown、JSON、HTML、代码等特殊格式的文本。
 文档嵌入模型（Text Embedding Models）负责将文本转换为向量表示，即模型赋予了文本计算机  
 可理解的数值表示，使文本可用于向量空间中的各种运算，大大拓展了文本分析的可能性，是自然语言  
 处理领域非常重要的技术。  
-![第 6 页配图 1](./images/langchain_10_p006_img01.png)
+![第 6 页配图 1](./images/ch10-009.png)
 
 实现原理：通过特定算法（如Word2Vec）将语义信息编码为固定维度的向量，具体算法细节需  
 后续深入。  
 关键特性：相似的词在向量空间中距离相近，例如"猫"和"犬"的向量夹角小于"猫"和"汽车"。  
-![第 6 页配图 2](./images/langchain_10_p006_img02.jpg)
+![第 6 页配图 2](./images/ch10-010.jpg)
 
 文本嵌入为 LangChain 中的问答、检索、推荐等功能提供了重要支持。具体为：  
 语义匹配：通过计算两个文本的向量余弦相似度，判断它们在语义上的相似程度，实现语义匹  
@@ -185,7 +185,7 @@ Markdown、JSON、HTML、代码等特殊格式的文本。
 环节5：Store（存储）  
 LangChain 还支持把文本嵌入存储到向量存储或临时缓存，以避免需要重新计算它们。这里就出现了数  
 据库，支持这些嵌入的高效存储和搜索的需求。  
-![第 7 页配图 1](./images/langchain_10_p007_img01.png)
+![第 7 页配图 1](./images/ch10-011.png)
 
 环节6：Retrieve（检索）  
 检索器（Retrievers）是一种用于响应非结构化查询的接口，它可以返回符合查询要求的文档。  
@@ -2099,7 +2099,7 @@ chunk_overlap ：相邻两个切块之间的最大重叠字符数量，默认值
 整，可以设置每个块之间有一部分重叠。  
 separator ：分割使用的分隔符，默认值为"\n\n"。  
 length_function ：用于计算切块长度的方法。默认赋值为父类TextSplitter的len函数。  
-![第 28 页配图 1](./images/langchain_10_p028_img01.png)
+![第 28 页配图 1](./images/ch10-012.png)
 
 举例1：字符串文本的分割  
 
@@ -2873,7 +2873,7 @@ chunk 列表
 合并可以理解为回溯：即将已经得到的合格小块按顺序重新组织为最终 chunk，并在相邻 chunk 之间保  
 留 overlap  
 流程如下  
-![第 37 页配图 1](./images/langchain_10_p037_img01.png)
+![第 37 页配图 1](./images/ch10-013.png)
 
 ③ TokenTextSplitter/CharacterTextSplitter：Split by tokens  
 当我们将文本拆分为块时，除了字符以外，还可以：按Token的数量分割（而非字符或单词数），将  
@@ -3564,7 +3564,7 @@ Text Embedding Models：文档嵌入模型，提供将文本编码为向量的�
 
 <!-- PDF 第 47 页 -->
 
-![第 47 页配图 1](./images/langchain_10_p047_img01.png)
+![第 47 页配图 1](./images/ch10-014.png)
 
 常用嵌入模型：  
 模型  
@@ -3601,7 +3601,7 @@ LangChain中针对向量化模型的封装提供了两种接口，一种针对�
 #### 2.4.2 嵌入模型选型与初始化
 
 选型1：使用CloseAI平台提供的嵌入模型  
-![第 48 页配图 1](./images/langchain_10_p048_img01.png)
+![第 48 页配图 1](./images/ch10-015.png)
 
 初始化方式：  
 
@@ -3647,7 +3647,7 @@ CLOSEAI_BASE_URL=https://api.openai-proxy.org/v1
 
 <!-- PDF 第 49 页 -->
 
-![第 49 页配图 1](./images/langchain_10_p049_img01.png)
+![第 49 页配图 1](./images/ch10-016.png)
 
 这两款产品的模型是一样的，区别只在于资费和服务保障。  
 初始化方式1：  

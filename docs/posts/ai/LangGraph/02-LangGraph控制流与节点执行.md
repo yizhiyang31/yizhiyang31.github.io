@@ -55,7 +55,7 @@ display(graph)
 }
 ```
 
-![image-20260527181124131](./images/image-20260527181124131.png)
+![image-20260527181124131](./images/ch02-001.png)
 
 在上述示例中，图的执行流程如下：
 
@@ -120,7 +120,7 @@ display(graph)
 }
 ```
 
-![image-20260527181941605](./images/image-20260527181941605.png)
+![image-20260527181941605](./images/ch02-002.png)
 
 上述代码中：
 
@@ -200,7 +200,7 @@ display(graph)
 }
 ```
 
-![image-20260527182015373](./images/image-20260527182015373.png)
+![image-20260527182015373](./images/ch02-003.png)
 
 在这个例子中，虽然没有显式添加：
 
@@ -332,7 +332,7 @@ display(graph)
 }
 ```
 
-![image-20260528141239527](./images/image-20260528141239527.png)
+![image-20260528141239527](./images/ch02-004.png)
 
 #### 4.2.1.2. 条件分支
 
@@ -486,7 +486,7 @@ display(graph)
 }
 ```
 
-![image-20260528141804888](./images/image-20260528141804888.png)
+![image-20260528141804888](./images/ch02-005.png)
 
 观察图结构可以发现，**`__start__`**指向**`node_a`**和**`node_b`**的线是虚线，这表示节点的跳转是有条件的，不是固定的。
 
@@ -613,7 +613,7 @@ display(graph)
 }
 ```
 
-![image-20260528141959832](./images/image-20260528141959832.png)
+![image-20260528141959832](./images/ch02-006.png)
 
 观察图结构可以发现，**`__start__`**指向**`node_a`**和**`node_b`**的虚线上出现了文本**`a`**和**`b`**，它们是路由函数返回的名称，通过**`path_map`**映射到具体的下游节点。
 
@@ -731,7 +731,7 @@ display(graph)
 }
 ```
 
-![image-20260528142244747](./images/image-20260528142244747.png)
+![image-20260528142244747](./images/ch02-007.png)
 
 观察图结构可以发现，**`node_a`**、**`node_b`**和**`node_c`**独立于图结构之外。
 
@@ -866,7 +866,7 @@ display(graph)
 }
 ```
 
-![image-20260528143421030](./images/image-20260528143421030.png)
+![image-20260528143421030](./images/ch02-008.png)
 
 如图所示，图结构被正确渲染。
 
@@ -894,7 +894,7 @@ builder.add_node("audit_node", audit_node, defer=True)
 
 ##### 4.2.1.3.1. 底层实现机制
 
-![Defer延迟触发底层机制](./images/Defer延迟触发底层机制.png)
+![Defer延迟触发底层机制](./images/ch02-009.png)
 
 ###### 1. 编译阶段：使用特殊 Channel
 
@@ -1043,7 +1043,7 @@ display(graph)
 }
 ```
 
-![image-20260528164128093](./images/image-20260528164128093.png)
+![image-20260528164128093](./images/ch02-010.png)
 
 ##### 4.2.1.3.3. 小结
 
@@ -1222,7 +1222,7 @@ display(graph)
 }
 ```
 
-![image-20260529111549501](./images/image-20260529111549501.png)
+![image-20260529111549501](./images/ch02-011.png)
 
 此处图结构能成功渲染的关键，是在 **`path_map`** 中显式声明了可能被路由到的下游节点：
 
@@ -1384,7 +1384,7 @@ display(graph)
 }
 ```
 
-![image-20260529164837663](./images/image-20260529164837663.png)
+![image-20260529164837663](./images/ch02-012.png)
 
 这里使用：
 
@@ -1536,7 +1536,7 @@ display(graph)
 2026-06-05 14:55:01.714 | INFO     | __main__:node_e:32 - cur_step: 4, node_e 被触发
 ```
 
-![image-20260605145540986](./images/image-20260605145540986.png)
+![image-20260605145540986](./images/ch02-013.png)
 
 由运行结果可知：
 
@@ -1632,7 +1632,7 @@ display(graph)
 2026-06-05 15:09:11.732 | INFO     | __main__:node_e:32 - cur_step: 4, node_e 被触发
 ```
 
-![image-20260605151209760](./images/image-20260605151209760.png)
+![image-20260605151209760](./images/ch02-014.png)
 
 从运行结果可以看出，**`node_e`** 被触发了两次：
 
@@ -1824,7 +1824,7 @@ display(graph)
 
 运行结果如下
 
-![image-20260605140650633](./images/image-20260605140650633.png)
+![image-20260605140650633](./images/ch02-015.png)
 
 ```json
 2026-06-05 13:52:01.917 | INFO     | __main__:reducer_node:45 - reducer entries: [('hello', 1), ('world', 1), ('hello', 1), ('Atguigu', 1), ('hello', 1), ('LLM', 1)]
@@ -2284,7 +2284,7 @@ Name: get_weather
 如果您想查询其他城市的天气，也可以告诉我哦！
 ```
 
-![image-20260529172457629](./images/image-20260529172457629.png)
+![image-20260529172457629](./images/ch02-016.png)
 
 本例运行图中的循环结构如下：
 
@@ -2666,7 +2666,7 @@ Tool Calls:
 天气接口当前多次重试均因网络波动失败，暂时无法获取当日天气信息，建议稍后再尝试查询。
 ```
 
-![image-20260529172516935](./images/image-20260529172516935.png)
+![image-20260529172516935](./images/ch02-017.png)
 
 本例和**静态实现**的核心区别体现在 **`llm_node`** 中：
 
@@ -2789,7 +2789,7 @@ display(graph)
 2026-05-29 19:40:07.573 | INFO     | __main__:node_c:20 - 3
 ```
 
-![image-20260529195252649](./images/image-20260529195252649.png)
+![image-20260529195252649](./images/ch02-018.png)
 
 可以看到，**`node_a`**、**`node_b`**、**`node_c`** 是顺序执行的三个节点，因此分别处于第 **`1`**、**`2`**、**`3`** 个 **`SuperStep`**。
 
@@ -2886,7 +2886,7 @@ display(graph)
 2026-06-01 10:23:40.418 | INFO | __main__:router:19    - 当前可用超步：2，已不足2步，终止运行图
 ```
 
-![image-20260601102425369](./images/image-20260601102425369.png)
+![image-20260601102425369](./images/ch02-019.png)
 
 本例中，**`recursion_limit`** 被显式设置为 **`10`**。
 
@@ -2951,7 +2951,7 @@ display(graph)
                                                     For troubleshooting, visit: https://docs.langchain.com/oss/python/langgraph/errors/GRAPH_RECURSION_LIMIT
 ```
 
-![image-20260601104129478](./images/image-20260601104129478.png)
+![image-20260601104129478](./images/ch02-020.png)
 
 本例中，**`loop_node`** 的下游仍然是 **`loop_node`** 本身，因此运行图会不断循环。由于没有任何停止条件，当执行步数达到 **`recursion_limit=10`** 后，LangGraph 抛出 **`GraphRecursionError`**。
 
@@ -3215,7 +3215,7 @@ display(graph)
 2026-06-01 16:44:58.187 | INFO     | __main__:<module>:32 - 重试次数耗尽: 网络连接超时...
 ```
 
-![image-20260601164518909](./images/image-20260601164518909.png)
+![image-20260601164518909](./images/ch02-021.png)
 
 本例中：
 
@@ -3770,7 +3770,7 @@ display(graph)
 2026-06-01 18:46:39.981 | INFO     | __main__:<module>:43 - 运行结果: {'user': '小明', 'invoke_counts': 1}
 ```
 
-![image-20260601184654991](./images/image-20260601184654991.png)
+![image-20260601184654991](./images/ch02-022.png)
 
 在该示例中，缓存的 **`ttl`** 被设置为 **`10s`**。
 

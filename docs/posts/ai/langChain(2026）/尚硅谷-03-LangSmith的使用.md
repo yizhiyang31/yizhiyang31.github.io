@@ -33,7 +33,7 @@ LangSmith 是 LangChain 生态系统中专门用于 LLM（大语言模型）应�
 🐛 调试(debug)：排查问题和优化性能  
 📈 评估(evaluate)：系统化测试 LLM 应用  
 主界面：  
-![第 1 页配图 1](./images/langchain_03_p001_img01.png)
+![第 1 页配图 1](./images/ch03-001.png)
 
 
 ### 1.2 具体功能
@@ -116,11 +116,11 @@ LangGraph Cloud）。
 
 步骤1：访问官网  
 访问Langsmith官网：https://smith.LangChain.com/  
-![第 3 页配图 1](./images/langchain_03_p003_img01.png)
+![第 3 页配图 1](./images/ch03-002.png)
 
 步骤2：自由选择注册或登录方式  
 步骤3：登录成功  
-![第 3 页配图 2](./images/langchain_03_p003_img02.png)
+![第 3 页配图 2](./images/ch03-003.png)
 
 
 <!-- PDF 第 4 页 -->
@@ -129,31 +129,31 @@ LangGraph Cloud）。
 ### 2.2 获取API_KEY
 
 步骤1：打开设置  
-![第 4 页配图 1](./images/langchain_03_p004_img01.png)
+![第 4 页配图 1](./images/ch03-004.png)
 
 步骤2：创建API_KEY  
-![第 4 页配图 2](./images/langchain_03_p004_img02.png)
+![第 4 页配图 2](./images/ch03-005.png)
 
-![第 4 页配图 3](./images/langchain_03_p004_img03.png)
+![第 4 页配图 3](./images/ch03-006.png)
 
 步骤3：保存KEY  
 
 <!-- PDF 第 5 页 -->
 
-![第 5 页配图 1](./images/langchain_03_p005_img01.png)
+![第 5 页配图 1](./images/ch03-007.png)
 
 注意：点击copy 将API_KEY保存到剪贴板并关闭弹窗，API_KEY只在上述窗口出现一次，关闭弹  
 窗后回到设置页面，此后就无法在官网查看API_KEY的内容了，请妥善保存。  
-![第 5 页配图 2](./images/langchain_03_p005_img02.png)
+![第 5 页配图 2](./images/ch03-008.png)
 
 步骤4（可选）：按需删除  
 如果需要删除KEY，点击右侧图标即可。  
-![第 5 页配图 3](./images/langchain_03_p005_img03.png)
+![第 5 页配图 3](./images/ch03-009.png)
 
 
 <!-- PDF 第 6 页 -->
 
-![第 6 页配图 1](./images/langchain_03_p006_img01.png)
+![第 6 页配图 1](./images/ch03-010.png)
 
 
 ### 2.3 新增环境变量
@@ -365,24 +365,24 @@ rprint(response)
 ```
 
 步骤2：打开监控界面  
-![第 8 页配图 1](./images/langchain_03_p008_img01.png)
+![第 8 页配图 1](./images/ch03-011.png)
 
 此时在LangSmith官方WebUI的Tracing界面下，可以看到按照LANGSMITH_PROJECT 命名的项目。  
 步骤3：查看运行指标  
 点击条目任意位置可以进入详情页面  
-![第 8 页配图 2](./images/langchain_03_p008_img02.png)
+![第 8 页配图 2](./images/ch03-012.png)
 
 此处列出了详细的运行指标，点击某次运行记录，可以查看更详细的信息，自行探索。  
 步骤4：查看运行报表  
 
 <!-- PDF 第 9 页 -->
 
-![第 9 页配图 1](./images/langchain_03_p009_img01.png)
+![第 9 页配图 1](./images/ch03-013.png)
 
 此处提供了大量指标的报表  
-![第 9 页配图 2](./images/langchain_03_p009_img02.png)
+![第 9 页配图 2](./images/ch03-014.png)
 
 点击上述标签或下滑页面可以切换指标。  
-![第 9 页配图 3](./images/langchain_03_p009_img03.png)
+![第 9 页配图 3](./images/ch03-015.png)
 
 自行探索。

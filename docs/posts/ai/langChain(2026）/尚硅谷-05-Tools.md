@@ -31,10 +31,10 @@ tag:
 询、邮件发送或调用第三方API等，进而构建功能强大的AI应用。借助工具，大模型才能从“ 认识世界”  
 走向“ 改变世界”。  
 举例：  
-![第 1 页配图 1](./images/langchain_05_p001_img01.png)
+![第 1 页配图 1](./images/ch05-001.png)
 
 工具是构建智能体的核心要素之一！  
-![第 1 页配图 2](./images/langchain_05_p001_img02.png)
+![第 1 页配图 2](./images/ch05-002.png)
 
 
 <!-- PDF 第 2 页 -->
@@ -177,7 +177,7 @@ AI 想调用工具： [{'name': 'get_weather', 'args': {'city': '北京'}, 'id':
 
 大模型能根据对话上下文决定何时调用工具以及传递哪些参数。  
 经典流程如下：  
-![第 3 页配图 1](./images/langchain_05_p003_img01.png)
+![第 3 页配图 1](./images/ch05-003.png)
 
 我们现在编写的LangChain应用对应上图中的AI助手或应用。  
 
@@ -434,7 +434,7 @@ tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens':
 ```
 
 对应图示（以参考1为例）：  
-![第 6 页配图 1](./images/langchain_05_p006_img01.png)
+![第 6 页配图 1](./images/ch05-004.png)
 
 工具调用流程总结：  
 所以如果真正要大模型根据工具调用结果进行回复，完整的调用流程包括如下四个步骤：  
@@ -3237,10 +3237,10 @@ bind_tools 可以传递参数tool_choice ，用于控制是否强制使用工具
 该字段最终会作为payload 的tool_choice 字段传递给模型，OpenAI和Deepseek的官方API服务对于  
 tool_choice 的取值做了相同的规定。  
 OpenAI官方文档  
-![第 35 页配图 1](./images/langchain_05_p035_img01.png)
+![第 35 页配图 1](./images/ch05-005.png)
 
 Deepseek官方文档  
-![第 35 页配图 2](./images/langchain_05_p035_img02.png)
+![第 35 页配图 2](./images/ch05-006.png)
 
 none ：模型不会调用任何工具。  
 auto ：默认值，模型可以自主决定不调用或调用任意数量的工具。  

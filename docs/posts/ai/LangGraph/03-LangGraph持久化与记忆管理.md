@@ -595,7 +595,7 @@ durability="sync"
 你好！很高兴见到你，有什么我可以帮助你的吗？😊
 ```
 
-![image-20260609151649967](./images/image-20260609151649967.png)
+![image-20260609151649967](./images/ch03-001.png)
 
 ## 6.4. 查看历史检查点
 
@@ -711,7 +711,7 @@ print(history_checkpoints)
 
 2. 拓扑结构
 
-![image-20260609173103640](./images/image-20260609173103640.png)
+![image-20260609173103640](./images/ch03-002.png)
 
 3. 最终结果和检查点列表
 
@@ -1227,7 +1227,7 @@ print(latest_history_checkpoint)
 
 2. 拓扑结构
 
-   ![image-20260610112506158](./images/image-20260610112506158.png)
+   ![image-20260610112506158](./images/ch03-003.png)
 
 3. 运行结果及检查点信息
 
@@ -1414,7 +1414,7 @@ print(history_checkpoints)
 2026-06-11 18:28:31.021 | INFO     | __main__:node_output:51 - node_output 已执行
 ```
 
-![image-20260611183125275](./images/image-20260611183125275.png)
+![image-20260611183125275](./images/ch03-004.png)
 
 ```json
 ============================== -> 运行结果 <- ==============================
@@ -1869,7 +1869,7 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 
 **运行结果如下**
 
-![image-20260610161811425](./images/image-20260610161811425.png)
+![image-20260610161811425](./images/ch03-005.png)
 
 ```json
 2026-06-10 16:17:43.544 | INFO     | __main__:node_change_topic:45 - topic_idx: 0
@@ -2096,7 +2096,7 @@ print(res)
 
 **运行结果如下**
 
-![image-20260610163718414](./images/image-20260610163718414.png)
+![image-20260610163718414](./images/ch03-006.png)
 
 ```json
 2026-06-10 16:37:12.985 | INFO     | __main__:node_joke:2 - node_joke 已执行
@@ -2281,7 +2281,7 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 
 **运行结果如下**
 
-![image-20260610171127937](./images/image-20260610171127937.png)
+![image-20260610171127937](./images/ch03-007.png)
 
 ```json
 2026-06-12 14:32:42.019 | INFO     | __main__:node_change_topic:45 - topic_idx: 0
@@ -2727,7 +2727,7 @@ print(res)
 
 运行结果如下
 
-![image-20260611142714758](./images/image-20260611142714758.png)
+![image-20260611142714758](./images/ch03-008.png)
 
 ```json
 2026-06-11 14:26:48.353 | INFO     | __main__:router_node:31 - 路由节点已执行
@@ -3400,7 +3400,7 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer, \
 
 **运行结果如下**
 
-![image-20260612184930979](./images/image-20260612184930979.png)
+![image-20260612184930979](./images/ch03-009.png)
 
 ```json
 2026-06-12 18:53:39.351 | INFO     | __main__:router:51 - 需要从长期记忆中查询用户偏好
@@ -3649,7 +3649,7 @@ display(graph)
 
 **运行结果如下**
 
-![image-20260709174052171](./images/image-20260709174052171.png)
+![image-20260709174052171](./images/ch03-010.png)
 
 ```json
 2026-07-09 17:40:27.208 | INFO     | __main__:llm_node:39 - 当前用户: Alice, 会员等级: VIP

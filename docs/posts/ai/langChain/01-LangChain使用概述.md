@@ -20,7 +20,7 @@ tag:
 
 # 第01章：LangChain使用概述
 
-![第 1 页配图 1](./images/langchain_01_p001_img01.png)
+![第 1 页配图 1](./images/ch01-001.png)
 
 
 ## 1、介绍LangChain
@@ -33,13 +33,13 @@ LangChain是2022年10月，由哈佛大学的Harrison Chase （哈里森·蔡斯
 比如，搭建“智能体”（Agent）、问答系统（QA）、对话机器人、文档搜索系统、企业私有知识库  
 等。  
 LangChain在Github上的热度变化  
-![第 1 页配图 2](./images/langchain_01_p001_img02.png)
+![第 1 页配图 2](./images/ch01-002.png)
 
 LangChain在Github上的star  
 
 <!-- PDF 第 2 页 -->
 
-![第 2 页配图 1](./images/langchain_01_p002_img01.png)
+![第 2 页配图 1](./images/ch01-003.png)
 
 https://github.com/langchain-ai/langchain  
 简单概括  
@@ -49,7 +49,7 @@ LangChain 之于 LLMs，类似 Django、Flask 之于 Python
 顾名思义，LangChain中的“Lang”是指language，即⼤语⾔模型，“Chain”即“链”，也就  
 是将⼤模型与外部数据&各种组件连接成链，以此构建AI应⽤程序。  
 大模型相关的岗位  
-![第 2 页配图 2](./images/langchain_01_p002_img02.png)
+![第 2 页配图 2](./images/ch01-004.png)
 
 应用开发是大模型最值得关注的方向：应用为王！  
 学习LangChain框架，高效开发大模型应用  
@@ -57,7 +57,7 @@ LangChain 之于 LLMs，类似 Django、Flask 之于 Python
 ### 1.2 有哪些大模型应用开发框架呢？
 
 截止到2025年7月26日，GitHub统计数据：  
-![第 2 页配图 3](./images/langchain_01_p002_img03.png)
+![第 2 页配图 3](./images/ch01-005.png)
 
 LangChain ：这些工具里出现最早、最成熟的，适合复杂任务分解和单智能体应用  
 
@@ -75,7 +75,7 @@ SemanticKernel ：也称为sk，微软推出的，对于C#同学来说，那就�
 在大语言模型（LLM）如 ChatGPT、Claude、DeepSeek 等快速发展的今天，开发者不仅希望能“使  
 用”这些模型，还希望能将它们灵活集成到自己的应用中，实现更强大的对话能力、检索增强生成  
 （RAG）、工具调用（Tool Calling）、多轮推理等功能。  
-![第 3 页配图 1](./images/langchain_01_p003_img01.png)
+![第 3 页配图 1](./images/ch01-006.png)
 
 LangChain 为更方便解决这些问题，而生的。比如：大模型默认不能联网，如果需要联网，用  
 langchain。  
@@ -91,7 +91,7 @@ LangChain，可以以统一、规范的方式进行调用，有更好的移植�
 
 <!-- PDF 第 4 页 -->
 
-![第 4 页配图 1](./images/langchain_01_p004_img01.jpg)
+![第 4 页配图 1](./images/ch01-007.jpg)
 
 问题3：LangChain 提供了哪些功能呢？  
 LangChain 是一个帮助你构建 LLM 应用的全套工具集。这里涉及到prompt 构建、LLM 接入、记忆管  
@@ -128,19 +128,19 @@ VectorDB + LLM + Streamlit
 
 <!-- PDF 第 5 页 -->
 
-![第 5 页配图 1](./images/langchain_01_p005_img01.png)
+![第 5 页配图 1](./images/ch01-008.png)
 
 比如：万象知识库  
-![第 5 页配图 2](./images/langchain_01_p005_img02.png)
+![第 5 页配图 2](./images/ch01-009.png)
 
 比如：京东助手  
 
 <!-- PDF 第 6 页 -->
 
-![第 6 页配图 1](./images/langchain_01_p006_img01.png)
+![第 6 页配图 1](./images/ch01-010.png)
 
 LangChain的位置：  
-![第 6 页配图 2](./images/langchain_01_p006_img02.png)
+![第 6 页配图 2](./images/ch01-011.png)
 
 
 ### 1.5 LangChain资料介绍
@@ -159,13 +159,13 @@ github地址：https://github.com/langchain-ai/langchain
 #### 1.6.1 总体架构图
 
 V0.1 版本  
-![第 7 页配图 1](./images/langchain_01_p007_img01.jpg)
+![第 7 页配图 1](./images/ch01-012.jpg)
 
 V0.2 / V0.3 版本  
 
 <!-- PDF 第 8 页 -->
 
-![第 8 页配图 1](./images/langchain_01_p008_img01.png)
+![第 8 页配图 1](./images/ch01-013.png)
 
 图中展示了LangChain生态系统的主要组件及其分类，分为三个层次：架构(Architecture)、组件  
 (Components)和部署(Deployment)。  
@@ -340,14 +340,14 @@ conda-forge ：该源⽐官⽅默认渠道更新更快、包更全
 conda list   # conda 安装的包显示频道，pip安装的显示 pypi
 ````
 
-![第 11 页配图 1](./images/langchain_01_p011_img01.png)
+![第 11 页配图 1](./images/ch01-014.png)
 
 4、PyCharm开发环境  
 PyCharm作为专业的Python IDE，具有强大的代码编辑、调试和版本控制功能。  
 
 <!-- PDF 第 12 页 -->
 
-![第 12 页配图 1](./images/langchain_01_p012_img01.png)
+![第 12 页配图 1](./images/ch01-015.png)
 
 创建新的工程，并设置Python解释器（选择Anaconda环境）。  
 
@@ -388,11 +388,11 @@ LLM在考试的时候面对陌生的领域，答复能力有限，然后就准�
 
 <!-- PDF 第 13 页 -->
 
-![第 13 页配图 1](./images/langchain_01_p013_img01.png)
+![第 13 页配图 1](./images/ch01-016.png)
 
 何为RAG？  
 Retrieval-Augmented Generation（检索增强生成）  
-![第 13 页配图 2](./images/langchain_01_p013_img02.png)
+![第 13 页配图 2](./images/ch01-017.png)
 
 检索-增强-⽣成过程：检索可以理解为第10步，增强理解为第12步（这⾥的提⽰词包含检索到的数  
 据），⽣成理解为第15步。  
@@ -405,7 +405,7 @@ Retrieval-Augmented Generation（检索增强生成）
 Text Chunk
 ````
 
-![第 14 页配图 1](./images/langchain_01_p014_img01.png)
+![第 14 页配图 1](./images/ch01-018.png)
 
 
 ````
@@ -428,7 +428,7 @@ Embedding Model
 Store & Index
 ````
 
-![第 14 页配图 2](./images/langchain_01_p014_img02.png)
+![第 14 页配图 2](./images/ch01-019.png)
 
 
 ````
@@ -447,7 +447,7 @@ Embedding Model
 Vector Database
 ````
 
-![第 14 页配图 3](./images/langchain_01_p014_img03.png)
+![第 14 页配图 3](./images/ch01-020.png)
 
 
 ````
@@ -462,7 +462,7 @@ LLM
 ````
 
 强调一下难点的步骤：  
-![第 14 页配图 4](./images/langchain_01_p014_img04.png)
+![第 14 页配图 4](./images/ch01-021.png)
 
 这些过程中的难点：1、文件解析 2、文件切割  3、知识检索   4、知识重排序  
 Reranker的使用场景：  
@@ -483,12 +483,12 @@ Reranker的使用场景：
 
 <!-- PDF 第 15 页 -->
 
-![第 15 页配图 1](./images/langchain_01_p015_img01.png)
+![第 15 页配图 1](./images/ch01-022.png)
 
 OpenAI的元老翁丽莲(Lilian Weng)于2023年6月在个人博客首次提出了现代AI Agent架构。  
-![第 15 页配图 2](./images/langchain_01_p015_img02.png)
+![第 15 页配图 2](./images/ch01-023.png)
 
-![第 15 页配图 3](./images/langchain_01_p015_img03.png)
+![第 15 页配图 3](./images/ch01-024.png)
 
 一个数学公式来表示：  
 Agent = LLM + Memory + Tools + Planning +  Action  
@@ -510,7 +510,7 @@ Agent = LLM + Memory + Tools + Planning +  Action
 记忆机制能让智能体在处理重复⼯作时调⽤以前的经验，从而避免⽤⼾进⾏⼤量重复交互。  
 短期记忆：存储单次对话周期的上下文信息，属于临时信息存储机制。受限于模型的上下文窗口长  
 度。  
-![第 16 页配图 1](./images/langchain_01_p016_img01.png)
+![第 16 页配图 1](./images/ch01-025.png)
 
 ChatGPT：⽀持约8k token的上下⽂  
 GPT4：⽀持约32k token的上下⽂  
@@ -526,16 +526,16 @@ GPT4：⽀持约32k token的上下⽂
 长期记忆，可以通过模型参数微调（固化知识）、知识图谱（结构化语义网络）或向量数据库  
 （相似性检索）方式实现。  
 3、工具使用（Tool Use）：调用外部工具（如API、数据库）扩展能力边界。  
-![第 17 页配图 1](./images/langchain_01_p017_img01.png)
+![第 17 页配图 1](./images/ch01-026.png)
 
 4、规划决策（Planning）：通过任务分解、反思与自省框架实现复杂任务处理。例如，利用思维链  
 （Chain of Thought）将目标拆解为子任务，并通过反馈优化策略。  
-![第 17 页配图 2](./images/langchain_01_p017_img02.png)
+![第 17 页配图 2](./images/ch01-027.png)
 
 
 <!-- PDF 第 18 页 -->
 
-![第 18 页配图 1](./images/langchain_01_p018_img01.png)
+![第 18 页配图 1](./images/ch01-028.png)
 
 5、行动（Action）：实际执行决策的模块，涵盖软件接口操作（如自动订票）和物理交互（如机器人  
 执行搬运）。比如：检索、推理、编程等。  
@@ -552,7 +552,7 @@ Prompt是操作大模型的唯一接口
 
 <!-- PDF 第 19 页 -->
 
-![第 19 页配图 1](./images/langchain_01_p019_img01.png)
+![第 19 页配图 1](./images/ch01-029.png)
 
 
 #### 场景2：Agent + Function Calling
@@ -561,7 +561,7 @@ Agent：AI 主动提要求
 Function Calling：需要对接外部系统时，AI 要求执行某个函数  
 当人看：你问 ta「我明天去杭州出差，要带伞吗？」，ta 让你先看天气预报，你看了告诉ta，ta  
 再告诉你要不要带伞  
-![第 19 页配图 2](./images/langchain_01_p019_img02.png)
+![第 19 页配图 2](./images/ch01-030.png)
 
 
 <!-- PDF 第 20 页 -->
@@ -574,14 +574,14 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 向量数据库：把向量存起来，方便查找  
 向量搜索：根据输入向量，找到最相似的向量  
 举例：考试答题时，到书上找相关内容，再结合题目组成答案  
-![第 20 页配图 1](./images/langchain_01_p020_img01.png)
+![第 20 页配图 1](./images/ch01-031.png)
 
 这个在智能客服上用的最广泛。  
 
 #### 场景4：Fine-tuning(精调/微调)
 
 举例：努力学习考试内容，长期记住，活学活用。  
-![第 20 页配图 2](./images/langchain_01_p020_img02.png)
+![第 20 页配图 2](./images/ch01-032.png)
 
 特点：成本最高；在前面的方式解决不了问题的情况下，再使用。  
 
@@ -591,7 +591,7 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 #### 如何选择
 
 面对一个需求，如何开始，如何选择技术方案？下面是个常用思路：  
-![第 21 页配图 1](./images/langchain_01_p021_img01.png)
+![第 21 页配图 1](./images/ch01-033.png)
 
 注意：其中最容易被忽略的，是准备测试数据  
 下面，我们重点介绍下大模型应用的开发两类：基于RAG的架构，基于Agent的架构。  
@@ -601,7 +601,7 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 学习Langchain最简单直接的方法就是阅读官方文档。  
 https://python.langchain.com/v0.1/docs/modules/  
 通过文档目录我们可以看到，Langchain构成的核心组件。  
-![第 21 页配图 2](./images/langchain_01_p021_img02.png)
+![第 21 页配图 2](./images/ch01-034.png)
 
 两个红框内容是核⼼。中间的Integrations：集成各种⼯具或云平台。  
 
@@ -621,7 +621,7 @@ https://python.langchain.com/v0.1/docs/modules/
 
 LangChain的核心组件涉及六大模块，这六大模块提供了一个全面且强大的框架，使开发者能够创建复  
 杂、高效且用户友好的基于大模型的应用。  
-![第 22 页配图 1](./images/langchain_01_p022_img01.png)
+![第 22 页配图 1](./images/ch01-035.png)
 
 
 ### 4.3 核心组件的说明
@@ -635,7 +635,7 @@ Model I/O：标准化各个大模型的输入和输出，包含输入模版，�
 
 <!-- PDF 第 23 页 -->
 
-![第 23 页配图 1](./images/langchain_01_p023_img01.png)
+![第 23 页配图 1](./images/ch01-036.png)
 
 以下是对每一块的总结：  
 Format(格式化) ：即指代Prompts Template，通过模板管理大模型的输入。将原始数据格式化成  
@@ -684,7 +684,7 @@ AgentExecutor ：用来运行智能体并执行其决策的工具，负责协调
 
 Retrieval：对应着RAG，检索外部数据，然后在执行生成步骤时将其传递到 LLM。步骤包括文档加载、  
 切割、Embedding等  
-![第 24 页配图 1](./images/langchain_01_p024_img01.jpg)
+![第 24 页配图 1](./images/ch01-037.jpg)
 
 Source ：数据源，即大模型可以识别的多种类型的数据：视频、图片、文本、代码、文档等。  
 Load ：负责将来自不同数据源的非结构化数据，加载为文档(Document)对象  
@@ -712,7 +712,7 @@ Retrieval模块、Agents模块：大模型的主要落地场景
 
 <!-- PDF 第 25 页 -->
 
-![第 25 页配图 1](./images/langchain_01_p025_img01.png)
+![第 25 页配图 1](./images/ch01-038.png)
 
 我们要做的就是⼀个⼀个module去攻破，最后将他们融会贯通，也就成为⼀名合格的LangChain  
 学习者了。  
@@ -795,7 +795,7 @@ OPENAI_BASE_URL="https://api.openai-proxy.org/v1"                  #url是固定
 ````
 
 密钥来自于：https://www.closeai-asia.com/  
-![第 26 页配图 1](./images/langchain_01_p026_img01.png)
+![第 26 页配图 1](./images/ch01-039.png)
 
 
 <!-- PDF 第 27 页 -->

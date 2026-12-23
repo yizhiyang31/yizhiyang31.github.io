@@ -244,7 +244,7 @@ print(out_put)
 print(type(out_put))
 ````
 
-![第 4 页配图 1](./images/langchain_03_p004_img01.png)
+![第 4 页配图 1](./images/ch03-001.png)
 
 为什么冰淇淋总是很快乐？  
 因为它知道⾃⼰是个“甜”⻆⾊！🍦😄  
@@ -535,7 +535,7 @@ Human: 给我讲一个 上班的 笑话
 
 SimpleSequentialChain：最简单的顺序链，多个链串联执行 ，每个步骤都有单一的输入和输出，一  
 个步骤的输出就是下一个步骤的输入，无需手动映射。  
-![第 7 页配图 1](./images/langchain_03_p007_img01.png)
+![第 7 页配图 1](./images/ch03-002.png)
 
 
 <!-- PDF 第 8 页 -->
@@ -1042,7 +1042,7 @@ SequentialChain：更通用的顺序链，具体来说：
 字，来明确链之间的关系。  
 复杂流程控制：支持分支、条件逻辑（分别通过 input_variables 和 output_variables 配置输入  
 和输出）。  
-![第 14 页配图 1](./images/langchain_03_p014_img01.png)
+![第 14 页配图 1](./images/ch03-003.png)
 
 
 <!-- PDF 第 15 页 -->
@@ -1795,12 +1795,12 @@ print(res)
 
 <!-- PDF 第 24 页 -->
 
-![第 24 页配图 1](./images/langchain_03_p024_img01.png)
+![第 24 页配图 1](./images/ch03-004.png)
 
 它会⾸先决定将要传递下去的⼦链，然后把输⼊传递给那个链。并且在设置的时候需要注意为其  
 设置默认chain ，以兼容输⼊内容不满⾜任意⼀项时的情况。  
 RouterChain图示：  
-![第 24 页配图 2](./images/langchain_03_p024_img02.png)
+![第 24 页配图 2](./images/ch03-005.png)
 
 
 ### 2.6 文档链 StuffDocumentsChain(了解)

@@ -27,7 +27,7 @@ Model I/O 模块是与语言模型（LLMs）进行交互的核心组件，在整
 所谓的Model I/O，包括输入提示(Format)、调用模型(Predict)、输出解析(Parse)。分别对应着  
 Prompt Template ， Model 和Output Parser 。  
 简单来说，就是输⼊、模型处理、输出这三个步骤。  
-![第 1 页配图 1](./images/langchain_02_p001_img01.png)
+![第 1 页配图 1](./images/ch02-001.png)
 
 针对每个环节，LangChain都提供了模板和工具，可以快捷的调用各种语言模型的接口。  
 
@@ -68,7 +68,7 @@ OpenAI的GPT系列模型影响了⼤模型技术发展的开发范式和标准�
 LLMs，也叫Text Model、非对话模型，是许多语言模型应用程序的支柱。主要特点如下：  
 输入：接受文本字符串或PromptValue 对象  
 输出：总是返回文本字符串  
-![第 2 页配图 1](./images/langchain_02_p002_img01.png)
+![第 2 页配图 1](./images/ch02-002.png)
 
 适用场景：仅需单次文本生成任务（如摘要生成、翻译、代码生成、单次问答）或对接不支持消息  
 结构的旧模型（如部分本地部署模型）（言外之意，优先推荐ChatModel ）  
@@ -133,7 +133,7 @@ SystemMessage、HumanMessage、AIMessage）
 
 <!-- PDF 第 4 页 -->
 
-![第 4 页配图 1](./images/langchain_02_p004_img01.png)
+![第 4 页配图 1](./images/ch02-003.png)
 
 原生支持多轮对话。通过消息列表维护上下文（例如：[SystemMessage, HumanMessage,  
 AIMessage, ...] ），模型可基于完整对话历史生成回复。  
@@ -189,7 +189,7 @@ print(response.content)
 
 Embedding Model：也叫文本嵌入模型，这些模型将文本作为输入并返回浮点数列表，也就是  
 Embedding。（后面章节《07-LangChain使用之Retrieval》重点讲）  
-![第 5 页配图 1](./images/langchain_02_p005_img01.png)
+![第 5 页配图 1](./images/ch02-004.png)
 
 
 ````
@@ -327,12 +327,12 @@ set OPENAI_API_KEY="sk-xxxxxxxxxxxxxxxxxxxx"    # Windows
 ````
 
 方式2：从PyCharm设置  
-![第 7 页配图 1](./images/langchain_02_p007_img01.png)
+![第 7 页配图 1](./images/ch02-005.png)
 
 
 <!-- PDF 第 8 页 -->
 
-![第 8 页配图 1](./images/langchain_02_p008_img01.png)
+![第 8 页配图 1](./images/ch02-006.png)
 
 举例：  
 
@@ -675,7 +675,7 @@ print(completion.choices[0].message)
 
 <!-- PDF 第 13 页 -->
 
-![第 13 页配图 1](./images/langchain_02_p013_img01.png)
+![第 13 页配图 1](./images/ch02-007.png)
 
 对应的配置文件：  
 
@@ -688,7 +688,7 @@ DASHSCOPE_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 
 模型的调用：  
 参考具体模型的代码示例。这里以DeepSeek为例：  
-![第 13 页配图 2](./images/langchain_02_p013_img02.png)
+![第 13 页配图 2](./images/ch02-008.png)
 
 举例1：通过OpenAI SDK  
 
@@ -795,9 +795,9 @@ print(response.output.choices[0].message.content)
 
 注册智谱模型并获取API Key：  
 https://www.bigmodel.cn/usercenter/proj-mgmt/apikeys  
-![第 15 页配图 1](./images/langchain_02_p015_img01.png)
+![第 15 页配图 1](./images/ch02-009.png)
 
-![第 15 页配图 2](./images/langchain_02_p015_img02.png)
+![第 15 页配图 2](./images/ch02-010.png)
 
 
 ````
@@ -808,16 +808,16 @@ ZHIPUAI_API_KEY="63a0f275b3a9###############rA4Y8daGaLydxQ"
 ````
 
 查看《开发文档》  
-![第 15 页配图 3](./images/langchain_02_p015_img03.png)
+![第 15 页配图 3](./images/ch02-011.png)
 
 
 <!-- PDF 第 16 页 -->
 
-![第 16 页配图 1](./images/langchain_02_p016_img01.png)
+![第 16 页配图 1](./images/ch02-012.png)
 
 或者选择如下《参考文档》皆可：  
 https://www.bigmodel.cn/dev/api/normal-model/glm-4  
-![第 16 页配图 2](./images/langchain_02_p016_img02.png)
+![第 16 页配图 2](./images/ch02-013.png)
 
 代码举例  
 
@@ -1014,7 +1014,7 @@ print(response.content)  # 显示 AI 生成的诗
 
 官网：https://www.siliconflow.cn/  
 申请API Key：  
-![第 19 页配图 1](./images/langchain_02_p019_img01.png)
+![第 19 页配图 1](./images/ch02-014.png)
 
 参考文档：https://docs.siliconflow.cn/cn/userguide/quickstart  
 
@@ -1065,9 +1065,9 @@ for chunk in response:
 
 <!-- PDF 第 20 页 -->
 
-![第 20 页配图 1](./images/langchain_02_p020_img01.png)
+![第 20 页配图 1](./images/ch02-015.png)
 
-![第 20 页配图 2](./images/langchain_02_p020_img02.png)
+![第 20 页配图 2](./images/ch02-016.png)
 
 
 ````
@@ -6304,7 +6304,7 @@ Ollama项目支持跨平台部署，目前已兼容Mac、Linux和Windows操作�
 
 <!-- PDF 第 85 页 -->
 
-![第 85 页配图 1](./images/langchain_02_p085_img01.png)
+![第 85 页配图 1](./images/ch02-017.png)
 
 无论使用哪个操作系统，Ollama项目的安装过程都设计得非常简单。  
 访问 https://ollama.com/download 下载对应系统的安装文件。  

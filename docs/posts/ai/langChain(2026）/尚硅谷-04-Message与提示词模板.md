@@ -25,7 +25,7 @@ tag:
 
 大模型没有记忆，它的输出只和输入模型的内容有关（上下文）。很多大模型API服务也没有在服务端维  
 护会话历史，是“ 无状态”的。因此，如果应用需要“记住”对话历史，需要在程序中维护消息列表。  
-![第 1 页配图 1](./images/langchain_04_p001_img01.png)
+![第 1 页配图 1](./images/ch04-001.png)
 
 在 LangChain 中，Message（消息）是模型交互的最基本单元。它既代表模型接收到的输入  
 （Input），也代表模型生成的输出（Output）。  
@@ -618,7 +618,7 @@ DeepSeek的API官方文档明确支持name 作为元数据，但实测发现模�
 
 <!-- PDF 第 8 页 -->
 
-![第 8 页配图 1](./images/langchain_04_p008_img01.png)
+![第 8 页配图 1](./images/ch04-002.png)
 
 举例：  
 此处通过CloseAI平台调用gpt-5.4-mini 展示name 的作用。  
@@ -1042,7 +1042,7 @@ rprint(response.usage_metadata)
 ```
 
 返回的内容分析：  
-![第 12 页配图 1](./images/langchain_04_p012_img01.png)
+![第 12 页配图 1](./images/ch04-003.png)
 
 
 <!-- PDF 第 13 页 -->
@@ -1738,10 +1738,10 @@ print(msg2)
 字典内容遵循模型供应商的API规范，以openai: gpt-4.1 为例。  
 参考官方文档：https://developers.openai.com/api/reference/python/resources/chat/subresource  
 s/completions/methods/create  
-![第 20 页配图 1](./images/langchain_04_p020_img01.png)
+![第 20 页配图 1](./images/ch04-004.png)
 
 将下图置于代码所在的目录下（比如chapter04_message_prompt），命名为image_test.png  
-![第 20 页配图 2](./images/langchain_04_p020_img02.png)
+![第 20 页配图 2](./images/ch04-005.png)
 
 
 <!-- PDF 第 21 页 -->
@@ -2085,7 +2085,7 @@ print(response.content)
 ② 输出格式化  
 content_blocks 还可用于输出格式化，以deepseek官网的deepseek-v4-flash 为例，其输出包含思考  
 内容，后者位于additional_kwargs 的reasoning_content 字段下。比如：  
-![第 24 页配图 1](./images/langchain_04_p024_img01.png)
+![第 24 页配图 1](./images/ch04-006.png)
 
 不同的模型其输出格式可能不同，仅为提取思考内容，切换模型都可能需要更改代码，非常不方便。  
 content_blocks提供了统一的输出格式，可以将不同格式的响应统一为标准格式。  

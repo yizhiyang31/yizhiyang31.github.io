@@ -28,13 +28,13 @@ tag:
 
 大多数的大模型应用程序都会有一个会话接口，允许我们进行多轮的对话，并有一定的上下文记忆能  
 力。  
-![第 1 页配图 1](./images/langchain_04_p001_img01.png)
+![第 1 页配图 1](./images/ch04-001.png)
 
 但实际上，模型本身是不会记忆任何上下文的，只能依靠用户本身的输入去产生输出。  
 
 <!-- PDF 第 2 页 -->
 
-![第 2 页配图 1](./images/langchain_04_p002_img01.png)
+![第 2 页配图 1](./images/ch04-002.png)
 
 如何实现记忆功能呢？  
 实现这个记忆功能，就需要额外的模块去保存我们和模型对话的上下文信息，然后在下一次请求时，把  
@@ -50,7 +50,7 @@ Memory，是LangChain中用于多轮对话中保存和管理上下文信息（�
 
 ### 1.3 Memory的设计理念
 
-![第 2 页配图 2](./images/langchain_04_p002_img02.png)
+![第 2 页配图 2](./images/ch04-003.png)
 
 1. 输入问题：({"question": ...})  
 2. 读取历史消息：从Memory中READ历史消息（{"past_messages": [...]}）  
@@ -213,7 +213,7 @@ chat_with_model("你好")
 LangChain的设计：  
 针对上述情况，LangChain构建了一些可以直接使用的Memory 工具，用于存储聊天消息的一系列集  
 成。  
-![第 5 页配图 1](./images/langchain_04_p005_img01.png)
+![第 5 页配图 1](./images/ch04-004.png)
 
 
 ### 2.2 ChatMessageHistory(基础)
@@ -1293,7 +1293,7 @@ ConversationTokenBufferMemory 是 LangChain 中一种基于Token 数量控制的
 Token 精准控制  
 原始对话保留  
 原理：  
-![第 19 页配图 1](./images/langchain_04_p019_img01.png)
+![第 19 页配图 1](./images/ch04-005.png)
 
 举例：情况1：  
 
@@ -1400,7 +1400,7 @@ ConversationSummaryMemory是 LangChain 中一种智能压缩对话历史的记�
 
 <!-- PDF 第 21 页 -->
 
-![第 21 页配图 1](./images/langchain_04_p021_img01.png)
+![第 21 页配图 1](./images/ch04-006.png)
 
 场景1：  
 如果实例化ConversationSummaryMemory前，没有历史消息，可以使用构造方法实例化  
@@ -1525,7 +1525,7 @@ ConversationBufferMemory（完整对话记录）和 ConversationSummaryMemory（
 
 <!-- PDF 第 23 页 -->
 
-![第 23 页配图 1](./images/langchain_04_p023_img01.png)
+![第 23 页配图 1](./images/ch04-007.png)
 
 
 #### 场景1：入门使用
@@ -2092,7 +2092,7 @@ VectorStoreRetrieverMemory是一种基于向量检索的先进记忆机制，它
 高的k个文档。  
 适用场景：这种记忆特别适合需要长期记忆和语义理解的复杂对话系统。  
 原理：  
-![第 30 页配图 1](./images/langchain_04_p030_img01.png)
+![第 30 页配图 1](./images/ch04-008.png)
 
 举例：  
 

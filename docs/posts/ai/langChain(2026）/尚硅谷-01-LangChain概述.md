@@ -26,12 +26,12 @@ tag:
 
 ### 1.1 从传统应用到智能体时代
 
-![第 1 页配图 1](./images/langchain_01_p001_img01.png)
+![第 1 页配图 1](./images/ch01-001.png)
 
 
 ### 1.2 单一的大语言模型的局限性
 
-![第 1 页配图 2](./images/langchain_01_p001_img02.png)
+![第 1 页配图 2](./images/ch01-002.png)
 
 所以要构建真正实用的AI应用，必须将大语言模型与外部工具、数据源和记忆机制有机结合，从而催生  
 了LangChain框架的设计理念。  
@@ -42,7 +42,7 @@ LangChain，是当前构建生产级 AI 智能体系统的首选。
 
 ### 1.3 LangChain框架的定位
 
-![第 2 页配图 1](./images/langchain_01_p002_img01.png)
+![第 2 页配图 1](./images/ch01-003.png)
 
 LangChain 作为大模型与应用间的中间层，可统一调用各类大模型、管理提示词与上下文，还能  
 集成外部工具和数据源，快速搭建具备推理、行动能力的智能体。  
@@ -54,7 +54,7 @@ LangChain 作为大模型与应用间的中间层，可统一调用各类大模�
 
 ### 1.4 LangChain的应用场景
 
-![第 2 页配图 2](./images/langchain_01_p002_img02.png)
+![第 2 页配图 2](./images/ch01-004.png)
 
 1. 检索增强生成 (RAG)  
 痛点： 解决大模型知识滞后（无实时数据）和幻觉问题。  
@@ -84,10 +84,10 @@ LangChain 作为大模型与应用间的中间层，可统一调用各类大模�
 
 ### 1.5 大模型相关岗位介绍
 
-![第 3 页配图 1](./images/langchain_01_p003_img01.png)
+![第 3 页配图 1](./images/ch01-005.png)
 
 应用开发是大模型最值得关注的方向：应用为王！  
-![第 3 页配图 2](./images/langchain_01_p003_img02.png)
+![第 3 页配图 2](./images/ch01-006.png)
 
 
 <!-- PDF 第 4 页 -->
@@ -99,7 +99,7 @@ LangChain 作为大模型与应用间的中间层，可统一调用各类大模�
 
 ### 2.1 LangChain的发展时间线
 
-![第 4 页配图 1](./images/langchain_01_p004_img01.png)
+![第 4 页配图 1](./images/ch01-007.png)
 
 第1阶段：诞生（2022年10月）  
 2022年10月，哈佛大学的机器学习项目工程师Harrison Chase（哈里森·蔡斯）创建了由大语言模型  
@@ -135,7 +135,7 @@ LangChain 之上运行，标志着LangChain 生态进入新阶段，让开发者
 能，都成了模型的基础功能。而对于开发者而言，此时再使用LangChain再对这些功能进行封装就显得  
 多此一举。  
 此时，很多开发者的整体使用感受：  
-![第 5 页配图 1](./images/langchain_01_p005_img01.png)
+![第 5 页配图 1](./images/ch01-008.png)
 
 这个阶段，LangChain的开发者大规模流失。  
 2、LangChain v1.x版本：AI开发新范式  
@@ -238,7 +238,7 @@ Python 3.8）。
 
 <!-- PDF 第 7 页 -->
 
-![第 7 页配图 1](./images/langchain_01_p007_img01.png)
+![第 7 页配图 1](./images/ch01-009.png)
 
 langchain-core ：官方推荐的核心API。比如 Runnable, BaseMessage等  
 langchain-classic ：冗余代码移或不推荐使用的经典API移到此。比如0.x中常用而1.x移除的API都  
@@ -250,7 +250,7 @@ langgraph ：深度整合 LangGraph 1.0，协调多个Chain，Agent，Tools完�
 
 <!-- PDF 第 8 页 -->
 
-![第 8 页配图 1](./images/langchain_01_p008_img01.png)
+![第 8 页配图 1](./images/ch01-010.png)
 
 来自：https://reference.langchain.com/python/langchain/overview  
 不要试图去学完LangChain的所有API，那是不可能的。  
@@ -272,7 +272,7 @@ API文档查询地址：https://reference.langchain.com/python/langchain/
 
 截至2025年11月，LangChain 已从一个独立的开发框架，成长为一个覆盖智能体系统全生命周期的技术  
 生态。该生态由四大核心支柱构成：LangChain 、LangGraph 、Deep Agent 与LangSmith 。  
-![第 9 页配图 1](./images/langchain_01_p009_img01.png)
+![第 9 页配图 1](./images/ch01-011.png)
 
 它们分别对应基础能力层、运行时编排层、智能体抽象层、监控与评估层，共同构建了一个从技术验证  
 到生产部署、从单体智能到复杂协作的项目闭环。  
@@ -305,7 +305,7 @@ LangChain 是整个生态的核心与起点，为开发者提供了模型调用�
 通过这种图式结构，LangGraph 让智能体的工作流节点交互变得显式、可控、可观测。  
 官方也强调“快速起步用 LangChain，复杂控制用 LangGraph，二者并行协同”。  
 通俗理解：  
-![第 10 页配图 1](./images/langchain_01_p010_img01.png)
+![第 10 页配图 1](./images/ch01-012.png)
 
 LangChain = 能力抽象层（LLM / Tool / Message 标准化），负责“有什么能力”  
 LangGraph = 执行与编排层（状态机 / 工作流 / 多Agent系统），负责“怎么跑”  
@@ -328,11 +328,11 @@ Deep Agent 的核心能力如下：
 
 <!-- PDF 第 11 页 -->
 
-![第 11 页配图 1](./images/langchain_01_p011_img01.png)
+![第 11 页配图 1](./images/ch01-013.png)
 
 三个框架不是竞争关系，并非互斥，复杂项目完全可以同时用到这三层。  
 基于LLM的应用开发体系图：  
-![第 11 页配图 2](./images/langchain_01_p011_img02.png)
+![第 11 页配图 2](./images/ch01-014.png)
 
 从 LangChain 快速搭建，用 LangGraph 打磨生产稳定性，再用 Deep Agents 赋予 Agent 更强的自主  
 能力——这才是完整的 LangChain 生态玩法。  
@@ -345,7 +345,7 @@ Deep Agent 的核心能力如下：
 当智能体系统逐渐复杂时，单靠日志与打印输出（print）调试已无法满足调试与质量管理的需求。  
 LangSmith 是 LangChain 官方推出的可视化监控与测试平台，用于跟踪、记录和分析智能体在运行过  
 程中的完整调用链路，让智能体的内部运行过程变得透明和可评估。  
-![第 12 页配图 1](./images/langchain_01_p012_img01.png)
+![第 12 页配图 1](./images/ch01-015.png)
 
 LangSmith 的核心目标如下：  
 全链路追踪：可视化追踪模型调用、提示词输入、结果输出、工具使用等行为。  
@@ -381,7 +381,7 @@ OpenAI API 或其他模型提供商，如 Anthropic、阿里云百炼、DeepSeek
 
 相较于全局环境（系统环境），各个虚拟环境都有自己独立的一套：Python 解释器、pip 命令、第  
 三方依赖包，不和其它项目产生干扰。  
-![第 13 页配图 1](./images/langchain_01_p013_img01.png)
+![第 13 页配图 1](./images/ch01-016.png)
 
 虚拟环境的设置方案：  
 方案1-使用conda：适合“Python + 非 Python 依赖”的复杂环境  
@@ -611,22 +611,22 @@ conda list   # Conda 安装的包显示频道，pip 安装的显示 `pypi`
 2
 ```
 
-![第 16 页配图 1](./images/langchain_01_p016_img01.png)
+![第 16 页配图 1](./images/ch01-017.png)
 
 
 #### 4.2.4 PyCharm开发环境
 
 PyCharm作为专业的Python IDE，具有强大的代码编辑、调试和版本控制功能。  
-![第 16 页配图 2](./images/langchain_01_p016_img02.png)
+![第 16 页配图 2](./images/ch01-018.png)
 
 
 <!-- PDF 第 17 页 -->
 
 https://www.jetbrains.com/pycharm/download/other/#releases-2025  
-![第 17 页配图 1](./images/langchain_01_p017_img01.png)
+![第 17 页配图 1](./images/ch01-019.png)
 
 创建新的工程，并设置Python解释器（选择Anaconda环境）。  
-![第 17 页配图 2](./images/langchain_01_p017_img02.png)
+![第 17 页配图 2](./images/ch01-020.png)
 
 
 ```
@@ -655,12 +655,12 @@ print(langchain.__version__)  
 2）举例  
 LLM在考试的时候面对陌生的领域，答复能力有限，然后就准备放飞自我了，而此时RAG给了一些提示  
 和思路，让LLM懂了开始往这个提示的方向做，最终考试的正确率从60%到了90%！  
-![第 18 页配图 1](./images/langchain_01_p018_img01.png)
+![第 18 页配图 1](./images/ch01-021.png)
 
 3）何为RAG？  
 Retrieval-Augmented Generation（检索增强生成）  
 图1：  
-![第 18 页配图 2](./images/langchain_01_p018_img02.png)
+![第 18 页配图 2](./images/ch01-022.png)
 
 图2：  
 
@@ -671,7 +671,7 @@ Retrieval-Augmented Generation（检索增强生成）
 Text Chunk
 ```
 
-![第 19 页配图 1](./images/langchain_01_p019_img01.png)
+![第 19 页配图 1](./images/ch01-023.png)
 
 
 ```
@@ -694,7 +694,7 @@ Embedding Model
 Store & Index
 ```
 
-![第 19 页配图 2](./images/langchain_01_p019_img02.png)
+![第 19 页配图 2](./images/ch01-024.png)
 
 
 ```
@@ -713,7 +713,7 @@ Embedding Model
 Vector Database
 ```
 
-![第 19 页配图 3](./images/langchain_01_p019_img03.png)
+![第 19 页配图 3](./images/ch01-025.png)
 
 
 ```
@@ -729,7 +729,7 @@ LLM
 
 检索-增强-生成过程：检索可以理解为第10步，增强理解为第13步（这里的提示词包含检索到的数  
 据），生成理解为第15步。  
-![第 19 页配图 4](./images/langchain_01_p019_img04.png)
+![第 19 页配图 4](./images/ch01-026.png)
 
 这些过程中的难点：1、文件解析 2、文件切割  3、知识检索   4、知识重排序  
 1、文件解析：如果是pdf，内部包含文件、图片、表格，图片上还有文字，需要处理。  
@@ -753,11 +753,11 @@ reranker可能不合适。
 充分利用 LLM 的推理决策能力，通过增加规划、记忆和工具调用的能力，构造一个能够独立思考、逐步  
 完成给定目标的 Agent（智能体）。  
 类比举例：  
-![第 20 页配图 1](./images/langchain_01_p020_img01.png)
+![第 20 页配图 1](./images/ch01-027.png)
 
 OpenAI的元老翁丽莲(Lilian Weng)于2023年6月在个人博客（https://lilianweng.github.io/posts/2023  
 -06-23-agent/）首次提出了现代AI Agent架构。  
-![第 20 页配图 2](./images/langchain_01_p020_img02.png)
+![第 20 页配图 2](./images/ch01-028.png)
 
 一个数学公式来表示：  
 Agent = LLM + Planning +  Tools + Memory + Action  
@@ -777,12 +777,12 @@ Agent = LLM + Planning +  Tools + Memory + Action
 
 <!-- PDF 第 21 页 -->
 
-![第 21 页配图 1](./images/langchain_01_p021_img01.png)
+![第 21 页配图 1](./images/ch01-029.png)
 
-![第 21 页配图 2](./images/langchain_01_p021_img02.png)
+![第 21 页配图 2](./images/ch01-030.png)
 
 3、工具使用（Tool Use）：调用外部工具（如API、数据库）扩展能力边界。  
-![第 21 页配图 3](./images/langchain_01_p021_img03.png)
+![第 21 页配图 3](./images/ch01-031.png)
 
 
 <!-- PDF 第 22 页 -->
@@ -792,7 +792,7 @@ Agent = LLM + Planning +  Tools + Memory + Action
 调用以前的经验，从而避免用户进行大量重复交互。  
 短期记忆：存储单次对话周期的上下文信息，属于临时信息存储机制。受限于模型的上下文窗口长  
 度。  
-![第 22 页配图 1](./images/langchain_01_p022_img01.png)
+![第 22 页配图 1](./images/ch01-032.png)
 
 ChatGPT：支持约8k token的上下文  
 GPT4：支持约32k token的上下文  
@@ -818,7 +818,7 @@ Claude Opus 4.7支持200 万 Token、DeepSeek‐V4‐Pro支持100 万 Token、�
 
 Prompt是操作大模型的唯一接口  
 当人看：你说一句，ta回一句，你再说一句，ta再回一句...  
-![第 23 页配图 1](./images/langchain_01_p023_img01.png)
+![第 23 页配图 1](./images/ch01-033.png)
 
 
 #### 场景2：Agent + Function Calling
@@ -830,7 +830,7 @@ Function Calling：需要对接外部系统时，AI 要求执行某个函数
 
 <!-- PDF 第 24 页 -->
 
-![第 24 页配图 1](./images/langchain_01_p024_img01.png)
+![第 24 页配图 1](./images/ch01-034.png)
 
 
 #### 场景3：RAG (Retrieval-Augmented Generation)
@@ -840,7 +840,7 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 向量数据库：把向量存起来，方便查找  
 向量搜索：根据输入向量，找到最相似的向量  
 举例：考试答题时，到书上找相关内容，再结合题目组成答案  
-![第 24 页配图 2](./images/langchain_01_p024_img02.png)
+![第 24 页配图 2](./images/ch01-035.png)
 
 这个在智能客服上用的最广泛。  
 
@@ -850,11 +850,11 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 
 <!-- PDF 第 25 页 -->
 
-![第 25 页配图 1](./images/langchain_01_p025_img01.png)
+![第 25 页配图 1](./images/ch01-036.png)
 
 特点：成本最高；在前面的方式解决不了问题的情况下，再使用。  
 
 #### 如何选择相关技术
 
 面对一个需求，如何开始，如何选择技术方案？下面是个常用思路：  
-![第 25 页配图 2](./images/langchain_01_p025_img02.png)
+![第 25 页配图 2](./images/ch01-037.png)
