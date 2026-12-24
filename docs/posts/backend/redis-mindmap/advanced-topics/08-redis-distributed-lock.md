@@ -84,12 +84,12 @@
 ## 分布式锁
 > <br>
 >
-> ![示意图](./images/ch08-001.png)<br>图片文字（OCR）：set key value [EX seconds] [ PX milliseconds] CNX XX] · EX: key 在 多 少 秒 之 后 过 · PX ： key 在 多 少 秒 之 后 过 期 · NX 当 k 的 时 候 ， 才 创 Ekey ， 效 果 等 同 于 setnx · XX ： 当 ke姬@笥时候 ， 禮 盖 key 127 “ 0 ． 0 ． 1 ： 6379 > set lock pay ex 19 OK 127 ． 0 ． 0 ． 1 ： 6379 > get lock OK (nil) 127 ． 9 ． 9 ． 1 ： 6379 > get lock (nil) NX 127 ． 9 ． 9 ． 1 ： 6379 > set lock order ex 19 NX 127 ． 9 ． 0 ． 1 ： 6379 > set 10 （ k pay ex 19 NX 127 ． 9 ． 9 ． 1 ： 6379 >
+> ![示意图](./images/ch08-001.png)
 
 ### setnx key value
 > <br>
 >
-> ![示意图](./images/ch08-002.png)<br>图片文字（OCR）：127 ． O O. 1 ： 6379 1 127 ． O. O. 1 ： 6379 > 127 ． O. O. 1 ： 6379 1 127 ． O. O. 1 ： 6379 > setnx k1 true setnx k1 true EXPIRE k1 60
+> ![示意图](./images/ch08-002.png)
 >
 > <br>
 >
@@ -188,7 +188,7 @@
         - 启动Nginx并测试通过，浏览器看到nginx欢迎welcome页面
 
       - /usr/local/nginx/conf目录下修改配置文件<br>nginx.conf新增反向代理和负载均衡配置
-        > ![示意图](./images/ch08-004.png)<br>图片文字（OCR）：#gzip 0 n ； upstream myngl server 192 server 192 ． server { listen 68 ． 111 ． 1 ： 1111 weight=l; ， 111 ． 1 ： 2222 weight=l; server name #charset koi8- r; t; #access_log logs/host. a cess 10g maln; location / #root rOX index html a S S t index. htm //m n lnx I n ex.
+        > ![示意图](./images/ch08-004.png)
 
       - 关闭
 
@@ -197,7 +197,7 @@
           - ./nginx -s stop
 
       - 指定配置启动
-        > ![示意图](./images/ch08-005.png)<br>图片文字（OCR）：u S r 10Ca1 n inx Sbin [ rootazyy sbin] # ll 总 用 量 3736 1 root root 3825536 7 月 29 22 ： 34 rwxr- xr- X. nglnx [ rootazyy sbin] # [ rootazyy sbin] # [ rootazyy sbin] # /nginx 一 c /usr/local/nginx/conf/nginx conf [ rootazyy sbin]# [ rootazyy sbin]# 0 [ rootazyy sbin] #
+        > ![示意图](./images/ch08-005.png)
         >
         > ./nginx -c /usr/local/nginx/conf/nginx.conf
 
@@ -236,17 +236,17 @@
       - 线程组redis
         > <br>
         >
-        > ![示意图](./images/ch08-007.png)<br>图片文字（OCR）：到 TTP ， 啦 线 程 组 名 称 ： ##*Hredis 在 取 样 詣 误 后 要 行 的 动 作 线 程 訕 ： 2 囗 囗 Ramp-Up PeriOd ()n seconds) ： 囗 环 次 訕 永 远 1 [ 囗 Delay Th read creation until needed i! 周
+        > ![示意图](./images/ch08-007.png)
 
         - 100个商品足够了
 
       - http请求
-        > ![示意图](./images/ch08-008.png)<br>图片文字（OCR）：V Test Plan V ] rea d Group1 V ／ HTTP Request2 Aggregate R 已 po 改 HTTP Request Na m 已 HTTP Request2 〔 omm 已 n d 分 布 式 V2 £ ， nginx 访 问 7777 88 8asic Advanced Web Server Protocol [http]: HTTP Request http Path: Server Na m e or 甲 ： /inventory/sale 1g2 口 6 1 1 L175 Po 改 N 凵 m ber: Conten 匚 ] 0 、 巧 “ 0 m b d 5
+        > ![示意图](./images/ch08-008.png)
 
       - jmeter压测
-        > ![示意图](./images/ch08-009.png)<br>图片文字（OCR）：RedisDistributedLockA RedisDistributedLockApp7777 ． 7777 / > ÉN0t Started Spmng 800t 成 功 卖 出 一 个 商 品 ， Debugger [ 》 〔 0n5 引 e 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 97 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 95 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 93 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 91 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 89 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 87 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 85 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 83 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 81 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 79 服 务 端 口 库 存 軀 余 ． 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 72 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 68 服 务 端 口 9 服 务 端 口 76 服 务 端 《 ] 79 服 务 端 口 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888 ： 8888
+        > ![示意图](./images/ch08-009.png)
         >
-        > ![示意图](./images/ch08-010.png)<br>图片文字（OCR）：Debugger [ 》 〔 0n5 引 e 0 Spmng 800t ， Running RedisDistributedLockA RedisDistributedLockApp7777 ： 7777 ／ Not Starte 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 98 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： ％ 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 92 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 99 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 88 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 86 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 8 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 82 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： 89 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 78 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 76 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 75 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 71 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 短 余 ： 69 服 务 端 口 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 73 服 务 端 口 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777 ： 7777
+        > ![示意图](./images/ch08-010.png)
 
       - 76号商品被卖出2次，出现超卖故障现象
 
@@ -278,7 +278,7 @@
     - 上redis分布式锁setnx
       > <br>
       >
-      > ![示意图](./images/ch08-011.png)<br>图片文字（OCR）：RedlS_ S ET EX seconds 一 Set the specified expire time, in seconds. 囗 口 头 那 PX mi//iseconds _ _ Set the s pecified expire ti me, in milliseconds. 卜 以 _ _ Only set the key if it does not already exist. xx _ _ Only set the key if it already exist.
+      > ![示意图](./images/ch08-011.png)
 
     - 官网
 
@@ -324,7 +324,7 @@
       - 设置key+过期时间分开了，必须要合并成一行具备原子性
         > <br>
         >
-        > ![示意图](./images/ch08-012.png)<br>图片文字（OCR）：public Str 、 ing sale() Str 、 1ng 、 etmessage Str 、 ing key zzyyRedisLock" Str 、 1ng value IdLJti1.stmpLeUUID()+ ： +Thr 、 ead.currentThread().getId(), h le （ !stringRedisTemp1ate.opsFor 、 Va1ue().setIfAbsent(key, value)) / / 00 的 似 是 饧 5 try { T1meUnit.MILLISECONDS.s1eep( tlmeout: 29 ） ； } catch (lnterr 、 uptedExcept10n e) { e.pr 、 intStackTr 、 ace() stringRedisTemp1ate.exp1r 、 e(key, tlmeout: IOL, TimeUnit.SECONDS); / / 1 彦 0 惹 Str 、 1ng 、 esult stringRedisTemp1ate · OPS For 、 value() · get （ " inventoryøøl " ） , / / 2 为 是 00 lnteger 、 inventor 、 yNumber 、 r 、 esult null ？ 9 lnteger 、 .parselnt(r 、 esult) ,
+        > ![示意图](./images/ch08-012.png)
 
     - 修改为4.2版
       > **package**com.atguigu.redislock.service;<br><br>**import**cn.hutool.core.util.IdUtil;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.beans.factory.annotation.Value;<br>**import**org.springframework.data.redis.core.StringRedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**java.util.concurrent.TimeUnit;<br>**import**java.util.concurrent.locks.Lock;<br>**import**java.util.concurrent.locks.ReentrantLock;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-10-22 15:14<br> */<br>*@Service<br>@Slf4j<br>**public class**InventoryService<br>{<br>    @Autowired<br>    **private**StringRedisTemplate **stringRedisTemplate**;<br>    @Value(**"${server.port}"**)<br>    **private**String **port**;<br><br>    **private**Lock **lock**= **new**ReentrantLock();<br><br>    **public**String sale()<br>    {<br>        String retMessage = **""**;<br>        String key = **"zzyyRedisLock"**;<br>        String uuidValue = IdUtil.*simpleUUID*()+**":"**+Thread.*currentThread*().getId();<br><br>        **while**(!**stringRedisTemplate**.opsForValue().setIfAbsent(key, uuidValue,30L,TimeUnit.***SECONDS***))<br>        {<br>            *//**暂停毫秒<br>***try**{ TimeUnit.***MILLISECONDS***.sleep(20); } **catch**(InterruptedException e) { e.printStackTrace(); }<br>        }<br><br>        **try<br>**{<br>            *//1**查询库存信息<br>*String result = **stringRedisTemplate**.opsForValue().get(**"inventory001"**);<br>            *//2**判断库存是否足够<br>*Integer inventoryNumber = result == **null**? 0 : Integer.*parseInt*(result);<br>            *//3**扣减库存<br>***if**(inventoryNumber > 0) {<br>                **stringRedisTemplate**.opsForValue().set(**"inventory001"**,String.*valueOf*(--inventoryNumber));<br>                retMessage = **"****成功卖出一个商品，库存剩余****: "**+inventoryNumber;<br>                System.***out***.println(retMessage);<br>            }**else**{<br>                retMessage = **"****商品卖完了，****o(╥****﹏****╥)o"**;<br>            }<br>        }**finally**{<br>            **stringRedisTemplate**.delete(key);<br>        }<br>        **return**retMessage+**"****\t****"**+**"****服务端口号：****"**+**port**;<br>    }<br>}<br>
@@ -332,7 +332,7 @@
       - Jmeter压测OK
         > <br>
         >
-        > ![示意图](./images/ch08-013.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > OK 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > （ nil) 127 ． 0 ． 0 ． 1 ： 6379 > nil 127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > 27 ． 0 ． 0 ． 1 ： 6379 > 27 ． 0 ． 0 ． 1 ： 6379 > set 1nventory001 5000 get 1nventory001 get zzyyRedisLock get zzyyRedisLock get zzyyRe 1sLOC " 17C447f146bd407aab826041e77a482 七 183 " 127 ． 0 ． 0 ． 七 6379 > get zzyyRedisLock " 7546f3052Cd34C00befae23a36536df7 ： 151 " " 1618 " nil) get 1nventory001 ge lnven 0 ry get zzyyRedisLock 0
+        > ![示意图](./images/ch08-013.png)
 
     - 4.2版本结论　![图标](./images/ch03-009.png) 标记：自定义图标、自定义图标图片1
 
@@ -347,7 +347,7 @@
     - 实际业务处理时间如果超过了默认设置key的过期时间？？尴尬￣□￣｜｜
 
     - 张冠李戴，删除了别人的锁
-      > ![示意图](./images/ch08-014.png)<br>图片文字（OCR）：时 间 点 TI Redis set 亻 t va\ue 进 程 A 进 程 B 0 一 顿 操 作 set vawe set 一 顿 操 作
+      > ![示意图](./images/ch08-014.png)
 
   - 解决
 
@@ -368,7 +368,7 @@
   - 启用lua脚本编写redis分布式锁判断+删除判断代码
 
     - lua脚本
-      > ![示意图](./images/ch08-015.png)<br>图片文字（OCR）：Lua 设 计 目 的 冥 谩 计 苎 的 是 六 Lua 4 寺 ' 性 Lua 是 一 种 轻 量 小 巧 的 苓 言 用 标 准 C 语 言 写 并 湃 代 码 形 开 放 。 从 而 为 0 甲 程 供 瑟 恬 的 扩 和 定 制 功 能 ． ． 讠 鼽 十 苎 的 是 为 了 嵌 入 0 甲 程 中 。 Lua 是 巴 西 里 约 热 丙 卢 天 主 教 丈 字 (PontificaI Catnolic University Ri0 de 」 an ℃ 〕 里 的 一 一 个 研 小 绢 于 1993 ： 幸 发 日 勹 泫 刂 且 0 苋 有 飞 Rob 巳 lerusalimscny 、 Waldemar Celes 和 Luiz Henrique de FigueiredO. 惺 李 中 ． 从 而 六 过 甲 惺 适 的 扩 和 定 制 功 能 ： 轻 级 它 甲 旀 茬 C 浯 言 写 荠 以 源 代 码 形 开 如 译 仅 仅 一 百 余 K ， 可 以 很 方 使 的 入 别 的 过 已 可 扩 展 L “ 憐 了 喲 易 于 使 甲 的 扩 接 二 和 机 制 ： 宿 芏 言 〔 湮 是 C C 斗 + 〕 这 些 功 《 老 L “ 可 以 底 甲 它 们 ， 就 是 苓 莱 丙 的 功
+      > ![示意图](./images/ch08-015.png)
 
     - 官网
 
@@ -377,7 +377,7 @@
       - 官方脚本
         > https://redis.io/docs/reference/patterns/distributed-locks/
         >
-        > ![示意图](./images/ch08-016.png)<br>图片文字（OCR）：redis Command key specificati Command tips Debugging Gophe 「 protocol lnternals Modules API Optimization Patterns gulk 《 0 彐 din Distributed locks Secondary indexing Patterns example P ℃ toco 《 spec S1gnal handling SentineI clients Redis Stack GET STARTED DOCS COMMANDS RESOURCES COMMUNITY Search... 認 K Basically the random value iS used in order tO release the lOCk in a safe way, with a script that tells Redis: remove the key only if it exists and the value stored at the key is exactly the 0 n e 《 expect tO be. This is accomplished by the following Lua script: if redis.ca11("get",KEYS[1]) ARGV[ 1 ] then return redis.ca11("del",KEYS[1]) return 0 end ThiS iS important in order tO avoid removing a lOCk that was created by another client. For example a client may acquire the lock, get blocked performing some operation for longer than the lock validity time (the time at which the key will expire), and later remove the lock, that was already acquired by some other client. USing just DEL iS not safe as a client may rem OVe another client's lOCk. With the above script instead every lock is "signed" with a random string, SO the lock will be removed on if it iS still the 0 n e that was set by the client trying tO remove it.
+        > ![示意图](./images/ch08-016.png)
 
   - Lua脚本浅谈
 
@@ -394,33 +394,33 @@
           >
           > <br>
           >
-          > ![示意图](./images/ch08-017.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 EVAL "hello lua" 127 ． 0 ． 0 ． 1 ： 6379 > " return ' hello lua'" 0
+          > ![示意图](./images/ch08-017.png)
 
         - 2-set k1 v1 get k1
           > <br>
           >
-          > ![示意图](./images/ch08-018.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > OK 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > set k1 v1 get k1 EVAL " redis. call( ' set' get k1 0 kl' retu rn redis. call( ' get' 0
+          > ![示意图](./images/ch08-018.png)
 
         - 3-mset
           > <br>
           >
-          > ![示意图](./images/ch08-019.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > OK 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > " 12 " 127 ． 0 ． 0 ． 1 ： 6379 > EVAL " retu rn redis. call( get k1 get k2 0 ' mset' KEYS[ 1 ] ， ARGV[ 1 ] ， KEYS[ 2 ] ， ARGV[ 2 ] ） " 2 k1 k2 11 12
+          > ![示意图](./images/ch08-019.png)
 
     - Lua脚本进一步
 
       - Redis分布式锁lua脚本官网练习
-        > ![示意图](./images/ch08-020.png)<br>图片文字（OCR）：OK KEYS[ 1 ] 〕 =ARGV[ 1 ] KEYS[ 1 ] ） =ARGV[ 1 ] 127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > et ZZ RedisLock " 1111 一 2222 一 3333 " 127 ． 0 ． 0 ． 七 6379 > eval 111 一 2222 一 3333 （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > eval 111 一 2222 一 3333 （ lnteger) 0 0 127 ． 0 ． 0 ． 1 ： 6379 > "if redis. call( ' et' "if redis. call( ' get' then return redis. call( ' del' then retu rn redis. call( ' del' KEYS[ 1 ] 〕 KEYS[ 1 ] ） else return 0 end" else retu rn 0 end" 1 zz RedisLock 1 zzyyRedisLock 1
+        > ![示意图](./images/ch08-020.png)
         >
         > | eval "if redis.call('get',KEYS[1])==ARGV[1] then return redis.call('del',KEYS[1]) else return 0 end" 1 zzyyRedisLock 1111-2222-3333 |
         > | --- |
 
       - 条件判断语法
-        > ![示意图](./images/ch08-021.png)<br>图片文字（OCR）：f （ 布 尔 条 件 ） then 业 务 代 码 elseif( 布 尔 条 件 ） then 业 务 代 码 el 艹 if （ 布 尔 条 件 ） then else end
+        > ![示意图](./images/ch08-021.png)
 
       - 条件判断案例
         > <br>
         >
-        > ![示意图](./images/ch08-022.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > （ lnteger) 0 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 七 6379 > eval eval eval eval eval "if 5 > 7 then retu rn "if 5 < 7 then retu rn "if KEYS[ 1 ] >KEYS[ 2 ] "if KEYS[ 1 ] &lt;KEYS[ 2 ] 1 else retu rn 0 end" 1 else retu rn 0 end" 0 0 then retu rn ARGV[ 1 ] else retu rn ARGV[ 2 ] then retu rn ARGV[ 1 ] else retu rn ARGV[ 2 ] end" end" 2 7 5 1 0 2 7 5 1 0 script numkeys [ key [ key ] ] [ a rg 「 a rg 一 段 脚 本 两 个 KEYS ， 空 格 后 面 就 是 参 数 ARGV 动 态 传 入 参 数 ， 下 标 从 1 丹 始 ， 大 5ARGV[1] 多 少 个 ey ， 下 标 从 1 丹 始 KEYS [ 1 ]
+        > ![示意图](./images/ch08-022.png)
 
   - 解决
 
@@ -428,13 +428,13 @@
       > **package**com.atguigu.redislock.service;<br><br>**import**cn.hutool.core.util.IdUtil;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.beans.factory.annotation.Value;<br>**import**org.springframework.data.redis.core.StringRedisTemplate;<br>**import**org.springframework.data.redis.core.script.DefaultRedisScript;<br>**import**org.springframework.stereotype.Service;<br><br>**import**java.util.Arrays;<br>**import**java.util.concurrent.TimeUnit;<br>**import**java.util.concurrent.locks.Lock;<br>**import**java.util.concurrent.locks.ReentrantLock;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-10-22 15:14<br> */<br>*@Service<br>@Slf4j<br>**public class**InventoryService<br>{<br>    @Autowired<br>    **private**StringRedisTemplate **stringRedisTemplate**;<br>    @Value(**"${server.port}"**)<br>    **private**String **port**;<br><br>    **private**Lock **lock**= **new**ReentrantLock();<br><br>    **public**String sale()<br>    {<br>        String retMessage = **""**;<br>        String key = **"zzyyRedisLock"**;<br>        String uuidValue = IdUtil.*simpleUUID*()+**":"**+Thread.*currentThread*().getId();<br><br>        **while**(!**stringRedisTemplate**.opsForValue().setIfAbsent(key, uuidValue,30L,TimeUnit.***SECONDS***))<br>        {<br>            *//**暂停毫秒<br>***try**{ TimeUnit.***MILLISECONDS***.sleep(20); } **catch**(InterruptedException e) { e.printStackTrace(); }<br>        }<br><br>        **try<br>**{<br>            *//1**查询库存信息<br>*String result = **stringRedisTemplate**.opsForValue().get(**"inventory001"**);<br>            *//2**判断库存是否足够<br>*Integer inventoryNumber = result == **null**? 0 : Integer.*parseInt*(result);<br>            *//3**扣减库存<br>***if**(inventoryNumber > 0) {<br>                **stringRedisTemplate**.opsForValue().set(**"inventory001"**,String.*valueOf*(--inventoryNumber));<br>                retMessage = **"****成功卖出一个商品，库存剩余****: "**+inventoryNumber+**"****\t****"**+uuidValue;<br>                System.***out***.println(retMessage);<br>            }**else**{<br>                retMessage = **"****商品卖完了，****o(╥****﹏****╥)o"**;<br>            }<br>        }**finally**{<br>            *//V6.0**将判断**+**删除自己的合并为**lua**脚本保证原子性<br>*String luaScript =<br>                    **"if (redis.call('get',KEYS[1]) == ARGV[1]) then "**+<br>                        **"return redis.call('del',KEYS[1]) "**+<br>                    **"else "**+<br>                        **"return 0 "**+<br>                    **"end"**;<br>            **stringRedisTemplate**.execute(**new**DefaultRedisScript<>(luaScript, Boolean.**class**), Arrays.*asList*(key), uuidValue);<br>        }<br>        **return**retMessage+**"****\t****"**+**"****服务端口号：****"**+**port**;<br>    }<br>}
 
       - bug说明
-        > ![示意图](./images/ch08-023.png)<br>图片文字（OCR）：999 2922 一 19 一 1 18 ： 17 ： 3 9 · 2 5 9 ERROR 12298 口 ： 7777 [ n10 一 7777 一 exec 一 1 ] 0 ． a ． c ． c ． C ． [ ． [ ． [ / ] · [dispatcher 、 、 vlet] Ser 、 vlet.ser 、 vice() for 、 ser 、 vlet [dlspatcher 、 Ser 、 vlet] 1 n context wlth path [ ] thr 、 巴刂 exceptlon [Request pr 、 ocesslng failed; nested exceptlon 1 S 、 g.spr 、 lngfr 、 amewor 、 k.data.r 、 edis.Red1sSystemExcept10n ： Unknown 、 edis exceptlon; nested except10n 1 S java.lang .LJnsuppor 、 tedOper 、 ationExcept10n ： io.lettuce.cor 、 e.output.statusoutput does not suppor 、 t set(long)] with 、 00t C a u S e · LI n S u ortedO e 03 t i 0 n E × 〔 e tion Create break Oint io.lettuce.cor 、 e.out ut ． StatusOut ut does not s u or 、 t set 10n at io.lettuce.cor 、 e. output.CommandOutput.set(CommandOLJtput. java: 127 、 e-6.1.9.RELEASE.jar 、 :6.1.9.RELEASE] at iO. 、 、 otocol .RedisStateMachine.safeSet(RedisStatemachine. java ： 778 、 e-6.1.9.RELEASE.jar 、 ： 6
+        > ![示意图](./images/ch08-023.png)
         >
         > | **stringRedisTemplate**.execute(**new**DefaultRedisScript<>(script), Arrays.*asList*(key),value); |
         > | --- |
         > | **stringRedisTemplate**.execute(**new**DefaultRedisScript<>(script,Long.**class**), Arrays.*asList*(key),value); //使用该构造方法，不然报错 |
         >
-        > ![示意图](./images/ch08-024.png)<br>图片文字（OCR）：率 Creates a 门 ew {@L i DefauL tRedisScript @2_g_c_gm script must no 亡 be {@L iteraL nu[[}. @egc_gm resuLtType c an be {@LiteraL nu[[}. public Defau1tRedisScr 、 ipt(Str 、 ing scr 、 ipt, @Nu11ab1e C1ass&lt;T> 、 esu1tType this · 、 iptText(scr 、 1Pt) this.resu1tT e resu1tT e ·
+        > ![示意图](./images/ch08-024.png)
 
 - 可重入锁+设计模式
 
@@ -451,7 +451,7 @@
       - 如何兼顾锁的可重入性问题？
 
     - 复习写好一个锁的条件和规约
-      > ![示意图](./images/ch08-025.png)<br>图片文字（OCR）：一 个 靠 谱 分 布 式 锁 需 要 具 备 的 条 件 和 刚 需 高 可 用 防 死 锁 不 乱 抢 重 入 性
+      > ![示意图](./images/ch08-025.png)
 
   - 可重入锁(又名递归锁)
 
@@ -522,14 +522,14 @@
   - 思考，上述可重入锁计数问题，redis中那个数据类型可以代替
 
     - K，K，V
-      > ![示意图](./images/ch08-026.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ． （ integer) 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > ， 0 ． 0 ． 1 ： 6379 > a s h 1 ， 6379 > hset 一 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 11 1 0 ． 0 ． 1 ： 6379 > type z z yRedisLock 0
+      > ![示意图](./images/ch08-026.png)
       >
       > hset  zzyyRedisLock 29f0ee01ac77414fb8b0861271902a94:1
 
     - Map&lt;String,Map&lt;Object,Object>>
 
     - 案例命令
-      > ![示意图](./images/ch08-027.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > lnte e r 127 ． 0 ． 0 ． 七 6379 > （ lnteger) 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 七 6379 > lnte e r 127 ． 0 ． 0 ． 七 6379 > （ lnteger) 1 2 3 2 1 0 HEXISTS zzyyRedisLock 1111 一 2222 HSET zzyyRedisLock 1111 一 2222 1 HINCRBY zzyyRe 1sLoc 1111 一 2222 1 HINCRBY zzyyRedisLock 1111 一 2222 1 HGET zzyyRedisLock 1111 一 2222 HINCRBY zzyyRedisLock 1111 一 2222 HINCRBY zzyyRedisLock 1111 一 2222 HINCRBY zzyyRedisLock 1111 一 2222 hget zzyyRedisLock 1111 一 2222 1 1 127 ． 0 ． 0 ． 1 ： 6379 > e r 127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > lnte
+      > ![示意图](./images/ch08-027.png)
       >
       > | hset key field value |
       > | --- |
@@ -552,29 +552,29 @@
       - 1
 
         - 保证加锁/解锁，lock/unlock
-          > ![示意图](./images/ch08-028.png)<br>图片文字（OCR）：一 个 靠 谱 分 布 式 锁 需 要 具 备 的 条 件 和 刚 需 高 可 用 防 死 锁 不 乱 抢 重 入 性
+          > ![示意图](./images/ch08-028.png)
 
       - 2
 
         - 扣减库存redis命令的原子性
           > <br>
           >
-          > ![示意图](./images/ch08-029.png)<br>图片文字（OCR）：/ ， 0 斧 彦 0 惹 Str 、 1ng 、 esult stringRedisTemp1ate · OPS For 、 value() · get （ " inventoryøøl " ） , stringRedisTemp1ate · opsFor 、 value() · set( "inventoryøøl' ,Str 、 lng. va[ueOf( / / 2 为 《 在 是 0 起 lnteger lnventor 、 yNumber 、 r 、 esult / / 3 扔说@在 次 凝 少 一 个 if(lnventor 、 yNumber 、 > 9 ） null ？ 9 lnteger 、 .parselnt(r 、 esult) , -lnventor 、 yNumber)), 、 etMessage J J 买 《 System ． out 、 lntln(r 、 etmessage+"\t testReEnter 、 （）； }els 、 etMessage +lnventor 、 、 ； + " 服 务 端 凵 号 ' +port ） ；
+          > ![示意图](./images/ch08-029.png)
 
   - lua脚本
 
     - redis命令过程分析
-      > ![示意图](./images/ch08-030.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 0 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 2 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 3 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 4 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 3 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 2 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 0 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > EXISTS zzyyRedisLock HSET zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 1 HGET zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 HINCRBY zzyyRedisLock 29f0ee01aC77414fb8b0861271902a94 ： 1 DEL zzyyRedisLock 0 1 1 1 1
+      > ![示意图](./images/ch08-030.png)
 
     - 加锁lua脚本lock
 
       - 先判断redis分布式锁这个key是否存在
 
         - EXISTS key
-          > ![示意图](./images/ch08-031.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > EXISTS zzyyRedisLock （ lnteger) 0 0 127 ． 0 ． 0 ． 1 ： 6379 >
+          > ![示意图](./images/ch08-031.png)
 
           - 返回零说明不存在，hset新建当前线程属于自己的锁BY UUID:ThreadID
-            > ![示意图](./images/ch08-032.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > HSET zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 1 （ lnteger) 1
+            > ![示意图](./images/ch08-032.png)
             >
             > HSET zzyyRedisLock 0c90d37cb6ec42268861b3d739f8b3a8:1      1
             >
@@ -583,14 +583,14 @@
           - 返回壹说明已经有锁，需进一步判断是不是当前线程自己的
 
             - HEXISTS key uuid:ThreadID
-              > ![示意图](./images/ch08-033.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > HEXISTS zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 （ lnteger) 0
+              > ![示意图](./images/ch08-033.png)
               >
               > HEXISTS zzyyRedisLock 0c90d37cb6ec42268861b3d739f8b3a8:1
 
               - 返回零说明不是自己的
 
               - 返回壹说明是自己的锁，自增1次表示重入
-                > ![示意图](./images/ch08-034.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 2 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 3 127 ． 0 ． 0 ． 1 ： 6379 > HEXISTS HINCRBY HINCRBY 0 zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 1 zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 1
+                > ![示意图](./images/ch08-034.png)
                 >
                 > HINCRBY key field increment
                 >
@@ -662,7 +662,7 @@
           > end
 
       - 测试
-        > ![示意图](./images/ch08-035.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > S[ 1 ] ， ARGV[ 1 ] ， 1 ） （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > S[ 1 ] ， ARGV[ 1 ] ， 1 ） （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > S[ 1 ] ， ARGV[ 1 ] ， 1 ） （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > EVAL "if redis. call( ' exists' ， KEYS[ 1 ] ） 0 0 r redis. call( ' hexists' redis. call( ' expi re' ， KEYS[ 1 ] ， ARGV[ 2 ] ） retu rn 1 else retu rn 0 end" 1 HGET zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 EVAL "if redis. call( ' exists' ， KEYS[ 1 ] ） 0 0 r redis. call( ' hexists' redis. call( ' expi re' ， KEYS[ 1 ] ， ARGV[ 2 ] ） retu rn 1 else retu rn 0 end" 1 HGET zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 EVAL "if redis. call( ' exists' ， KEYS[ 1 ] ） 0 0 r redis. call( ' hexists' redis. call( ' expi re' ， KEYS[ 1 ] ， ARGV[ 2 ] ） retu rn 1 else retu rn 0 end" 1 HGET zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 1 then redis. call( ' hincrby' ， KEY KEYS[ 1 ] ， ARGV[ 1 ] ） zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 30 1 then redis. call( ' hincrby' ， KEY KEYS[ 1 ] ， ARGV[ 1 ] ） zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 30 1 then redis. call( ' hincrby' ， KEY KEYS[ 1 ] ， ARGV[ 1 ] ） zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 30
+        > ![示意图](./images/ch08-035.png)
         >
         > <br>
         >
@@ -676,7 +676,7 @@
       - 设计思路：有锁且还是自己的锁
 
         - HEXISTS key uuid:ThreadID
-          > ![示意图](./images/ch08-033.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > HEXISTS zzyyRedisLock 0C90d37Cb6eC42268861b3d739f8b3a8 ： 1 （ lnteger) 0
+          > ![示意图](./images/ch08-033.png)
           >
           > HEXISTS zzyyRedisLock 0c90d37cb6ec42268861b3d739f8b3a8:1
 
@@ -685,9 +685,9 @@
           - 不是零，说明有锁且是自己的锁，<br>直接调用HINCRBY 负一 表示每次减个一，解锁一次。<br>直到它变为零表示可以删除该锁Key，del 锁key
 
           - 全套流程
-            > ![示意图](./images/ch08-036.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 七 6379 > S[ 1 ] ， ARGV[ 1 ] ， 1 ） （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > S[ 1 ] ， ARGV[ 1 ] ， 1 ） （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > S 1 ， ARGV 1 ， 1 lnte e r 1 27 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > （ lnteger) 2 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 1 127 ． 0 ． 0 ． 1 ： 6379 > lnte e r 0 EVAL "if redis. call( ' exists' call( ' expi re' ， KEYS[ 1 ] ， ARGV[ 2 ] ） retu rn 1 EVAL "if redis. call( ' exists' call( ' expi re' ， KEYS[ 1 ] ， ARGV[ 2 ] ） retu rn 1 EVAL "if redis. call( ' exists' call ' ex ire' KEYS 1 redis. redis. redis. KEYS[ 1 ] ） KEYS[ 1 ] ） KEYS[ 1 ] ） ARGV 2 return 1 redis. call( ' hexists' 0 end" 1 retu rn redis. call( ' hexists 0 end" 1 retu rn redis. call( ' hexists else return 1 then redis. call( ' hincrby' KEYS[ 1 ] ， ARGV[ 1 ] 〕 KEY zzyyRedisLock 2f586ae740a94736894ab9d51880ed9d ： 1 30 1 then redis. call( ' hincrby' KEYS[ 1 ] ， ARGV[ 1 ] ） KEY zzyyRedisLock 2f586ae740a94736894ab9d51880ed9d ： 1 30 1 then redis. call( ' hincrby' KEYS[ 1 ] ， ARGV[ 1 ] ） KEY ZZ RedisLock 2f586ae740a94736894ab9d51880ed9d ： 1 30 HEXISTS zzyyRedisLock 2f586ae740a94736894ab9d51880ed9d ． HGET zzyyRedisLock 2f586ae740a94736894ab9d51880ed9d ： 1 HINCRBY HINCRBY HINCRBY zzyyRedisLock zzyyRedisLock zzyyRedisLock 2f586ae740a94736894ab9d51880ed9d ： 1 2f586ae740a94736894ab9d51880ed9d ： 1 2f586ae740a94736894ab9d51880ed9d ： 1 0 end" 1 1 1 1
+            > ![示意图](./images/ch08-036.png)
             >
-            > ![示意图](./images/ch08-037.png)<br>图片文字（OCR）：127 ． 0 ． 住 1 ： 6379 > del zzyyRedisLock
+            > ![示意图](./images/ch08-037.png)
 
       - 上述设计修改为Lua脚本
 
@@ -727,7 +727,7 @@
           > | --- |
 
       - 测试全套流程
-        > ![示意图](./images/ch08-038.png)<br>图片文字（OCR）：IS. Ca IS. Ca KEYS[ lnteger 〕 2 7 ． 囗 ． 囗 ． I ： 3 7 g 〉 KEYS[ lnteger 〕 2 7 ． 囗 ． 囗 ． I ： 3 7 g 〉 KEYS[ 12 7 ． 囗 ． 囗 ． I ： 3 7 g 〉 2 7 ． 工 工 1 ： 3 7 g 〉 EVAL 工 re IS 。 〔 3 0 exlsts KEYS 1 〕 0 IS 。 〔 3 0 exlsts KEYS 1 ARGV ln C y ARGV[2] 〕 end 1 zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edg EVAL if redis. call 〔 exists KEYS[ 0 r redis. call(' hexists KEYS[ ARGV[ ARGV[2] 〕 end 1 zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edg EVAL if redis. call 〔 exists KEYS[ 0 r redis. call(' hexists KEYS[ ARGV[ 3 囗 3 囗 3 囗 then then call call hincrby hincrby KEYS KEYS[ KEYS[ ARGV ARGV [ 1 ], 1 〕 ARGV [ 1 ], 1 〕 call call eXPlr eXPlr eXPlr ARGV[2] 〕 end 1 zzyyRedisLock 2 5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 eval if end 〔 lnteger 〕 eval if 12 7 ． 囗 ． 囗 ． I ： 3 7 g 〉 end 〔 lnteger 〕 12 7 ． 囗 ． 囗 ． I ： 3 7 g 〉 redis. 〔 all(' HEXISTS KEYS[I] ， ARGV[ 囗 then retu rn 1 zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edgd ： I redis. call 〔 HEXISTS KEYS[ ARGV[ then return 1 zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edgd ： I ARGV[ then return zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edgd ： I (lnteger 〕 1 eval 1f redis. call 〔 HEXISTS KEYS[ ARGV[ then return nil nil nil nil elseif elseif elseif elseif 〔 all 〔 《 HINCRBY 〔 all 〔 《 HINCRBY 〔 all 〔 《 HINCRBY call HINCRBY KEYS[ 1 ], ARGV[I ], KEYS[ 1 ], ARGV[I ], KEYS[ 1 ], ARGV[ KEYS[ ARGV[ then retu rn redis. call then return redis. call then return redis. call then return redis. call del del del del KE KE KE KE end 1 zzyyRedisLock 2f5 日 5ae74 囗 as4735 日 S4ab 彐 d51 日 日 囗 edgd ： I (nil 〕
+        > ![示意图](./images/ch08-038.png)
 
   - 将上述lua脚本整合进入微服务Java程序
 
@@ -780,7 +780,7 @@
           > **package**com.atguigu.redislock.mylock;<br><br>**import**cn.hutool.core.util.IdUtil;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.StringRedisTemplate;<br>**import**org.springframework.data.redis.core.script.DefaultRedisScript;<br>**import**org.springframework.data.redis.support.collections.DefaultRedisList;<br>**import**org.springframework.stereotype.Component;<br><br>**import**java.util.Arrays;<br>**import**java.util.concurrent.TimeUnit;<br>**import**java.util.concurrent.locks.Condition;<br>**import**java.util.concurrent.locks.Lock;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-10-18 18:32<br> */<br>//@Component**引入**DistributedLockFactory**工厂模式，从工厂获得而不再从**spring**拿到<br>***public class**RedisDistributedLock **implements**Lock<br>{<br>    **private**StringRedisTemplate **stringRedisTemplate**;<br><br>    **private**String **lockName**;*//KEYS[1]<br>***private**String **uuidValue**;*//ARGV[1]<br>***private long****expireTime**;*//ARGV[2]<br>***public**RedisDistributedLock(StringRedisTemplate stringRedisTemplate, String lockName)<br>    {<br>        **this**.**stringRedisTemplate**= stringRedisTemplate;<br>        **this**.**lockName**= lockName;<br>        **this**.**uuidValue**= IdUtil.*simpleUUID*()+**":"**+Thread.*currentThread*().getId();*//UUID:ThreadID<br>***this**.**expireTime**= 30L;<br>    }<br>    @Override<br>    **public void**lock()<br>    {<br>        tryLock();<br>    }<br>    @Override<br>    **public boolean**tryLock()<br>    {<br>        **try**{tryLock(-1L,TimeUnit.***SECONDS***);} **catch**(InterruptedException e) {e.printStackTrace();}<br>        **return false**;<br>    }<br><br>    */**<br>     ***干活的，实现加锁功能，实现这一个干活的就**OK**，全盘通用<br>*******@param******time<br>*********@param******unit<br>*********@return<br>*********@throws****InterruptedException<br>     */<br>*@Override<br>    **public boolean**tryLock(**long**time, TimeUnit unit) **throws**InterruptedException{<br>        **if**(time != -1L){<br>            **this**.**expireTime**= unit.toSeconds(time);<br>        }<br>        String script =<br>                **"if redis.call('exists',KEYS[1]) == 0 or redis.call('hexists',KEYS[1],ARGV[1]) == 1 then "**+<br>                        **"redis.call('hincrby',KEYS[1],ARGV[1],1) "**+<br>                        **"redis.call('expire',KEYS[1],ARGV[2]) "**+<br>                        **"return 1 "**+<br>                **"else "**+<br>                        **"return 0 "**+<br>                **"end"**;<br><br>        System.***out***.println(**"script: "**+script);<br>        System.***out***.println(**"lockName: "**+**lockName**);<br>        System.***out***.println(**"uuidValue: "**+**uuidValue**);<br>        System.***out***.println(**"expireTime: "**+**expireTime**);<br><br>        **while**(!**stringRedisTemplate**.execute(**new**DefaultRedisScript<>(script,Boolean.**class**), Arrays.*asList*(**lockName**),**uuidValue**,String.*valueOf*(**expireTime**))) {<br>            TimeUnit.***MILLISECONDS***.sleep(50);<br>        }<br>        **return true**;<br>    }<br><br>    */**<br>     ***干活的，实现解锁功能<br>***/<br>*@Override<br>    **public void**unlock()<br>    {<br>        String script =<br>                **"if redis.call('HEXISTS',KEYS[1],ARGV[1]) == 0 then "**+<br>                **"   return nil "**+<br>                **"elseif redis.call('HINCRBY',KEYS[1],ARGV[1],-1) == 0 then "**+<br>                **"   return redis.call('del',KEYS[1]) "**+<br>                **"else "**+<br>                **"   return 0 "**+<br>                **"end"**;<br>        *// nil = false 1 = true 0 = false<br>*System.***out***.println(**"lockName: "**+**lockName**);<br>        System.***out***.println(**"uuidValue: "**+**uuidValue**);<br>        System.***out***.println(**"expireTime: "**+**expireTime**);<br>        Long flag = **stringRedisTemplate**.execute(**new**DefaultRedisScript<>(script, Long.**class**), Arrays.*asList*(**lockName**),**uuidValue**,String.*valueOf*(**expireTime**));<br>        **if**(flag == **null**)<br>        {<br>            **throw new**RuntimeException(**"This lock doesn't EXIST"**);<br>        }<br><br>    }<br><br>    *//===**下面的**redis**分布式锁暂时用不到**=======================================<br>    //===**下面的**redis**分布式锁暂时用不到**=======================================<br>    //===**下面的**redis**分布式锁暂时用不到**=======================================<br>*@Override<br>    **public void**lockInterruptibly() **throws**InterruptedException<br>    {<br><br>    }<br><br>    @Override<br>    **public**Condition newCondition()<br>    {<br>        **return null**;<br>    }<br>}<br>
 
         - InventoryService直接使用上面的代码设计，有什么问题
-          > ![示意图](./images/ch08-039.png)<br>图片文字（OCR）：Lock redisDistributedLock public Str 、 ing sale() new lockName: RedisDistr 、 ibutedLock(stringRedisTemp1ate, 汶 样 redi< 获 得 钅 蛔 疫 写 死 了 ， 亻 口 以 后 有 zookeeper ， mysq 《 做 分 沛 九 需 要 再 加 ， 引 入 工 0 模 式 ææyyRedisLock"), redisDistributedLock. lock() , Str 、 1ng 、 etmessage
+          > ![示意图](./images/ch08-039.png)
 
         - 考虑扩展，本次是redis实现分布式锁，以后zookeeper、mysql实现那？？
 
@@ -809,7 +809,7 @@
       - http://localhost:7777/inventory/sale
 
       - 结果　![图标](./images/ch03-003.png) 标记：自定义图标、自定义图标图片1
-        > ![示意图](./images/ch08-040.png)<br>图片文字（OCR）：SCr 、 IP 1 1 S · C a XI S S ('hincr 、 by ,KEYS[I],ARGV[I],I) ,KEYS[1],ARGV[2]) 10ckName ： Z Z RedisLock ,KEYS[I],ARGV[I]) , K EYS 1 1 S · C a XI S S , K EYS 1 、 etur 、 n 1 、 etur 、 n 1 , ARGV 1 1 n 1 S · C a 、 etur 、 n 9 end uuidVa1ue ： 111112f82C62 61a9f6ba9b1992e9fd9 ： 32 、 eTIme: 成 功 卖 出 一 个 商 品 ， 库 存 剩 余 ： “ 99 服 务 端 口 ： 7777 scr 、 1Pt ： if 、 edis.call( ,KEYS[I]) 9 0 r 、 edis.call( hexists ('hincr 、 by ,KEYS[I],ARGV[I],I) 、 edis.call('explr 、 ,KEYS[1],ARGV[2]) 1 then r 、 edis.call else 、 etur 、 n 9 end 10ckName ： Z Z RedisLock UUidVa1Ue: 25ef1 11dce2 9ef98f7955d97f 2a67 ： 32 explr 、 eT1me ： 39 10ckName ： Z Z RedisLock UUidVa1Ue: 25ef1 11dce2 9ef98f7955d97f 2a67 ： 32 explr 、 eT1me ： 39 10ckName ： zzyyRed1SLock uuidVa1ue ： 111112f82C62 61a9f6ba9b1992e9fd9 ： 32 可 重 入 有 bug UU 旧 不 一 致 ， 、 eTIme: 2922 一 19 一 19 1 ： 5 3 ： 99 · 9 5 8 ERROR 46898 [ n10 一 7777 一 exec 一 1 ] 0 ． a ． c ． c ． C ． [ ． [ ． [ / ] · [dispatcher 、 、 vlet] Ser 、 v1et2 .ser 、 vlce() for 、 ser 、 vlet [dlspatcher 、 Ser 、 vlet] 1 n context with path [ ] thr 、 巴刂 exceptlon [Request pr 、 ocesslng failed; nested except10n 1 S java.1ang.RuntimeExcept10n ： This lock doesn't EXIST] with 、 00t C a u S e
+        > ![示意图](./images/ch08-040.png)
 
         - ThreadID一致了但是UUID不OK，o(╥﹏╥)o
 
@@ -847,18 +847,18 @@
         >
         > <br>
         >
-        > ![示意图](./images/ch08-041.png)<br>图片文字（OCR）：ZooKeeper 服 务 器 组 客 户 端 follower serverl 0 ZooKeeper 服 务 器 A 19 之 16 & 80 ． 100 丶 leader server2 ZooKeeperühRÉB 19 之 16 & 80 ． 101 Request 2 号 机 server3 follower ZooKeeper 服 务 器 （ 192 ． 16 & 80 ． 102 Request 1 号 机 Request Request 3 号 机 Request zk 是 CPJHi* 亻 田 号 枳 汪 册 给 ， se 丨 erl 庐 」 力 三 %setver2 ， setver2fi 步 纟 合 各 个 f ower ， 为 了 保 证 一 致 性 ， 只 有 整 个 过 程 都 成 功 了 ， 1 号 枳 才 收 到 汪 册 成 功 。
+        > ![示意图](./images/ch08-041.png)
 
       - 故障
-        > ![示意图](./images/ch08-042.png)<br>图片文字（OCR）：ZooKeeper 服 务 器 组 客 户 端 follower serverl 0 ZooKeeper 服 务 器 A 19 之 16 & 80 ． 100 ea r server ooKeeper&hRÉB 19 之 16 & 80 ． 101 Request 2 号 机 server3 follower ZooKeeper 服 务 器 （ 192 ． 16 & 80 ． 102 Request 1 号 机 Request Request 3 号 机 Request 当 《 eade 丨 店 或 者 网 络 故 下 ， 整 个 ZK 集 群 会 重 新 选 举 新 渚 大 ， 选 举 间 client 不 可 以 汪 册 ， 即 zk 不 可 厍 ， 所 以 牺 牲 了 可 厍 性 A 。 只 有 选 举 出 新 渚 大 后 ， 系 统 才 动 王 册 。 故 zk 为 了 保 证 数 扌 启 一 致 性 牺 牲 了 可 靠 性 。 由 于 在 大 型 分 布 式 系 统 中 故 难 以 j 辟 免 ， 《 eader 出 故 可 能 性 很 高 ， 所 以 緱 多 大 型 系 统 都 不 会 选 择 zk 的 原 因 。
+        > ![示意图](./images/ch08-042.png)
 
     - 顺便复习<br>Eureka集群是AP
 
       - AP
-        > ![示意图](./images/ch08-043.png)<br>图片文字（OCR）：同 步 3 同 步 2 clientl 0000 client2 EureakEAPJ*, 俣 证 咼 可 甲 而 0 性 了 一 致 性 clientl æ=serverl ， se e 扌 《 皆 讠 斥 client 成 功 clientl 咼 兴 《 《 走 了 server1SÄ*server2, 为 保 证 可 甲 ， 都 是 异 步 河 步 的 ： 000000 client3 下 的 就 是
+        > ![示意图](./images/ch08-043.png)
 
     - 顺便复习<br>Nacos集群是AP
-      > ![示意图](./images/ch08-044.png)<br>图片文字（OCR）：服 务 注 册 与 发 现 框 架 CAP 模 型 控 制 台 管 理 社 区 活 跃 度 Eureka Zookeeper Consul Nacos CP CP 支 持 不 支 持 支 持 支 持 低 (2.x 版 本 闭 源 ） 中 高 高
+      > ![示意图](./images/ch08-044.png)
 
   - 加个钟，lua脚本
     > | hset zzyyRedisLock 111122223333:11 3 |

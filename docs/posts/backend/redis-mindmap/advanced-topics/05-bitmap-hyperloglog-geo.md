@@ -57,7 +57,7 @@
 - 统计多个集合元素的聚合结果，就是前面讲解过的交差并等集合统计
 
 - 复习命令
-  > ![示意图](./images/ch05-001.png)<br>图片文字（OCR）：A B abc12 123a × 属 于 A 但 不 属 于 B 的 元 素 构 成 的 集 合 集 合 的 差 集 运 算 A- B SDIFF key [key 一 ] 集 合 运 算 集 合 的 并 集 运 算 A B 集 合 的 交 集 运 算 A 「 旧 属 于 A 或 者 属 于 B 的 元 素 合 并 后 的 集 合 SUNION key [key 一 ] 属 于 A 同 时 也 属 于 B 的 共 同 拥 有 的 元 素 构 成 的 集 合 SINTER key [key 一 ] SINTERCARD numkeys key Ckey 一 ] [LIMIT limit]
+  > ![示意图](./images/ch05-001.png)
 
 - 交并差集和聚合函数的应用
 
@@ -70,14 +70,14 @@
   >
   > **能够排序+分页显示的redis数据结构是什么合适？**
   >
-  > ![示意图](./images/ch05-002.png)<br>图片文字（OCR）：中 国 移 动 01 ： 01 1782 条 评 论 0 过 尔 不 得 恭 喜 梅 西 《 一 了 0 这 个 夜 熬 的 值 了 12 一 19 ， 广 东 回 复 8 条 回 复 〉 言 野 钓 朕 盟 军 哥 一 回 复 3 条 回 复 〉 0 我 家 里 有 只 猪 0443 075 半 场 2 ℃ 到 下 半 场 80 分 钟 左 右 2 分 钟 2 球 （ 2 ． 2 ） 再 到 加 时 梅 西 3 ： 2 又 遇 到 姆 巴 佩 的 帽 子 戏 法 （ 3 ： 3 ） 点 球 大 战 阿 根 廷 4 比 2 恭 喜 阿 根 廷 获 得 2022 大 力 神 杯 12 ． ． 19 ． 广 东 讠
+  > ![示意图](./images/ch05-002.png)
 
   - answer
 
     - zset
       > <br>
       >
-      > ![示意图](./images/ch05-003.png)<br>图片文字（OCR）：127 0 0. 1 ： 6379 > ZADD itemz 1621058594271 VI 1621058594272 V2 1621058594277 V3 （ integer) 3 O O. 1 ： 6379 > ZRANGE itemz 0 2 127 1 ） " VI" 2 ） " V2" 3 ） " V3" O O. 1 ： 6379 > ZREVRANGE itemz 0 2 127 1 ） " V3" 2 ） " V2" 3 ） " VI" O O. 1 ： 6379 > ZRANGEBYSCORE itemz 1621058594271 1621058594280 127 1 ） " VI" 2 ） " V2" 3 ） " V3" O O. 1 ： 6379 > ZRANGEBYSCORE itemz 1621058594271 1621058594280 limit 0 5 127 1 ） " VI" 2 ） " V2" 3 ） " V3" 0 127 ． O. O. 1 ： 6379 >
+      > ![示意图](./images/ch05-003.png)
 
     - 在⾯对需要展示最新列表、排行榜等场景时，<br>如果数据更新频繁或者需要分页显示，建议使⽤ZSet
 
@@ -149,12 +149,12 @@
 - 案例Case
   > <br>
   >
-  > ![示意图](./images/ch05-004.png)<br>图片文字（OCR）：（ 全 集 〗 = { 2 ， 4 ， 6 ， 8 ， 77 ， 39 ， 去 掉 重 复 的 内 容 基 数 = { 2 ， 4 ， 6 ， 8 ， 77 ， 39 ， 10 } = 7
+  > ![示意图](./images/ch05-004.png)
 
 #### 去重复统计功能的基数估计算法-就是HyperLogLog
 > <br>
 >
-> ![示意图](./images/ch05-005.png)<br>图片文字（OCR）：Red i s HyperLogLog Redis 在 2 · & 9 版 本 添 加 了 HyperLogLog 陌 ． Redis HyperLogLog 是 用 某 0 基 数 统 计 的 篡 法 。 HyperLogLog 的 优 中 是 ， 在 输 入 兀 的 数 量 或 者 0 积 韭 常 韭 堂 大 时 。 计 苤 基 数 所 需 的 空 河 是 定 的 、 卉 且 是 很 小 的 ． 在 Redis 面 《 每 个 H 「 Lo Lo 只 需 要 花 12 Ka 存 《 就 可 以 计 苤 近 2 4 个 不 同 元 的 基 数 这 和 计 苤 基 数 时 ， 元 越 多 耗 丙 存 就 越 多 的 台 形 成 鲜 明 对 比 ： 但 是 因 为 HyperLogLog 只 根 奄 输 入 兀 来 计 苤 基 数 而 不 会 肱 存 输 入 元 薪 事 身 。 所 以 HyperLogLog 不 能 蘖 台 那 样 。 返 回 输 入 的 各 个
+> ![示意图](./images/ch05-005.png)
 
 #### 基数统计
 
@@ -165,11 +165,11 @@
 - 去重脱水后的真实数据
 
 #### 基本命令
-> ![示意图](./images/ch05-006.png)<br>图片文字（OCR）：命 令 pfadd key element 嘰 pfCOL 」 nt key pgmerge new key keyl key2 将 所 有 元 素 添 加 到 key 中 统 计 y 的 估 算 值 （ 青 确 〕 å#key* 新 key
+> ![示意图](./images/ch05-006.png)
 >
-> ![示意图](./images/ch05-007.png)<br>图片文字（OCR）：The API iS consti tuted Of three new commands PFADD va r element element … element PFCOUNT va r PFMERGE dst src src src … src The commands prefix is "PF ” i n honor of Philippe Flajolet 4 ] http://en.wikipedia.org/wiki/Phi1ippe-F1aj01et 4
+> ![示意图](./images/ch05-007.png)
 >
-> ![示意图](./images/ch05-008.png)<br>图片文字（OCR）：127 ． O. O. 1 ． 6379 > 1 127 ． O. O. 1 ： 6379 > 1 127 ． O. O. 1 ： 6379 > 5 127 ． O. O. 1 ： 6379 > OK 127 ． O. O. 1 ： 6379 > 9 127 ． O. O. 1 ： 6379 > pfadd h1101 1 3 4 5 7 9 pfadd h1102 2 4 4 4 6 8 9 PFCOUNT h1102 PFMERGE distResult h1101 h1102 PFCOUNT distResuIt 0
+> ![示意图](./images/ch05-008.png)
 
 ### HyPerLogLog如何做的？如何演化出来的？
 
@@ -228,9 +228,9 @@
   - http://antirez.com/news/75
 
   - Redis之父安特雷兹回答
-    > ![示意图](./images/ch05-009.png)<br>图片文字（OCR）：The Redis implementation The standard e r ro r Of HyperLogLog is ] .04/sqrt(m), where "m ， used 、 Redis uses 1 5384 registers ， so the standard e r r O r is 0 ． 8 〕 ％ ． is the numbe r Of Since the hash function used in the Redis implementation has a 64 bit output ， ] 4 bits Of t he hash output in orde r tO address our 1 6k registers ， we a re left with 50 bits ， SO the longest run Of ze roes we can encounter will fit a 6 bit register. why a Redis Hype rLogLog value only uses 12k bytes fO r 16k registers. registers and We This is
+    > ![示意图](./images/ch05-009.png)
     >
-    > ![示意图](./images/ch05-010.png)<br>图片文字（OCR）：public static void main(Str 、 lng[] 田 、 gs) System.out.pr 、 1nt1n(1.04 / 凹 ath ． sqr 亡 （ 16384 ） ） ； ArticleServlce D ： devsoft 〕 9 · 998125 jdk1.8.ø lll\bin\java.exe
+    > ![示意图](./images/ch05-010.png)
 
 ### 淘宝网站首页亿级UV的Redis统计方案
 
@@ -249,7 +249,7 @@
   - 傻X，o(╥﹏╥)o，不解释
 
 - 用redis的hash结构存储
-  > ![示意图](./images/ch05-011.png)<br>图片文字（OCR）：127 0 0 1 ' 6379 > （ lnteger) 1 127 ． O O. 1 ： 6379 > （ lnteger) （ integer) （ lnteger) （ integer) 127 ． 0 0 1 ' set 20210518uv 192 168 111 1 1 hget 20210518uv 192 168 111 1 127 0 0 1 ' 6379 > hset 20210518uv 192 ． 168 ． 111 ． 2 1 1 127 ． O O. 1 ： 6379 > hset 20210518uv 192 ． 168 ． 111 ． 3 1 1 127 0 0 1 ' 6379 > hset 20210518uv 192 ． 168 ． 111 ． 4 1 1 127 ． O O. 1 ： 6379 > hset 20210518uv 192 ． 168 ． 111 ． 5 1 1 6379 hgetall 20210518uv 1 ） 2 ） 3 ） 4 ） 5 ） 6 ） 7 ） " 192 ． 168 ． 11 " 192 ． 168 ． 111 ． 2 " " 192 ． 168 ． 111 ． 3 " " 192 ． 168 ． 111 ． 4 "
+  > ![示意图](./images/ch05-011.png)
 
   - 说明
     > redis——hash = &lt;keyDay,&lt;ip,1>>
@@ -263,15 +263,15 @@
     > 某一天的1.5亿 * 15个字节= 2G，一个月60G，redis死定了。o(╥﹏╥)o
 
 - hyperloglog
-  > ![示意图](./images/ch05-012.png)<br>图片文字（OCR）：Red i s HyperLogLog Redis 在 2 · & 9 版 本 添 加 了 HyperLogLog 陌 ． Redis HyperLogLog 是 用 某 0 基 数 统 计 的 篡 法 。 HyperLogLog 的 优 中 是 ， 在 输 入 兀 的 数 量 或 者 0 积 韭 常 韭 堂 大 时 。 计 苤 基 数 所 需 的 空 河 是 定 的 、 卉 且 是 很 小 的 ． 在 Redis 面 《 每 个 H 「 Lo Lo 只 需 要 花 12 Ka 存 《 就 可 以 计 苤 近 2 4 个 不 同 元 的 基 数 这 和 计 苤 基 数 时 ， 元 越 多 耗 丙 存 就 越 多 的 台 形 成 鲜 明 对 比 ： 但 是 因 为 HyperLogLog 只 根 奄 输 入 兀 来 计 苤 基 数 而 不 会 肱 存 输 入 元 薪 事 身 。 所 以 HyperLogLog 不 能 蘖 台 那 样 。 返 回 输 入 的 各 个
+  > ![示意图](./images/ch05-012.png)
   >
   > **为什么是只需要花费12Kb？**
   >
-  > ![示意图](./images/ch05-013.png)<br>图片文字（OCR）：1 000 000 2 000 000 3 000 000 1 6384 个 桶 000 000
+  > ![示意图](./images/ch05-013.png)
   >
   > <br>
   >
-  > ![示意图](./images/ch05-014.png)<br>图片文字（OCR）：Redis 使 用 了 214 ： 16384 个 桶 ， 按 照 上 面 的 标 准 差 误 差 为 0 ． 81 ％ ， 度 相 当 高 。 个 ℃ ng 型 哈 希 值 的 前 14 个 比 特 用 来 确 定 桶 编 号 ， 剩 下 的 50 个 比 特 用 来 亻 故 基 数 估 计 。 而 26 ： 64 ， 所 以 只 需 要 用 6 个 比 特 表 示 下 标 值 ， 在 一 般 情 况 下 ， 一 个 HLL 数 据 结 构 占 用 内 存 的 大 小 为 16384 * 6 / 8 = 12kB, Redis 将 这 种 情 况 称 为 密 集 (dense) 存 储 。
+  > ![示意图](./images/ch05-014.png)
 
 #### HyperLogLogService
 > <br>
@@ -325,7 +325,7 @@
   >
   > <br>
   >
-  > ![示意图](./images/ch05-015.png)<br>图片文字（OCR）：经 线 鈴 纬 线 00 二 12 / 00 二 58
+  > ![示意图](./images/ch05-015.png)
 
 #### 如何获得某个地址的经纬度
 
@@ -334,9 +334,9 @@
 #### 命令复习，第二次
 
 - GEOADD添加经纬度坐标
-  > ![示意图](./images/ch05-016.png)<br>图片文字（OCR）：geoadd geoadd 甲 于 存 唱 的 地 空 河 0 到 geoadd 法 下 。 可以将一0或多0经度@ngitud以 纬 度 〔 如 itud 司 、 0 memb 圳 添 加 到 唱 的 key 中 ： GEOADO k 已 舅 long 二 tude latltude 「 [ 10n 恳 二 tude Iat1t 」 0 已 m 已 mb 巴 「
+  > ![示意图](./images/ch05-016.png)
   >
-  > ![示意图](./images/ch05-017.png)<br>图片文字（OCR）：127 0 0 1 ' 6379 > （ lnteger) 3 127 ． 0 0 1 ' 6379 > zset 127 ． 0 0 1 ' 6379 > GEOADD C1ty 116 403963 39 915119 ype C1ty ZRANG E cit 0 一 1 " 天 安 门 ' 116 403414 39 924091 " 故 宫 116 024067 40 362639 " 长 城 " 1 ） " \k5\xa4\xa9\k5\xae\)(89\k9\)(97 \)G8" 2 ） " \xe6\x95\x85\xe5\xae\xa b" 3 ） " \xe9\x95\xbf \xe5\x9f \X8e"
+  > ![示意图](./images/ch05-017.png)
   >
   > 命令如下：
   >
@@ -345,25 +345,25 @@
   - 中文乱码如何处理
     > <br>
     >
-    > ![示意图](./images/ch05-018.png)<br>图片文字（OCR）：[ rootazyy 、 ] # redis- cli _ raw 127 0 0. 1 ． 6379 > ZRANGE C1ty O ． 1 天 安 门 长 城 0 127 ． O. O. 1 ： 6379 >
+    > ![示意图](./images/ch05-018.png)
 
 - GEOPOS返回经纬度
-  > ![示意图](./images/ch05-019.png)<br>图片文字（OCR）：geopos geopos 甲 于 从 洁 的 key 圭 回 所 苒 称 ： mem 旄 0 的 0 到 （ 经 度 和 纬 度 〕 geopos 浯 法 如 下 ： 0E0 05 k 已 舅 en 电 已 0 [ m nb 已 「 不 存 在 的 返 回 nilz
+  > ![示意图](./images/ch05-019.png)
   >
   > | GEOPOS city 天安门 故宫 |
   > | --- |
   >
   > <br>
   >
-  > ![示意图](./images/ch05-020.png)<br>图片文字（OCR）：127 0 0 1 6379 > GEOPOS city 天 安 门 故 宫 116 40396326780319214 116 40341609716415405 39 92409008156928252 127 ． 0 0 1 6379 >
+  > ![示意图](./images/ch05-020.png)
 
 - GEOHASH返回坐标的geohash表示
-  > ![示意图](./images/ch05-021.png)<br>图片文字（OCR）：geohash Redis GEO 原 甲 geohash 来 保 存 地 位 的 坐 际 。 geohash 用 于 取 一 个 或 多 个 0 兀 的 geohash 值 ： geohash 讠 氵 如 下 ： GEOH 层 SH m 已 mb 巴 「
+  > ![示意图](./images/ch05-021.png)
   >
   > | GEOHASH city 天安门 故宫 长城 |
   > | --- |
   >
-  > ![示意图](./images/ch05-022.png)<br>图片文字（OCR）：127 0 0 1 ' 6379 > GEOHASH city 天 安 门 故 宫 WX4gOf6f2vo wmgogfqsjO wx4t85y1ktO 长 城
+  > ![示意图](./images/ch05-022.png)
 
   - geohash算法生成的base32编码值
 
@@ -372,12 +372,12 @@
     - （无标题主题）　![主题图片](./images/ch05-023.png)
 
 - GEODIST 两个位置之间距离
-  > ![示意图](./images/ch05-024.png)<br>图片文字（OCR）：geodist geodist 用 于 返 回 两 个 洁 0 之 间 的 距 叾 ： geodist 讠 氵 如 下 ： 0E0015T m 已 mb 巴 「 1 m 巴 m 匕 「 2 》 km 《 ft 《 ]
+  > ![示意图](./images/ch05-024.png)
   >
   > | GEODIST city 天安门 长城 km |
   > | --- |
   >
-  > ![示意图](./images/ch05-025.png)<br>图片文字（OCR）：127 ． O O. 1 ： 6379 > 59 3390 天 安 门 长 城 m 127 0 0 1 ' 6379 > 59338 9814 127 ． O. O. 1 ： 6379 > GEODIST GEODIST GEODIST city city city 天 安 门 长 城 km 天 安 门 长 城 m [ 呵 ftl mi]
+  > ![示意图](./images/ch05-025.png)
   >
   > 后面参数是距离单位：
   >
@@ -401,26 +401,26 @@
   >
   > 当前位置(116.418017 39.914402),阳哥在王府井
   >
-  > ![示意图](./images/ch05-026.png)<br>图片文字（OCR）：127 0 0. 1 ： 6379 > GEORADIUS city 116 418017 39 914402 10 km withdist withcoord count 10 天 安 门 1 2016 116 40396326780319214 39 91511970338637383 1 6470 116 40341609716415405 39 92409008156928252 127 0. O. 1 ． 6379 > GEORADIUS city 1 ． 6470 116 40341609716415405 39 92409008156928252 天 安 门 1 ． 2016 116 40396326780319214 39 91511970338637383 127 ． O. O. 1 ： 6379 > 当 前 我 自 己 所 在 位 首 经 纬 16 418017 39 914402 10 km withdist withcoord count 10 desc
+  > ![示意图](./images/ch05-026.png)
 
   - 以半径为中心，查找附近的XXX
 
 - GEORADIUSBYMEMBER 
-  > ![示意图](./images/ch05-027.png)<br>图片文字（OCR）：GEORADIUSBYMEMBER 找 ± 位 于 幅 定 范 围 丙 的 元 寮 《 中 心 点 是 三 定 的 亻 立 舀 兀 寮 决 定
+  > ![示意图](./images/ch05-027.png)
   >
   > <br>
   >
-  > ![示意图](./images/ch05-028.png)<br>图片文字（OCR）：127 0 0. 1 ： 6379 > GEORADIUSbymember city 天 天 安 门 0 0000 4069885555089531 116 40396326780319214 39 91511970338637383 0 9988 4069885568908290 116 40341609716415405 39 92409008156928252 0 127 ． O. O. 1 ： 6379 > 刁 10 km withdist withcoord count 10 withhash
+  > ![示意图](./images/ch05-028.png)
 
 ### 美团地图位置附近的酒店推送
 
 #### 需求分析
 
 - 美团app附近的酒店
-  > ![示意图](./images/ch05-029.png)<br>图片文字（OCR）：目 的 地 北 京 今 天 入 住 1 《 月 22 日 周 日 我 的 附 近 0 酒 店 住 宿 明 天 喪 店 1 月 23 日 周 一 查 找 酒 店 0 酒 店 情 侣 主 题 北 京 店 必 住 榜 0 酒 店 宾 讵 0 酒 店 情 侣 主 题 情 趣 房 冒 全 季 酒 店 长 楹 天 街 店 & 013 ： 46 共 1 过 > 约 ] 00 个 果 约 ] 个 里 约 31 01 个 生 约 3 開 个 聖 M420 起 档 》 阳 区 、 常 考 庄 东 方 北 区 号 一 凸 巳 盘 古 七 星 酒 店 ． 聚 福 园 自 助 餐 厅 0 综 舍 自 助 《 亚 运 0 匕 四 中 27 号 盘 古 七 星 ． “ ] g&km 冒 7 天 酒 店 北 京 朝 阳 北 路 堂 营 地 铁 站 店 0 vl 79![示意图](./images/ch05-030.png)<br>图片文字（OCR）：0 试 试 索 “ 朝 阳 大 悦 城 “ 0013 ： 46 地 图 史 多 筛 选 智 能 排 序 国 考 特 惠 位 0 距 离 特 色 圭 题 - 价 格 / 星 级 钟 点 房 亲 子 酒 店 超 值 一 口 0 8 酒 店 （ 北 京 朝 阳 北 路 黄 渠 地 铁 站 店 ） 4 ． 6 好 。 置 好 ． 店 + ． 50 十 消 距 您 自 ] ． 5 公 里 近 地 黄 渠 站 “ 传 媒 大 学 一 渐 地 停 车 1 小 的 前 有 人 订 看 过 的 店 28 起 《 00 ， 0 过 0 7 天 酒 店 ． 北 京 朝 阳 北 路 常 營 地 铁 站 经 皇 凵 4 口 · 人 员 服 别 周 到 。 50 + 消 詎 您 步 巧 9 佣 米 》 近 茸 ， 传 理 大 / 管 庄 天 天 价 约 逝 樾 生 唏 0 玄 假 到 3 间 逮 0 虐 店 “ ” ¥ 179 起 汉 庭 （ 北 京 凿 营 地 铁 站 店 ） 经 济 型 4 ． 3 价 格 讲 超 级 划 。 50 + 消 您 步 行 0 米 ， 诟 营 - 传 大 / 0 庄 卡 影 诅 量 詎 地 蓬 车 邑 分 前 有 人 订 华 0 两 0 覦 店 v257 北 京 懋 就 阁 酒 店 舒 适 里 4 ． 6 好 ． 孬 前 台 接 待 不 “ 00 十 消 & 看 过 距 您 自 矍 ] ． 4 公 里 近 地 黄 渠 站 “ 传 大 学 一![示意图](./images/ch05-031.png)<br>图片文字（OCR）：智 能 排 序 直 线 距 离 景 点 行 政 区 商 业 区 地 铁 线 国 考 考 点 机 场 车 站 医 院 0 试 试 瞍 索 “ 朝 阳 大 悦 城 “ 价 槲 星 级 500 米 内 1 公 里 内 2 公 里 内 4 公 里 内 8 公 里 内 10 公 里 内 地 图 史 多 筛 选 ¥ 257 北 京 懋 就 阁 酒 店 舒 适 4 ． 6 好 · 孬 前 台 接 待 不 “ 5D00 十 消 & 着 过 - 距 您 线 1 ． 4 公 里 近 地 黄 · 传 媒 大
+  > ![示意图](./images/ch05-029.png)![示意图](./images/ch05-030.png)![示意图](./images/ch05-031.png)
 
 - 摇个妹子，附近的妹子
-  > ![示意图](./images/ch05-032.png)<br>图片文字（OCR）：1 1 月 6 日 晚 上 18 ： 20 我 是 附 近 妹 妹 以 上 是 打 招 呼 的 内 容 你 已 添 加 了 TERA ， 现 在 可 以 开 始 聊 天 了 。 下 午 车 23 我 是 附 近 妹 妹 ， 上 门 做 核 酸 500 需 要 吗 ？ 傻 逼 我 楼 下 免 費 做
+  > ![示意图](./images/ch05-032.png)
 
 - 高德地图附近的人或者一公里以内的各种营业厅、加油站、理发店、超市.....
 
@@ -433,7 +433,7 @@
 - Redis的新类型GEO
   > <br>
   >
-  > ![示意图](./images/ch05-033.png)<br>图片文字（OCR）：redis 命 令 客 户 端 文 档 社 区 下 载 支 持 许 可 更 新 日 志 文 章 大 全 论 坛 Re d is 是 一 个 开 源 (BSD 许 可 ） 的 ， 内 存 中 的 数 据 结 构 存 储 系 统 ， 它 可 以 用 亻 乍 数 据 库 、 缓 存 和 消 息 中 间 件 。 它 支 持 多 种 类 型 的 数 据 结 构 ， 如 字 符 串 (strings) ， 散 列 (hashes) ， 列 表 lists sets ， 有 序 集 合 (sorted sets ） 与 范 围 查 询 ， bitmaps, hyperloglogs 和 地 理 空 间 (geospatial) 索 引 半 径 查 询 。 Redis 内 置 了 复 制 (replication) ， LUA 脚 本 (Lua LRU 驱 动 事 件 (LRU eviction) ， 事 务 (transactions) 和 不 同 级 别 的 磁 盘 持 久 化 scripting) (persistence) ， 并 通 过 Redise 兵 (Sentinel) 和 自 动 分 区 (Cluster) 提 供 高 可 用 性 (high availability) 查 看 Redis 命 令 大 全 访 问 Redis 论 坛 Redis 使 用 内 存 计 算 器
+  > ![示意图](./images/ch05-033.png)
 
 - 命令
 
@@ -466,7 +466,7 @@
 #### 某用户按照一年365天，哪几天登陆过？哪几天没有登陆？全年中登录的天数共计多少？
 
 ### 是什么
-> ![示意图](./images/ch05-035.png)<br>图片文字（OCR）：， 我 们 可 以 称 之 为 位 图 ） Bit arrays ()r Slmply bitmaps 00 到 00000 一 个 字 节 （ 一 个 byte ） = 8 位 上 图 山 许 许 多 多 的 小 格 子 组 成 ， 每 一 个 格 子 里 面 只 能 放 或 者 0 ， 用 它 来 判 断 Y / N 状 态 说 的 专 业 点 ， 每 一 个 个 小 格 子 就 是 一 个 个 bit
+> ![示意图](./images/ch05-035.png)
 >
 > 说明：用String类型作为底层数据结构实现的一种统计二值状态的数据类型
 >
@@ -497,7 +497,7 @@
 ### 京东签到领取京豆
 
 #### 需求说明
-> ![示意图](./images/ch05-036.png)<br>图片文字（OCR）：zzyybuy 0 @ 签 到 成 功 ， 种 唐 分 京 筌 到 日 历 { 八 月 } 0 榷 您 得 凸 P S 员 匕 207 戏 与 动 0 东 爪 还 工 貝 与 牒 务 ． 20 信 返 蔌 轻 囵 0 爪 下 的 烹 0 0@開 生 岳 与 0 豆 00 的 包 0
+> ![示意图](./images/ch05-036.png)
 >
 > | 签到日历仅展示当月签到数据签到日历需展示最近连续签到天数假设当前日期是20210618，且20210616未签到若20210617已签到且0618未签到，则连续签到天数为1若20210617已签到且0618已签到，则连续签到天数为2连续签到天数越多，奖励越大所有用户均可签到截至2020年3月31日的12个月，京东年度活跃用户数3.87亿，同比增长24.8%，环比增长超2500万，此外，2020年3月移动端日均活跃用户数同比增长46%假设10%左右的用户参与签到，签到用户也高达3千万。。。。。。o(╥﹏╥)o |
 > | --- |
@@ -533,14 +533,14 @@
   > 一个月（假设是31天）的签到情况用31个bit位就可以，一年的签到也只需要用365个bit位，根本不用太复杂的集合类型
 
 ### 命令复习，第二次
-> ![示意图](./images/ch05-037.png)<br>图片文字（OCR）：命 令 setbit key offset val getbit key offset bitcount key start end bitop operation destkey key 给 肝 定 key 的 值 的 。 ffsetEd 直 val 获 指 定 k 盯 的 第 。 ffset 位 返 回 扌 旨 定 k 盯 中 [ st 引 tend ] 中 为 1 的 数 量 对 不 同 的 二 进 制 存 储 数 据 进 行 亻 篡 （ AND 、 （ 〕 R 、 NOT 、 XOR) 时 旬 复 杂 度 0 〔 1 〕 0 〔 1 〕
+> ![示意图](./images/ch05-037.png)
 
 #### setbit
 
 - setbit key offset value
   > <br>
   >
-  > ![示意图](./images/ch05-038.png)<br>图片文字（OCR）：上 2 7 · 0 ． 0 · 1 ： 637 9 > SETB 工 T k1 1 1 （ integer) 0 127 ． 0 ． 0 ． 1 ： 6379 > SETB 工 k1 7 1 （ integer) 0 127 · 0 ． 0 · 1 ： 6379 > get kI 127 ． ． 0 ． 1 ： 6379 > ä*i*setbit kl 1 1 那 么 保 存 到 「 edis 后 的 数 庭 就 是 下 边 汶 个 样 子 这 里 存 的 是 数 据 这 里 存 的 是 下 标
+  > ![示意图](./images/ch05-038.png)
 
 - setbit 键   偏移位  只能零或者1 
 
@@ -553,9 +553,9 @@
 #### setbit和getbit案例说明
 
 - 按照天
-  > ![示意图](./images/ch05-039.png)<br>图片文字（OCR）：127 ． O. O. 1 ： 6379 > 1 127 ． O. O. 1 ： 6379 > 1 127 ． O. O. 1 ： 6379 > 1 127 ． O. O. 1 ： 6379 > 127 ． O. O. 1 ： 6379 > 1 27 1 6379 > 27 ． 0 0 ． 1 ． 6379 > setbit setbit setbit setbit setbit I I slgn. SIgn SIgn SIgn SIgn SIgn SIgn u1. 202106 0 ： u1: 202106 ： u1: 202106 ： u1: 202106 202106 u1. 202106 u1. 202106 u1 1 2 3 6 3 30 1 1 1 1 1
+  > ![示意图](./images/ch05-039.png)
   >
-  > ![示意图](./images/ch05-040.png)<br>图片文字（OCR）：127 0 0 1 6379 > BITCOUNT sign u1: 202106 0 30 （ integer) 6 0 127 ． 0 0 1 6379 >
+  > ![示意图](./images/ch05-040.png)
 
 - 按照年
   > 按年去存储一个用户的签到情况，365 天只需要 365 / 8 ≈ 46 Byte，1000W 用户量一年也只需要 44 MB 就足够了。
@@ -573,19 +573,19 @@
 - man ascii
   > <br>
   >
-  > ![示意图](./images/ch05-041.png)<br>图片文字（OCR）：描 述 ASCII 是 美 国 对 于 信 息 交 换 的 标 准 代 码 ， 它 是 7 位 码 ， 许 多 8 位 码 （ 比 如 1 01 SOH 2 02 STX EOT 104 68 44 D 6 06 ACK 010 8 08 BS ISO 8859 ． 1 LinUX 作 为 它 们 的 下 半 部 分 。 对 应 的 国 际 ASSII 是 下 列 的 表 格 包 含 这 注 意 C 程 序 ， \X ， Oct 001 002 003 005 006 007 011 012 Manual a 128 ASCII 字 符 ． 扩 展 （ 转 义 ） Dec Hex Char Oct Dec Hex Char 100 64 40 @ 65 41 A 66 42 B 67 43 C 69 45 E 70 46 F 107 71 47 G 110 72 48 H 111 73 49 1 ISO 646 。 tO 的 默 认 字 符 集 ） 容 纳 ASCII 英 · ， O ] 蓄 004 4 04 5 7 000 0 OO NUL 3 03 07 9 09 HT ETX 05 ENQ BEL 101 102 103 105 106 10 OA LF 112 74 4A 」 e ascii(7) line 8 （ re s s h for hel ult)
+  > ![示意图](./images/ch05-041.png)
 
 - 设置命令
-  > ![示意图](./images/ch05-042.png)<br>图片文字（OCR）：1 1 127 unknown comma ERR 127 127 ． O. O. 1 ： 6379 > 127 ． O. O. 1 ． 6379 > setbit k1 1 1 127 ． O. O. 1 ： 6379 > setbit k1 7 1 0 0 1 ' 6379 > 01000001 上 面 命 的 二 进 制 表 示 刂 表 示 ` 000001 是 面 命 令 的 二 with args beginning with: O 6379 > get k1 0
+  > ![示意图](./images/ch05-042.png)
   >
   > | 两个setbit命令对k1进行设置后，对应的二进制串就是0100 0001 |
   > | --- |
   > | 二进制串就是0100 0001对应的10进制就是65，所以见下图： |
   >
-  > ![示意图](./images/ch05-043.png)<br>图片文字（OCR）：应 用 程 序 位 置 终 端 文 件 （ F 〕 编 辑 （ E 〕 查 看 （ v 〕 搜 索 （ s 〕 终 端 (T) 帮 助 （ H 〕 作 为 它 们 的 下 半 部 分 。 对 应 的 国 际 ASSII 是 O @ 1 01 SOH 2 02 STX 6 06 ACK 70 46 010 8 08 BS for hel 下 列 的 表 格 包 含 这 注 意 C 程 序 ， \X ， 128 ASCII 字 符 ． 扩 展 （ 转 义 ） 计 算 器 HEX DEC BIN 程 序 员 41 65 01C0 D001 Oct 001 002 003 005 006 007 011 012 013 014 Manual a Dec Hex Char Oct Dec He 004 4 04 5 7 000 0 OO NUL 3 03 07 9 09 HT ETX EOT 05 ENQ BEL 10 102 103 104 105 106 66 42 B 43 C 67 68 44 D 69 45 E 107 71 47 110 72 48 H 111 73 49 1 112 74 4A 」 113 75 4B K 114 76 4C L QWORD 8 5 2 0 h 7 4 ult) CE 9 6 3 10 OA LF 11 OB VT 12 OC FF e ascii( 刀 line 10 （ re S S tO
+  > ![示意图](./images/ch05-043.png)
 
 #### strlen
-> ![示意图](./images/ch05-044.png)<br>图片文字（OCR）：127 ． O. O. 1 ． 6379 > setbit 127 ． O. O. 1 ： 6379 > setbit 0 127 ． O. O. 1 ． 6379 > STRLEN 1 127 ． 0 0 1 6379 > setbit 0 127 ． O O. 1 ． 6379 > STRLEN 2 127 0 0 1 6379 > k2 0 1 k2 7 1 k2 k2 8 1 2
+> ![示意图](./images/ch05-044.png)
 >
 > 不是字符串长度而是占据几个字节，超过8位后自己按照8位一组一byte再扩容
 
@@ -596,12 +596,12 @@
 - 全部键里面含有1的有多少个？
   > <br>
   >
-  > ![示意图](./images/ch05-045.png)<br>图片文字（OCR）：127 ． O. O. 1 ． 6379 > setbit 127 ． O. O. 1 ： 6379 > setbit 127 ． O. O. 1 ： 6379 > setbit k2 0 1 k2 1 1 k2 15 1 127 ． O. O. 1 ： 6379 > bitcount k2 3 0 127 ． O. O. 1 ： 6379 >
+  > ![示意图](./images/ch05-045.png)
 
 - 一年365天，全年天天登陆占用多少字节
   > <br>
   >
-  > ![示意图](./images/ch05-046.png)<br>图片文字（OCR）：127 ． O O. 1 ： 6379 > setbit 127 ． O. O. 1 ： 6379 > setbit 127 ． O. O. 1 ： 6379 > setbit k2 0 1 k2 1 1 k2 15 1 127 ． O. O. 1 ： 6379 > bitcount k2 3 127 ． O. O. 1 ： 6379 > setbit k2 364 1 0 127 0 0 1 6379 > BITCOUNT k2 127 0 0 1 6379 > STRLEN 2 46 127 ． 0 0 1 6379 >
+  > ![示意图](./images/ch05-046.png)
 
 #### bitop
 > 连续2天都签到的用户
@@ -614,7 +614,7 @@
 >
 > 。。。。。。
 >
-> ![示意图](./images/ch05-047.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > （ lntege r) 127 ． 0 ． 0 ． 1 ． 6379 > （ integer) 127 ． 0 ． 1 ． 6379 > （ integer) 127 ． 0 ． 0 ． 1 ： 6379 > （ lnteger) 127 ． 住 0 1 ： 6379 > （ lnteger) 127 ． 0 ． 0 、 1 ． 6379 > （ integer) 127 ． 0 · 0 ． 1 ： 6379 > （ integer) 127 ． 0 ． 0 ． 1 ： 6379 > lnte e r BITOP and destkey 20200808 20200809 127 ． 0 ． 0 1 ． 6379 > lnte r 127 ． 0 · 0 ． 1 ． 6379 > integer) 0 0 0 0 0 0 4 2 1 2 set 1t setbit setbit setbit setbit setbit 20200808 0 20200808 1 1 20200808 2 1 20200808 20200809 0 1 20200809 2 3 1 1 1 BITCOUNT 20200808 BITCOUNT 20200809 BITCOUNT est ey
+> ![示意图](./images/ch05-047.png)
 
 ### 案例实战见下一章，bitmap类型签到+结合布隆过滤器，案例升级
 

@@ -29,10 +29,10 @@
 ### 一句话
 
 #### 由一个初值都为零的bit数组和多个哈希函数构成，<br>用来快速判断集合中是否存在某个元素
-> ![示意图](./images/ch06-001.png)<br>图片文字（OCR）：布 隆 过 滤 器 初 始 状 态 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 13
+> ![示意图](./images/ch06-001.png)
 
 #### 设计思想
-> ![示意图](./images/ch06-001.png)<br>图片文字（OCR）：布 隆 过 滤 器 初 始 状 态 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 13
+> ![示意图](./images/ch06-001.png)
 >
 > | 目的 | 减少内存占用 |
 > | --- | --- |
@@ -51,12 +51,12 @@
 >
 > 链表、树、哈希表等等数据结构都是这种思路。但是随着集合中元素的增加，我们需要的存储空间也会呈现线性增长，最终达到瓶颈。同时检索速度也越来越慢，上述三种结构的检索时间复杂度分别为O(n),O(logn),O(1)。这个时候，布隆过滤器（Bloom Filter）就应运而生
 >
-> ![示意图](./images/ch06-002.png)<br>图片文字（OCR）：布 隆 过 滤 器 _ 类 似 于 bit 数 组
+> ![示意图](./images/ch06-002.png)
 
 ## 能干嘛-特点考点
 
 ### 高效地插入和查询，占用空间少，返回的结果是不确定性+不够完美。
-> ![示意图](./images/ch06-001.png)<br>图片文字（OCR）：布 隆 过 滤 器 初 始 状 态 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 13
+> ![示意图](./images/ch06-001.png)
 >
 > | 目的 | 减少内存占用 |
 > | --- | --- |
@@ -87,10 +87,10 @@
 >
 > 实质就是一个大型***位数组***和几个不同的无偏hash函数(无偏表示分布均匀)。由一个初值都为零的bit数组和多个个哈希函数构成，用来快速判断某个数据是否存在。但是跟 HyperLogLog 一样，它也一样有那么一点点不精确，也存在一定的误判概率
 >
-> ![示意图](./images/ch06-001.png)<br>图片文字（OCR）：布 隆 过 滤 器 初 始 状 态 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 13
+> ![示意图](./images/ch06-001.png)
 
 #### 添加key、查询key
-> ![示意图](./images/ch06-001.png)<br>图片文字（OCR）：布 隆 过 滤 器 初 始 状 态 0 0 0 0 0 0 0 0 0 0 0 0 0 12 0 13
+> ![示意图](./images/ch06-001.png)
 >
 > 添加key时
 >
@@ -109,19 +109,19 @@
 >
 > 把它们置为 1（假定有两个变量都通过 3 个映射函数）。
 >
-> ![示意图](./images/ch06-003.png)<br>图片文字（OCR）：Obj1 Fun2 j2 Fun3
+> ![示意图](./images/ch06-003.png)
 >
 > | 查询某个变量的时候我们只要看看这些点是不是都是 1， 就可以大概率知道集合中有没有它了 如果这些点，**有任何一个为零则被查询变量一定不在，**如果都是 1，则被查询变量很可能存在，为什么说是可能存在，而不是一定存在呢？那是因为映射函数本身就是散列函数，散列函数是会有碰撞的。（见上图3号坑两个对象都1） |
 > | --- |
 >
-> ![示意图](./images/ch06-004.png)<br>图片文字（OCR）：正 是 基 于 布 隆 过 滤 器 的 快 速 检 氵 则 特 我 们 可 以 在 把 数 据 写 入 数 据 库 时 ， 使 布 隆 过 滤 器 做 个 标 记 。 当 缓 存 缺 失 后 ， 应 用 查 询 数 据 库 时 ， 可 以 通 过 查 询 布 隆 过 滤 器 快 涑 判 断 数 据 是 否 存 在 。 如 果 不 存 在 ， 就 不 用 冉 去 数 据 库 中 查 询 了 。 这 样 一 来 ， 即 使 发 生 缓 存 穿 透 了 ， 大 量 请 求 只 会 查 询 Redis 和 布 隆 过 滤 器 ， 而 不 会 积 压 到 数 据 库 ， 也 就 不 会 影 响 数 据 库 的 正 常 运 行 。 布 隆 过 滤 器 可 以 亻 吏 用 Redis 实 现 ， 本 身 就 能 承 担 较 大 的 并 发 访 问 压 力 。
+> ![示意图](./images/ch06-004.png)
 
 #### hash冲突导致数据不精准2
 
 - 哈希函数
   > 哈希函数的概念是：将任意大小的输入数据转换成特定大小的输出数据的函数，转换后的数据称为哈希值或哈希编码，也叫散列值
   >
-  > ![示意图](./images/ch06-005.png)<br>图片文字（OCR）：输 入 Tom Jack Linda Barry 输 出 DF35G8 56E5RD Hash 丶 Functi0ty / 7483DF 3F4DV4
+  > ![示意图](./images/ch06-005.png)
   >
   > 如果两个散列值是不相同的（根据同一函数）那么这两个散列值的原始输入也是不相同的。
   >
@@ -149,14 +149,14 @@
 >
 > <br>
 >
-> ![示意图](./images/ch06-006.png)<br>图片文字（OCR）：0 布 0 过 滤 器 叨 始 化 6 9
+> ![示意图](./images/ch06-006.png)
 
 #### 添加占坑位
 > 当我们向布隆过滤器中添加数据时，为了尽量地址不冲突，会使用多个 hash 函数对 key 进行运算，算得一个下标索引值，然后对位数组长度进行取模运算得到一个位置，每个 hash 函数都会算得一个不同的位置。再把位数组的这几个位置都置为 1 就完成了 add 操作。
 >
 > 例如，我们添加一个字符串wmyskxz，对字符串进行多次hash(key) → 取模运行→ 得到坑位
 >
-> ![示意图](./images/ch06-007.png)<br>图片文字（OCR）：0 布 隆 过 滤 器 _ add 操 作 wmyskxz O 。 0
+> ![示意图](./images/ch06-007.png)
 
 #### 判断是否存在
 > 向布隆过滤器查询某个key是否存在时，先把这个 key 通过相同的多个 hash 函数进行运算，查看对应的位置是否都为 1，
@@ -171,9 +171,9 @@
 >
 > 此时我们查询一个没添加过的不存在的字符串inexistent-key，它有可能计算后坑位也是1/3/5 ，这就是误判了......笔记见最下面
 >
-> ![示意图](./images/ch06-008.png)<br>图片文字（OCR）：0 布 隆 过 滤 器 _ add 操 作 wmyskxz O 。 0
+> ![示意图](./images/ch06-008.png)
 >
-> ![示意图](./images/ch06-009.png)<br>图片文字（OCR）：布 隆 过 滤 器 _ 查 询 不 存 在 的 key 时 存 在 误 判 inexistent—key
+> ![示意图](./images/ch06-009.png)
 
 ### 布隆过滤器误判率，为什么不要删除
 > 布隆过滤器的误判是指多个输入经过哈希之后在相同的bit位置1了，这样就无法判断究竟是哪个输入产生的，
@@ -221,7 +221,7 @@
 >
 > 如果布隆过滤器中已存在，才去查询缓存redis，如果redis里没查询到则再查询Mysql数据库
 >
-> ![示意图](./images/ch06-010.png)<br>图片文字（OCR）：台 ， 不 存 在 ， 吧 流 量 提 前 样 截 在 redis 之 前 8100mFi lter 查 是 存 在 是 ， 可 能 有 redis
+> ![示意图](./images/ch06-010.png)
 
 ### 黑名单校验，识别垃圾邮件
 > 发现存在黑名单中的，就执行特定操作。比如：识别垃圾邮件，只要是邮箱在黑名单中的邮件，就识别为垃圾邮件。
@@ -239,12 +239,12 @@
 ### 结合bitmap类型手写一个简单的布隆过滤器，体会设计思想
 
 ### 整体架构
-> ![示意图](./images/ch06-011.png)<br>图片文字（OCR）：MySQL 孬 J 丷 叭 布 隆 过 滤 器 布 烽 过 滤 器 初 始 状 态 0 0 0 0 2 C 0 0 0 0 O 0 二 进 制 数 组 构 建 过 程 1 预 加 载 符 合 条 件 的 记 录 2 计 筻 每 条 记 录 hash 值 3 计 筻 hash 值 对 应 的 bitmap 数 组 亻 立 置 4 修 改 亻 自 为 1 5 0 12 0 13 6 hash id ： 18770531 查 找 元 素 是 否 存 在 的 过 程 ： 1 、 计 算 元 素 的 hash 值 hashfÄ:331780 2 、 计 算 hash 值 对 应 二 进 制 数 组 的 位 置 3 、 找 到 数 组 中 对 应 亻 立 置 的 值 ， 0 代 表 不 存 在 ， 1 代 表 存 在
+> ![示意图](./images/ch06-011.png)
 
 ### 步骤设计
 
 #### redis的setbit/getbit
-> ![示意图](./images/ch06-012.png)<br>图片文字（OCR）：127 ． 0 ． 0 ． 1 ： 6379 > GETBIT whitelistCustomer 1 0 1 127 ． 0 ． 0 ． 七 6379 > keys hitelistCustomer 1 customer: 10 k2 taobao: ip list customer: 11 127 ． 0 ． 0 ． 七 6379 > 127 ． 0 ． 0 ． 七 6379 > redis 自 带 的 二 进 制 数 组 bitm 叩 布隆 过 器 NNwhiteIistCustomer 在 1772 的 8690 逑 个 位 罟 有 1 表 示 有 “ stomer ： 11 逑 个 用 户 存 在 ， key:customer:11 寸 亢 index ： 1772098756 127 ． 0 ． 0 ． strlng 七 6379 > type whitelistCustomer W 1 e IS u S omer 1772098690
+> ![示意图](./images/ch06-012.png)
 
 #### setBit的构建过程
 
@@ -323,7 +323,7 @@
         > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>***&lt;!DOCTYPE********generatorConfiguration****<br>****PUBLIC********"-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"****<br>****"http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd"*****><br><br>***<**generatorConfiguration**><br>    <**properties****resource****="config.properties"**/><br><br>    <**context****id****="Mysql"****targetRuntime****="MyBatis3Simple"****defaultModelType****="flat"**><br>        <**property****name****="beginningDelimiter"****value****="`"**/><br>        <**property****name****="endingDelimiter"****value****="`"**/><br><br>        <**plugin****type****="tk.mybatis.mapper.generator.MapperPlugin"**><br>            <**property****name****="mappers"****value****="tk.mybatis.mapper.common.Mapper"**/><br>            <**property****name****="caseSensitive"****value****="true"**/><br>        </**plugin**><br><br>        <**jdbcConnection****driverClass****="${jdbc.driverClass}"<br>****connectionURL****="${jdbc.url}"<br>****userId****="${jdbc.user}"<br>****password****="${jdbc.password}"**><br>        </**jdbcConnection**><br><br>        <**javaModelGenerator****targetPackage****="${package.name}.entities"****targetProject****="src/main/java"**/><br><br>        <**sqlMapGenerator****targetPackage****="${package.name}.mapper"****targetProject****="src/main/java"**/><br><br>        <**javaClientGenerator****targetPackage****="${package.name}.mapper"****targetProject****="src/main/java"****type****="XMLMAPPER"**/><br><br>        <**table tableName="t_customer" domainObjectName="Customer"**><br>            <**generatedKey column="id" sqlStatement="JDBC"**/><br>        </**table**><br>    </**context**><br></**generatorConfiguration**>
 
   - 一键生成
-    > ![示意图](./images/ch06-013.png)<br>图片文字（OCR）：0 〕 Pr0Ject dtx in action2 0 \ d “ S 。 \ 」 巳 帽 儲 in 巳 曰 Pr dtx order8001 eureka server7001 mybatis_generator 0 0 0 0 com•zzw.dtx.order 0 entltles > Order 0 mapper 可 OrderMapper OrderMapper.xml 〔 on g 舁 ro 舁 t 吧 s generatorConfig.xml 1 2 3 4 5 6 7 〔 on g ro 舁 t 吧 s # 方 包 名 package · name.com/ggyy.dtx.order jdbc.driverC1as com.mysql.jdbc jdbc.url jdbc ： mys •//10ca1host:33Ø6/tx rOOt jdbc.password = 123456 generatorConfig.xml generatorconflguration 匚 巳 对 password="${j c · &lt;/jdbcconnection> < j avamode1Generator targetP ka Maven Pr0Jects 0 in actlon2 〔 root 〕 dtx order8001 eureka server7001 V mybatis_generator Lifecycle Plugins ssword } " ntities" er" targ 25 / 舁 om m 《 28 舁 om m 《 m External Libranes 39 t s and Consoles 32 34 36 < sq1mapGenerator targetPa age= < j avaC1ientGenerator tar etpack ${package · .map ge="${package.name} mapper" t%clean .org/apache.maven.plugin compiler .org 〔 h 已 m 引 吧 n ． 司 〔 ； eploy .org/apache.maven.plug 〔 0 stall .org/apache.maven.plugi 亡 」 r .org/apache.maven.plugins: mybatis-generator 〔 arg•mybatis mybatis-generator ： generate mybatis-generator.help .org 舁 a 匚 卜 已 mav 巳 n ． 司 〔 ； Slte @rg 〔 卜 已 m '•' 巳 n ． 司 凵 gins ： spring-boot .org/springframew ； surefire .org 〔 h 已 m 引 吧 n ． 司 凵 Dependencies ktablé tab1eName= "tx 0 r er" domainobj ectName= "Order " < generatedKey column= " id " sqlstatement= " 〕 DBC " / > table> &lt;/context> < /generatorconfiguration >
+    > ![示意图](./images/ch06-013.png)
 
     - 双击插件mybatis-generator:gererate，一键生成<br>生成entity+mapper接口+xml实现SQL
 
@@ -402,9 +402,9 @@
 - 布隆过滤器无，直接返回，不再继续走下去
   > <br>
   >
-  > ![示意图](./images/ch06-014.png)<br>图片文字（OCR）：0 ． 0 ． 七 6379 > keys * 127 ． " customer: 35 " 1 ） " k1" 2 ） "whitelistCustomer" 3 ） 4 〕 " 10 " " customer: 36 " 5 ） 6 ） " 12 " · 6379 > get customer: 355 127 ． 0 ． 0 ． 1 ． （ nil) 127 ． 0 ． 0 ． 1 ： 6379 > GETBIT whitelistCustomer 899515511 （ lnteger) 0 127 ． 0 ． 0 ． 1 ： 6379 >
+  > ![示意图](./images/ch06-014.png)
   >
-  > ![示意图](./images/ch06-015.png)<br>图片文字（OCR）：2922 一 97 一 29 17 ： 99 ： 6 · 351 htt -nio-7777-exec-6] INFO index: 899515511 是 否 存 在 2922 一 97 一 29 17 ： 99 ： 5 · 351 一 n10 一 7777 一 exec 一 6 ] INFO 白 名 单 没 有 该 顾 客 信 息 ： cust 。 m “ ： 355 c om · zzyy · study · utlls · CheckUti1s- com · ZZYY · StudY · 、 Vice · 、 、 ivce— 对 应 坑 位
+  > ![示意图](./images/ch06-015.png)
 
 ## 布隆过滤器优缺点
 
@@ -430,7 +430,7 @@
 > | https://www.cs.cmu.edu/~binfan/papers/conext14_cuckoofilter.pdf#:~:text=Cuckoo%20%EF%AC%81lters%20support%20adding%20and%20removing%20items%20dynamically,have%20lower%20space%20overhead%20than%20space-optimized%20Bloom%20%EF%AC%81lters. |
 > | --- |
 >
-> ![示意图](./images/ch06-016.png)<br>图片文字（OCR）：Cuckoo Filter: Practically Better Than 引 00m Bin Fan ， David G. Andersen, Michael Kaminskyt, Michael D Mitzenmacher* Carnegie Mellon Umversty, lntel Labs, Harvard Unversity {binfan.dga}@cs.cmu.edu ， michael.e.kaminsky@intel.com/ michaelm@eecs.harvard.edu
+> ![示意图](./images/ch06-016.png)
 >
 > <br>
 >

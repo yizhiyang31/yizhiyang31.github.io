@@ -61,10 +61,10 @@
 ### 是什么
 > Lettuce是一个Redis的Java驱动包，Lettuce翻译为生菜，没错，就是吃的那种生菜，所以它的Logo长这样
 >
-> ![示意图](./images/ch12-001.png)<br>图片文字（OCR）：《 0 Lettuce![示意图](./images/ch12-002.png)
+> ![示意图](./images/ch12-001.png)![示意图](./images/ch12-002.png)
 
 ### lettuce VS Jedis
-> ![示意图](./images/ch12-003.png)<br>图片文字（OCR）：Jedis 和 Lettuce 的 区 别 j 丽 is 和 L 酣 茈 e 都 是 R 丽 is 的 客 户 端 ， 它 们 都 可 以 连 接 R 丽 is 服 务 器 ， 但 是 在 Sp 丽 gB00t2 ． 0 之 后 默 认 都 是 便 雄 的 Lettuce 汶 个 客 户 端 连 接 Redis 服 务 器 。 因 为 当 便 用 J 丽 is 客 户 端 连 接 R 丽 is 服 务 器 的 时 候 ， 莓 个 线 程 都 要 莖 自 己 创 建 的 Jedis 实 例 去 连 接 R 丽 is 客 户 端 ， 当 有 很 多 个 鈽 程 的 时 候 ， 不 仅 开 诮 大 要 反 复 的 创 建 关 闭 一 个 d 虑 连 接 ， 而 且 也 是 线 程 不 全 的 一 个 程 通 过 Jedis 实 例 更 改 R is 服 务 器 中 的 数 庭 之 会 影 响 另 一 ． 个 线 程 。 但 是 如 果 便 用 L 酣 茈 e 汶 个 客 户 端 连 接 Redis 服 务 器 的 时 候 ， 下 会 出 现 上 面 的 情 况 ， 一 当 有 多 个 程 都 要 连 接 R 丽 is 服 务 器 的 时 候 ， 可 以 保 证 只 创 建 一 个 L 酣 uce 连 接 ， 便 所 有 的 线 程 共 享 汶 一 个 LettL ℃ e 连 接 ， 汶 样 可 以 减 少 创 建 关 闭 一 个 L 酣 uce 连 接 时 候 的 开 锥 ； 而 且 汶 种 方 式 也 是 线 程 全 的 ， 不 会 出 现 一 个 线 程 通 过 L 酣 uce 更 改 R 丽 is 服 务 器 中 的 数 庭 之 后 而 影 响 另 一 个 鈽 程 的 情 况 ，
+> ![示意图](./images/ch12-003.png)
 
 ### 案例
 
@@ -116,10 +116,10 @@
     - http://localhost:7777/swagger-ui.html#/
 
   - 序列化问题
-    > ![示意图](./images/ch12-004.png)<br>图片文字（OCR）：1 2 ） 3 ） 4 ） 5 ） 6 ） 8 ） 9 ） 10 ） 11 ） 12 ） 13 ） 14 ） 3 ） 4 ） 5 ） 6 ） 7 8 〕 9 〕 xac xed × 00 X05t × 00 border: 11 " " myZset2" " k4" " st r1" " hashl" " zset01" " hash2" " st r2" " mySet2" " myL1st2" "orders" " myHash2" " st r3" 键 e 刃 和 佰 (value) 都 是通 过 SpringW 供 的 SeriaIizerF•91J 化 到 数 据 库 的 。 RedisTempIateü 认 使用 的 NJdkSeriaIizationRedisSeriaIizer, StringRedisTempIateü 认 使用 的 NStringRedisSeriaIizero KEY 被 序 列 化 成 样 ， 线 上 通 过 KEY 去 询 对 应 的 VALUE*E* 不 方 便 ， 127 ． 0 ． 0 ． 七 6379 > ke S * " \ × 00 \ × 05t \ × 00 \ 0 " k4" " st r1" " hashl" " zset01" " k1" " order: 936 " a S 2 " e r: 11 "
+    > ![示意图](./images/ch12-004.png)
 
     - why
-      > ![示意图](./images/ch12-005.png)<br>图片文字（OCR）：RedisConfig•Java R 巳 引 sT 巳 m 到 va Redis7Study7777.Java 凤 RedisSer1alizer•Java · RedisTemplate 0 DefaultValueOperat10ns•Java OrderServicf RedisTemplate > defaultSerializer private boolean n lized false; private boolean enable faultserializer = true• private @Nu11ab1e RedisSeria1izer < ？ > defaultserializer; private @Nu11ab1e C1assLoader 、 c1assLoader 95 98 122 121 122 123 12d 125 /rawtypes/ /rawtypes/ /rawtypes/ /rawtypes/ private private @Nu11ab1e private @Nu11ab1e private @Nu11ab1e @Nu11ab1e private ISS 1 a disSer1a1iz keySeria1izer _ null ； valueserializer = null ； hashKeySeria1izer _ null ； hashvalueserializer &lt;Str 、 lng> stringserializer null ； .strtng() 」 private @Nu11ab1e Scr 、 1ptExecutor 、 &lt;K> scriptExecutor,
+      > ![示意图](./images/ch12-005.png)
 
       - JDK 序列化方式 （默认）惹的祸
         > JDK 序列化方式 （默认）
@@ -128,7 +128,7 @@
         >
         > 默认情况下，RedisTemplate 使用该数据列化方式，我们来看下源码 RedisTemplate#afterPropertiesSet()
         >
-        > ![示意图](./images/ch12-006.png)<br>图片文字（OCR）：122 121 122 125 127 可 128 129 132 131 132 133 13d 135 135 137 138 public RedisTemp1ate() { } @Over、 、 public void after 、 Pr 、 0p巴 、 tles t() { super.after 、 、 0p巴 、 tlesset(), boolean defaultused false; if (defaultserializer _ null) { defaultserializer _ new JdkSer 、 ia1izationRedisSer 、 ializer 、 （ c1assLoader ！ = null ？ c1assLoader ： this.getC1ass().getC1assLoader 、 ()),
+        > ![示意图](./images/ch12-006.png)
 
 #### 其它api调用命令，课堂时间有限，<br>恳请各位一定自己多动手练习（家庭作业）
 
@@ -164,9 +164,9 @@
     - 经典故障
       > 【故障演练】 Redis Cluster集群部署采用了3主3从拓扑结构，数据读写访问master节点， slave节点负责备份。当master宕机主从切换成功，redis手动OK，but 2个经典故障
       >
-      > ![示意图](./images/ch12-008.png)<br>图片文字（OCR）：2922 一 97 一 19 16 ： 98 ： 3 嘰 592 [http-nio-7777-exec-7] ERROR 、 g.apache.catalina.cor 、 e.container 、 Base. [ Tomcat ] · · [ / ] ． [dlspatcher 、 Ser 、 vlet]- Ser 、 vlet.ser 、 vlce() for 、 ser 、 vlet [dlspatcher 、 Ser 、 vlet] 1 n context with path [ ] thr 、 ew exceptlon [Request 00 C S S 1 n nested XC tlon 1 S 0 0 · S 、 、 、 k.dao. u 0 TImeoutExce tlon: RediS command out• nested exceptlon 1 S io.let_tuce.cor 、 e.RedisCommandTimeoutExcept10n: command timed out after 、 1 minute(s)] with 、 00t C a u S e 10 · ettUCe.COr 、 e.Re ISComman TImeoutExceptIOn: Comman tlme out a 、 1 mlnute S iO. lettuce · C or e · inter 、 nal · Except10nFactor 、 y · 、 eateTimeoutExcept10n( ExceptionFactory · java ： 59 ） iO. lettuce · C or e · 、 nal · FUtUr 、 es · 、 Java ： 2 6 iO. lettuce · C 0 e · LettUCeFUtUr 、 es · 、 （ 嘰 Java ： 7 、 g. 、 lngfr 、 、 data · 、 edis · connectlon · lettuce · LettuceConnect10n · awalt （ LettuceConnect10n · Java ： 1961 at 、 g• spr 、 lngframewor 、 k. · 、 · connection · lettuce · LettuceConnection · 1ambda$doInvoke$4(LettuceConnection · java ： 929 ） 、 g• 、 、 、 · 、 · connection · LettuceInvoker 、 $synchr 、 onlzer 、 · java ： 673 、 g• spr 、 lngframewor 、 k. data · 、 edis · connection · lettuce · LettuceInvoker 、 $Defau1tS1ng1eInvocat10nSpec · get （ LettuceInvoker at
+      > ![示意图](./images/ch12-008.png)
       >
-      > ![示意图](./images/ch12-009.png)<br>图片文字（OCR）：2922 一 12 一 11 19 ： 19 ： 2 · 919 [http-n10-7777-exec-4] ERROR 、 g.apache.catalina.cor 、 e.container 、 Base. · ． [ / ] ． [dlspatcher 、 Ser 、 vlet]- Ser 、 vlet.ser 、 vlce() for 、 ser 、 vlet [dlspatcher 、 Ser 、 vlet] 1 n context with path [ ] thr 、 巴刂 exceptlon [Request 、 ocessln nested XC tlon 1 S 0 0 · S 、 、 、 、 edis.RedisconnectIonFaiIur 、 tlon: RediS connectlon failed; nested exceptlon 1 S iO.1ettuce.cor 、 e.RedisConnectionExcept10n: LJnab1e tO connect tO 192 ． 168 ． 111 ． 185 ： 6381 ] with 、 00t C a u S Java.net.ConnectExcept10n ： connection 、 efused ： n 0 fur 、 ther 、 infor 、 mation
+      > ![示意图](./images/ch12-009.png)
 
   - 导致原因
 
@@ -175,7 +175,7 @@
   - 解决方案
 
     - 1 排除lettuce采用jedis（不推荐）
-      > ![示意图](./images/ch12-010.png)<br>图片文字（OCR）：将 Letture 二 方 包 仲 裁 控 &lt;dependency> 1 &lt;groupld.org springframework boot&lt;/groupld> 2 &lt;artifactld>spring-boot-starter-data-redis&lt;/artifactld> 3 < vers > 2 ． 彐 ． 12 ． RELEASE&lt;/verSIOn> 4 5 5 &lt;groupld>io ． lettuce< /groupld> 7 &lt;artifactld>lettuce core&lt;/artifactld> 8 9 19 &lt;/dependency> 11 然 后 ， 引 入 相 关 二 方 包 &lt;dependency> 1 &lt;groupld>redis 。 ients&lt;/groupld> 2 &lt;artifactld>jedis&lt;/artifactld> 3 4 &lt;/dependency> 5
+      > ![示意图](./images/ch12-010.png)
 
     - 2 重写连接工厂实例（极度不推荐）
       > //仅做参考，不写，不写，不写。
@@ -237,11 +237,11 @@
       - 官网
         > https://github.com/lettuce-io/lettuce-core/wiki/Redis-Cluster#user-content-refreshing-the-cluster-topology-view
         >
-        > ![示意图](./images/ch12-011.png)<br>图片文字（OCR）：Refreshing the cluster topology view The Redis Cluster configuration may change at rl 」 ntime. New nodes can be added, the master for a specific slOt can change. Lettuce handles 卜 ℃ V D and ASK redirects transparently but in case t00 many commands run intO redirects, you should refresh the cluster topology view. The topology is bound tO a RedisC1usterC1ient instance. All cluster connections that are created by 0 n e RedisC1usterC1ient instance share the sa m e cluster topology view. The view can be updated in three ways: 能 Either by calling RedisC1usterC1ient ． re10adPartitions Period ic updates in the background based 0 n an interval 乙 Adaptive updates in the background based on persistent d isconnects and MOVED / 〖 redirections 8y default, commands fo 目 ow -ASK and MOVED redlrects up tO 5 times until the command execution is considered to be failed. Background topology u pdating starts w•th the first connection obtained through RedisClusterClient 。
+        > ![示意图](./images/ch12-011.png)
         >
         > <br>
         >
-        > ![示意图](./images/ch12-012.png)<br>图片文字（OCR）：https //github.com/lettuce-io/Iettuce-core/wiki/Redis-CIuster#user-content-refreshing-the-cluster-topOlogy-view Lettuce 处 理 Moved 和 Ask 永 久 重 定 向 ， 白 于 命 令 重 定 向 ， 必 须 刷 新 节 点 扌 t* 见 条 。 而 自 适 应 扌 卜 胤 新 (Adaptive updates) 与 定 时 炻 扑 刷 新 (Peri0dic updates) 默 认 关 闭 解 决 方 案 调 用 RedisClusterClient.reloadPartitions · 后 台 基 于 时 间 间 隔 的 周 刷 新 · 后 台 基 于 持 续 的 断 开 和 移 动 、 重 定 向 的 自 适 应 更 新
+        > ![示意图](./images/ch12-012.png)
 
   - 第二次改写YML
     > **server.port**=**7777<br><br>****spring.application.name**=**redis7_study<br><br>***# ========================logging=====================<br>***logging.level.root**=**info<br>****logging.level.com.atguigu.redis7**=**info<br>****logging.pattern.console**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n <br><br>****logging.file.name**=**D:/mylogs2023/redis7_study.log<br>****logging.pattern.file**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n<br><br>***# ========================swagger=====================<br>***spring.swagger2.enabled**=**true<br>***#**在**springboot2.6.X**结合**swagger2.9.X**会提示**documentationPluginsBootstrapper**空指针异常，<br>**#**原因是在**springboot2.6.X**中将**SpringMVC**默认路径匹配策略从**AntPathMatcher**更改为**PathPatternParser**，<br>**#**导致出错，解决办法是**matching-strategy**切换回之前**ant_path_matcher<br>***spring.mvc.pathmatch.matching-strategy**=*ant_path_matcher<br><br>*

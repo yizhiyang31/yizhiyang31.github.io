@@ -8,7 +8,7 @@
 ## 反馈回来的面试题
 
 ### 一图
-> ![示意图](./images/ch03-001.png)<br>图片文字（OCR）：0 。 VO 1 OK, 直 接 从 redis 获 得 并 返 回 2 redis%, mysql 有 redis 回 写 机 制 用 查 询 方 法 三 部 曲 2 next, redis 无 ， 从 mysq 《 获 得 并 返 回 3 完 成 2 步 同 时 ， 讲 msyql 数 据 回 Sredis ， 两 边 数 据 一 致
+> ![示意图](./images/ch03-001.png)
 >
 > 问题，上面业务逻辑你用java代码如何写？
 
@@ -55,7 +55,7 @@
 ### 一图代码你如何写
 
 #### 问题》》》？
-> ![示意图](./images/ch03-001.png)<br>图片文字（OCR）：0 。 VO 1 OK, 直 接 从 redis 获 得 并 返 回 2 redis%, mysql 有 redis 回 写 机 制 用 查 询 方 法 三 部 曲 2 next, redis 无 ， 从 mysq 《 获 得 并 返 回 3 完 成 2 步 同 时 ， 讲 msyql 数 据 回 Sredis ， 两 边 数 据 一 致
+> ![示意图](./images/ch03-001.png)
 >
 > 问题，上面业务逻辑你用java代码如何写？
 
@@ -66,7 +66,7 @@
 >
 > 后面的线程进来发现已经有缓存了，就直接走缓存。
 >
-> ![示意图](./images/ch03-002.png)<br>图片文字（OCR）：pubtic St ring 9 （ St ring key) { String va tue = redis.get(key); / / 資 询 缓 存 if (vatue ！ = nult) { / / 缓 存 存 在 直 接 返 回 u rn } etse { / / 存 不 存 在 则 对 方 法 加 锁 / / 假 设 请 求 量 很 大 ， 缓 存 过 期 synchronized (TestFuture.ctass) { value = redis.get(key);// 再 Ä—i8redis if (value ！ 。 null) { / / 0 到 数 据 直 接 返 回 ret u rn value; } else { / / 二 次 0 询 缓 存 也 不 存 在 ， 直 接 va = dao.get(key); / / 数 据 缓 存 redis. setnx(key. t ime ） ； / / 返 回 ret u rn
+> ![示意图](./images/ch03-002.png)
 
 #### Code
 > **package**com.atguigu.redis.service;<br><br>**import**com.atguigu.redis.entities.User;<br>**import**com.atguigu.redis.mapper.UserMapper;<br>**import**io.swagger.models.auth.In;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.slf4j.Logger;<br>**import**org.slf4j.LoggerFactory;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.data.redis.core.ValueOperations;<br>**import**org.springframework.stereotype.Service;<br>**import**org.springframework.web.bind.annotation.PathVariable;<br><br>**import**javax.annotation.Resource;<br>**import**java.util.concurrent.TimeUnit;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2021-05-01 14:58<br> */<br>*@Service<br>@Slf4j<br>**public class**UserService {<br>    **public static final**String ***CACHE_KEY_USER***= **"user:"**;<br>    @Resource<br>    **private**UserMapper **userMapper**;<br>    @Resource<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***业务逻辑没有写错，对于小厂中厂**(QPS**《**=1000)**可以使用，但是大厂不行<br>*******@param******id<br>*********@return<br>*****/<br>***public**User findUserById(Integer id)<br>    {<br>        User user = **null**;<br>        String key = ***CACHE_KEY_USER***+id;<br><br>        *//1**先从**redis**里面查询，如果有直接返回结果，如果没有再去查询**mysql<br>*user = (User) **redisTemplate**.opsForValue().get(key);<br><br>        **if**(user == **null**)<br>        {<br>            *//2 redis**里面无，继续查询**mysql<br>*user = **userMapper**.selectByPrimaryKey(id);<br>            **if**(user == **null**)<br>            {<br>                *//3.1 redis+mysql**都无数据<br>**//**你具体细化，防止多次穿透，我们业务规定，记录下导致穿透的这个**key**回写**redis<br>***return**user;<br>            }**else**{<br>                *//3.2 mysql**有，需要将数据写回**redis**，保证下一次的缓存命中率<br>***redisTemplate**.opsForValue().set(key,user);<br>            }<br>        }<br>        **return**user;<br>    }<br><br><br>    */**<br>     ***加强补充，避免突然**key**失效了，打爆**mysql**，做一下预防，尽量不出现击穿的情况。<br>*******@param******id<br>*********@return<br>*****/<br>***public**User findUserById2(Integer id)<br>    {<br>        User user = **null**;<br>        String key = ***CACHE_KEY_USER***+id;<br><br>        *//1**先从**redis**里面查询，如果有直接返回结果，如果没有再去查询**mysql**，<br>**//**第**1**次查询**redis**，加锁前<br>*user = (User) **redisTemplate**.opsForValue().get(key);<br>        **if**(user == **null**) {<br>            *//2**大厂用，对于高**QPS**的优化，进来就先加锁，保证一个请求操作，让外面的**redis**等待一下，避免击穿**mysql<br>***synchronized**(UserService.**class**){<br>                *//**第**2**次查询**redis**，加锁后<br>*user = (User) **redisTemplate**.opsForValue().get(key);<br>                *//3**二次查**redis**还是**null**，可以去查**mysql**了**(mysql**默认有数据**)<br>***if**(user == **null**) {<br>                    *//4**查询**mysql**拿数据**(mysql**默认有数据**)<br>*user = **userMapper**.selectByPrimaryKey(id);<br>                    **if**(user == **null**) {<br>                        **return null**;<br>                    }**else**{<br>                        *//5 mysql**里面有数据的，需要回写**redis**，完成数据一致性的同步工作<br>***redisTemplate**.opsForValue().setIfAbsent(key,user,7L,TimeUnit.***DAYS***);<br>                    }<br>                }<br>            }<br>        }<br>        **return**user;<br>    }<br><br>}<br><br>
@@ -178,7 +178,7 @@
     >
     > B突然出现要来读取缓存数据。
     >
-    > | ![示意图](./images/ch03-004.png)<br>图片文字（OCR）：public void deleteor 、 der 、 Data()r 、 der 、 or 、 d 、 ） try(Jed1s jed1S RedisUt11s.getJedis()) / / 过 的 先 成 r 讠 彦 jedls.del( key: or 、 der 、 .getld()+ " ), / / 2 经 0 知 塑 s 、 、 Dao / / 00 秒 以 真 霆 咝 务 逻 0 寺 0 走 釤 与 7 ． 只 芯 汐 了 荃 try { T1meUnit.SECONDS.s1eep( tlmeout: 29 ） ； } catch (lnterr 、 uptedExcept10n e) { e.pr 、 1ntStackTr 、 ace() }catch (Except10n e){ e.pr 、 1ntStackTr 、 ace(), |
+    > | ![示意图](./images/ch03-004.png)
     > | --- |
 
   - 步骤分析2，先删除缓存，再更新数据库
@@ -192,7 +192,7 @@
     >
     > 获得旧值数据后返回前台并回写进redis(刚被A线程删除的旧数据有极大可能又被写回了)。
     >
-    > | ![示意图](./images/ch03-005.png)<br>图片文字（OCR）：public Or 、 d 、 selector 、 der 、 Data()r 、 der 、 or 、 d 、 ） try(Jed1s jed1S RedisUt11s.getJedis()) / r 讠 s ， 小 ysq[i Str 、 1ng 、 esult jedls.get()r 、 der 、 .getld() + " ), if 0 、 esult ！ = null) { return （ Or 、 d 、 ） JSON.parse(r 、 esult), }els .getOr 、 、 ById()r 、 、 .getld()), / / 2 经 0 勾 会寿凶mysq[å乞0的彬过为为@苤旌 s jedls.set()r 、 der 、 .getld()+ ",or 、 der 、 .toStr 、 lng()), }catch (Except10n e){ e.pr 、 1ntStackTr 、 ace(), return nu11 ； |
+    > | ![示意图](./images/ch03-005.png)
     > | --- |
 
   - 步骤分析3，先删除缓存，再更新数据库
@@ -235,11 +235,11 @@
 - 解决方案
 
   - 采用延时双删策略 
-    > ![示意图](./images/ch03-006.png)<br>图片文字（OCR）：public void deleteor 、 der 、 Data()r 、 der 、 or 、 d 、 ） try(Jed1s jed1S RedisUt11s.getJedis()) jedls.del( key: or 、 der 、 .getld()+' " ） ； 、 、 Dao / / 0 冫 彦 雛 真 咝 务 逻 0 显 致 迦 0 ut: 2 ） ； jedls.del( key: or 、 der 、 .getld()+' " ） ； C XCep 10 n e.pr 、 1ntStackTr 、 ace() } catch (lnterr 、 uptedExcept10n e) { e.pr 、 intStackTr 、 ace()
+    > ![示意图](./images/ch03-006.png)
     >
     > <br>
     >
-    > ![示意图](./images/ch03-007.png)<br>图片文字（OCR）：加 上 s [ eep 的 这 段 时 间 ， 就 是 为 了 让 线 程 B 能 够 先 从 数 据 库 读 取 数 据 ， 冉 把 缺 失 的 数 据 写 入 缓 存 ， 然 后 ， 线 程 A 冉 进 行 删 除 。 所 以 ， 线 程 Asleep 的 时 间 ， 就 需 要 大 扌 线 程 B 读 取 数 据 冉 写 入 缓 存 的 时 间 。 这 样 一 来 ， 其 它 线 程 读 取 数 据 时 ， 会 发 现 缓 存 缺 失 ， 所 以 会 从 数 据 库 中 读 取 最 新 值 。 因 为 这 个 方 案 会 在 第 一 次 删 除 缓 存 值 后 ， 延 迟 一 段 时 间 冉 次 进 行 删 除 ， 所 以 我 们 也 把 它 叫 做 “ 延 迟 双 删 "
+    > ![示意图](./images/ch03-007.png)
 
   - 双删方案面试题
 
@@ -261,7 +261,7 @@
       > 新启动一个后台监控程序，比如后面要讲解的WatchDog监控程序，会加时
 
     - 这种同步淘汰策略，吞吐量降低怎么办？
-      > ![示意图](./images/ch03-008.png)<br>图片文字（OCR）：public void de1eteDoub1eOr 、 der 、 De1ay2()r 、 der 、 or 、 d 、 ） try(Jed1s jed1S RedisUt11s.getJedis()) / ， 0 经 的 成 0 、 讠 彦 jedls.del( key: or 、 der 、 .getld()+ " ), / / 2 纟 塑 s 、 、 Dao / / 00 秒 Comp1etab1eFutur 、 e.suppLyAsync(() 一 > { / / 3 舅 过 次 为 步 。 / 7 已 起 一 、 个 经 ． 是 步 。 / / 过 与 的 谚 小 浇 一 一 行 了 阿 。 返 吆 又 在 员 。 return jedis.del( key: or 、 der.getld() + n e) { e.pr 、 intStackTr 、 ace() · enComp ete t,u system.out.pr 、 lntln( system.out.pr 、 lntln( }).exceptlonally(e 一 > { system.out.pr 、 lntln( return 44L ； }catch (Except10n e){ e.pr 、 1ntStackTr 、 ace(), +e · getmessage()),
+      > ![示意图](./images/ch03-008.png)
 
     - 后续看门狗WatchDog源码分析
 
@@ -290,7 +290,7 @@
     - 上述的订阅binlog程序在mysql中有现成的中间件叫canal，可以完成订阅binlog日志的功能。
 
 - 解决方案
-  > ![示意图](./images/ch03-010.png)<br>图片文字（OCR）：消 息 队 列 7 、 操 作 的 数 据 以 及 （ * ） 5 、 删 除 缓 存 失 败 菲 业 务 代 码 、 操 作 的 以 8 、 重 过 」 除 操 作 4 、 出 操 作 的 数 啹 以 及 key 订 阅 binlog 程 序 3 、 产 生 bin | 。 g 操 作 日 志 binloga 2 、 写 入 bin 《 0 缓 存 业 务 代 码 1 、 更 新 数 库 数 据 库 流 程 如 下 图 所 示 ： （ 1 ） 更 新 数 据 库 数 据 （ 2 ） 数 据 库 会 将 操 作 信 息 写 入 bin 《 。 g 日 志 当 中 （ 3 ） 订 阅 程 序 提 取 出 所 需 要 的 数 据 以 及 key （ 4 ） 另 起 一 段 非 业 务 代 码 ， 获 得 该 信 息 （ 5 ） 尝 试 删 除 缓 存 操 作 ， 发 现 删 除 失 败 （ 6 ） 将 这 些 信 息 发 送 至 消 息 队 列 （ 7 ） 重 新 从 消 息 队 列 中 获 得 该 数 据 ， 重 试 操 作 。
+  > ![示意图](./images/ch03-010.png)
   >
   > | 1 可以把要删除的缓存值或者是要更新的数据库值暂存到消息队列中（例如使用Kafka/RabbitMQ等）。2 当程序没有能够成功地删除缓存值或者是更新数据库值时，可以从消息队列中重新读取这些值，然后再次进行删除或更新。3 如果能够成功地删除或更新，我们就要把这些值从消息队列中去除，以免重复操作，此时，我们也可以保证数据库和缓存的数据一致了，否则还需要再次进行重试4 如果重试超过的一定次数后还是没有成功，我们就需要向业务层发送报错信息了，通知运维人员。 |
   > | --- |

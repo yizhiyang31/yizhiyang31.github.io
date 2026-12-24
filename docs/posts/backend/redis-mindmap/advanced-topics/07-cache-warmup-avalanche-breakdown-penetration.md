@@ -52,7 +52,7 @@
 #### 服务降级
 
 - Hystrix或者阿里sentinel限流&降级
-  > ![示意图](./images/ch07-001.png)<br>图片文字（OCR）：什 么 也 木 有![示意图](./images/ch07-002.png)<br>图片文字（OCR）：bibi ～ 朋 溃 啦 ！ 别 怛 心 上 车 · 我 尔 回 占 · 返 回 主 页 0 后 退 一 步
+  > ![示意图](./images/ch07-001.png)![示意图](./images/ch07-002.png)
 
 #### 人民币玩家
 
@@ -73,7 +73,7 @@
 #### （无标题主题）　![主题图片](./images/ch07-003.png)
 
 #### 一图
-> ![示意图](./images/ch07-004.png)<br>图片文字（OCR）：key 和 i! 」 的 乇 效 ke•y—* Red'5 00 甲 为 空 00 敷 菇 阼 ． 一 一
+> ![示意图](./images/ch07-004.png)
 
 #### 方案1：空对象缓存或者缺省值
 
@@ -121,7 +121,7 @@
 - 案例：白名单过滤器
 
   - 白名单架构说明
-    > ![示意图](./images/ch07-005.png)<br>图片文字（OCR）：redis 中 存 在 该 key mysql' customer BloomFilter ， fiÄnull 存 在 key reFiS 让 布 亘 滤 器 作 臼 名 单 使 用 ： 白 名 单 里 面 有 的 才 让 涌 过 ， 没 有 直 接 返 回 。 但 是 存 在 误 判 ， 由 于 误 判 率 很 小 ， 1 ％ 的 打 到 mysql, 可 以 接 受 使 用 注 意 ． 所 有 key 都 需 要 往 redis 和 bloomfilter 里 面 放 入 redis#a 不 存 在 i*key 去 找my四《 mysql ， 更 新 redis
+    > ![示意图](./images/ch07-005.png)
 
   - 误判问题，但是概率小可以接受，不能从布隆过滤器删除
 
@@ -166,19 +166,19 @@
             >
             > 不存在数据:1000001W---1100000W
             >
-            > 我们计算下误判率:===========》  ![示意图](./images/ch07-006.png)<br>图片文字（OCR）：计 算 器 示 冫 佳 历 史 讠 己 景 彐 2 彐 3 ÷ 12020D = 0 · 03033 记 忆 3033 10 開 開 = 0 ． 03033
+            > 我们计算下误判率:===========》  ![示意图](./images/ch07-006.png)
             >
-            > ![示意图](./images/ch07-007.png)<br>图片文字（OCR）：0 VOid 」 BloomFilter&lt;Integer> bloomFilter = BIoomFiIter.Create(FunneIS. integerFunne[ （ ） , / / 化 0 力 》 09 佩 苤 ， input or int 1 1 ； 1 < = 5 tZe b100mFi1ter .put(i), 1 ArrayList&lt;Integer> list new ArrayList<>( initialCapacity: 19 巫 if 〈 bIoomFi1ter 、 ． mightContain( 1 ） ） { Size) ； “ 发 生 了 误 判 ： system.out.println( “ list.add(i); 199g797 1999859 1099882 199g947 十 i ） ； BloomfilterDemo 一 发 生 了 误 判 ： “ 发 生 了 以 判 ： 一 发 生 了 误 判 ： 一 误 判 的 数 量 ．
+            > ![示意图](./images/ch07-007.png)
 
     - debug源码分析下，看看hash函数
 
     - 布隆过滤器说明
       > <br>
       >
-      > ![示意图](./images/ch07-008.png)<br>图片文字（OCR）：非 法 请 求 ． 过 滤 99 ％ @ 布 隆 过 器 过 滤 器 误 判 ， 漏 掉 1 ％ 非 法 请 求 @ 返 回 查 询 失 败 ， 并 向 缓 存 中 缓 存 一 个 过 期 时 间 短 的 NULL O 缓 存 查 询 失 败 ， 互 斥 查 询 DB @ 数 据 库 D B 查 询 失 败 返 回 NULL @
+      > ![示意图](./images/ch07-008.png)
 
 - 家庭作业思考题：黑名单使用
-  > ![示意图](./images/ch07-009.png)<br>图片文字（OCR）：让 布 隆 过 滤 器 作 客 吏 用 就 0000000000000 《 不 存 在 茬 荐 后 更 新 过 滤 器 ， 新 庭 加 鼕 望 荐 现 颜 用 户 BloomFilter 黑 名 单 ， 存 在 说 明 准 荐 过 不 存 在 惬 送 複 频 洁 甲 户 抖 音 防 止 准 荐 生 视 频 ， 饿 了 么 防 止 准 荐 巪 优 惠 券 ， 准 荐 过 的 尽 景 别 在 生 0 准 荐 存 在 ． 不 北 送 准 荐 时 先 去 布 隆 泣 滤 器 判 断 ， 说 明 在 里 名 单 里 面 ， 已 经 准 荐 过 不 再 0 准 荐 就 是 新 视 频 ， 准 荐 给 用 F 并 更 新 进 布 隆 泣 滤 器 ， 防 止 下 次 生
+  > ![示意图](./images/ch07-009.png)
 
 ## 缓存击穿
 
@@ -215,7 +215,7 @@
 >
 > 其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
 >
-> ![示意图](./images/ch07-011.png)<br>图片文字（OCR）：pubtic St ring 9 （ St ring key) { String va tue = redis.get(key); / / 資 询 缓 存 if (vatue ！ = nult) { / / 缓 存 存 在 直 接 返 回 u rn } etse { / / 存 不 存 在 则 对 方 法 加 锁 / / 假 设 请 求 量 很 大 ， 缓 存 过 期 synchronized (TestFuture.ctass) { value = redis.get(key);// 再 Ä—i8redis if (value ！ 。 null) { / / 0 到 数 据 直 接 返 回 ret u rn value; } else { / / 二 次 0 询 缓 存 也 不 存 在 ， 直 接 va = dao.get(key); / / 数 据 缓 存 redis. setnx(key. t ime ） ； / / 返 回 ret u rn
+> ![示意图](./images/ch07-011.png)
 
 ### 案例
 
@@ -226,9 +226,9 @@
 - 是什么
 
   - 生产案例网址
-    > ![示意图](./images/ch07-012.png)<br>图片文字（OCR）：！ Re 卩 0 引 t00 “ 中 国 大 taobao.com 女 装 / 内 衣 巳 T zzwbuy 与 0 互 网 ， 何 “ ． CategOO•' ： 」 ava-Co.. 國 」 “ a 基 我 的 宝 物 车 囗 賣 收 夹 囗 囗 JVM 商 品 分 类 免 开 店 搜 索 囗 干 牛 卖 家 中 心 囗 囗 囗 boot-cloud 三 网 站 航 联 系 客 去 红 包 宝 Taobao 主 题 市 场 家 居 Q 岩 轮 火 机 新 连 衣 裙 四 件 0 00 一 《 0 时 尚 女 鞋 短 半 身 裙 里 士 外 0 行 车 记 录 仪 新 里 鞋 耳 机 时 尚 女 包 沙 左 天 猫 聚 划 算 天 猫 超 市 《 司 法 拍 卖 飞 猪 蘸 行 天 天 特 卖 淘 小 诵 造 新 货 苏 宁 易 淘 宝 心 选 母 婴 箪 装 好 房 租 赁 优 质 商 铺 智 能 生 活 Hi! zzwbuy 0 金 币 抵 涉 会 员 俱 乐 部
+    > ![示意图](./images/ch07-012.png)
     >
-    > ![示意图](./images/ch07-013.png)<br>图片文字（OCR）：桃 李 酵 母 面 包 早 餐 雩 盒 巧 克 力 多 口 小 食 品 网 纟 I 代 餐 蛋 糕 持 产 爆 款 w 多 囗 烁 元 0 早 天 新 过 保 桃 莩 工 厂 嵐 0 刂 吡 商 長 止 在 加 臨 划 0 ， 1 人 12 刂 后 束 。 0 尽 戌 买 ！ 事 店 动 ¥ 39 ． 80 ． 39 6 元 减 10 元 辽 扌 0 至 北 v 区 v 悛@包的 2 万 + 计 价 58121 圭 鑫 忧 v 汪 干 总 卜 分 19
+    > ![示意图](./images/ch07-013.png)
 
 - 问题，热点key突然失效导致了缓存击穿
 
@@ -247,7 +247,7 @@
   - redis数据类型选型
     > <br>
     >
-    > ![示意图](./images/ch07-014.png)<br>图片文字（OCR）：6379 > LPUSH jhS1 PI P2 P3 P4 P5 P6 P7 P8 P9 p10 127 0 0 1 ' lnte 10 6379 > LRANG E jhs1 0 5 27 ． 0 0 1 ） " p10 " 0 27 0 0 1 ' 6379 >
+    > ![示意图](./images/ch07-014.png)
 
   - springboot+redis实现高并发的聚划算业务V2
 
@@ -287,9 +287,9 @@
     - Bug和隐患说明
 
       - 热点key突然失效导致可怕的缓存击穿
-        > ![示意图](./images/ch07-015.png)<br>图片文字（OCR）：@postconstr、 uct public void iniOHS(){ [ 。 g ． info （ " 启 动 定 时 器 淘 宝 聚 划 算 功 能 模 拟 一 new Thr 、 ead(() 一 > { +DateUti1 .now()), 不 是 原 子 性 的 命 令 ， 存 在 热 点 缓 存 突 然 失 效 的 患 / / 拟 定 器 。 定 老 为 痔 / ‰ 霧 《 0 五 s 力 h le (true){ / / 殛 ， 过 以 读 9 痔 / ‰ ， 毋 上 勿 是 矽 巭 垆 / / 五 s 巨 st 7 u 头 奠 在 this.redisTemp1ate.de1ete(Constants.JHS KEY) ； this · redisTemp1ate ． opsFor 、 List() .1eftPushA11(Constants.JHS KEY, try name: "tl" { T1meLJnit.MINUTES.s1eep( tlmeout: 1 ） ； } catch (lnter 、 、 uptedExcept10n e) { e.pr 、 intStackTr 、 ace() Log.info("run 〕 hs 定 时 刷 新 ． ） .start(),
+        > ![示意图](./images/ch07-015.png)
         >
-        > ![示意图](./images/ch07-016.png)<br>图片文字（OCR）：@RequestMapping(va1ue " /pruduct/find" , method @APi0P “ ati 。 n （ " 按 照 分 页 和 每 页 显 示 容 量 ， 点 击 查 看 " ） public List&lt;Pr 、 oduct> find(int page, int size) { L1st&lt;Pr 、 oduct> 1ist=nu11; RequestMethod .GET) long star 、 t (page long end 、 + S 1 Z try { SIZe; / / 买 恸 五 s 巨 s 亡 过 为 有 0 《 cq 四 e 瑜 0 必 分 孬 list = this.r 、 LISt().range(Constants.JHS KEY, end); 热 点 ey 突 然 没 有 了 ， mysq 《 被 打 爆 了 ， 。 （ 丌 一 丌 ） 。 star 、 t, 0 1ectionLJti1s.tsEmpty(11st)) / / TO 羽 走 DB 前 Log.1nf0( } catch (Except10n (x) { / / 返 《 一 胡 々 是 re s ． 荪 [ og ． e 、 、 （ " exception: ex), //TODO 走 DB 孬 return list; 或 ： red 讠 s, 《 0 亡 讠 ' ou 亡
+        > ![示意图](./images/ch07-016.png)
 
         - delete命令执行的一瞬间有空隙，其它请求线程继续找Redis为null
 
@@ -298,7 +298,7 @@
       - 复习again
         > <br>
         >
-        > ![示意图](./images/ch07-017.png)<br>图片文字（OCR）：缓 存 问 题 缓 存 更 新 方 式 缓 存 不 一 致 缓 存 穿 透 缓 存 击 穿 缓 存 雪 崩 产 生 原 因 数 据 变 更 、 缓 存 时 效 性 同 步 更 新 失 败 、 异 步 更 新 恶 意 攻 击 热 点 key 失 效 缓 存 扌 圭 掉 解 决 方 案 同 步 更 新 、 失 效 更 新 、 异 步 更 新 、 定 时 更 新 增 加 重 试 、 补 偿 任 务 、 最 终 一 致 空 对 象 缓 存 、 bloomfilter 过 滤 器 互 斥 更 新 、 随 机 退 避 、 差 异 失 效 时 间 快 速 失 败 熔 断 、 主 从 模 式 、 集 群 模 式
+        > ![示意图](./images/ch07-017.png)
 
       - 最终目的
 
@@ -311,12 +311,12 @@
         >
         > 其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
         >
-        > ![示意图](./images/ch07-011.png)<br>图片文字（OCR）：pubtic St ring 9 （ St ring key) { String va tue = redis.get(key); / / 資 询 缓 存 if (vatue ！ = nult) { / / 缓 存 存 在 直 接 返 回 u rn } etse { / / 存 不 存 在 则 对 方 法 加 锁 / / 假 设 请 求 量 很 大 ， 缓 存 过 期 synchronized (TestFuture.ctass) { value = redis.get(key);// 再 Ä—i8redis if (value ！ 。 null) { / / 0 到 数 据 直 接 返 回 ret u rn value; } else { / / 二 次 0 询 缓 存 也 不 存 在 ， 直 接 va = dao.get(key); / / 数 据 缓 存 redis. setnx(key. t ime ） ； / / 返 回 ret u rn
+        > ![示意图](./images/ch07-011.png)
 
       - 差异失效时间
         > 差异失效时间
         >
-        > ![示意图](./images/ch07-018.png)<br>图片文字（OCR）：如 何 解 决 缓 存 击 穿 1 新 建 开 辟 两 块 缓 存 ， 主 A 从 B, 先 更 新 B 再 更 新 A ， 严 格 照 这 个 顺 序 。 2 查 询 先 查 询 主 缓 存 A ， 如 果 A 没 有 （ 消 失 或 者 失 效 了 ） 再 查 询 从 缓 存 B 。 定 时 更 新 从 缓 存 B 定 时 更 新 主 缓 存 A
+        > ![示意图](./images/ch07-018.png)
 
       - JHSTaskService
         > **package**com.atguigu.redis7.service;<br><br>**import**cn.hutool.core.date.DateUtil;<br>**import**com.atguigu.redis7.entities.Product;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**javax.annotation.PostConstruct;<br>**import**java.util.ArrayList;<br>**import**java.util.List;<br>**import**java.util.Random;<br>**import**java.util.concurrent.TimeUnit;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:26<br> */<br>*@Service<br>@Slf4j<br>**public class**JHSTaskService<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***偷个懒不加**mybatis**了，模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*******@return<br>*****/<br>***private**List&lt;Product> getProductsFromMysql() {<br>        List&lt;Product> list=**new**ArrayList<>();<br>        **for**(**int**i = 1; i <=20; i++) {<br>            Random rand = **new**Random();<br>            **int**id= rand.nextInt(10000);<br>            Product obj=**new**Product((**long**) id,**"product"**+i,i,**"detail"**);<br>            list.add(obj);<br>        }<br>        **return**list;<br>    }<br><br>    *//@PostConstruct<br>***public void**initJHS(){<br>        ***log***.info(**"****启动定时器淘宝聚划算功能模拟****.........."**+ DateUtil.*now*());<br>        **new**Thread(() -> {<br>            *//**模拟定时器，定时把数据库的特价商品，刷新到**redis**中<br>***while**(**true**){<br>                *//**模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*List&lt;Product> list=**this**.getProductsFromMysql();<br>                *//**采用**redis list**数据结构的**lpush**来实现存储<br>***this**.**redisTemplate**.delete(***JHS_KEY***);<br>                *//lpush**命令<br>***this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY***,list);<br>                *//**间隔一分钟 执行一遍<br>***try**{ TimeUnit.***MINUTES***.sleep(1); } **catch**(InterruptedException e) { e.printStackTrace(); }<br><br>                ***log***.info(**"runJhs****定时刷新****.............."**);<br>            }<br>        },**"t1"**).start();<br>    }<br><br>    @PostConstruct<br>    **public void**initJHSAB(){<br>        ***log***.info(**"****启动****AB****定时器计划任务淘宝聚划算功能模拟****.........."**+DateUtil.*now*());<br>        **new**Thread(() -> {<br>            *//**模拟定时器，定时把数据库的特价商品，刷新到**redis**中<br>***while**(**true**){<br>                *//**模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*List&lt;Product> list=**this**.getProductsFromMysql();<br>                *//**先更新**B**缓存<br>***this**.**redisTemplate**.delete(***JHS_KEY_B***);<br>                **this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY_B***,list);<br>                **this**.**redisTemplate**.expire(***JHS_KEY_B***,20L,TimeUnit.***DAYS***);<br>                *//**再更新**A**缓存<br>***this**.**redisTemplate**.delete(***JHS_KEY_A***);<br>                **this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY_A***,list);<br>                **this**.**redisTemplate**.expire(***JHS_KEY_A***,15L,TimeUnit.***DAYS***);<br>                *//**间隔一分钟 执行一遍<br>***try**{ TimeUnit.***MINUTES***.sleep(1); } **catch**(InterruptedException e) { e.printStackTrace(); }<br><br>                ***log***.info(**"runJhs****定时刷新双缓存****AB****两层****.............."**);<br>            }<br>        },**"t1"**).start();<br>    }<br>}<br><br>
@@ -325,5 +325,5 @@
         > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.entities.Product;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.util.CollectionUtils;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**java.util.List;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:29<br> */<br>*@RestController<br>@Slf4j<br>@Api(tags = **"****聚划算商品列表接口****"**)<br>**public class**JHSProductController<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***分页查询：在高并发的情况下，只能走**redis**查询，走**db**的话必定会把**db**打垮<br>*******@param******page<br>*********@param******size<br>*********@return<br>*****/<br>*@RequestMapping(value = **"/pruduct/find"**,method = RequestMethod.***GET***)<br>    @ApiOperation(**"****按照分页和每页显示容量，点击查看****"**)<br>    **public**List&lt;Product> find(**int**page, **int**size) {<br>        List&lt;Product> list=**null**;<br><br>        **long**start = (page - 1) * size;<br>        **long**end = start + size - 1;<br><br>        **try**{<br>            *//**采用**redis list**数据结构的**lrange**命令实现分页查询<br>*list = **this**.**redisTemplate**.opsForList().range(***JHS_KEY***, start, end);<br>            **if**(CollectionUtils.*isEmpty*(list)) {<br>                *//****TODO******走******DB******查询<br>***}<br>            ***log***.info(**"****查询结果：****{}"**, list);<br>        } **catch**(Exception ex) {<br>            *//**这里的异常，一般是**redis**瘫痪 ，或**redis**网络**timeout<br>****log***.error(**"exception:"**, ex);<br>            *//****TODO******走******DB******查询<br>***}<br><br>        **return**list;<br>    }<br><br>    @RequestMapping(value = **"/pruduct/findab"**,method = RequestMethod.***GET***)<br>    @ApiOperation(**"****防止热点****key****突然失效，****AB****双缓存架构****"**)<br>    **public**List&lt;Product> findAB(**int**page, **int**size) {<br>        List&lt;Product> list=**null**;<br>        **long**start = (page - 1) * size;<br>        **long**end = start + size - 1;<br>        **try**{<br>            *//**采用**redis list**数据结构的**lrange**命令实现分页查询<br>*list = **this**.**redisTemplate**.opsForList().range(***JHS_KEY_A***, start, end);<br>            **if**(CollectionUtils.*isEmpty*(list)) {<br>                ***log***.info(**"=========A****缓存已经失效了，记得人工修补，****B****缓存自动延续****5****天****"**);<br>                *//**用户先查询缓存**A(**上面的代码**)**，如果缓存**A**查询不到（例如，更新缓存的时候删除了），再查询缓存**B<br>***this**.**redisTemplate**.opsForList().range(***JHS_KEY_B***, start, end);<br>                *//****TODO******走******DB******查询<br>***}<br>            ***log***.info(**"****查询结果：****{}"**, list);<br>        } **catch**(Exception ex) {<br>            *//**这里的异常，一般是**redis**瘫痪 ，或**redis**网络**timeout<br>****log***.error(**"exception:"**, ex);<br>            *//****TODO******走******DB******查询<br>***}<br>        **return**list;<br>    }<br>}
 
 ## 总结
-> ![示意图](./images/ch07-019.png)<br>图片文字（OCR）：缓 存 问 题 缓 存 更 新 方 式 缓 存 不 一 致 缓 存 穿 透 缓 存 击 穿 缓 存 雪 崩 产 生 原 因 数 据 变 更 、 缓 存 时 效 性 同 步 更 新 失 败 、 异 步 更 新 恶 意 攻 击 热 点 key 失 效 缓 存 扌 圭 掉 解 决 方 案 同 步 更 新 、 失 效 更 新 、 异 步 更 新 、 定 时 更 新 增 加 重 试 、 补 偿 任 务 、 最 终 一 致 空 对 象 缓 存 、 bloomfilter 过 滤 器 互 斥 更 新 、 随 机 退 避 、 差 异 失 效 时 间 快 速 失 败 熔 断 、 主 从 模 式 、 集 群 模 式
+> ![示意图](./images/ch07-019.png)
 

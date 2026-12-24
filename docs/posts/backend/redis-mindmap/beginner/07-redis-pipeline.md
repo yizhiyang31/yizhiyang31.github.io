@@ -13,7 +13,7 @@
 > | Redis是一种基于客户端-服务端模型以及请求/响应协议的TCP服务。一个请求会遵循以下步骤：1 客户端向服务端发送命令分四步(发送命令→命令排队→命令执行→返回结果)，并监听Socket返回，通常以阻塞模式等待服务端响应。2 服务端处理命令，并将结果返回给客户端。**上述两步称为：Round Trip Time(简称RTT,数据包往返于两端的时间)，问题笔记最下方** |
 > | --- |
 >
-> ![示意图](./images/ch07-001.png)<br>图片文字（OCR）：Redis 客 户 端 与 服 务 端 的 交 互 模 型 Client cmd cmd cmd Red is Server exec exec exec
+> ![示意图](./images/ch07-001.png)
 >
 > | 如果同时需要执行大量的命令，那么就要等待上一条命令应答后再执行，这中间不仅仅多了RTT（Round Time Trip），而且还频繁调用系统IO，发送网络请求，同时需要redis调用多次read()和write()系统方法，系统方法会将数据从用户态转移到内核态，这样就会对进程上下文有比较大的影响了，性能不太好，o(╥﹏╥)o |
 > | --- |
@@ -24,7 +24,7 @@
 > | 管道(pipeline)可以一次性发送多条命令给服务端，服务端依次处理完完毕后，通过一条响应一次性将结果返回，通过减少客户端与redis的通信次数来实现降低往返延时时间。pipeline实现的原理是队列，先进先出特性就保证数据的顺序性。 |
 > | --- |
 >
-> ![示意图](./images/ch07-002.png)<br>图片文字（OCR）：Redis pipeline 的 交 互 模 型 Client c 忉 cmd cmd Client Buffer 1 1 Redis Server 刁 “ ， ， send 硭 / t, resu/t,
+> ![示意图](./images/ch07-002.png)
 
 #### 引出管道这个概念
 
@@ -43,7 +43,7 @@
 ## 案例演示
 
 ### 当堂演示
-> ![示意图](./images/ch07-003.png)<br>图片文字（OCR）：[ rootazyy myredis] # ls 一 I cmd. txt rw- r- 一 r- 一 1 root root 87 11 月 18 root@zz m redis # rootazyy my re IS] # cat cm 生 txt et k100 v100 et k200 v200 set k300 name haha set k300 age 20 set k300 ender mal [ r00 azyy my re IS]# ca cm 生 × Wa rnln US1n a asswor WI ata trans e r re 生 Wa1t1ng 0 r Last reply received from se rve r. 0 ， lies: 5 [ r00 azyy my re IS]# re IS- C 1 一 a 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > 127 ． 0 ． 0 ． 1 ： 6379 > 11 ： 34 cmd. txt redis- cli 一 a 111111 一 u 0 10n on t e ast rep y. 111111 _ PIPe e command interface may not be safe. Wa rnlng: " v100 " " haha" Using a password with get k100 hget k300 name 0 一 u' option on the command line interface may not be safe.
+> ![示意图](./images/ch07-003.png)
 
 ## 小总结
 

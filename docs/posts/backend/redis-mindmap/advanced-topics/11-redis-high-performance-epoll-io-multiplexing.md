@@ -72,19 +72,19 @@
 >
 > Redis利用epoll来实现IO多路复用，将连接信息和事件放到队列中，一次放到文件事件分派器，事件分派器将事件分发给事件处理器。
 >
-> ![示意图](./images/ch11-001.png)<br>图片文字（OCR）：scoket scoket t keyvalu scoket get k 定 AE READABL AE READABL AE WRITABLE AE READABL ℃ 多 路 用 (epoll) Redis 事 件 sl s2 事 件 派 发 器 连 接 应 答 处 理 器 命 今 请 求 处 理 器 命 令 回 复 处 理 器
+> ![示意图](./images/ch11-001.png)
 >
 > | Redis 是跑在单线程中的，所有的操作都是按照顺序线性执行的，但是由于读写操作等待用户输入或输出都是阻塞的，所以 I/O 操作在一般情况下往往不能直接返回，这会导致某一文件的 I/O 阻塞导致整个进程无法对其它客户提供服务，而 I/O 多路复用就是为了解决这个问题而出现 所谓 I/O 多路复用机制，就是说通过一种机制，可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或写就绪），能够通知程序进行相应的读写操作。这种机制的使用需要 select 、 poll 、 epoll 来配合。多个连接共用一个阻塞对象，应用程序只需要在一个阻塞对象上等待，无需阻塞等待所有连接。当某条连接有新的数据可以处理时，操作系统通知应用程序，线程从阻塞状态返回，开始进行业务处理。 Redis 服务采用 Reactor 的方式来实现文件事件处理器（每一个网络连接其实都对应一个文件描述符） Redis基于Reactor模式开发了网络事件处理器，这个处理器被称为文件事件处理器。它的组成结构为4部分：多个套接字、IO多路复用程序、文件事件分派器、事件处理器。因为文件事件分派器队列的消费是单线程的，所以Redis才叫单线程模型 |
 > | --- |
 
 ### 参考《Redis 设计与实现》
-> ![示意图](./images/ch11-002.png)<br>图片文字（OCR）：12 ． 1 文 件 事 件 Red is 基 于 Rea （ tor 模 式 开 发 了 自 己 的 网 络 事 件 处 理 器 ： 这 个 处 理 器 被 称 为 文 件 事 亻 牛 处 理 器 (file event hand ler) 」 文 件 事 件 处 理 器 使 ，电?é砻垂@也] （ 。 。 ltiplexing ） 程 序 来 同 时 监 听 多 个 套 接 字 ， 并 根 据 套 接 字 目 前 执 行 的 任 务 来 为 套 接 字 关 联 不 同 的 事 件 处 理 器 。 」 当 被 监 听 的 套 接 字 准 备 好 执 行 连 接 应 答 (accept) 、 读 取 （ read ） 、 写 入 (write) 、 关 闭 (close) 等 操 亻 乍 时 ， 与 操 亻 乍 相 对 应 的 文 件 事 件 就 会 产 生 ， 这 时 文 件 事 件 处 理 器 就 会 调 用 套 接字之国罖宓@@壅0处@唑卜处理这些事 件 · 虽 然 文 件 事 件 处 理 器 以 单 线 程 方 式 运 行 ， 但 通 过 使 用 丨 ／ O 多 路 复 用 程 序 来 监 听 多 个 套 接 字 ， 文 件 事 件 处 理 器 既 实 现 高 性 能 的 网 络 通 信 模 型 又 可 以 很 好 地 与 Red is 服 务 器 中 其 他 同 样 以 单 线 程 方 式 运 行 的 模 块 进 行 对 接 《 这 保 持 了 Red is 内 螂@@] 设 计 的 简 单 性 。
+> ![示意图](./images/ch11-002.png)
 
 #### 结论
 > | 从Redis6开始，将网络数据读写、请求协议解析通过多个IO线程的来处理 ，对于真正的命令执行来说，仍然使用单线程操作，一举两得，便宜占尽！！！ o(￣▽￣)ｄ |
 > | --- |
 >
-> ![示意图](./images/ch11-003.png)<br>图片文字（OCR）：Redis 6 ℃ 多 纟 戋 不 呈 鱼 和 熊 掌 兼 得 多 个 ℃ 线 程 解 决 网 络 ℃ 问 题 多 线 程 红 利 单 个 工 作 纟 呈 保 证 线 程 安 全 高 性 能 单 线 程 红 利
+> ![示意图](./images/ch11-003.png)
 
 ### 从吃米线开始，读读read...
 
@@ -193,9 +193,9 @@
 > | 当用户进程调用了recvfrom这个系统调用，kernel就开始了IO的第一个阶段：准备数据（对于网络IO来说，很多时候数据在一开始还没有到达。比如，还没有收到一个完整的UDP包。这个时候kernel就要等待足够的数据到来）。这个过程需要等待，也就是说数据被拷贝到操作系统内核的缓冲区中是需要一个过程的。而在用户进程这边，整个进程会被阻塞（当然，是进程自己选择的阻塞）。当kernel一直等到数据准备好了，它就会将数据从kernel中拷贝到用户内存，然后kernel返回结果，用户进程才解除block的状态，重新运行起来。所以，**BIO的特点就是在IO执行的两个阶段都被block了。** |
 > | --- |
 >
-> ![示意图](./images/ch11-004.png)<br>图片文字（OCR）：recvfrom() 0 本 i 司 条 缺 少 述 图 ， 补 充 相 关 内 夻 i 司 条 更 ， 还 能 抉 涑 升 ， 紧 来 吧 ！ 本 用 于 从 （ 已 连 接 ） 上 接 牧 据 ， 捕 获 据 发 送 湃 的 地 址 。 中 文 名 recvfrom() 接 收 一 个 訕 掘 # 1 呆 存 源 她 量 支 持 协 议 socket IJDP/TCP
+> ![示意图](./images/ch11-004.png)
 >
-> ![示意图](./images/ch11-005.png)<br>图片文字（OCR）：应 用 程 序 进 程 阻 塞 于 recvfrom 的 调 用 处 理 数 报 < - 内 核 数 报 准 备 好 开 始 复 制 数 啹 报 返 回 成 功 指 示 - 复 制 完 成 沮 塞 式 《 / 0 模 型 等 待 数 据 内 核 醒 程 将 数 据 从 内 核 制 到 用 户 空 间 等 待 期 闾 ， 应 用 程 序 让 出 CPtJ, 进 入 箐 待 队 列
+> ![示意图](./images/ch11-005.png)
 
 - 先演示accept
 
@@ -317,7 +317,7 @@
     - 在阻塞式 I/O 模型中，应用程序在从调用 recvfrom 开始到它返回有数据报准备好这段时间是阻塞的，<br>recvfrom返回成功后，应用进程才能开始处理数据报。
 
   - 阻塞式IO小总结
-    > ![示意图](./images/ch11-007.png)<br>图片文字（OCR）：阻 塞 式 I/O 发 起 非 阻 塞 式 I/O I/O 复 用 信 号 驱 动 | ℃ 异 步 I/O 将 数 从 内 核 尥 制 到 用 户 空 间 处 理 两 个 阶 段 第 一 阶 段 处 理 不 同 ， 第 二 阶 段 处 理 相 同 （ 阻 塞 于 rec 。 m 调 用 〕 5 种 《 / 0 模 型 的 比 较
+    > ![示意图](./images/ch11-007.png)
 
   - 思考
 
@@ -327,7 +327,7 @@
 > | 当用户进程发出read操作时，如果kernel中的数据还没有准备好，那么它并不会block用户进程，而是立刻返回一个error。从用户进程角度讲 ，它发起一个read操作后，并不需要等待，而是马上就得到了一个结果。用户进程判断结果是一个error时，它就知道数据还没有准备好，于是它可以再次发送read操作。一旦kernel中的数据准备好了，并且又再次收到了用户进程的system call，那么它马上就将数据拷贝到了用户内存，然后返回。**所以，NIO特点是用户进程需要不断的主动询问内核数据准备好了吗？一句话，用轮询替代阻塞！** |
 > | --- |
 >
-> ![示意图](./images/ch11-008.png)<br>图片文字（OCR）：进 程 反 调 田 recvfrom* 待 返 回 成 功 指 示 应 用 程 序 系 统 啁 用 EWOULDBLOCK 系 统 调 田 EWOULDBLOCK 系 统 啁 用 EWOULDBLOCK 系 统 调 用 返 回 功 指 示 处 理 数 庭 报 < - 菲 阻 塞 式 | / 0 模 型 虍 不 断 用 r “ 00m 轮 直 是 台 有 赦 报 甾 好 ． 轮 涧 崩 回 凸 用 C 以 J 数 庭 报 准 备 好 始 制 数 庭 报 核 制 到 用 户 空 间
+> ![示意图](./images/ch11-008.png)
 
 - 先把面试回答拿下
   > 在NIO模式中，一切都是非阻塞的：
@@ -347,7 +347,7 @@
   - 上述以前的socket是阻塞的，另外开发一套API
     > <br>
     >
-    > ![示意图](./images/ch11-009.png)<br>图片文字（OCR）：」 3u3 n 《 囗 」 3M3 niO Ch an n e 」 3M3 n i 0 C03 「 S 引 」 3M3 n i 0 」 niO 蒯 e 」 niO 蒯 3 ib 凵 怩 」 n 虍 蒯 sgi AsynchronousChannelGroup AsynchronousFiIeChannel AsynchronousSe 「 花「s0Ck引C03nn引 AsynchronousSocketChannel Ch an n els 日 atag 阉 mChann 引 FiI eCh an n 引 FiIeChanneLMapMOde FiI e LO ck MembershipKey Pipe Si n kCh an n 引 Pi SO 凵 rce Ch an n 引 SeI e ctabl e Ch an n 引 SelectionKey SeI e cto 「 Se 「 花「s0Ck引C03nn引 SocketChanneI Class SelectableChannel 」 ava-lang OöJect 」 ava_niO_cnannelS_SPi jaVa_nlO_Cnannel AII lmplemented lnterfaces ： 2103 ， 嵐 匕 02103 Direct Known SubcIasses ： östractlnterruptiölecnannel SelectaöleCnannel 1 ， Ch nn 1 Interruptib1eChanne1 址 匕 r c 匕 5 1 c 匕 bI Ch n 1 p 飞 止 过 c bs 亡 r c 匕 c1 巴 X 匕 巴 应 匕 C 匕 ln 匕 巴 mp1 巴 m 巴 n 匕 Ch nn 1 p 匕 b1 巴 Ch nn 巴 1 Achannel 5 1 c 。 r ． № order to be used 、 selector ， an 0f class must first be registered the g met represents the channel's regstration 、 xith the selector. Once registered 、 xith a selector ， a channel registered until it deregistered. This involves deallo theselector.
+    > ![示意图](./images/ch11-009.png)
 
     - ServerSocketChannel
 
@@ -384,7 +384,7 @@
     - 如何用单线程处理大量的链接？
 
   - 非阻塞式IO小总结
-    > ![示意图](./images/ch11-010.png)<br>图片文字（OCR）：阻 塞 式 I/O 非 阻 塞 式 I/O 检 查 检 查 检 查 阻 塞 I/O 复 用 信 号 驱 动 | ℃ 异 步 I/O 处 理 两 个 阶 段 将 数 从 内 核 尥 制 到 用 户 空 间 第 一 阶 段 处 理 不 同 ， 第 二 阶 段 处 理 相 同 （ 阻 塞 于 rec 。 m 调 用 〕 5 种 《 / 0 模 型 的 比 较
+    > ![示意图](./images/ch11-010.png)
 
 #### IO Multiplexing（IO多路复用）
 
@@ -393,7 +393,7 @@
   - 词牌
     > <br>
     >
-    > ![示意图](./images/ch11-011.png)<br>图片文字（OCR）：BaidäN 首 页 秒 丬 董 百 科 特 色 百 科 多 路 复 厍 用 户 进 入 词 纟 收 藏 242 》 1 多 路 复 用 或 计 算 枳 网 络 系 统 中 ， 的 带 富 或 往 往 会 大 于 传 输 单 一 信 号 的 求 ， 为 了 有 效 地 利 用 个 同 时 传 输 多 路 信 号 ， 这 就 罡 所 诣 的 多 路 复 用 技 术 （ M 酣 0 “ ing ） 。 采 用 多 路 复 用 技 术 能 把 多 个 信 号 组 含 起 来 在 一 条 上 进 行 传 输 ， 在 远 距 离 传 输 时 可 大 大 壭 省 的 安 装 和 维 护 。 频 分 多 路 复 用 FDM (Frequency Division M 酣 ip xing ） 和 时 分 多 路 复 ,*TDM (Time Division M 酣 ip xing ） 罡 两 种 品 常 用 的 多 复 用 技 术 。 中 文 名 外 文 名 多 路 用 Multiplexing 用 字 科 籁 分 、 频 分 、 时 分 、 码 分 多 路 用
+    > ![示意图](./images/ch11-011.png)
 
   - 模型
     > I/O多路复用在英文中其实叫 I/O multiplexing
@@ -404,20 +404,20 @@
     >
     > I/O multiplexing 这里面的 multiplexing 指的其实是在单个线程通过记录跟踪每一个Sock(I/O流)的状态来同时管理多个I/O流. 目的是尽量多的提高服务器的吞吐能力。
     >
-    > ![示意图](./images/ch11-013.png)<br>图片文字（OCR）：Time division multiplexing [ n 地 足
+    > ![示意图](./images/ch11-013.png)
     >
     > 大家都用过nginx，nginx使用epoll接收请求，ngnix会有很多链接进来， epoll会把他们都监视起来，然后像拨开关一样，谁有数据就拨向谁，然后调用相应的代码处理。redis类似同理
 
   - FileDescriptor
     > 文件描述符（File descriptor）是计算机科学中的一个术语，是一个用于表述指向文件的引用的抽象化概念。文件描述符在形式上是一个非负整数。实际上，它是一个索引值，指向内核为每一个进程所维护的该进程打开文件的记录表。当程序打开一个现有文件或者创建一个新文件时，内核向进程返回一个文件描述符。在程序设计中，一些涉及底层的程序编写往往会围绕着文件描述符展开。但是文件描述符这一概念往往只适用于UNIX、Linux这样的操作系统。
     >
-    > ![示意图](./images/ch01-011.png)<br>图片文字（OCR）：率 lnstances Of the fi[e descr 、 讠 亡 引 、 c 饭 IS s S e rve as an opaque hand[e 率 亡 0 the under 、 [ying machine-spectfic structure representing an 0 n fi[e, an 0 n socket, 率 u S {@L FiLeInputStream 率 舁 〕 >A [ 讠 ca 亡 讠 巧 s h 0 u [ d no 亡 @g_u_tt_g_c pavani Dtwanj1 @5_@n_C_g JDKI · 9 0 S 0 rC 0 Sink Of bytes. a fi[e descr 、 亡 引 、 is 亡 0 0 、 eate a {@《也n々 Fi [ eOutputStream} 亡 0 contain 讠 亡 ． create their own fi[e descr 、 亡 引 、 s ． public final class Fi1eDescr 、 iptor 、 int fd; private long handle; private private C10seab1e parent; L1st&lt;C10seab1e> otherparents; private boolean closed ； private
+    > ![示意图](./images/ch01-011.png)
 
   - IO多路复用
     > | IO multiplexing就是我们说的select，poll，epoll，有些技术书籍也称这种IO方式为event driven IO事件驱动IO。就是通过一种机制，一个进程可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或者写就绪），能够通知程序进行相应的读写操作。可以基于一个阻塞对象并同时在多个描述符上等待就绪，而不是使用多个线程(每个文件描述符一个线程，每次new一个线程)，这样可以大大节省系统资源。所以，I/O 多路复用的特点是通过一种机制一个进程能同时等待多个文件描述符而这些文件描述符（套接字描述符）其中的任意一个进入读就绪状态，select，poll，epoll等函数就可以返回。 |
     > | --- |
     >
-    > ![示意图](./images/ch11-014.png)<br>图片文字（OCR）：应 用 程 序 系 統 涯 用 讲 程 受 阻 于 s 引 ect 调 总 。 等 待 可 能 多 个 套 接 字 孑 中 任 一 个 变 为 可 读 返 回 可 读 条 件 系 嶙 调 用 敢 诓 制 到 应 用 缓 冲 区 期 间 进 程 俐 不 丿 O 复 用 模 型 数 庭 报 准 备 好 0 制 完 成 “ ， 淵 用 胆 塞 与 多 等 待 数 嘱 个 文 碰 述 符 L, 等 待 有 麾 报 准 耳 梅 赦 庭 从 内 核 制 到 用 户 空 间
+    > ![示意图](./images/ch11-014.png)
 
 - 说人话
   > 模拟一个tcp服务器处理30个客户socket，一个监考老师监考多个学生，谁举手就应答谁。
@@ -443,7 +443,7 @@
     >
     > Redis利用epoll来实现IO多路复用，将连接信息和事件放到队列中，依次放到事件分派器，事件分派器将事件分发给事件处理器。
     >
-    > ![示意图](./images/ch11-015.png)<br>图片文字（OCR）：凿 妾 应 答 处 理 器 事 件 派 发 器 t key scoket scoket scoket DABL 定 AE R AE READAB | 0 多 路 复 用 (epcll) AE WRIT BLE DABL Redis 队 列 SS s2
+    > ![示意图](./images/ch11-015.png)
     >
     > | Redis 服务采用 Reactor 的方式来实现文件事件处理器（每一个网络连接其实都对应一个文件描述符） 所谓 I/O 多路复用机制，就是说通过一种机制，可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或写就绪），能够通知程序进行相应的读写操作。这种机制的使用需要 select 、 poll 、 epoll 来配合。多个连接共用一个阻塞对象，应用程序只需要在一个阻塞对象上等待，无需阻塞等待所有连接。当某条连接有新的数据可以处理时，操作系统通知应用程序，线程从阻塞状态返回，开始进行业务处理。 |
     > | --- |
@@ -456,7 +456,7 @@
       >
       > Reactor 模式，是指通过一个或多个输入同时传递给服务处理器的服务请求的事件驱动处理模式。服务端程序处理传入多路请求，并将它们同步分派给请求对应的处理线程，Reactor 模式也叫 Dispatcher 模式。即 I/O 多了复用统一监听事件，收到事件后分发(Dispatch 给某进程)，是编写高性能网络服务器的必备技术。===笔记最下方还有！
       >
-      > ![示意图](./images/ch11-016.png)<br>图片文字（OCR）：Client M(Event) 请 求 (Event) | Client *(Event) Client 应 用 程 序 ServiceHandler eventDispatch Reactor Dispatch Dis 处 理 线 程 EventHandler eventHandle 处 理 线 程 EventHandler eventHandle EventH andler eventHandle
+      > ![示意图](./images/ch11-016.png)
       >
       > Reactor 模式中有 2 个关键组成：
       >
@@ -467,7 +467,7 @@
     - 每一个网络连接其实都对应一个文件描述符
       > <br>
       >
-      > ![示意图](./images/ch11-017.png)<br>图片文字（OCR）：。 00
+      > ![示意图](./images/ch11-017.png)
       >
       > | Redis 服务采用 Reactor 的方式来实现文件事件处理器（每一个网络连接其实都对应一个文件描述符） Redis基于Reactor模式开发了网络事件处理器，这个处理器被称为文件事件处理器。它的组成结构为4部分：多个套接字、IO多路复用程序、文件事件分派器、事件处理器。因为文件事件分派器队列的消费是单线程的，所以Redis才叫单线程模型 |
       > | --- |
@@ -475,14 +475,14 @@
 - select, poll, epoll 都是I/O多路复用的具体的实现
 
   - C语言struct结构体语法简介
-    > ![示意图](./images/ch10-017.png)<br>图片文字（OCR）：定 义 结 构 六 了 违 叟 纭 》 0 您 必 须 底 甲 struct'ä, struct 语 钔 又 了 一 个 包 念 多 个 成 的 新 的 数 类 型 Struct type_name { member typel member namel, member type2 m 已 b 巴 「 name2, member type3 member name3, } object n 已 me S , struct 的 如 下 ： type name 结 类 型 的 称 ， member typel member namel 是 旀 惬 的 壹 量 义 比 如 inti; 者 float f; 者 其 他 有 效 的 壹 量 “ 又 的 昆 · 后 一 0 分 号 之 前 ， 您 可 以 唱 一 0 多 0 壹 量 是 可 的 ： 下 面 是 声 明 一 类 型 800ks ， 壹 量 六 book ： 300k5 t tle [ 52 ] ； autho 「 [ 52 ] ； subject[løø]; book d ； } b00
+    > ![示意图](./images/ch10-017.png)
     >
-    > ![示意图](./images/ch10-018.png)<br>图片文字（OCR）：typedef 关 腱 字 下 面 是 一 种 管 望 的 义 纭 的 方 您 可 以 为 创 的 类 型 一 个 别 。 例 如 ： typedef } 800k5 「 300k5 t00 [ 52 ] ； sub 〕 已 匚 [ 122 ] ； 000k 1d ； 现 在 ， 您 可 以 直 底 甲 。 来 过 E 类 型 的 变 量 而 不 需 底 用 struct 关 字 ： 下 面 是 例 ： 300ks 800k1J 3D0k2 ；
+    > ![示意图](./images/ch10-018.png)
 
   - select方法
 
     - Linux官网或者man
-      > ![示意图](./images/ch11-018.png)<br>图片文字（OCR）：select( int nfds, fd set fd set fd set struct *readfds ， *writefds ， *exceptfds ， timeval *timeout ） ； ／ / nfds ． 监 控 的 文 件 描 述 符 集 里 最 大 文 件 描 述 符 加 1 / / readfds: 监 控 有 读 数 据 到 达 文 件 描 述 符 集 合 ， 传 入 传 出 参 数 监 控 写 数 据 到 达 文 件 描 述 符 集 合 ， 传 入 传 出 参 数 / / writefds ： 监 控 异 常 发 生 达 文 件 描 述 符 集 合 ， 传 入 传 出 参 数 ／ / exceptfds ： / / timeout ： 定 时 阻 塞 监 控 时 间 ， 3 种 情 况 / / 1 NULL ， 永 远 等 下 去 等 待 固 定 时 间 ／ / 2 设 置 timeval. / / 3 ． 设 置 timeva 《 里 时 间 均 为 0 ， 检 查 描 述 字 后 立 即 返 回 ， 轮 询
+      > ![示意图](./images/ch11-018.png)
       >
       > | select 函数监视的文件描述符分3类，分别是readfds、writefds和exceptfds，将用户传入的数组拷贝到内核空间 调用后select函数会阻塞，直到有描述符就绪（有数据 可读、可写、或者有except）或超时（timeout指定等待时间，如果立即返回设为null即可），函数返回。 当select函数返回后，可以通过遍历fdset，来找到就绪的描述符。 |
       > | --- |
@@ -492,24 +492,24 @@
       - select是第一个实现 (1983 左右在BSD里面实现)
 
     - 用户态我们自己写的java代码思想
-      > ![示意图](./images/ch11-019.png)<br>图片文字（OCR）：/ 艹 率 s “ 亡 真 它 是 炖 毋 产 专 劳 垒 d 007 每 一 ． 然 oc 亡 应 ， 安 愆 、 r 囗 y 巨 s 亡 吻 的 那 ' 个 丿 贝 了 内 茂 率 内 态 夹 孬 办 树 为 毋 丆 下 为 c 亡 走 00 为 之 走 专 毋 内 鋈 的 ， ， 所 考 贝 到 0 率 过 办 籽 的 ： 伢 小 孱 一 一 直 毋 户 态 桠 内 榄 切 蒺 了 h le (true) { for (socketchannel element SOC 々 e 亡 廴 讠 s 亡 ） { int r 、 ead element · 、 ead(byteBuffer) , 主f0 、 ead > 9 ） system.out.pr 、 intln( byteBuffer.f11P(); 一 读 取 数 据 ： 、 ead) ； byte[] bytes = new byte[r 、 ead]; byteBuffer.get(bytes); System.out.pr 、 lntln(new Str 、 ing(bytes)), byteBuffer.c1ear 、 (), socketchannel socketchannel if(socketchannel ！ = null) system.out.pr 、 lntln( ser 、 ver 、 socket · accept() , 一 成 功 连 接 ： " ） ； socketChanne1 · conflgur 、 eB10ck1ng(fa1se) ； soc 々 e 亡 廴 add(socketchannel); system.out.pr 、 lntln( -socketList size: +socketList.size()),
+      > ![示意图](./images/ch11-019.png)
 
     - C语言代码
-      > ![示意图](./images/ch11-020.png)<br>图片文字（OCR）：分 析 s 引 e 〔 t 丕 数 的 执 行 流 程 。 s 引 e 〔 t 是 一 一 个 阻 丕 数 ， 当 没 有 数 庭 时 ， 会 一 直 阻 塞 在 s t 2 ． 当 有 数 庭 时 会 将 rset 中 对 应 的 那 一 位 置 为 1 3 ． s e 〔 t 丕 数 返 回 ， 不 再 阻 4 · 洹 历 文 僻 描 述 符 数 绢 ， 判 断 哪 个 忆 被 舀 位 了 & 读 取 数 届 ， 然 后 处 理
+      > ![示意图](./images/ch11-020.png)
       >
-      > ![示意图](./images/ch11-021.png)<br>图片文字（OCR）：sockfd = socket(AF_INET ， SOCK_STREAM memset (&add r ， ‰ si zeof (addr)); addr.sin—famtly = AF_INET; addr ， s i n—port = htons( 2000 ） ； addr. sin—addr. s—addr = INADDR—ANY ； bind(sockfd ， (struct sockaddr*)&addr listen (sockfd ， 5); for = 0 ； i<5; i++) 模 拟 5 个 客 户 端 连 接 ， sizeof(addr)); memset(&client ， 9 ， sizeof (client)); addrlen = sizeof(client); fdsCi] accept(sockfd ， (struct sockaddr*)&client ， &addrlen); if(fdsCi] > max) max = fds[i]; 找 到 一 个 最 大 的 文 亻 牛 庙 述 符
+      > ![示意图](./images/ch11-021.png)
       >
-      > ![示意图](./images/ch11-022.png)<br>图片文字（OCR）：while(l){ FD_ZER0(&rset); for (i = i< 5 ； i + + FD_SET(fdsCi] ， &rset); puts("round again' ） ； &rset 是 个 bitman. 里 5 个 立 偉 備 怵 符 分 别 是 0 ， 1, 乙 生 5 ， 7 ， 那 么 个 b 山 ap 为 01101101 select(max+l ， &rset ， NULL ， NULL ， NULL); if (FD-ISSET(fdsCi] ， &rset)){ memset(buffer ， MAXBUF); read(fdsCiJ ， buffer ， 卜 XBUF ） ； puts(buffer); ect0 是 一 个 系 统 调 用 ， 它 会 堵 塞 直 到 有 数 据 发 送 到 socket ， select 会 tB&rsetfÉ 应 的 位 首首 位 ， 但 并 不 会 返 回 哪 个 socket 有 数 据 用 户 态 只 要 谝 历 & rset ， 看 哪 一 位 被 首 位 了 ， 不 需 要 每 次 调 用 系 统 调 用 来 判 断 了 ， 效 率 有 很 大 提 升 ， 谝 历 到 被 置 位 的 文 亻 牛 庙 述 符 就 进 行 读 取
+      > ![示意图](./images/ch11-022.png)
 
     - 优点
       > select 其实就是把NIO中用户态要遍历的fd数组(我们的每一个socket链接，安装进ArrayList里面的那个)拷贝到了内核态，让内核态来遍历，因为用户态判断socket是否有数据还是要调用内核态的，所有拷贝到内核态后，这样遍历判断的时候就不用一直用户态和内核态频繁切换了
       >
       > 从代码中可以看出，select系统调用后，返回了一个置位后的&rset，这样用户态只需进行很简单的二进制比较，就能很快知道哪些socket需要read数据，有效提高了效率
       >
-      > ![示意图](./images/ch11-023.png)<br>图片文字（OCR）：while(l){ FD_ZER0(&rset); for (i = i< 5 ； i + + FD_SET(fdsCi] ， &rset); puts("round again' ） ； &rset 是 个 bitman. 里 5 个 立 偉 備 怵 符 分 别 是 0 ， 1, 乙 生 5 ， 7 ， 那 么 个 b 山 ap 为 01101101 ect0 是 一 个 系 统 调 用 ， 它 会 堵 塞 直 到 有 数 据 发 送 到 select(max+l ， &rset ， NULL ， NULL ， NULL); socket, ect 会 把 & rset 相 应 的 位 首 首 位 ， 但 并 不 会 if (FD-ISSET(fdsCi] ， &rset)){ memset(buffer ， MAXBUF); read(fdsCi] ， buffer ， 卜 XBUF ） ； puts(buffer); 1 返 回 哪 个 socket 有 数 据 用 户 态 只 要 遍 历 & rset ， 看 哪 一 位 被 首 位 了 ， 不 需 要 每 次 调 用 系 统 调 用 来 判 断 了 ， 效 率 有 很 大 提 升 ， 遍 历 到 被 置 位 的 文 亻 牛 庙 述 符 就 进 行 读 取
+      > ![示意图](./images/ch11-023.png)
 
     - 缺点
-      > ![示意图](./images/ch11-024.png)<br>图片文字（OCR）：s 引 e 〔 t 丕 数 的 缺 点 1 ． bitmap 默 认 大 小 为 1024 ， 虽 然 可 以 整 但 还 是 有 限 0 的 2 ． rset 每 次 循 环 都 必 须 重 新 置 位 为 0 ， 不 可 重 复 便 厍 3 ． 尽 管 将 rset 从 厍 户 态 拷 贝 到 内 核 态 由 内 核 态 判 断 是 台 有 数 庭 ， 但 是 还 是 有 拷 贝 的 开 4 ． 当 有 数 庭 时 s 引 e 〔 t 就 会 返 回 ， 但 是 se 《 t 亟 数 并 不 知 道 哪 个 文 件 描 述 符 有 数 庭 了 ， 后 面 还 要 再 次 对 文 件 描 述 符 数 组 进 行 历 。 效 率 比 较 低
+      > ![示意图](./images/ch11-024.png)
       >
       > 1、bitmap最大1024位，一个进程最多只能处理1024个客户端
       >
@@ -531,16 +531,16 @@
     - Linux官网或者man
       > <br>
       >
-      > ![示意图](./images/ch11-025.png)<br>图片文字（OCR）：int po ll(struct pollfd *fds ， nfds t nfds ， i nt timeout); struct pollfd { / * f 土 le descriptor * / int fd; / * requested events * / short events ； / * returned events * / S ；
+      > ![示意图](./images/ch11-025.png)
 
       - https://man7.org/linux/man-pages/man2/poll.2.html
 
       - 1997年实现了poll
 
     - C语言代码
-      > ![示意图](./images/ch11-026.png)<br>图片文字（OCR）：p 酬 的 执 行 流 程 ： 1 。 将 五 个 fd 方 户 态 拷 贝 到 内 核 态 2 ． po 日 为 阝 且 方 法 ， 执 行 p 引 》 方 法 ， 如 果 有 数 庭 会 将 fd 对 应 的 revents 置 为 POLLIN 3 ． p 引 》 方 法 返 回 4 ． 循 环 历 ， 查 找 哪 个 fd 被 置 位 为 POL 凵 N 了 5 ． 为 0 便 于 过 总 & 对 置 位 的 fd 进 行 读 取 和 处 理 解 决 的 问 题 ． 1 决 了 bitm 叩 大 小 限 制 2 ． 解 决 了 rset 不 可 重 用 的 情 况 后 面 由 于 二 者 原 理 相 同 ， 所 以 没 能 解 决
+      > ![示意图](./images/ch11-026.png)
       >
-      > ![示意图](./images/ch11-027.png)<br>图片文字（OCR）：for (i=ø;i<5;i++) 模 拟 5 个 客 户 端 连 接 memset(&cli ent ， 9 ， sizeof (client)); addrlen = sizeof()l tent) ； pollfdsCi].fd = accept(sockfd ， (struct sockaddr* ） & （ 1 i ent ， pol I fds 巨 ] ． events = POLLIN; 汶 5 个 socket 只 关 系 读 事 件 sleep(l); while(l){ puts("round again"); struct pollfd { 讠 nt fd ； 文 件 庙 述 符 s events ； 关 系 的 事 件 ， 比 如 读 事 亻 牛 或 写 事 件 short revents ； 如 果 该 文 件 庙 述 符 有 事 亻 牛 发 生 首 1 &addrlen); poll(pollfds ， 5 ， 5Ø 0 ） ； p 酬 中 传 入 p 酬 fds 数 组 ， 交 给 内 核 判 断 是 否 有 事 件 发 生 ， 如 果 哪 个 发 生 事 件 则 revents 首 1 for(i=O;i<5;i++) { 遍 历 数 组 ， 找 到 哪 个 p 酬 fd 有 事 件 发 生 if （ po 且 fds 巨 ] ． revents & POLLIN){ pollfds[i] · revents = 0 ； 找 到 后 reventsMO memset(buffer ， 9 ， MAXBUF); read(pollfds[i] .fd ， buffer ， MAXBUF); 读 取 数 据 puts(buffer);
+      > ![示意图](./images/ch11-027.png)
 
     - 优点
       > 1、poll使用pollfd数组来代替select中的bitmap，数组没有1024的限制，可以一次管理更多的client。它和 select 的主要区别就是，去掉了 select 只能监听 1024 个文件描述符的限制。
@@ -559,9 +559,9 @@
   - epoll方法
 
     - Linux官网或者man
-      > ![示意图](./images/ch11-028.png)<br>图片文字（OCR）：土 nt epol 工 create(int size); 土 epoll ctl(int epfd, epfd ： 是 ep 一 〔 reate0 的 回 值 , 表 示 。 p 作 ． 三 个 宏 来 表 示 ： äQEPOLL_CTL_ADD, 胤 蜍 E 卩 0 LL CTL DEL, 改 E 卩 OLL CTL MODa 三 作 对 fd 的 监 听 int fd, fd ： 是 监 听 的 fd （ 文 件 描 i 〕 struct epoII event *event ） ； epoll event: 眚 诉 内 核 要 监 听 什 么 事 int epol 工 wait(int epfd, struct epo 11 event *events ， int t imeout ） ；![示意图](./images/ch11-029.png)<br>图片文字（OCR）：st r u ct eP011 uint32 t epoll_data event { t data, / * 0 [ t v en ts * / / * Yser data variabLe * / //events 酽 以 走 以 下 刀 .• ： 表 示 对 应 的 文 件 描 述 符 可 以 读 （ 问 括 对 端 SO 巛 ET 正 常 关 闭 ） EPOLLIN ： 表 示 对 应 的 文 件 描 述 符 可 以 写 ， EPOL LOIJT
+      > ![示意图](./images/ch11-028.png)![示意图](./images/ch11-029.png)
       >
-      > ![示意图](./images/ch11-030.png)<br>图片文字（OCR）：印 引 膜 作 过 程 要 三 个 口 ， 分 别 如 下 int epoll_create(int size); / 7 一 个 。 酌 ， s 让 已 礻 个 听 一 夹 百 int epoll ctl(int epfd, int op, int fd, struct epoll event *event) int epoll wait(int epfd, struct Ep011 event ． events, int maxevents , int timeout) 」
+      > ![示意图](./images/ch11-030.png)
       >
       > | int epoll_create(int size) | 参数size并不是限制了epoll所能监听的描述符最大个数，只是对内核初始分配内部数据结构的一个建议 |
       > | --- | --- |
@@ -593,9 +593,9 @@
           - （无标题主题）　![主题图片](./images/ch11-033.png)
 
     - C语言代码
-      > ![示意图](./images/ch11-034.png)<br>图片文字（OCR）：epoll 是 非 阝 且 蔗 的 是 非 阻 塞 的 ！ ！ ep 引 《 的 执 行 流 礻 呈 ． 1 ． 当 有 数 据 的 时 候 ， 会 把 相 应 的 文 僻 描 述 符 " 置 位 " 但 是 印 。 殳 有 reventfiF 位 ， 所 以 并 不 是 真 正 的 舀 位 。 汶 时 候 会 把 有 数 庭 的 文 件 描 述 符 放 到 队 首 。 2 ． 印 酬 会 返 回 有 数 据 的 文 僻 描 述 符 的 个 数 3 ． 根 据 返 回 的 个 数 读 取 前 N 个 文 亻 牛 描 述 符 茈 可 4 ． 读 取 处 理
+      > ![示意图](./images/ch11-034.png)
       >
-      > ![示意图](./images/ch11-035.png)<br>图片文字（OCR）：st ruct epol I —event eventsC5] ； int epfd = epol l—c reat e( 10 ） ． ， epoll create0 在 内 核 开 辟 一 块 内 存 空 间 ， 用 来 存 放 ep 酬 中 fd 的 数 据 结 构 for (i=Ø;i<5;i++) 模 拟 5 个 客 户 端 连 接 static struct epoll—event ev; memset(&cl i ent ， 0 ， si zeof (client)); addrlen = sizeof(client); ep 酬 中 fd 的 数 据 结 构 和 p 酬 中 的 差 不 多 ， 只 是 没 有 了 revents ev. ta ． fd = accept(sockfd ， (struct sockaddr*)&client ， &add rl (n) ； ev ． events = EPOLLIN; epoll-ctl(epfd ， EPOLL—CTL—ADD ， ev.data. fd ， &ev) ； epoll 引 0 把 每 一 个 socket 的 f 〔 据 结 构 放 到 ep 酬 create0 创 建 while(l){ puts(" round again"); n fds = epoll—wait(epfd ， events ， for(i=ø;i&lt;nfds; i++) { 遍 历 就 绪 链 表 ， memset(buffer ， 0 ， MAXBUF); read(events 巨 ] · data. fd ， puts(buffer); 的 内 存 空 间 中 5 ， 100 ） ； epoll wait0 阝 且 塞， 只 有 当 ep 酬 create0 中 创 建 的 内 存 空 间 中 的 fd 有 事 件 发 生 ， 才 会 把 汶 些 fd 放 入 就 绪 链 表 中 ， 返 回 就 绪 fd 的 ． 个 读 取 数 据 buffe r ， MAXBUF);
+      > ![示意图](./images/ch11-035.png)
 
     - 结论
       > 多路复用快的原因在于，操作系统提供了这样的系统调用，使得原来的 while 循环里多次系统调用，
@@ -613,7 +613,7 @@
       > 在多路复用IO模型中，会有一个内核线程不断地去轮询多个 socket 的状态，只有当真正读写事件发送时，才真正调用实际的IO读写操作。因为在多路复用IO模型中，只需要使用一个线程就可以管理多个socket，系统不需要建立新的进程或者线程，也不必维护这些线程和进程，并且只有真正有读写事件进行时，才会使用IO资源，所以它大大减少来资源占用。多路I/O复用模型是利用 select、poll、epoll 可以同时监察多个流的 I/O 事件的能力，在空闲的时候，会把当前线程阻塞掉，当有一个或多个流有 I/O 事件时，就从阻塞态中唤醒，于是程序就会轮询一遍所有的流（epoll 是只轮询那些真正发出了事件的流），并且只依次顺序的处理就绪的流，这种做法就避免了大量的无用操作。 采用多路 I/O 复用技术可以让单个线程高效的处理多个连接请求（尽量减少网络 IO 的时间消耗），且 Redis 在内存中操作数据的速度非常快，也就是说内存内的操作不会成为影响Redis性能的瓶颈
 
   - 三个方法对比
-    > ![示意图](./images/ch11-036.png)<br>图片文字（OCR）：大 接 数 嚴 大 支 文 生 还 筲 数 bitmap 1024 （ x8 司 2048 0b4 ） 一 般 有 大 ， 垠 制 綺 次 湄 总 艹 [ t ， 都 要 1 巴 fd 些 台 方 、 F 忑 拷 贝 到 丙 核 态 每 ； 欠 啁 用 都 行 线 性 历 ， 时 间 就 芒 为 O(n) epoll 回 啁 65535 fd 首 冫 欠 《 咼 用 ep 引 l_ct 《 贝 。 epo ait 不 考 贝 65535 匈 尺 《 到 用 p 。 上 蒜 要 吧 fd 些 台 从 F 态 贝 到 丙 核 态 每 ； 欠 啁 用 都 洪 行 纟 戋 性 历 ， 时 间 就 杂 度 为 O(n) 每 次 iJ 咼 用 事 件 咩 笋 二 方 匕 每 当 fd 就 绪 ， 系 统 注 的 回 啁 亟 就 会 褫 啁 用 ， 将 就 绪 fd 放 到 readyList 里 面， 时 间 杂 度 O(I ）
+    > ![示意图](./images/ch11-036.png)
 
 - 5 种 I/O 模型总结
   > 多路复用快的原因在于，操作系统提供了这样的系统调用，使得原来的 while 循环里多次系统调用，
@@ -623,8 +623,8 @@
   > | 所谓 I/O 多路复用机制，就是说通过一种机制，可以监视多个描述符，一旦某个描述符就绪（一般是读就绪或写就绪），能够通知程序进行相应的读写操作。这种机制的使用需要 select 、 poll 、 epoll 来配合。多个连接共用一个阻塞对象，应用程序只需要在一个阻塞对象上等待，无需阻塞等待所有连接。当某条连接有新的数据可以处理时，操作系统通知应用程序，线程从阻塞状态返回，开始进行业务处理； |
   > | --- |
   >
-  > ![示意图](./images/ch11-037.png)<br>图片文字（OCR）：阻 塞 式 I/O 发 起 殂 塞 非 阻 塞 式 I/O 检 查 检 查 检 查 阻 塞 I/O 复 用 检 查 狷 塞 发 起 信 号 驱 动 | / 0 阻 塞 异 步 《 / O 发 起 处 理 两 个 阶 段 将 数 从 内 核 尥 制 到 用 户 空 间 第 一 阶 段 处 理 不 同 ， 第 二 阶 段 处 理 相 同 （ 阻 塞 于 rec 。 m 调 用 〕 5 种 《 / 0 模 型 的 比 较
+  > ![示意图](./images/ch11-037.png)
 
 - 为什么3个都保有
-  > ![示意图](./images/ch11-038.png)<br>图片文字（OCR）：P 的 迄 u 毋 巳
+  > ![示意图](./images/ch11-038.png)
 
