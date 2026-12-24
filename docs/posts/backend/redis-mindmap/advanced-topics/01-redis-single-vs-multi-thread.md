@@ -2,7 +2,6 @@
 
 > 所属：Redis7实战 beginner到高阶 讲师：尚硅谷周阳 2023.1V3.1 / advanced-topics / Redis单线程 VS 多线程(入门篇)
 
-> [返回总目录](../README.md) · [返回分支](README.md)
 
 
 ## 首课重要，后续深度讲解，避免晕菜，先预习混个耳熟

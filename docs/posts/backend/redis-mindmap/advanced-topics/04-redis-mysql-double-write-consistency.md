@@ -2,7 +2,6 @@
 
 > 所属：Redis7实战 beginner到高阶 讲师：尚硅谷周阳 2023.1V3.1 / advanced-topics / Redis与MySQL数据双写一致性工程落地案例
 
-> [返回总目录](../README.md) · [返回分支](README.md)
 
 
 ## 复习+面试题

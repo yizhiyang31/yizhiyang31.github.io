@@ -2,7 +2,6 @@
 
 > 所属：Redis7实战 beginner到高阶 讲师：尚硅谷周阳 2023.1V3.1 / beginner / Redis复制(replica)
 
-> [返回总目录](../README.md) · [返回分支](README.md)
 
 
 ## 是什么

@@ -2,7 +2,6 @@
 
 > 所属：Redis7实战 beginner到高阶 讲师：尚硅谷周阳 2023.1V3.1 / advanced-topics / Redlock算法和底层源码分析
 
-> [返回总目录](../README.md) · [返回分支](README.md)
 
 
 ## 当前代码为8.0版接上一步
