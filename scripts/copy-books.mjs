@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
-const sourceDir = path.join(rootDir, "books");
+const sourceDir = path.join(rootDir, "docs", "books", "file");
 const distDir = path.join(rootDir, "docs", ".vuepress", "dist");
 const targetDir = path.join(distDir, "books");
 

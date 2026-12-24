@@ -4,8 +4,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import type { Plugin } from "vite";
 
-/** 书籍 PDF 的唯一存放目录：项目根目录下的 books/ */
-const booksDir = path.resolve(fileURLToPath(new URL("../../../books/", import.meta.url)));
+/** 书籍 PDF 的唯一存放目录：docs/books/file/ */
+const booksDir = path.resolve(fileURLToPath(new URL("../../books/file/", import.meta.url)));
 
 const MIME: Record<string, string> = {
   ".pdf": "application/pdf",
@@ -60,7 +60,7 @@ const sendFile = (
 };
 
 /**
- * 开发服务器直接把 /books/*.pdf 映射到项目根目录的 books/，
+ * 开发服务器直接把 /books/*.pdf 映射到 docs/books/file/，
  * 生产构建由 scripts/copy-books.mjs 把 PDF 复制到 dist/books/。
  */
 export const booksStaticPlugin = (): Plugin => ({

@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
 const rootDir = path.resolve(scriptDir, "..");
-const sourceDir = path.join(rootDir, "books");
+const sourceDir = path.join(rootDir, "docs", "books", "file");
 const manifestPath = path.join(rootDir, "docs", ".vuepress", "books-data.json");
 
 const collator = new Intl.Collator("zh-CN", { numeric: true, sensitivity: "base" });
@@ -36,7 +36,7 @@ async function main() {
   }
 
   await fs.writeFile(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
-  console.log(`[sync-books] 已生成 ${manifest.length} 本书的清单（来源：books/）`);
+  console.log(`[sync-books] 已生成 ${manifest.length} 本书的清单（来源：docs/books/file/）`);
 }
 
 main().catch((error) => {
