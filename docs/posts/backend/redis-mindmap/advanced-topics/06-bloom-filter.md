@@ -8,11 +8,11 @@
 ## 先看看大厂真实需求+面试题反馈
 
 ### 现有50亿个电话号码，现有10万个电话号码，<br>如何要快速准确的判断这些电话号码是否已经存在？
-> 我让你判断在50亿记录中有没有，不是让你存。 有就返回1，没有返回零。
->
-> 1、通过数据库查询-------实现快速有点难。
->
-> 2、数据预放到内存集合中：50亿*8字节大约40G，内存太大了。
+我让你判断在50亿记录中有没有，不是让你存。 有就返回1，没有返回零。
+
+1、通过数据库查询-------实现快速有点难。
+
+2、数据预放到内存集合中：50亿*8字节大约40G，内存太大了。
 
 ### 判断是否存在，布隆过滤器了解过吗？
 
@@ -29,38 +29,38 @@
 ### 一句话
 
 #### 由一个初值都为零的bit数组和多个哈希函数构成，<br>用来快速判断集合中是否存在某个元素
-> ![示意图](./images/ch06-001.png)
+![示意图](./images/ch06-001.png)
 
 #### 设计思想
-> ![示意图](./images/ch06-001.png)
->
-> | 目的 | 减少内存占用 |
-> | --- | --- |
-> | 方式 | 不保存数据信息，只是在内存中做一个是否存在的标记flag |
+![示意图](./images/ch06-001.png)
+
+| 目的 | 减少内存占用 |
+| --- | --- |
+| 方式 | 不保存数据信息，只是在内存中做一个是否存在的标记flag |
 
 - 本质就是判断具体数据是否存在于一个大的集合中
 
 ### 备注
 
 #### 布隆过滤器是一种类似set的数据结构，<br>只是统计结果在巨量数据下有点小瑕疵，不够完美
-> 布隆过滤器（英语：Bloom Filter）是 1970 年由布隆提出的。
->
-> 它实际上是一个很长的二进制数组(00000000)+一系列随机hash算法映射函数，主要用于判断一个元素是否在集合中。
->
-> 通常我们会遇到很多要判断一个元素是否在某个集合中的业务场景，一般想到的是将集合中所有元素保存起来，然后通过比较确定。
->
-> 链表、树、哈希表等等数据结构都是这种思路。但是随着集合中元素的增加，我们需要的存储空间也会呈现线性增长，最终达到瓶颈。同时检索速度也越来越慢，上述三种结构的检索时间复杂度分别为O(n),O(logn),O(1)。这个时候，布隆过滤器（Bloom Filter）就应运而生
->
-> ![示意图](./images/ch06-002.png)
+布隆过滤器（英语：Bloom Filter）是 1970 年由布隆提出的。
+
+它实际上是一个很长的二进制数组(00000000)+一系列随机hash算法映射函数，主要用于判断一个元素是否在集合中。
+
+通常我们会遇到很多要判断一个元素是否在某个集合中的业务场景，一般想到的是将集合中所有元素保存起来，然后通过比较确定。
+
+链表、树、哈希表等等数据结构都是这种思路。但是随着集合中元素的增加，我们需要的存储空间也会呈现线性增长，最终达到瓶颈。同时检索速度也越来越慢，上述三种结构的检索时间复杂度分别为O(n),O(logn),O(1)。这个时候，布隆过滤器（Bloom Filter）就应运而生
+
+![示意图](./images/ch06-002.png)
 
 ## 能干嘛-特点考点
 
 ### 高效地插入和查询，占用空间少，返回的结果是不确定性+不够完美。
-> ![示意图](./images/ch06-001.png)
->
-> | 目的 | 减少内存占用 |
-> | --- | --- |
-> | 方式 | 不保存数据信息，只是在内存中做一个是否存在的标记flag |
+![示意图](./images/ch06-001.png)
+
+| 目的 | 减少内存占用 |
+| --- | --- |
+| 方式 | 不保存数据信息，只是在内存中做一个是否存在的标记flag |
 
 ### 重点
 
@@ -81,112 +81,131 @@
 ### 布隆过滤器实现原理和数据结构
 
 #### 原理
-> 布隆过滤器原理
->
-> 布隆过滤器(Bloom Filter) 是一种专门用来解决去重问题的高级数据结构。
->
-> 实质就是一个大型***位数组***和几个不同的无偏hash函数(无偏表示分布均匀)。由一个初值都为零的bit数组和多个个哈希函数构成，用来快速判断某个数据是否存在。但是跟 HyperLogLog 一样，它也一样有那么一点点不精确，也存在一定的误判概率
->
-> ![示意图](./images/ch06-001.png)
+布隆过滤器原理
+
+布隆过滤器(Bloom Filter) 是一种专门用来解决去重问题的高级数据结构。
+
+实质就是一个大型***位数组***和几个不同的无偏hash函数(无偏表示分布均匀)。由一个初值都为零的bit数组和多个个哈希函数构成，用来快速判断某个数据是否存在。但是跟 HyperLogLog 一样，它也一样有那么一点点不精确，也存在一定的误判概率
+
+![示意图](./images/ch06-001.png)
 
 #### 添加key、查询key
-> ![示意图](./images/ch06-001.png)
->
-> 添加key时
->
-> 使用多个hash函数对key进行hash运算得到一个整数索引值，对位数组长度进行取模运算得到一个位置，
->
-> 每个hash函数都会得到一个不同的位置，将这几个位置都置1就完成了add操作。
->
-> 查询key时
->
-> 只要有其中一位是零就表示这个key不存在，但如果都是1，则不一定存在对应的key。
->
-> ***结论：*****有，是可能有                      无，是肯定无**
+![示意图](./images/ch06-001.png)
+
+添加key时
+
+使用多个hash函数对key进行hash运算得到一个整数索引值，对位数组长度进行取模运算得到一个位置，
+
+每个hash函数都会得到一个不同的位置，将这几个位置都置1就完成了add操作。
+
+查询key时
+
+只要有其中一位是零就表示这个key不存在，但如果都是1，则不一定存在对应的key。
+
+***结论：*****有，是可能有                      无，是肯定无**
 
 #### hash冲突导致数据不精准
-> 当有变量被加入集合时，通过N个映射函数将这个变量映射成位图中的N个点，
->
-> 把它们置为 1（假定有两个变量都通过 3 个映射函数）。
->
-> ![示意图](./images/ch06-003.png)
->
-> | 查询某个变量的时候我们只要看看这些点是不是都是 1， 就可以大概率知道集合中有没有它了 如果这些点，**有任何一个为零则被查询变量一定不在，**如果都是 1，则被查询变量很可能存在，为什么说是可能存在，而不是一定存在呢？那是因为映射函数本身就是散列函数，散列函数是会有碰撞的。（见上图3号坑两个对象都1） |
-> | --- |
->
-> ![示意图](./images/ch06-004.png)
+当有变量被加入集合时，通过N个映射函数将这个变量映射成位图中的N个点，
+
+把它们置为 1（假定有两个变量都通过 3 个映射函数）。
+
+![示意图](./images/ch06-003.png)
+
+查询某个变量的时候我们只要看看这些点是不是都是 1， 就可以大概率知道集合中有没有它了 如果这些点，**有任何一个为零则被查询变量一定不在，**如果都是 1，则被查询变量很可能存在，为什么说是可能存在，而不是一定存在呢？那是因为映射函数本身就是散列函数，散列函数是会有碰撞的。（见上图3号坑两个对象都1）
+
+![示意图](./images/ch06-004.png)
 
 #### hash冲突导致数据不精准2
 
 - 哈希函数
-  > 哈希函数的概念是：将任意大小的输入数据转换成特定大小的输出数据的函数，转换后的数据称为哈希值或哈希编码，也叫散列值
-  >
-  > ![示意图](./images/ch06-005.png)
-  >
-  > 如果两个散列值是不相同的（根据同一函数）那么这两个散列值的原始输入也是不相同的。
-  >
-  > 这个特性是散列函数具有确定性的结果，具有这种性质的散列函数称为单向散列函数。
-  >
-  > 散列函数的输入和输出不是唯一对应关系的，如果两个散列值相同，两个输入值很可能是相同的，但也可能不同，
-  >
-  > 这种情况称为“散列碰撞（collision）”。
-  >
-  > 用 hash表存储大数据量时，空间效率还是很低，当只有一个 hash 函数时，还很容易发生哈希碰撞。
+  哈希函数的概念是：将任意大小的输入数据转换成特定大小的输出数据的函数，转换后的数据称为哈希值或哈希编码，也叫散列值
+  
+  ![示意图](./images/ch06-005.png)
+  
+  如果两个散列值是不相同的（根据同一函数）那么这两个散列值的原始输入也是不相同的。
+  
+  这个特性是散列函数具有确定性的结果，具有这种性质的散列函数称为单向散列函数。
+  
+  散列函数的输入和输出不是唯一对应关系的，如果两个散列值相同，两个输入值很可能是相同的，但也可能不同，
+  
+  这种情况称为“散列碰撞（collision）”。
+  
+  用 hash表存储大数据量时，空间效率还是很低，当只有一个 hash 函数时，还很容易发生哈希碰撞。
 
 - Java中hash冲突java案例
-  > **public class**HashCodeConflictDemo<br>{<br>    **public static void**main(String[] args)<br>    {<br>        Set&lt;Integer> hashCodeSet = **new**HashSet<>();<br><br>        **for**(**int**i = 0; i <200000; i++) {<br>            **int**hashCode = **new**Object().hashCode();<br>            **if**(hashCodeSet.contains(hashCode)) {<br>                System.***out***.println(**"****出现了重复的****hashcode: "**+hashCode+**"****\t****运行到****"**+i);<br>                **break**;<br>            }<br>            hashCodeSet.add(hashCode);<br>        }
-  >
-  > System.***out***.println(**"Aa"**.hashCode());<br>System.***out***.println(**"BB"**.hashCode());<br>System.***out***.println(**"****柳柴****"**.hashCode());<br>System.***out***.println(**"****柴柕****"**.hashCode());
-  >
-  > <br>    }<br>}
+  ```java
+    public class HashCodeConflictDemo
+  {
+      public static void main(String[] args)
+      {
+          Set<Integer> hashCodeSet = new HashSet<>();
+
+          for (int i = 0; i <200000; i++) {
+              int hashCode = new Object().hashCode();
+              if (hashCodeSet.contains(hashCode)) {
+                  System.out.println("出现了重复的hashcode: "+hashCode+"\t运行到"+i);
+                  break;
+              }
+              hashCodeSet.add(hashCode);
+          }
+  ```
+  
+  ```java
+    System.out.println("Aa".hashCode());
+  System.out.println("BB".hashCode());
+  System.out.println("柳柴".hashCode());
+  System.out.println("柴柕".hashCode());
+  ```
+  
+  <br>    }<br>}
 
 ### 使用3步骤
 
 #### 初始化bitmap
-> <br>
->
-> 布隆过滤器 本质上 是由长度为 m 的位向量或位列表（仅包含 0 或 1 位值的列表）组成，最初所有的值均设置为 0
->
-> <br>
->
-> ![示意图](./images/ch06-006.png)
+<br>
+
+布隆过滤器 本质上 是由长度为 m 的位向量或位列表（仅包含 0 或 1 位值的列表）组成，最初所有的值均设置为 0
+
+<br>
+
+![示意图](./images/ch06-006.png)
 
 #### 添加占坑位
-> 当我们向布隆过滤器中添加数据时，为了尽量地址不冲突，会使用多个 hash 函数对 key 进行运算，算得一个下标索引值，然后对位数组长度进行取模运算得到一个位置，每个 hash 函数都会算得一个不同的位置。再把位数组的这几个位置都置为 1 就完成了 add 操作。
->
-> 例如，我们添加一个字符串wmyskxz，对字符串进行多次hash(key) → 取模运行→ 得到坑位
->
-> ![示意图](./images/ch06-007.png)
+当我们向布隆过滤器中添加数据时，为了尽量地址不冲突，会使用多个 hash 函数对 key 进行运算，算得一个下标索引值，然后对位数组长度进行取模运算得到一个位置，每个 hash 函数都会算得一个不同的位置。再把位数组的这几个位置都置为 1 就完成了 add 操作。
+
+例如，我们添加一个字符串wmyskxz，对字符串进行多次hash(key) → 取模运行→ 得到坑位
+
+![示意图](./images/ch06-007.png)
 
 #### 判断是否存在
-> 向布隆过滤器查询某个key是否存在时，先把这个 key 通过相同的多个 hash 函数进行运算，查看对应的位置是否都为 1，
->
-> 只要有一个位为零，那么说明布隆过滤器中这个 key 不存在；
->
-> 如果这几个位置全都是 1，那么说明极有可能存在；
->
-> 因为这些位置的 1 可能是因为其他的 key 存在导致的，也就是前面说过的hash冲突。。。。。
->
-> 就比如我们在 add 了字符串wmyskxz数据之后，很明显下面1/3/5 这几个位置的 1 是因为第一次添加的 wmyskxz 而导致的；
->
-> 此时我们查询一个没添加过的不存在的字符串inexistent-key，它有可能计算后坑位也是1/3/5 ，这就是误判了......笔记见最下面
->
-> ![示意图](./images/ch06-008.png)
->
-> ![示意图](./images/ch06-009.png)
+向布隆过滤器查询某个key是否存在时，先把这个 key 通过相同的多个 hash 函数进行运算，查看对应的位置是否都为 1，
+
+只要有一个位为零，那么说明布隆过滤器中这个 key 不存在；
+
+如果这几个位置全都是 1，那么说明极有可能存在；
+
+因为这些位置的 1 可能是因为其他的 key 存在导致的，也就是前面说过的hash冲突。。。。。
+
+就比如我们在 add 了字符串wmyskxz数据之后，很明显下面1/3/5 这几个位置的 1 是因为第一次添加的 wmyskxz 而导致的；
+
+此时我们查询一个没添加过的不存在的字符串inexistent-key，它有可能计算后坑位也是1/3/5 ，这就是误判了......笔记见最下面
+
+![示意图](./images/ch06-008.png)
+
+![示意图](./images/ch06-009.png)
 
 ### 布隆过滤器误判率，为什么不要删除
-> 布隆过滤器的误判是指多个输入经过哈希之后在相同的bit位置1了，这样就无法判断究竟是哪个输入产生的，
->
-> 因此误判的根源在于相同的 bit 位被多次映射且置 1。
->
-> 这种情况也造成了布隆过滤器的删除问题，因为布隆过滤器的每一个 bit 并不是独占的，很有可能多个元素共享了某一位。
->
-> 如果我们直接删除这一位的话，会影响其他的元素
->
-> 特性
->
-> 布隆过滤器可以添加元素，但是不能删除元素。因为删掉元素会导致误判率增加。
+布隆过滤器的误判是指多个输入经过哈希之后在相同的bit位置1了，这样就无法判断究竟是哪个输入产生的，
+
+因此误判的根源在于相同的 bit 位被多次映射且置 1。
+
+这种情况也造成了布隆过滤器的删除问题，因为布隆过滤器的每一个 bit 并不是独占的，很有可能多个元素共享了某一位。
+
+如果我们直接删除这一位的话，会影响其他的元素
+
+特性
+
+布隆过滤器可以添加元素，但是不能删除元素。因为删掉元素会导致误判率增加。
 
 ### 小总结
 
@@ -203,32 +222,32 @@
 ## 布隆过滤器的使用场景
 
 ### 解决缓存穿透的问题，和redis结合bitmap使用
-> ***缓存穿透是什么***
->
-> 一般情况下，先查询缓存redis是否有该条数据，缓存中没有时，再查询数据库。
->
-> 当数据库也不存在该条数据时，每次查询都要访问数据库，这就是缓存穿透。
->
-> 缓存透带来的问题是，当有大量请求查询数据库不存在的数据时，就会给数据库带来压力，甚至会拖垮数据库。
->
-> **可以使用布隆过滤器解决缓存穿透的问题**
->
-> 把已存在数据的key存在布隆过滤器中，相当于redis前面挡着一个布隆过滤器。
->
-> 当有新的请求时，先到布隆过滤器中查询是否存在：
->
-> 如果布隆过滤器中不存在该条数据则直接返回；
->
-> 如果布隆过滤器中已存在，才去查询缓存redis，如果redis里没查询到则再查询Mysql数据库
->
-> ![示意图](./images/ch06-010.png)
+***缓存穿透是什么***
+
+一般情况下，先查询缓存redis是否有该条数据，缓存中没有时，再查询数据库。
+
+当数据库也不存在该条数据时，每次查询都要访问数据库，这就是缓存穿透。
+
+缓存透带来的问题是，当有大量请求查询数据库不存在的数据时，就会给数据库带来压力，甚至会拖垮数据库。
+
+**可以使用布隆过滤器解决缓存穿透的问题**
+
+把已存在数据的key存在布隆过滤器中，相当于redis前面挡着一个布隆过滤器。
+
+当有新的请求时，先到布隆过滤器中查询是否存在：
+
+如果布隆过滤器中不存在该条数据则直接返回；
+
+如果布隆过滤器中已存在，才去查询缓存redis，如果redis里没查询到则再查询Mysql数据库
+
+![示意图](./images/ch06-010.png)
 
 ### 黑名单校验，识别垃圾邮件
-> 发现存在黑名单中的，就执行特定操作。比如：识别垃圾邮件，只要是邮箱在黑名单中的邮件，就识别为垃圾邮件。
->
-> 假设黑名单的数量是数以亿计的，存放起来就是非常耗费存储空间的，布隆过滤器则是一个较好的解决方案。
->
-> 把所有黑名单都放在布隆过滤器中，在收到邮件时，判断邮件地址是否在布隆过滤器中即可。
+发现存在黑名单中的，就执行特定操作。比如：识别垃圾邮件，只要是邮箱在黑名单中的邮件，就识别为垃圾邮件。
+
+假设黑名单的数量是数以亿计的，存放起来就是非常耗费存储空间的，布隆过滤器则是一个较好的解决方案。
+
+把所有黑名单都放在布隆过滤器中，在收到邮件时，判断邮件地址是否在布隆过滤器中即可。
 
 ### 安全连接网址，全球上10亿的网址判断
 
@@ -239,12 +258,12 @@
 ### 结合bitmap类型手写一个简单的布隆过滤器，体会设计思想
 
 ### 整体架构
-> ![示意图](./images/ch06-011.png)
+![示意图](./images/ch06-011.png)
 
 ### 步骤设计
 
 #### redis的setbit/getbit
-> ![示意图](./images/ch06-012.png)
+![示意图](./images/ch06-012.png)
 
 #### setBit的构建过程
 
@@ -279,32 +298,175 @@
 - 一键生成
 
   - t_customer用户表SQL
-    > CREATE TABLE `t_customer` (
-    >
-    > `id` int(20) NOT NULL AUTO_INCREMENT,
-    >
-    > `cname` varchar(50) NOT NULL,
-    >
-    > `age` int(10) NOT NULL,
-    >
-    > `phone` varchar(20) NOT NULL,
-    >
-    > `sex` tinyint(4) NOT NULL,
-    >
-    > `birth` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    >
-    > PRIMARY KEY (`id`),
-    >
-    > KEY `idx_cname` (`cname`)
-    >
-    > ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4
+    CREATE TABLE `t_customer` (
+    
+    `id` int(20) NOT NULL AUTO_INCREMENT,
+    
+    `cname` varchar(50) NOT NULL,
+    
+    `age` int(10) NOT NULL,
+    
+    `phone` varchar(20) NOT NULL,
+    
+    `sex` tinyint(4) NOT NULL,
+    
+    `birth` timestamp NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    
+    PRIMARY KEY (`id`),
+    
+    KEY `idx_cname` (`cname`)
+    
+    ) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4
 
   - 建springboot的Module
 
     - mybatis_generator
 
   - 改POM
-    > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>*<**project****xmlns****="http://maven.apache.org/POM/4.0.0"<br>****xmlns:****xsi****="http://www.w3.org/2001/XMLSchema-instance"<br>****xsi****:schemaLocation****="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"**><br>    <**modelVersion**>4.0.0</**modelVersion**><br><br>    <**groupId**>com.atguigu.redis7</**groupId**><br>    <**artifactId**>mybatis_generator</**artifactId**><br>    <**version**>1.0-SNAPSHOT</**version**><br><br>    <**parent**><br>        <**groupId**>org.springframework.boot</**groupId**><br>        <**artifactId**>spring-boot-starter-parent</**artifactId**><br>        <**version**>2.6.10</**version**><br>        <**relativePath**/><br>    </**parent**><br><br><br>    <**properties**><br>        *&lt;!--**依赖版本号**--><br>*<**project.build.sourceEncoding**>UTF-8</**project.build.sourceEncoding**><br>        <**maven.compiler.source**>1.8</**maven.compiler.source**><br>        <**maven.compiler.target**>1.8</**maven.compiler.target**><br>        <**java.version**>1.8</**java.version**><br>        <**hutool.version**>5.5.8</**hutool.version**><br>        <**druid.version**>1.1.18</**druid.version**><br>        <**mapper.version**>4.1.5</**mapper.version**><br>        <**pagehelper.version**>5.1.4</**pagehelper.version**><br>        <**mysql.version**>5.1.39</**mysql.version**><br>        <**swagger2.version**>2.9.2</**swagger2.version**><br>        <**swagger-ui.version**>2.9.2</**swagger-ui.version**><br>        <**mybatis.spring.version**>2.1.3</**mybatis.spring.version**><br>    </**properties**><br><br><br>    <**dependencies**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-web</**artifactId**><br>        </**dependency**><br><br>        *&lt;!--Mybatis**通用**mapper tk**单独使用，自己带着版本号**--><br>*<**dependency**><br>            <**groupId**>org.mybatis</**groupId**><br>            <**artifactId**>mybatis</**artifactId**><br>            <**version**>3.4.6</**version**><br>        </**dependency**><br>        *&lt;!--mybatis-spring--><br>*<**dependency**><br>            <**groupId**>org.mybatis.spring.boot</**groupId**><br>            <**artifactId**>mybatis-spring-boot-starter</**artifactId**><br>            <**version**>${mybatis.spring.version}</**version**><br>        </**dependency**><br>        *&lt;!-- Mybatis Generator --><br>*<**dependency**><br>            <**groupId**>org.mybatis.generator</**groupId**><br>            <**artifactId**>mybatis-generator-core</**artifactId**><br>            <**version**>1.4.0</**version**><br>            <**scope**>compile</**scope**><br>            <**optional**>true</**optional**><br>        </**dependency**><br>        *&lt;!--**通用**Mapper--><br>*<**dependency**><br>            <**groupId**>tk.mybatis</**groupId**><br>            <**artifactId**>mapper</**artifactId**><br>            <**version**>${mapper.version}</**version**><br>        </**dependency**><br>        *&lt;!--persistence--><br>*<**dependency**><br>            <**groupId**>javax.persistence</**groupId**><br>            <**artifactId**>persistence-api</**artifactId**><br>            <**version**>1.0.2</**version**><br>        </**dependency**><br><br>        <**dependency**><br>            <**groupId**>org.projectlombok</**groupId**><br>            <**artifactId**>lombok</**artifactId**><br>            <**optional**>true</**optional**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-test</**artifactId**><br>            <**scope**>test</**scope**><br>            <**exclusions**><br>                <**exclusion**><br>                    <**groupId**>org.junit.vintage</**groupId**><br>                    <**artifactId**>junit-vintage-engine</**artifactId**><br>                </**exclusion**><br>            </**exclusions**><br>        </**dependency**><br>    </**dependencies**><br><br>    <**build**><br>        <**resources**><br>            <**resource**><br>                <**directory**>${basedir}/src/main/java</**directory**><br>                <**includes**><br>                    <**include**>**/*.xml</**include**><br>                </**includes**><br>            </**resource**><br>            <**resource**><br>                <**directory**>${basedir}/src/main/resources</**directory**><br>            </**resource**><br>        </**resources**><br>        <**plugins**><br>            <**plugin**><br>                <**groupId**>org.springframework.boot</**groupId**><br>                <**artifactId**>spring-boot-maven-plugin</**artifactId**><br>                <**configuration**><br>                    <**excludes**><br>                        <**exclude**><br>                            <**groupId**>org.projectlombok</**groupId**><br>                            <**artifactId**>lombok</**artifactId**><br>                        </**exclude**><br>                    </**excludes**><br>                </**configuration**><br>            </**plugin**><br>            <**plugin**><br>                <**groupId**>org.mybatis.generator</**groupId**><br>                <**artifactId**>mybatis-generator-maven-plugin</**artifactId**><br>                <**version**>1.3.6</**version**><br>                <**configuration**><br>                    <**configurationFile**>${basedir}/src/main/resources/generatorConfig.xml</**configurationFile**><br>                    <**overwrite**>true</**overwrite**><br>                    <**verbose**>true</**verbose**><br>                </**configuration**><br>                <**dependencies**><br>                    <**dependency**><br>                        <**groupId**>mysql</**groupId**><br>                        <**artifactId**>mysql-connector-java</**artifactId**><br>                        <**version**>${mysql.version}</**version**><br>                    </**dependency**><br>                    <**dependency**><br>                        <**groupId**>tk.mybatis</**groupId**><br>                        <**artifactId**>mapper</**artifactId**><br>                        <**version**>${mapper.version}</**version**><br>                    </**dependency**><br>                </**dependencies**><br>            </**plugin**><br>        </**plugins**><br>    </**build**><br></**project**>
+    ```xml
+        <?xml version="1.0" encoding="UTF-8"?>
+    <project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+        <modelVersion>4.0.0</modelVersion>
+
+        <groupId>com.atguigu.redis7</groupId>
+        <artifactId>mybatis_generator</artifactId>
+        <version>1.0-SNAPSHOT</version>
+
+        <parent>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-parent</artifactId>
+            <version>2.6.10</version>
+            <relativePath/>
+        </parent>
+
+
+        <properties>
+            <!--依赖版本号-->
+    <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+            <maven.compiler.source>1.8</maven.compiler.source>
+            <maven.compiler.target>1.8</maven.compiler.target>
+            <java.version>1.8</java.version>
+            <hutool.version>5.5.8</hutool.version>
+            <druid.version>1.1.18</druid.version>
+            <mapper.version>4.1.5</mapper.version>
+            <pagehelper.version>5.1.4</pagehelper.version>
+            <mysql.version>5.1.39</mysql.version>
+            <swagger2.version>2.9.2</swagger2.version>
+            <swagger-ui.version>2.9.2</swagger-ui.version>
+            <mybatis.spring.version>2.1.3</mybatis.spring.version>
+        </properties>
+
+
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-web</artifactId>
+            </dependency>
+
+            <!--Mybatis通用mapper tk单独使用，自己带着版本号-->
+    <dependency>
+                <groupId>org.mybatis</groupId>
+                <artifactId>mybatis</artifactId>
+                <version>3.4.6</version>
+            </dependency>
+            <!--mybatis-spring-->
+    <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis.spring.version}</version>
+            </dependency>
+            <!-- Mybatis Generator -->
+    <dependency>
+                <groupId>org.mybatis.generator</groupId>
+                <artifactId>mybatis-generator-core</artifactId>
+                <version>1.4.0</version>
+                <scope>compile</scope>
+                <optional>true</optional>
+            </dependency>
+            <!--通用Mapper-->
+    <dependency>
+                <groupId>tk.mybatis</groupId>
+                <artifactId>mapper</artifactId>
+                <version>${mapper.version}</version>
+            </dependency>
+            <!--persistence-->
+    <dependency>
+                <groupId>javax.persistence</groupId>
+                <artifactId>persistence-api</artifactId>
+                <version>1.0.2</version>
+            </dependency>
+
+            <dependency>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <optional>true</optional>
+            </dependency>
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-test</artifactId>
+                <scope>test</scope>
+                <exclusions>
+                    <exclusion>
+                        <groupId>org.junit.vintage</groupId>
+                        <artifactId>junit-vintage-engine</artifactId>
+                    </exclusion>
+                </exclusions>
+            </dependency>
+        </dependencies>
+
+        <build>
+            <resources>
+                <resource>
+                    <directory>${basedir}/src/main/java</directory>
+                    <includes>
+                        <include>/*.xml</include>
+                    </includes>
+                </resource>
+                <resource>
+                    <directory>${basedir}/src/main/resources</directory>
+                </resource>
+            </resources>
+            <plugins>
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <configuration>
+                        <excludes>
+                            <exclude>
+                                <groupId>org.projectlombok</groupId>
+                                <artifactId>lombok</artifactId>
+                            </exclude>
+                        </excludes>
+                    </configuration>
+                </plugin>
+                <plugin>
+                    <groupId>org.mybatis.generator</groupId>
+                    <artifactId>mybatis-generator-maven-plugin</artifactId>
+                    <version>1.3.6</version>
+                    <configuration>
+                        <configurationFile>${basedir}/src/main/resources/generatorConfig.xml</configurationFile>
+                        <overwrite>true</overwrite>
+                        <verbose>true</verbose>
+                    </configuration>
+                    <dependencies>
+                        <dependency>
+                            <groupId>mysql</groupId>
+                            <artifactId>mysql-connector-java</artifactId>
+                            <version>${mysql.version}</version>
+                        </dependency>
+                        <dependency>
+                            <groupId>tk.mybatis</groupId>
+                            <artifactId>mapper</artifactId>
+                            <version>${mapper.version}</version>
+                        </dependency>
+                    </dependencies>
+                </plugin>
+            </plugins>
+        </build>
+    </project>
+    ```
 
   - 写YML
 
@@ -315,15 +477,58 @@
     - config.properties
 
       - 内容
-        > *#t_customer**表包名<br>***package.name**=**com.atguigu.redis7****<br><br>****jdbc.driverClass**= **com.mysql.jdbc.Driver<br>****jdbc.url**= **jdbc:mysql://localhost:3306/bigdata<br>****jdbc.user**= **root<br>****jdbc.password**=**123456**
+        ```java
+                #t_customer表包名
+        package.name=com.atguigu.redis7
+
+        jdbc.driverClass= com.mysql.jdbc.Driver
+        jdbc.url= jdbc:mysql://localhost:3306/bigdata
+        jdbc.user= root
+        jdbc.password=123456
+        ```
 
     - generatorConfig.xml
 
       - 内容
-        > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>***&lt;!DOCTYPE********generatorConfiguration****<br>****PUBLIC********"-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"****<br>****"http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd"*****><br><br>***<**generatorConfiguration**><br>    <**properties****resource****="config.properties"**/><br><br>    <**context****id****="Mysql"****targetRuntime****="MyBatis3Simple"****defaultModelType****="flat"**><br>        <**property****name****="beginningDelimiter"****value****="`"**/><br>        <**property****name****="endingDelimiter"****value****="`"**/><br><br>        <**plugin****type****="tk.mybatis.mapper.generator.MapperPlugin"**><br>            <**property****name****="mappers"****value****="tk.mybatis.mapper.common.Mapper"**/><br>            <**property****name****="caseSensitive"****value****="true"**/><br>        </**plugin**><br><br>        <**jdbcConnection****driverClass****="${jdbc.driverClass}"<br>****connectionURL****="${jdbc.url}"<br>****userId****="${jdbc.user}"<br>****password****="${jdbc.password}"**><br>        </**jdbcConnection**><br><br>        <**javaModelGenerator****targetPackage****="${package.name}.entities"****targetProject****="src/main/java"**/><br><br>        <**sqlMapGenerator****targetPackage****="${package.name}.mapper"****targetProject****="src/main/java"**/><br><br>        <**javaClientGenerator****targetPackage****="${package.name}.mapper"****targetProject****="src/main/java"****type****="XMLMAPPER"**/><br><br>        <**table tableName="t_customer" domainObjectName="Customer"**><br>            <**generatedKey column="id" sqlStatement="JDBC"**/><br>        </**table**><br>    </**context**><br></**generatorConfiguration**>
+        ```xml
+                <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPEgeneratorConfiguration
+        PUBLIC"-//mybatis.org//DTD MyBatis Generator Configuration 1.0//EN"
+        "http://mybatis.org/dtd/mybatis-generator-config_1_0.dtd">
+
+        <generatorConfiguration>
+            <propertiesresource="config.properties"/>
+
+            <context id="Mysql"targetRuntime="MyBatis3Simple"defaultModelType="flat">
+                <property name="beginningDelimiter"value="`"/>
+                <property name="endingDelimiter"value="`"/>
+
+                <plugintype="tk.mybatis.mapper.generator.MapperPlugin">
+                    <property name="mappers"value="tk.mybatis.mapper.common.Mapper"/>
+                    <property name="caseSensitive"value="true"/>
+                </plugin>
+
+                <jdbcConnectiondriverClass="${jdbc.driverClass}"
+        connectionURL="${jdbc.url}"
+        userId="${jdbc.user}"
+        password="${jdbc.password}">
+                </jdbcConnection>
+
+                <javaModelGeneratortargetPackage="${package.name}.entities"targetProject="src/main/java"/>
+
+                <sqlMapGeneratortargetPackage="${package.name}.mapper"targetProject="src/main/java"/>
+
+                <javaClientGeneratortargetPackage="${package.name}.mapper"targetProject="src/main/java"type="XMLMAPPER"/>
+
+                <table tableName="t_customer" domainObjectName="Customer">
+                    <generatedKey column="id" sqlStatement="JDBC"/>
+                </table>
+            </context>
+        </generatorConfiguration>
+        ```
 
   - 一键生成
-    > ![示意图](./images/ch06-013.png)
+    ![示意图](./images/ch06-013.png)
 
     - 双击插件mybatis-generator:gererate，一键生成<br>生成entity+mapper接口+xml实现SQL
 
@@ -334,15 +539,235 @@
   - 改造我们的redis7_study工程
 
 - POM
-  > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>*<**project****xmlns****="http://maven.apache.org/POM/4.0.0"<br>****xmlns:****xsi****="http://www.w3.org/2001/XMLSchema-instance"<br>****xsi****:schemaLocation****="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"**><br>    <**modelVersion**>4.0.0</**modelVersion**><br><br>    <**groupId**>com.atguigu.redis7</**groupId**><br>    <**artifactId**>redis7_study</**artifactId**><br>    <**version**>1.0-SNAPSHOT</**version**><br><br>    <**parent**><br>        <**groupId**>org.springframework.boot</**groupId**><br>        <**artifactId**>spring-boot-starter-parent</**artifactId**><br>        <**version**>2.6.10</**version**><br>        <**relativePath**/><br>    </**parent**><br><br>    <**properties**><br>        <**project.build.sourceEncoding**>UTF-8</**project.build.sourceEncoding**><br>        <**maven.compiler.source**>1.8</**maven.compiler.source**><br>        <**maven.compiler.target**>1.8</**maven.compiler.target**><br>        <**junit.version**>4.12</**junit.version**><br>        <**log4j.version**>1.2.17</**log4j.version**><br>        <**lombok.version**>1.16.18</**lombok.version**><br>    </**properties**><br><br>    <**dependencies**><br>        *&lt;!--SpringBoot**通用依赖模块**--><br>*<**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-web</**artifactId**><br>        </**dependency**><br>        *&lt;!--jedis--><br>*<**dependency**><br>            <**groupId**>redis.clients</**groupId**><br>            <**artifactId**>jedis</**artifactId**><br>            <**version**>4.3.1</**version**><br>        </**dependency**><br>        *&lt;!--lettuce--><br>        &lt;!--&lt;dependency><br>            &lt;groupId>io.lettuce&lt;/groupId><br>            &lt;artifactId>lettuce-core&lt;/artifactId><br>            &lt;version>6.2.1.RELEASE&lt;/version><br>        &lt;/dependency>--><br>        &lt;!--SpringBoot**与**Redis**整合依赖**--><br>*<**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-data-redis</**artifactId**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.apache.commons</**groupId**><br>            <**artifactId**>commons-pool2</**artifactId**><br>        </**dependency**><br>        *&lt;!--swagger2--><br>*<**dependency**><br>            <**groupId**>io.springfox</**groupId**><br>            <**artifactId**>springfox-swagger2</**artifactId**><br>            <**version**>2.9.2</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>io.springfox</**groupId**><br>            <**artifactId**>springfox-swagger-ui</**artifactId**><br>            <**version**>2.9.2</**version**><br>        </**dependency**><br>        *&lt;!--Mysql**数据库驱动**--><br>*<**dependency**><br>            <**groupId**>mysql</**groupId**><br>            <**artifactId**>mysql-connector-java</**artifactId**><br>            <**version**>5.1.47</**version**><br>        </**dependency**><br>        *&lt;!--SpringBoot**集成**druid**连接池**--><br>*<**dependency**><br>            <**groupId**>com.alibaba</**groupId**><br>            <**artifactId**>druid-spring-boot-starter</**artifactId**><br>            <**version**>1.1.10</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>com.alibaba</**groupId**><br>            <**artifactId**>druid</**artifactId**><br>            <**version**>1.1.16</**version**><br>        </**dependency**><br>        *&lt;!--mybatis**和**springboot**整合**--><br>*<**dependency**><br>            <**groupId**>org.mybatis.spring.boot</**groupId**><br>            <**artifactId**>mybatis-spring-boot-starter</**artifactId**><br>            <**version**>1.3.0</**version**><br>        </**dependency**><br>        *&lt;!--hutool--><br>*<**dependency**><br>            <**groupId**>cn.hutool</**groupId**><br>            <**artifactId**>hutool-all</**artifactId**><br>            <**version**>5.2.3</**version**><br>        </**dependency**><br>        *&lt;!--persistence--><br>*<**dependency**><br>            <**groupId**>javax.persistence</**groupId**><br>            <**artifactId**>persistence-api</**artifactId**><br>            <**version**>1.0.2</**version**><br>        </**dependency**><br>        *&lt;!--**通用**Mapper--><br>*<**dependency**><br>            <**groupId**>tk.mybatis</**groupId**><br>            <**artifactId**>mapper</**artifactId**><br>            <**version**>4.1.5</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-autoconfigure</**artifactId**><br>        </**dependency**><br>        *&lt;!--**通用基础配置**junit/devtools/test/log4j/lombok/--><br>*<**dependency**><br>            <**groupId**>junit</**groupId**><br>            <**artifactId**>junit</**artifactId**><br>            <**version**>${junit.version}</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-test</**artifactId**><br>            <**scope**>test</**scope**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>log4j</**groupId**><br>            <**artifactId**>log4j</**artifactId**><br>            <**version**>${log4j.version}</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.projectlombok</**groupId**><br>            <**artifactId**>lombok</**artifactId**><br>            <**version**>${lombok.version}</**version**><br>            <**optional**>true</**optional**><br>        </**dependency**><br>    </**dependencies**><br><br>    <**build**><br>        <**plugins**><br>            <**plugin**><br>                <**groupId**>org.springframework.boot</**groupId**><br>                <**artifactId**>spring-boot-maven-plugin</**artifactId**><br>            </**plugin**><br>        </**plugins**><br>    </**build**><br><br></**project**>
+  ```xml
+    <?xml version="1.0" encoding="UTF-8"?>
+  <project xmlns="http://maven.apache.org/POM/4.0.0"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+      <modelVersion>4.0.0</modelVersion>
+
+      <groupId>com.atguigu.redis7</groupId>
+      <artifactId>redis7_study</artifactId>
+      <version>1.0-SNAPSHOT</version>
+
+      <parent>
+          <groupId>org.springframework.boot</groupId>
+          <artifactId>spring-boot-starter-parent</artifactId>
+          <version>2.6.10</version>
+          <relativePath/>
+      </parent>
+
+      <properties>
+          <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+          <maven.compiler.source>1.8</maven.compiler.source>
+          <maven.compiler.target>1.8</maven.compiler.target>
+          <junit.version>4.12</junit.version>
+          <log4j.version>1.2.17</log4j.version>
+          <lombok.version>1.16.18</lombok.version>
+      </properties>
+
+      <dependencies>
+          <!--SpringBoot通用依赖模块-->
+  <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-web</artifactId>
+          </dependency>
+          <!--jedis-->
+  <dependency>
+              <groupId>redis.clients</groupId>
+              <artifactId>jedis</artifactId>
+              <version>4.3.1</version>
+          </dependency>
+          <!--lettuce-->
+          <!--<dependency>
+              <groupId>io.lettuce</groupId>
+              <artifactId>lettuce-core</artifactId>
+              <version>6.2.1.RELEASE</version>
+          </dependency>-->
+          <!--SpringBoot与Redis整合依赖-->
+  <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-data-redis</artifactId>
+          </dependency>
+          <dependency>
+              <groupId>org.apache.commons</groupId>
+              <artifactId>commons-pool2</artifactId>
+          </dependency>
+          <!--swagger2-->
+  <dependency>
+              <groupId>io.springfox</groupId>
+              <artifactId>springfox-swagger2</artifactId>
+              <version>2.9.2</version>
+          </dependency>
+          <dependency>
+              <groupId>io.springfox</groupId>
+              <artifactId>springfox-swagger-ui</artifactId>
+              <version>2.9.2</version>
+          </dependency>
+          <!--Mysql数据库驱动-->
+  <dependency>
+              <groupId>mysql</groupId>
+              <artifactId>mysql-connector-java</artifactId>
+              <version>5.1.47</version>
+          </dependency>
+          <!--SpringBoot集成druid连接池-->
+  <dependency>
+              <groupId>com.alibaba</groupId>
+              <artifactId>druid-spring-boot-starter</artifactId>
+              <version>1.1.10</version>
+          </dependency>
+          <dependency>
+              <groupId>com.alibaba</groupId>
+              <artifactId>druid</artifactId>
+              <version>1.1.16</version>
+          </dependency>
+          <!--mybatis和springboot整合-->
+  <dependency>
+              <groupId>org.mybatis.spring.boot</groupId>
+              <artifactId>mybatis-spring-boot-starter</artifactId>
+              <version>1.3.0</version>
+          </dependency>
+          <!--hutool-->
+  <dependency>
+              <groupId>cn.hutool</groupId>
+              <artifactId>hutool-all</artifactId>
+              <version>5.2.3</version>
+          </dependency>
+          <!--persistence-->
+  <dependency>
+              <groupId>javax.persistence</groupId>
+              <artifactId>persistence-api</artifactId>
+              <version>1.0.2</version>
+          </dependency>
+          <!--通用Mapper-->
+  <dependency>
+              <groupId>tk.mybatis</groupId>
+              <artifactId>mapper</artifactId>
+              <version>4.1.5</version>
+          </dependency>
+          <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-autoconfigure</artifactId>
+          </dependency>
+          <!--通用基础配置junit/devtools/test/log4j/lombok/-->
+  <dependency>
+              <groupId>junit</groupId>
+              <artifactId>junit</artifactId>
+              <version>${junit.version}</version>
+          </dependency>
+          <dependency>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-test</artifactId>
+              <scope>test</scope>
+          </dependency>
+          <dependency>
+              <groupId>log4j</groupId>
+              <artifactId>log4j</artifactId>
+              <version>${log4j.version}</version>
+          </dependency>
+          <dependency>
+              <groupId>org.projectlombok</groupId>
+              <artifactId>lombok</artifactId>
+              <version>${lombok.version}</version>
+              <optional>true</optional>
+          </dependency>
+      </dependencies>
+
+      <build>
+          <plugins>
+              <plugin>
+                  <groupId>org.springframework.boot</groupId>
+                  <artifactId>spring-boot-maven-plugin</artifactId>
+              </plugin>
+          </plugins>
+      </build>
+
+  </project>
+  ```
 
 - YML
-  > **server.port**=**7777<br><br>****spring.application.name**=**redis7_study<br><br>***# ========================logging=====================<br>***logging.level.root**=**info<br>****logging.level.com.atguigu.redis7**=**info<br>****logging.pattern.console**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n <br><br>****logging.file.name**=**D:/mylogs2023/redis7_study.log<br>****logging.pattern.file**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n<br><br>***# ========================swagger=====================<br>***spring.swagger2.enabled**=**true<br>***#**在**springboot2.6.X**结合**swagger2.9.X**会提示**documentationPluginsBootstrapper**空指针异常，<br>**#**原因是在**springboot2.6.X**中将**SpringMVC**默认路径匹配策略从**AntPathMatcher**更改为**PathPatternParser**，<br>**#**导致出错，解决办法是**matching-strategy**切换回之前**ant_path_matcher<br>***spring.mvc.pathmatch.matching-strategy**=*ant_path_matcher<br><br>**# ========================redis**单机**=====================<br>***spring.redis.database**=**0<br>***#**修改为自己真实**IP<br>***spring.redis.host**=**192.168.111.185<br>****spring.redis.port**=**6379<br>****spring.redis.password**=**111111<br>****spring.redis.lettuce.pool.max-active**=**8<br>****spring.redis.lettuce.pool.max-wait**=**-1ms<br>****spring.redis.lettuce.pool.max-idle**=**8<br>****spring.redis.lettuce.pool.min-idle**=**0<br><br>***# ========================alibaba.druid=====================<br>***spring.datasource.type**=**com.alibaba.druid.pool.DruidDataSource<br>spring.datasource.driver-class-name**=**com.mysql.jdbc.Driver<br>spring.datasource.url**=**jdbc:mysql://localhost:3306/bigdata?useUnicode=true&characterEncoding=utf-8&useSSL=false<br>spring.datasource.username**=**root<br>spring.datasource.password**=**123456<br>spring.datasource.druid.test-while-idle**=**false<br><br>***# ========================mybatis===================<br>***mybatis.mapper-locations**=**classpath:mapper/*.xml<br>mybatis.type-aliases-package**=**com.atguigu.redis7.entities****<br><br>***# ========================redis**集群**=====================<br>#spring.redis.password=111111<br>##**获取失败 最大重定向次数<br>**#spring.redis.cluster.max-redirects=3<br>#spring.redis.lettuce.pool.max-active=8<br>#spring.redis.lettuce.pool.max-wait=-1ms<br>#spring.redis.lettuce.pool.max-idle=8<br>#spring.redis.lettuce.pool.min-idle=0<br>##**支持集群拓扑动态感应刷新**,**自适应拓扑刷新是否使用所有可用的更新，默认**false**关闭<br>**#spring.redis.lettuce.cluster.refresh.adaptive=true<br>##**定时刷新<br>**#spring.redis.lettuce.cluster.refresh.period=2000<br>#spring.redis.cluster.nodes=192.168.111.185:6381,192.168.111.185:6382,192.168.111.172:6383,192.168.111.172:6384,192.168.111.184:6385,192.168.111.184:6386*
+  ```java
+    server.port=7777
+
+  spring.application.name=redis7_study
+
+  # ========================logging=====================
+  logging.level.root=info
+  logging.level.com.atguigu.redis7=info
+  logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n
+
+  logging.file.name=D:/mylogs2023/redis7_study.log
+  logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n
+
+  # ========================swagger=====================
+  spring.swagger2.enabled=true
+  #在springboot2.6.X结合swagger2.9.X会提示documentationPluginsBootstrapper空指针异常，
+  #原因是在springboot2.6.X中将SpringMVC默认路径匹配策略从AntPathMatcher更改为PathPatternParser，
+  #导致出错，解决办法是matching-strategy切换回之前ant_path_matcher
+  spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+
+  # ========================redis单机=====================
+  spring.redis.database=0
+  #修改为自己真实IP
+  spring.redis.host=192.168.111.185
+  spring.redis.port=6379
+  spring.redis.password=111111
+  spring.redis.lettuce.pool.max-active=8
+  spring.redis.lettuce.pool.max-wait=-1ms
+  spring.redis.lettuce.pool.max-idle=8
+  spring.redis.lettuce.pool.min-idle=0
+
+  # ========================alibaba.druid=====================
+  spring.datasource.type=com.alibaba.druid.pool.DruidDataSource
+  spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+  spring.datasource.url=jdbc:mysql://localhost:3306/bigdata?useUnicode=true&char acterEncoding=utf-8&useSSL=false
+  spring.datasource.username=root
+  spring.datasource.password=123456
+  spring.datasource.druid.test-while-idle=false
+
+  # ========================mybatis===================
+  mybatis.mapper-locations=class path:mapper/*.xml
+  mybatis.type-aliases-package=com.atguigu.redis7.entities
+
+  # ========================redis集群=====================
+  #spring.redis.password=111111
+  ##获取失败 最大重定向次数
+  #spring.redis.cluster.max-redirects=3
+  #spring.redis.lettuce.pool.max-active=8
+  #spring.redis.lettuce.pool.max-wait=-1ms
+  #spring.redis.lettuce.pool.max-idle=8
+  #spring.redis.lettuce.pool.min-idle=0
+  ##支持集群拓扑动态感应刷新,自适应拓扑刷新是否使用所有可用的更新，默认false关闭
+  #spring.redis.lettuce.cluster.refresh.adaptive=true
+  ##定时刷新
+  #spring.redis.lettuce.cluster.refresh.period=2000
+  #spring.redis.cluster.nodes=192.168.111.185:6381,192.168.111.185:6382,192.168.111.172:6383,192.168.111.172:6384,192.168.111.184:6385,192.168.111.184:6386
+  ```
 
   - \src\main\resources\目录下新建mapper文件夹并拷贝CustomerMapper.xml
 
 - 主启动
-  > **package**com.atguigu.redis7;<br><br>**import**org.springframework.boot.SpringApplication;<br>**import**org.springframework.boot.autoconfigure.SpringBootApplication;<br>**import**tk.mybatis.spring.annotation.MapperScan;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-10 23:39<br> */<br>*@SpringBootApplication<br>@MapperScan(**"com.atguigu.redis7.mapper"**) *//import tk.mybatis.spring.annotation.MapperScan;<br>***public class**Redis7Study7777<br>{<br>    **public static void**main(String[] args)<br>    {<br>        SpringApplication.*run*(Redis7Study7777.**class**,args);<br>    }<br>}<br><br>
+  ```java
+    package com.atguigu.redis7;
+
+  import org.springframework.boot.SpringApplication;
+  import org.springframework.boot.autoconfigure.SpringBootApplication;
+  import tk.mybatis.spring.annotation.MapperScan;
+
+  /**
+   @auther zzyy
+   @create 2022-12-10 23:39
+   */
+  @SpringBootApplication
+  @MapperScan("com.atguigu.redis7.mapper") //import tk.mybatis.spring.annotation.MapperScan;
+  public class Redis7Study7777
+  {
+      public static void main(String[] args)
+      {
+          SpringApplication.run(Redis7Study7777.class,args);
+      }
+  }
+  ```
 
 - 业务类
 
@@ -353,19 +778,297 @@
     - entity
 
       - 上一步自动生成的拷贝过来Customer
-        > **package**com.atguigu.redis7.entities;<br><br>**import**javax.persistence.GeneratedValue;<br>**import**javax.persistence.Id;<br>**import**javax.persistence.Table;<br>**import**java.io.Serializable;<br>**import**java.util.Date;<br><br>@Table(name = **"t_customer"**)<br>**public class**Customer **implements**Serializable<br>{<br>    @Id<br>    @GeneratedValue(generator = **"JDBC"**)<br>    **private**Integer **id**;<br><br>    **private**String **cname**;<br><br>    **private**Integer **age**;<br><br>    **private**String **phone**;<br><br>    **private**Byte **sex**;<br><br>    **private**Date **birth**;<br><br>    **public**Customer()<br>    {<br>    }<br><br>    **public**Customer(Integer id, String cname)<br>    {<br>        **this**.**id**= id;<br>        **this**.**cname**= cname;<br>    }<br><br>    */**<br>     *****@return****id<br>     */<br>***public**Integer getId() {<br>        **return****id**;<br>    }<br><br>    */**<br>     *****@param******id<br>*****/<br>***public void**setId(Integer id) {<br>        **this**.**id**= id;<br>    }<br><br>    */**<br>     *****@return****cname<br>     */<br>***public**String getCname() {<br>        **return****cname**;<br>    }<br><br>    */**<br>     *****@param******cname<br>*****/<br>***public void**setCname(String cname) {<br>        **this**.**cname**= cname;<br>    }<br><br>    */**<br>     *****@return****age<br>     */<br>***public**Integer getAge() {<br>        **return****age**;<br>    }<br><br>    */**<br>     *****@param******age<br>*****/<br>***public void**setAge(Integer age) {<br>        **this**.**age**= age;<br>    }<br><br>    */**<br>     *****@return****phone<br>     */<br>***public**String getPhone() {<br>        **return****phone**;<br>    }<br><br>    */**<br>     *****@param******phone<br>*****/<br>***public void**setPhone(String phone) {<br>        **this**.**phone**= phone;<br>    }<br><br>    */**<br>     *****@return****sex<br>     */<br>***public**Byte getSex() {<br>        **return****sex**;<br>    }<br><br>    */**<br>     *****@param******sex<br>*****/<br>***public void**setSex(Byte sex) {<br>        **this**.**sex**= sex;<br>    }<br><br>    */**<br>     *****@return****birth<br>     */<br>***public**Date getBirth() {<br>        **return****birth**;<br>    }<br><br>    */**<br>     *****@param******birth<br>*****/<br>***public void**setBirth(Date birth) {<br>        **this**.**birth**= birth;<br>    }<br><br>    @Override<br>    **public**String toString()<br>    {<br>        **return****"Customer{"**+<br>                **"id="**+ **id**+<br>                **", cname='"**+ **cname**+ **'****\'****'**+<br>                **", age="**+ **age**+<br>                **", phone='"**+ **phone**+ **'****\'****'**+<br>                **", sex="**+ **sex**+<br>                **", birth="**+ **birth**+<br>                **'}'**;<br>    }<br>}
+        ```java
+                package com.atguigu.redis7.entities;
+
+        import javax.persistence.GeneratedValue;
+        import javax.persistence.Id;
+        import javax.persistence.Table;
+        import java.io.Serializable;
+        import java.util.Date;
+
+        @Table(name = "t_customer")
+        public class Customer implements Serializable
+        {
+            @Id
+            @GeneratedValue(generator = "JDBC")
+            private Integer id;
+
+            private String cname;
+
+            private Integer age;
+
+            private String phone;
+
+            private Byte sex;
+
+            private Date birth;
+
+            public Customer()
+            {
+            }
+
+            public Customer(Integer id, String cname)
+            {
+                this.id= id;
+                this.cname= cname;
+            }
+
+            /**
+             @return id
+             */
+        public Integer getId() {
+                return id;
+            }
+
+            /**
+             @param id
+        */
+        public void setId(Integer id) {
+                this.id= id;
+            }
+
+            /**
+             @return cname
+             */
+        public String getCname() {
+                return cname;
+            }
+
+            /**
+             @param cname
+        */
+        public void setCname(String cname) {
+                this.cname= cname;
+            }
+
+            /**
+             @return age
+             */
+        public Integer getAge() {
+                return age;
+            }
+
+            /**
+             @param age
+        */
+        public void setAge(Integer age) {
+                this.age= age;
+            }
+
+            /**
+             @return phone
+             */
+        public String getPhone() {
+                return phone;
+            }
+
+            /**
+             @param phone
+        */
+        public void setPhone(String phone) {
+                this.phone= phone;
+            }
+
+            /**
+             @return sex
+             */
+        public Byte getSex() {
+                return sex;
+            }
+
+            /**
+             @param sex
+        */
+        public void setSex(Byte sex) {
+                this.sex= sex;
+            }
+
+            /**
+             @return birth
+             */
+        public Date getBirth() {
+                return birth;
+            }
+
+            /**
+             @param birth
+        */
+        public void setBirth(Date birth) {
+                this.birth= birth;
+            }
+
+            @Override
+            public String toString()
+            {
+                return"Customer{"+
+                        "id="+ id+
+                        ", cname='"+ cname+ '\''+
+                        ", age="+ age+
+                        ", phone='"+ phone+ '\''+
+                        ", sex="+ sex+
+                        ", birth="+ birth+
+                        '}';
+            }
+        }
+        ```
 
     - mapper接口
-      > **package**com.atguigu.redis7.mapper;<br><br>**import**com.atguigu.redis7.entities.Customer;<br>**import**tk.mybatis.mapper.common.Mapper;<br><br>**public interface**CustomerMapper **extends**Mapper&lt;Customer> {<br>}<br><br><br>
+      ```java
+            package com.atguigu.redis7.mapper;
+
+      import com.atguigu.redis7.entities.Customer;
+      import tk.mybatis.mapper.common.Mapper;
+
+      public interface CustomerMapper extends Mapper<Customer> {
+      }
+      ```
 
     - mapperSQL文件
-      > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>***&lt;!DOCTYPE********mapper********PUBLIC********"-//mybatis.org//DTD Mapper 3.0//EN"********"http://mybatis.org/dtd/mybatis-3-mapper.dtd"*****><br>***<**mapper****namespace****="com.atguigu.redis7.mapper.CustomerMapper"**><br>  <**resultMap****id****="BaseResultMap"****type****="com.atguigu.redis7.entities.Customer"**><br>    *&lt;!--<br>      WARNING - @mbg.generated<br>    --><br>*<**id****column****="id"****jdbcType****="INTEGER"****property****="id"**/><br>    <**result****column****="cname"****jdbcType****="VARCHAR"****property****="cname"**/><br>    <**result****column****="age"****jdbcType****="INTEGER"****property****="age"**/><br>    <**result****column****="phone"****jdbcType****="VARCHAR"****property****="phone"**/><br>    <**result****column****="sex"****jdbcType****="TINYINT"****property****="sex"**/><br>    <**result****column****="birth"****jdbcType****="TIMESTAMP"****property****="birth"**/><br>  </**resultMap**><br></**mapper**>
+      ```xml
+            <?xml version="1.0" encoding="UTF-8"?>
+      <!DOCTYPEmapperPUBLIC"-//mybatis.org//DTD Mapper 3.0//EN""http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+      <mappernamespace="com.atguigu.redis7.mapper.CustomerMapper">
+        <resultMap id="BaseResultMap"type="com.atguigu.redis7.entities.Customer">
+          <!--
+            WARNING - @mbg.generated
+          -->
+      <idcolumn="id"jdbcType="INTEGER"property="id"/>
+          <resultcolumn="cname"jdbcType="VARCHAR"property="cname"/>
+          <resultcolumn="age"jdbcType="INTEGER"property="age"/>
+          <resultcolumn="phone"jdbcType="VARCHAR"property="phone"/>
+          <resultcolumn="sex"jdbcType="TINYINT"property="sex"/>
+          <resultcolumn="birth"jdbcType="TIMESTAMP"property="birth"/>
+        </resultMap>
+      </mapper>
+      ```
 
     - service类
-      > **package**com.atguigu.redis7.service;<br><br>**import**com.atguigu.redis7.entities.Customer;<br>**import**com.atguigu.redis7.mapper.CustomerMapper;<br>**import**com.atguigu.redis7.utils.CheckUtils;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**javax.annotation.PostConstruct;<br>**import**javax.annotation.Resource;<br>**import**java.util.concurrent.*;<br>**import**java.util.concurrent.atomic.AtomicInteger;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-07-23 13:55<br> */<br>*@Service<br>@Slf4j<br>**public class**CustomerSerivce<br>{<br>    **public static final**String ***CACHE_KEY_CUSTOMER***= **"customer:"**;<br><br>    @Resource<br>    **private**CustomerMapper **customerMapper**;<br>    @Resource<br>    **private**RedisTemplate **redisTemplate**;<br><br>    **public void**addCustomer(Customer customer){<br>        **int**i = **customerMapper**.insertSelective(customer);<br><br>        **if**(i > 0)<br>        {<br>            *//**到数据库里面，重新捞出新数据出来，做缓存<br>*customer=**customerMapper**.selectByPrimaryKey(customer.getId());<br>            *//**缓存**key<br>*String key=***CACHE_KEY_CUSTOMER***+customer.getId();<br>            *//**往**mysql**里面插入成功随后再从**mysql**查询出来，再插入**redis<br>***redisTemplate**.opsForValue().set(key,customer);<br>        }<br>    }<br><br>    **public**Customer findCustomerById(Integer customerId){<br>        Customer customer = **null**;<br>        *//**缓存**key**的名称<br>*String key=***CACHE_KEY_CUSTOMER***+customerId;<br>        *//1**查询**redis<br>*customer = (Customer) **redisTemplate**.opsForValue().get(key);<br>        *//redis**无，进一步查询**mysql<br>***if**(customer==**null**){<br>            *//2**从**mysql**查出来**customer<br>*customer=**customerMapper**.selectByPrimaryKey(customerId);<br>            *// mysql**有，**redis**无<br>***if**(customer != **null**) {<br>                *//3**把**mysql**捞到的数据写入**redis**，方便下次查询能**redis**命中。<br>***redisTemplate**.opsForValue().set(key,customer);<br>            }<br>        }<br>        **return**customer;<br>    }<br><br>}
+      ```java
+            package com.atguigu.redis7.service;
+
+      import com.atguigu.redis7.entities.Customer;
+      import com.atguigu.redis7.mapper.CustomerMapper;
+      import com.atguigu.redis7.utils.CheckUtils;
+      import lombok.extern.slf4j.Slf4j;
+      import org.springframework.data.redis.core.RedisTemplate;
+      import org.springframework.stereotype.Service;
+
+      import javax.annotation.PostConstruct;
+      import javax.annotation.Resource;
+      import java.util.concurrent.*;
+      import java.util.concurrent.atomic.AtomicInteger;
+
+      /**
+       @auther zzyy
+       @create 2022-07-23 13:55
+       */
+      @Service
+      @Slf4j
+      public class CustomerSerivce
+      {
+          public static final String CACHE_KEY_CUSTOMER= "customer:";
+
+          @Resource
+          private CustomerMapper customerMapper;
+          @Resource
+          private RedisTemplate redisTemplate;
+
+          public void addCustomer(Customer customer){
+              int i = customerMapper.insertSelective(customer);
+
+              if (i > 0)
+              {
+                  //到数据库里面，重新捞出新数据出来，做缓存
+      customer=customerMapper.selectByPrimaryKey(customer.getId());
+                  //缓存key
+      String key=CACHE_KEY_CUSTOMER+customer.getId();
+                  //往mysql里面插入成功随后再从mysql查询出来，再插入redis
+      redisTemplate.opsForValue().set(key,customer);
+              }
+          }
+
+          public Customer findCustomerById(Integer customerId){
+              Customer customer = null;
+              //缓存key的名称
+      String key=CACHE_KEY_CUSTOMER+customerId;
+              //1查询redis
+      customer = (Customer) redisTemplate.opsForValue().get(key);
+              //redis无，进一步查询mysql
+      if (customer==null){
+                  //2从mysql查出来customer
+      customer=customerMapper.selectByPrimaryKey(customerId);
+                  // mysql有，redis无
+      if (customer != null) {
+                      //3把mysql捞到的数据写入redis，方便下次查询能redis命中。
+      redisTemplate.opsForValue().set(key,customer);
+                  }
+              }
+              return customer;
+          }
+
+      }
+      ```
 
     - controller
-      > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.entities.Customer;<br>**import**com.atguigu.redis7.service.CustomerSerivce;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.web.bind.annotation.PathVariable;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**javax.annotation.Resource;<br>**import**java.time.LocalDateTime;<br>**import**java.time.ZoneId;<br>**import**java.util.Random;<br>**import**java.util.Date;<br>**import**java.util.concurrent.ExecutionException;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-07-23 13:55<br> */<br>*@Api(tags = **"****客户****Customer****接口****+****布隆过滤器讲解****"**)<br>@RestController<br>@Slf4j<br>**public class**CustomerController{<br>    @Resource **private**CustomerSerivce **customerSerivce**;<br><br>    @ApiOperation(**"****数据库初始化****2****条****Customer****数据****"**)<br>    @RequestMapping(value = **"/customer/add"**, method = RequestMethod.***POST***)<br>    **public void**addCustomer() {<br>        **for**(**int**i = 0; i < 2; i++) {<br>            Customer customer = **new**Customer();<br>            customer.setCname(**"customer"**+i);<br>            customer.setAge(**new**Random().nextInt(30)+1);<br>            customer.setPhone(**"1381111xxxx"**);<br>            customer.setSex((**byte**) **new**Random().nextInt(2));<br>            customer.setBirth(Date.*from*(LocalDateTime.*now*().atZone(ZoneId.*systemDefault*()).toInstant()));<br>            **customerSerivce**.addCustomer(customer);<br>        }<br>    }<br>    @ApiOperation(**"****单个用户查询，按****customerid****查用户信息****"**)<br>    @RequestMapping(value = **"/customer/{id}"**, method = RequestMethod.***GET***)<br>    **public**Customer findCustomerById(@PathVariable **int**id) {<br>        **return****customerSerivce**.findCustomerById(id);<br>    }<br>}<br>
+      ```java
+            package com.atguigu.redis7.controller;
+
+      import com.atguigu.redis7.entities.Customer;
+      import com.atguigu.redis7.service.CustomerSerivce;
+      import io.swagger.annotations.Api;
+      import io.swagger.annotations.ApiOperation;
+      import lombok.extern.slf4j.Slf4j;
+      im
+      portorg.springframework.web.
+      bind.annotation.PathVariable;
+      im
+      portorg.springframework.web.
+      bind.annotation.RequestMapping;
+      im
+      portorg.springframework.web.
+      bind.annotation.RequestMethod;
+      im
+      portorg.springframework.web.
+      bind.annotation.RestController;
+
+      import javax.annotation.Resource;
+      import java.time.LocalDateTime;
+      import java.time.ZoneId;
+      import java.util.Random;
+      import java.util.Date;
+      import java.util.concurrent.ExecutionException;
+
+      /**
+       @auther zzyy
+       @create 2022-07-23 13:55
+       */
+      @Api(tags = "客户Customer接口+布隆过滤器讲解")
+      @RestController
+      @Slf4j
+      public class CustomerController{
+          @Resource private CustomerSerivce customerSerivce;
+
+          @ApiOperation("数据库初始化2条Customer数据")
+          @RequestMapping(value = "/customer/add", method = RequestMethod.POST)
+          public void addCustomer() {
+              for (int i = 0; i < 2; i++) {
+                  Customer customer = new Customer();
+                  customer.setCname("customer"+i);
+                  customer.setAge(new Random().nextInt(30)+1);
+                  customer.setPhone("1381111xxxx");
+                  customer.setSex((byte) new Random().nextInt(2));
+                  customer.setBirth(Date.from(LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant()));
+                  customerSerivce.addCustomer(customer);
+              }
+          }
+          @ApiOperation("单个用户查询，按customerid查用户信息")
+          @RequestMapping(value = "/customer/{id}", method = RequestMethod.GET)
+          public Customer findCustomerById(@PathVariable int id) {
+              return customerSerivce.findCustomerById(id);
+          }
+      }
+      ```
 
 - 启动测试Swagger是否OK
 
@@ -378,20 +1081,264 @@
 #### code
 
 - BloomFilterInit(白名单)
-  > **package**com.atguigu.redis7.filter;<br><br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Component;<br><br>**import**javax.annotation.PostConstruct;<br>**import**javax.annotation.Resource;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-27 14:55<br> ***布隆过滤器白名单初始化工具类，一开始就设置一部分数据为白名单所有，<br>*****白名单业务默认规定：布隆过滤器有，**redis**也有。<br>***/<br>*@Component<br>@Slf4j<br>**public class**BloomFilterInit<br>{<br>    @Resource<br>    **private**RedisTemplate **redisTemplate**;<br><br>    @PostConstruct*//**初始化白名单数据，故意差异化数据演示效果**......<br>***public void**init()<br>    {<br>        *//**白名单客户预加载到布隆过滤器<br>*String uid = **"customer:12"**;<br>        *//1**计算**hashcode**，由于可能有负数，直接取绝对值<br>***int**hashValue = Math.*abs*(uid.hashCode());<br>        *//2**通过**hashValue**和**2**的**32**次方取余后，获得对应的下标坑位<br>***long**index = (**long**) (hashValue % Math.*pow*(2, 32));<br>        ***log***.info(uid+**"****对应****------****坑位****index:{}"**,index);<br>        *//3**设置**redis**里面**bitmap**对应坑位，该有值设置为**1<br>***redisTemplate**.opsForValue().setBit(**"whitelistCustomer"**,index,**true**);<br>    }<br>}<br>
+  ```java
+    package com.atguigu.redis7.filter;
+
+  import lombok.extern.slf4j.Slf4j;
+  import org.springframework.data.redis.core.RedisTemplate;
+  import org.springframework.stereotype.Component;
+
+  import javax.annotation.PostConstruct;
+  import javax.annotation.Resource;
+
+  /**
+   @auther zzyy
+   @create 2022-12-27 14:55
+   布隆过滤器白名单初始化工具类，一开始就设置一部分数据为白名单所有，
+  白名单业务默认规定：布隆过滤器有，redis也有。
+  */
+  @Component
+  @Slf4j
+  public class BloomFilterInit
+  {
+      @Resource
+      private RedisTemplate redisTemplate;
+
+      @PostConstruct//初始化白名单数据，故意差异化数据演示效果......
+  public void init()
+      {
+          //白名单客户预加载到布隆过滤器
+  String uid = "customer:12";
+          //1计算hashcode，由于可能有负数，直接取绝对值
+  int hashValue = Math.abs(uid.hashCode());
+          //2通过hashValue和2的32次方取余后，获得对应的下标坑位
+  long index = (long) (hashValue % Math.pow(2, 32));
+          log.info(uid+"对应------坑位index:{}",index);
+          //3设置redis里面bitmap对应坑位，该有值设置为1
+  redisTemplate.opsForValue().setBit("whitelistCustomer",index,true);
+      }
+  }
+  ```
 
   - @PostConstruct初始化白名单数据，故意差异化数据演示效果......
 
 - CheckUtils
-  > **package**com.atguigu.redis7.utils;<br><br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Component;<br><br>**import**javax.annotation.Resource;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-27 14:56<br> */<br>*@Component<br>@Slf4j<br>**public class**CheckUtils<br>{<br>    @Resource<br>    **private**RedisTemplate **redisTemplate**;<br><br>    **public boolean**checkWithBloomFilter(String checkItem,String key)<br>    {<br>        **int**hashValue = Math.*abs*(key.hashCode());<br>        **long**index = (**long**) (hashValue % Math.*pow*(2, 32));<br>        **boolean**existOK = **redisTemplate**.opsForValue().getBit(checkItem, index);<br>        ***log***.info(**"----->key:"**+key+**"****\t****对应坑位****index:"**+index+**"****\t****是否存在****:"**+existOK);<br>        **return**existOK;<br>    }<br>}<br><br>
+  ```java
+    package com.atguigu.redis7.utils;
+
+  import lombok.extern.slf4j.Slf4j;
+  import org.springframework.data.redis.core.RedisTemplate;
+  import org.springframework.stereotype.Component;
+
+  import javax.annotation.Resource;
+
+  /**
+   @auther zzyy
+   @create 2022-12-27 14:56
+   */
+  @Component
+  @Slf4j
+  public class CheckUtils
+  {
+      @Resource
+      private RedisTemplate redisTemplate;
+
+      public boolean checkWithBloomFilter(String checkItem,String key)
+      {
+          int hashValue = Math.abs(key.hashCode());
+          long index = (long) (hashValue % Math.pow(2, 32));
+          boolean existOK = redisTemplate.opsForValue().getBit(checkItem, index);
+          log.info("----->key:"+key+"\t对应坑位index:"+index+"\t是否存在:"+existOK);
+          return existOK;
+      }
+  }
+  ```
 
 - CustomerSerivce
-  > **package**com.atguigu.redis7.service;<br><br>**import**com.atguigu.redis7.entities.Customer;<br>**import**com.atguigu.redis7.mapper.CustomerMapper;<br>**import**com.atguigu.redis7.utils.CheckUtils;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**javax.annotation.PostConstruct;<br>**import**javax.annotation.Resource;<br>**import**java.util.concurrent.*;<br>**import**java.util.concurrent.atomic.AtomicInteger;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-07-23 13:55<br> */<br>*@Service<br>@Slf4j<br>**public class**CustomerSerivce<br>{<br>    **public static final**String ***CACHE_KEY_CUSTOMER***= **"customer:"**;<br><br>    @Resource<br>    **private**CustomerMapper **customerMapper**;<br>    @Resource<br>    **private**RedisTemplate **redisTemplate**;<br><br>    @Resource<br>    **private**CheckUtils **checkUtils**;<br><br>    **public void**addCustomer(Customer customer){<br>        **int**i = **customerMapper**.insertSelective(customer);<br><br>        **if**(i > 0)<br>        {<br>            *//**到数据库里面，重新捞出新数据出来，做缓存<br>*customer=**customerMapper**.selectByPrimaryKey(customer.getId());<br>            *//**缓存**key<br>*String key=***CACHE_KEY_CUSTOMER***+customer.getId();<br>            *//**往**mysql**里面插入成功随后再从**mysql**查询出来，再插入**redis<br>***redisTemplate**.opsForValue().set(key,customer);<br>        }<br>    }<br><br>    **public**Customer findCustomerById(Integer customerId){<br>        Customer customer = **null**;<br><br>        *//**缓存**key**的名称<br>*String key=***CACHE_KEY_CUSTOMER***+customerId;<br><br>        *//1**查询**redis<br>*customer = (Customer) **redisTemplate**.opsForValue().get(key);<br><br>        *//redis**无，进一步查询**mysql<br>***if**(customer==**null**)<br>        {<br>            *//2**从**mysql**查出来**customer<br>*customer=**customerMapper**.selectByPrimaryKey(customerId);<br>            *// mysql**有，**redis**无<br>***if**(customer != **null**) {<br>                *//3**把**mysql**捞到的数据写入**redis**，方便下次查询能**redis**命中。<br>***redisTemplate**.opsForValue().set(key,customer);<br>            }<br>        }<br>        **return**customer;<br>    }<br><br>    */**<br>     * BloomFilter → redis → mysql<br>     ***白名单：**whitelistCustomer<br>     *****@param******customerId<br>*********@return<br>*****/*
-  >
-  > @Resource<br>    **private**CheckUtils **checkUtils**;*<br>***public**Customer findCustomerByIdWithBloomFilter (Integer customerId)<br>    {<br>        Customer customer = **null**;<br><br>        *//**缓存**key**的名称<br>*String key = ***CACHE_KEY_CUSTOMER***+ customerId;<br><br>        *//**布隆过滤器**check**，无是绝对无，有是可能有<br>**//===============================================<br>***if**(!**checkUtils**.checkWithBloomFilter(**"whitelistCustomer"**,key))<br>        {<br>            ***log***.info(**"****白名单无此顾客信息****:{}"**,key);<br>            **return null**;<br>        }<br>        *//===============================================<br><br>        //1**查询**redis<br>*customer = (Customer) **redisTemplate**.opsForValue().get(key);<br>        *//redis**无，进一步查询**mysql<br>***if**(customer == **null**) {<br>            *//2**从**mysql**查出来**customer<br>*customer = **customerMapper**.selectByPrimaryKey(customerId);<br>            *// mysql**有，**redis**无<br>***if**(customer != **null**) {<br>                *//3**把**mysql**捞到的数据写入**redis**，方便下次查询能**redis**命中。<br>***redisTemplate**.opsForValue().set(key, customer);<br>            }<br>        }<br>        **return**customer;<br>    }<br>}
+  ```java
+    package com.atguigu.redis7.service;
+
+  import com.atguigu.redis7.entities.Customer;
+  import com.atguigu.redis7.mapper.CustomerMapper;
+  import com.atguigu.redis7.utils.CheckUtils;
+  import lombok.extern.slf4j.Slf4j;
+  import org.springframework.data.redis.core.RedisTemplate;
+  import org.springframework.stereotype.Service;
+
+  import javax.annotation.PostConstruct;
+  import javax.annotation.Resource;
+  import java.util.concurrent.*;
+  import java.util.concurrent.atomic.AtomicInteger;
+
+  /**
+   @auther zzyy
+   @create 2022-07-23 13:55
+   */
+  @Service
+  @Slf4j
+  public class CustomerSerivce
+  {
+      public static final String CACHE_KEY_CUSTOMER= "customer:";
+
+      @Resource
+      private CustomerMapper customerMapper;
+      @Resource
+      private RedisTemplate redisTemplate;
+
+      @Resource
+      private CheckUtils checkUtils;
+
+      public void addCustomer(Customer customer){
+          int i = customerMapper.insertSelective(customer);
+
+          if (i > 0)
+          {
+              //到数据库里面，重新捞出新数据出来，做缓存
+  customer=customerMapper.selectByPrimaryKey(customer.getId());
+              //缓存key
+  String key=CACHE_KEY_CUSTOMER+customer.getId();
+              //往mysql里面插入成功随后再从mysql查询出来，再插入redis
+  redisTemplate.opsForValue().set(key,customer);
+          }
+      }
+
+      public Customer findCustomerById(Integer customerId){
+          Customer customer = null;
+
+          //缓存key的名称
+  String key=CACHE_KEY_CUSTOMER+customerId;
+
+          //1查询redis
+  customer = (Customer) redisTemplate.opsForValue().get(key);
+
+          //redis无，进一步查询mysql
+  if (customer==null)
+          {
+              //2从mysql查出来customer
+  customer=customerMapper.selectByPrimaryKey(customerId);
+              // mysql有，redis无
+  if (customer != null) {
+                  //3把mysql捞到的数据写入redis，方便下次查询能redis命中。
+  redisTemplate.opsForValue().set(key,customer);
+              }
+          }
+          return customer;
+      }
+
+      /**
+       * BloomFilter → redis → mysql
+       白名单：whitelistCustomer
+       @param customerId
+  @return
+  */
+  ```
+  
+  ```java
+    @Resource
+      private CheckUtils checkUtils;
+  public Customer findCustomerByIdWithBloomFilter (Integer customerId)
+      {
+          Customer customer = null;
+
+          //缓存key的名称
+  String key = CACHE_KEY_CUSTOMER+ customerId;
+
+          //布隆过滤器check，无是绝对无，有是可能有
+  //===============================================
+  if (!checkUtils.checkWithBloomFilter("whitelistCustomer",key))
+          {
+              log.info("白名单无此顾客信息:{}",key);
+              return null;
+          }
+          //===============================================
+
+          //1查询redis
+  customer = (Customer) redisTemplate.opsForValue().get(key);
+          //redis无，进一步查询mysql
+  if (customer == null) {
+              //2从mysql查出来customer
+  customer = customerMapper.selectByPrimaryKey(customerId);
+              // mysql有，redis无
+  if (customer != null) {
+                  //3把mysql捞到的数据写入redis，方便下次查询能redis命中。
+  redisTemplate.opsForValue().set(key, customer);
+              }
+          }
+          return customer;
+      }
+  }
+  ```
 
 - CustomerController
-  > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.entities.Customer;<br>**import**com.atguigu.redis7.service.CustomerSerivce;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.web.bind.annotation.PathVariable;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**javax.annotation.Resource;<br>**import**java.time.LocalDateTime;<br>**import**java.time.ZoneId;<br>**import**java.util.Random;<br>**import**java.util.Date;<br>**import**java.util.concurrent.ExecutionException;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-07-23 13:55<br> */<br>*@Api(tags = **"****客户****Customer****接口****+****布隆过滤器讲解****"**)<br>@RestController<br>@Slf4j<br>**public class**CustomerController<br>{<br>    @Resource **private**CustomerSerivce **customerSerivce**;<br><br>    @ApiOperation(**"****数据库初始化****2****条****Customer****数据****"**)<br>    @RequestMapping(value = **"/customer/add"**, method = RequestMethod.***POST***)<br>    **public void**addCustomer() {<br>        **for**(**int**i = 0; i < 2; i++) {<br>            Customer customer = **new**Customer();<br><br>            customer.setCname(**"customer"**+i);<br>            customer.setAge(**new**Random().nextInt(30)+1);<br>            customer.setPhone(**"1381111xxxx"**);<br>            customer.setSex((**byte**) **new**Random().nextInt(2));<br>            customer.setBirth(Date.*from*(LocalDateTime.*now*().atZone(ZoneId.*systemDefault*()).toInstant()));<br><br>            **customerSerivce**.addCustomer(customer);<br>        }<br>    }<br><br>    @ApiOperation(**"****单个用户查询，按****customerid****查用户信息****"**)<br>    @RequestMapping(value = **"/customer/{id}"**, method = RequestMethod.***GET***)<br>    **public**Customer findCustomerById(@PathVariable **int**id) {<br>        **return****customerSerivce**.findCustomerById(id);<br>    }<br><br>    @ApiOperation(**"BloomFilter****案例讲解****"**)<br>    @RequestMapping(value = **"/customerbloomfilter/{id}"**, method = RequestMethod.***GET***)<br>    **public**Customer findCustomerByIdWithBloomFilter(@PathVariable **int**id) **throws**ExecutionException, InterruptedException<br>    {<br>        **return customerSerivce**.findCustomerByIdWithBloomFilter(id);<br>    }<br>}<br><br>
+  ```java
+    package com.atguigu.redis7.controller;
+
+  import com.atguigu.redis7.entities.Customer;
+  import com.atguigu.redis7.service.CustomerSerivce;
+  import io.swagger.annotations.Api;
+  import io.swagger.annotations.ApiOperation;
+  import lombok.extern.slf4j.Slf4j;
+  im
+  portorg.springframework.web.
+  bind.annotation.PathVariable;
+  im
+  portorg.springframework.web.
+  bind.annotation.RequestMapping;
+  im
+  portorg.springframework.web.
+  bind.annotation.RequestMethod;
+  im
+  portorg.springframework.web.
+  bind.annotation.RestController;
+
+  import javax.annotation.Resource;
+  import java.time.LocalDateTime;
+  import java.time.ZoneId;
+  import java.util.Random;
+  import java.util.Date;
+  import java.util.concurrent.ExecutionException;
+
+  /**
+   @auther zzyy
+   @create 2022-07-23 13:55
+   */
+  @Api(tags = "客户Customer接口+布隆过滤器讲解")
+  @RestController
+  @Slf4j
+  public class CustomerController
+  {
+      @Resource private CustomerSerivce customerSerivce;
+
+      @ApiOperation("数据库初始化2条Customer数据")
+      @RequestMapping(value = "/customer/add", method = RequestMethod.POST)
+      public void addCustomer() {
+          for (int i = 0; i < 2; i++) {
+              Customer customer = new Customer();
+
+              customer.setCname("customer"+i);
+              customer.setAge(new Random().nextInt(30)+1);
+              customer.setPhone("1381111xxxx");
+              customer.setSex((byte) new Random().nextInt(2));
+              customer.setBirth(Date.from(LocalDateTime.now().atZone(ZoneId.systemDefault()).toInstant()));
+
+              customerSerivce.addCustomer(customer);
+          }
+      }
+
+      @ApiOperation("单个用户查询，按customerid查用户信息")
+      @RequestMapping(value = "/customer/{id}", method = RequestMethod.GET)
+      public Customer findCustomerById(@PathVariable int id) {
+          return customerSerivce.findCustomerById(id);
+      }
+
+      @ApiOperation("BloomFilter案例讲解")
+      @RequestMapping(value = "/customerbloomfilter/{id}", method = RequestMethod.GET)
+      public Customer findCustomerByIdWithBloomFilter(@PathVariable int id) throws ExecutionException, InterruptedException
+      {
+          return customerSerivce.findCustomerByIdWithBloomFilter(id);
+      }
+  }
+  ```
 
 #### 测试说明
 
@@ -400,11 +1347,11 @@
 - 布隆过滤器有，redis无
 
 - 布隆过滤器无，直接返回，不再继续走下去
-  > <br>
-  >
-  > ![示意图](./images/ch06-014.png)
-  >
-  > ![示意图](./images/ch06-015.png)
+  <br>
+  
+  ![示意图](./images/ch06-014.png)
+  
+  ![示意图](./images/ch06-015.png)
 
 ## 布隆过滤器优缺点
 
@@ -423,20 +1370,19 @@
 - 无，是肯定无，100%无
 
 ## 布谷鸟过滤器(了解)
-> 为了解决布隆过滤器不能删除元素的问题，布谷鸟过滤器横空出世。
->
-> 论文《Cuckoo Filter：Better Than Bloom》
->
-> | https://www.cs.cmu.edu/~binfan/papers/conext14_cuckoofilter.pdf#:~:text=Cuckoo%20%EF%AC%81lters%20support%20adding%20and%20removing%20items%20dynamically,have%20lower%20space%20overhead%20than%20space-optimized%20Bloom%20%EF%AC%81lters. |
-> | --- |
->
-> ![示意图](./images/ch06-016.png)
->
-> <br>
->
-> 作者将布谷鸟过滤器和布隆过滤器进行了深入的对比，有兴趣的同学可以自己看看。不过，
->
-> 按照阳哥企业调研，目前用的比较多比较成熟的就是布隆过滤器，
->
-> 企业暂时没有升级换代的需求，考虑到上课时间有限，在此不再展开。
+为了解决布隆过滤器不能删除元素的问题，布谷鸟过滤器横空出世。
+
+论文《Cuckoo Filter：Better Than Bloom》
+
+https://www.cs.cmu.edu/~binfan/papers/conext14_cuckoofilter.pdf#:~:text=Cuckoo%20%EF%AC%81lters%20support%20adding%20and%20removing%20items%20dynamically,have%20lower%20space%20overhead%20than%20space-optimized%20Bloom%20%EF%AC%81lters.
+
+![示意图](./images/ch06-016.png)
+
+<br>
+
+作者将布谷鸟过滤器和布隆过滤器进行了深入的对比，有兴趣的同学可以自己看看。不过，
+
+按照阳哥企业调研，目前用的比较多比较成熟的就是布隆过滤器，
+
+企业暂时没有升级换代的需求，考虑到上课时间有限，在此不再展开。
 

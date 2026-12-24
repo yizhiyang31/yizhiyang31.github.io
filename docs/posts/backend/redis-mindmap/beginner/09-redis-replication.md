@@ -8,9 +8,9 @@
 ## 是什么
 
 ### 官网地址
-> ![示意图](./images/ch09-001.png)
->
-> ![示意图](./images/ch09-002.png)
+![示意图](./images/ch09-001.png)
+
+![示意图](./images/ch09-002.png)
 
 #### https://redis.io/docs/management/replication/
 
@@ -39,7 +39,7 @@
 #### master如果配置了requirepass参数，需要密码登陆
 
 #### 那么slave就要配置masterauth来设置校验密码，<br>否则的话master会拒绝slave的访问请求
-> ![示意图](./images/ch09-003.png)
+![示意图](./images/ch09-003.png)
 
 ### 基本操作命令
 
@@ -66,7 +66,7 @@
 ### 架构说明
 
 #### 一个Master两个Slave
-> ![示意图](./images/ch09-004.png)
+![示意图](./images/ch09-004.png)
 
 - 3台虚机，每台都安装redis
 
@@ -103,41 +103,41 @@
 #### redis6379.conf为例，步骤
 
 - 开启daemonize yes
-  > ![示意图](./images/ch09-005.png)
+  ![示意图](./images/ch09-005.png)
 
 - 注释掉bind 127.0.0.1
-  > ![示意图](./images/ch09-006.png)
+  ![示意图](./images/ch09-006.png)
 
 - protected-mode no
-  > ![示意图](./images/ch09-007.png)
+  ![示意图](./images/ch09-007.png)
 
 - 指定端口
-  > ![示意图](./images/ch09-008.png)
+  ![示意图](./images/ch09-008.png)
 
 - 指定当前工作目录，dir
-  > ![示意图](./images/ch09-009.png)
+  ![示意图](./images/ch09-009.png)
 
 - pid文件名字,pidfile
-  > ![示意图](./images/ch09-010.png)
+  ![示意图](./images/ch09-010.png)
 
 - log文件名字,logfile
-  > ![示意图](./images/ch09-011.png)
+  ![示意图](./images/ch09-011.png)
 
 - requirepass
-  > ![示意图](./images/ch09-012.png)
+  ![示意图](./images/ch09-012.png)
 
 - dump.rdb名字
-  > ![示意图](./images/ch09-013.png)
+  ![示意图](./images/ch09-013.png)
 
 - aof文件,appendfilename
-  > ![示意图](./images/ch09-014.png)
-  >
-  > 本步骤可选，非必须
-  >
-  > ![示意图](./images/ch09-015.png)
+  ![示意图](./images/ch09-014.png)
+  
+  本步骤可选，非必须
+  
+  ![示意图](./images/ch09-015.png)
 
 - 从机访问主机的通行密码masterauth，必须
-  > ![示意图](./images/ch09-016.png)
+  ![示意图](./images/ch09-016.png)
 
   - 从机需要配置，主机不用
 
@@ -154,106 +154,109 @@
   - 配从(库)不配主(库)
 
     - 配置从机6380
-      > <br>
-      >
-      > ![示意图](./images/ch09-017.png)
+      <br>
+      
+      ![示意图](./images/ch09-017.png)
 
     - 配置从机6381
-      > <br>
-      >
-      > ![示意图](./images/ch09-018.png)
+      <br>
+      
+      ![示意图](./images/ch09-018.png)
 
   - 先master后两台slave依次启动
-    > ![示意图](./images/ch09-019.png)
-    >
-    > ![示意图](./images/ch09-020.png)
-    >
-    > ![示意图](./images/ch09-021.png)
+    ![示意图](./images/ch09-019.png)
+    
+    ![示意图](./images/ch09-020.png)
+    
+    ![示意图](./images/ch09-021.png)
 
   - 主从关系查看
 
     - 日志
 
       - 主机日志
-        > vim 6379.log
-        >
-        > ![示意图](./images/ch09-022.png)
+        vim 6379.log
+        
+        ![示意图](./images/ch09-022.png)
 
       - 备机日志
-        > ![示意图](./images/ch09-023.png)![示意图](./images/ch09-024.png)
+        ![示意图](./images/ch09-023.png)
+        ![示意图](./images/ch09-024.png)
 
     - 命令
 
       - info replication命令查看 
-        > ![示意图](./images/ch09-025.png)
-        >
-        > ![示意图](./images/ch09-026.png)![示意图](./images/ch09-027.png)
+        ![示意图](./images/ch09-025.png)
+        
+        ![示意图](./images/ch09-026.png)
+        ![示意图](./images/ch09-027.png)
 
 - 主从问题演示
 
   - 从机可以执行写命令吗？ 
-    > <br>
-    >
-    > <br>
-    >
-    > ![示意图](./images/ch09-028.png)
+    <br>
+    
+    <br>
+    
+    ![示意图](./images/ch09-028.png)
 
   - 从机切入点问题
-    > slave是从头开始复制还是从切入点开始复制?
-    >
-    > master启动，写到k3
-    >
-    > slave1跟着master同时启动，跟着写到k3
-    >
-    > slave2写到k3后才启动，那之前的是否也可以复制？
-    >
-    > | Y，首次一锅端，后续跟随，master写，slave跟 |
-    > | --- |
+    slave是从头开始复制还是从切入点开始复制?
+    
+    master启动，写到k3
+    
+    slave1跟着master同时启动，跟着写到k3
+    
+    slave2写到k3后才启动，那之前的是否也可以复制？
+    
+    Y，首次一锅端，后续跟随，master写，slave跟
 
   - 主机shutdown后，从机会上位吗？
-    > 主机shutdown后情况如何？从机是上位还是原地待命
-    >
-    > | 从机不动，原地待命，从机数据可以正常使用；等待主机重启动归来 |
-    > | --- |
-    >
-    > ![示意图](./images/ch09-029.png)
-    >
-    > ![示意图](./images/ch09-030.png)![示意图](./images/ch09-031.png)
+    主机shutdown后情况如何？从机是上位还是原地待命
+    
+    从机不动，原地待命，从机数据可以正常使用；等待主机重启动归来
+    
+    ![示意图](./images/ch09-029.png)
+    
+    ![示意图](./images/ch09-030.png)
+    ![示意图](./images/ch09-031.png)
 
   - 主机shutdown后，重启后主从关系还在吗？从机还能否顺利复制？
-    > 青山依旧在
-    >
-    > ![示意图](./images/ch09-032.png)
-    >
-    > ![示意图](./images/ch09-033.png)![示意图](./images/ch09-034.png)
+    青山依旧在
+    
+    ![示意图](./images/ch09-032.png)
+    
+    ![示意图](./images/ch09-033.png)
+    ![示意图](./images/ch09-034.png)
 
   - 某台从机down后，master继续，从机重启后它能跟上大部队吗？
 
 - 方案2：命令操作手动指定
 
   - 从机停机去掉配置文件中的配置项，<br>3台目前都是主机状态，各不从属
-    > ![示意图](./images/ch09-035.png)
+    ![示意图](./images/ch09-035.png)
 
   - 3台master
-    > ![示意图](./images/ch09-035.png)
-    >
-    > ![示意图](./images/ch09-036.png)![示意图](./images/ch09-037.png)
+    ![示意图](./images/ch09-035.png)
+    
+    ![示意图](./images/ch09-036.png)
+    ![示意图](./images/ch09-037.png)
 
   - 预设的从机上执行命令
 
     - slaveof 主库IP 主库端口
 
     - 效果
-      > ![示意图](./images/ch09-038.png)
-      >
-      > <br>
-      >
-      > <br>
-      >
-      > ![示意图](./images/ch09-039.png)
+      ![示意图](./images/ch09-038.png)
+      
+      <br>
+      
+      <br>
+      
+      ![示意图](./images/ch09-039.png)
 
   - 用命令使用的话，2台从机重启后，关系还在吗？
-    > ![示意图](./images/ch09-040.png)
+    ![示意图](./images/ch09-040.png)
 
 - 配置 VS 命令的区别，当堂试验讲解
 
@@ -292,9 +295,9 @@
 ### 心跳持续，保持通信
 
 #### repl-ping-replica-period 10
-> master发出PING包的周期，默认是10秒
->
-> ![示意图](./images/ch09-041.png)
+master发出PING包的周期，默认是10秒
+
+![示意图](./images/ch09-041.png)
 
 ### 进入平稳，增量复制
 
@@ -307,9 +310,9 @@
 ## 复制的缺点
 
 ### 复制延时，信号衰减
-> 由于所有的写操作都是先在Master上操作，然后同步更新到Slave上，所以从Master同步到Slave机器有一定的延迟，当系统很繁忙的时候，延迟问题会更加严重，Slave机器数量的增加也会使这个问题更加严重。
->
-> ![示意图](./images/ch09-042.png)
+由于所有的写操作都是先在Master上操作，然后同步更新到Slave上，所以从Master同步到Slave机器有一定的延迟，当系统很繁忙的时候，延迟问题会更加严重，Slave机器数量的增加也会使这个问题更加严重。
+
+![示意图](./images/ch09-042.png)
 
 ### master挂了如何办？
 

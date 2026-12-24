@@ -52,7 +52,8 @@
 #### 服务降级
 
 - Hystrix或者阿里sentinel限流&降级
-  > ![示意图](./images/ch07-001.png)![示意图](./images/ch07-002.png)
+  ![示意图](./images/ch07-001.png)
+  ![示意图](./images/ch07-002.png)
 
 #### 人民币玩家
 
@@ -73,28 +74,28 @@
 #### （无标题主题）　![主题图片](./images/ch07-003.png)
 
 #### 一图
-> ![示意图](./images/ch07-004.png)
+![示意图](./images/ch07-004.png)
 
 #### 方案1：空对象缓存或者缺省值
 
 - 一般OK
-  > **第一种解决方案，回写增强**
-  >
-  > 如果发生了缓存穿透，我们可以针对要查询的数据，在Redis里存一个和业务部门商量后确定的缺省值(比如，零、负数、defaultNull等)。
-  >
-  > 比如，键uid:abcdxxx，值defaultNull作为案例的key和value
-  >
-  > 先去redis查键uid:abcdxxx没有，再去mysql查没有获得 ，这就发生了一次穿透现象。
-  >
-  > but，可以增强回写机制
-  >
-  > mysql也查不到的话也让redis存入刚刚查不到的key并保护mysql。
-  >
-  > 第一次来查询uid:abcdxxx，redis和mysql都没有，返回null给调用者，但是增强回写后第二次来查uid:abcdxxx，此时redis就有值了。
-  >
-  > 可以直接从Redis中读取default缺省值返回给业务应用程序，避免了把大量请求发送给mysql处理，打爆mysql。
-  >
-  > 但是，此方法架不住黑客的恶意攻击，有缺陷......，只能解决key相同的情况
+  **第一种解决方案，回写增强**
+  
+  如果发生了缓存穿透，我们可以针对要查询的数据，在Redis里存一个和业务部门商量后确定的缺省值(比如，零、负数、defaultNull等)。
+  
+  比如，键uid:abcdxxx，值defaultNull作为案例的key和value
+  
+  先去redis查键uid:abcdxxx没有，再去mysql查没有获得 ，这就发生了一次穿透现象。
+  
+  but，可以增强回写机制
+  
+  mysql也查不到的话也让redis存入刚刚查不到的key并保护mysql。
+  
+  第一次来查询uid:abcdxxx，redis和mysql都没有，返回null给调用者，但是增强回写后第二次来查uid:abcdxxx，此时redis就有值了。
+  
+  可以直接从Redis中读取default缺省值返回给业务应用程序，避免了把大量请求发送给mysql处理，打爆mysql。
+  
+  但是，此方法架不住黑客的恶意攻击，有缺陷......，只能解决key相同的情况
 
 - But
 
@@ -121,7 +122,7 @@
 - 案例：白名单过滤器
 
   - 白名单架构说明
-    > ![示意图](./images/ch07-005.png)
+    ![示意图](./images/ch07-005.png)
 
   - 误判问题，但是概率小可以接受，不能从布隆过滤器删除
 
@@ -134,51 +135,375 @@
       - 修改redis7_study
 
     - 改POM
-      > *&lt;?***xml version****="1.0"****encoding****="UTF-8"***?><br>*<**project****xmlns****="http://maven.apache.org/POM/4.0.0"<br>****xmlns:****xsi****="http://www.w3.org/2001/XMLSchema-instance"<br>****xsi****:schemaLocation****="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"**><br>    <**modelVersion**>4.0.0</**modelVersion**><br><br>    <**groupId**>com.atguigu.redis7</**groupId**><br>    <**artifactId**>redis7_study</**artifactId**><br>    <**version**>1.0-SNAPSHOT</**version**><br><br>    <**parent**><br>        <**groupId**>org.springframework.boot</**groupId**><br>        <**artifactId**>spring-boot-starter-parent</**artifactId**><br>        <**version**>2.6.10</**version**><br>        <**relativePath**/><br>    </**parent**><br><br>    <**properties**><br>        <**project.build.sourceEncoding**>UTF-8</**project.build.sourceEncoding**><br>        <**maven.compiler.source**>1.8</**maven.compiler.source**><br>        <**maven.compiler.target**>1.8</**maven.compiler.target**><br>        <**junit.version**>4.12</**junit.version**><br>        <**log4j.version**>1.2.17</**log4j.version**><br>        <**lombok.version**>1.16.18</**lombok.version**><br>    </**properties**><br><br>    <**dependencies**><br>        *&lt;!--guava Google**开源的**Guava**中自带的布隆过滤器**--><br>*<**dependency**><br>            <**groupId**>com.google.guava</**groupId**><br>            <**artifactId**>guava</**artifactId**><br>            <**version**>23.0</**version**><br>        </**dependency**><br>        *&lt;!--SpringBoot**通用依赖模块**--><br>*<**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-web</**artifactId**><br>        </**dependency**><br>        *&lt;!--jedis--><br>*<**dependency**><br>            <**groupId**>redis.clients</**groupId**><br>            <**artifactId**>jedis</**artifactId**><br>            <**version**>4.3.1</**version**><br>        </**dependency**><br>        *&lt;!--lettuce--><br>        &lt;!--&lt;dependency><br>            &lt;groupId>io.lettuce&lt;/groupId><br>            &lt;artifactId>lettuce-core&lt;/artifactId><br>            &lt;version>6.2.1.RELEASE&lt;/version><br>        &lt;/dependency>--><br>        &lt;!--SpringBoot**与**Redis**整合依赖**--><br>*<**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-data-redis</**artifactId**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.apache.commons</**groupId**><br>            <**artifactId**>commons-pool2</**artifactId**><br>        </**dependency**><br>        *&lt;!--swagger2--><br>*<**dependency**><br>            <**groupId**>io.springfox</**groupId**><br>            <**artifactId**>springfox-swagger2</**artifactId**><br>            <**version**>2.9.2</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>io.springfox</**groupId**><br>            <**artifactId**>springfox-swagger-ui</**artifactId**><br>            <**version**>2.9.2</**version**><br>        </**dependency**><br>        *&lt;!--Mysql**数据库驱动**--><br>*<**dependency**><br>            <**groupId**>mysql</**groupId**><br>            <**artifactId**>mysql-connector-java</**artifactId**><br>            <**version**>5.1.47</**version**><br>        </**dependency**><br>        *&lt;!--SpringBoot**集成**druid**连接池**--><br>*<**dependency**><br>            <**groupId**>com.alibaba</**groupId**><br>            <**artifactId**>druid-spring-boot-starter</**artifactId**><br>            <**version**>1.1.10</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>com.alibaba</**groupId**><br>            <**artifactId**>druid</**artifactId**><br>            <**version**>1.1.16</**version**><br>        </**dependency**><br>        *&lt;!--mybatis**和**springboot**整合**--><br>*<**dependency**><br>            <**groupId**>org.mybatis.spring.boot</**groupId**><br>            <**artifactId**>mybatis-spring-boot-starter</**artifactId**><br>            <**version**>1.3.0</**version**><br>        </**dependency**><br>        *&lt;!--hutool--><br>*<**dependency**><br>            <**groupId**>cn.hutool</**groupId**><br>            <**artifactId**>hutool-all</**artifactId**><br>            <**version**>5.2.3</**version**><br>        </**dependency**><br>        *&lt;!--persistence--><br>*<**dependency**><br>            <**groupId**>javax.persistence</**groupId**><br>            <**artifactId**>persistence-api</**artifactId**><br>            <**version**>1.0.2</**version**><br>        </**dependency**><br>        *&lt;!--**通用**Mapper--><br>*<**dependency**><br>            <**groupId**>tk.mybatis</**groupId**><br>            <**artifactId**>mapper</**artifactId**><br>            <**version**>4.1.5</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-autoconfigure</**artifactId**><br>        </**dependency**><br>        *&lt;!--**通用基础配置**junit/devtools/test/log4j/lombok/--><br>*<**dependency**><br>            <**groupId**>junit</**groupId**><br>            <**artifactId**>junit</**artifactId**><br>            <**version**>${junit.version}</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.springframework.boot</**groupId**><br>            <**artifactId**>spring-boot-starter-test</**artifactId**><br>            <**scope**>test</**scope**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>log4j</**groupId**><br>            <**artifactId**>log4j</**artifactId**><br>            <**version**>${log4j.version}</**version**><br>        </**dependency**><br>        <**dependency**><br>            <**groupId**>org.projectlombok</**groupId**><br>            <**artifactId**>lombok</**artifactId**><br>            <**version**>${lombok.version}</**version**><br>            <**optional**>true</**optional**><br>        </**dependency**><br>    </**dependencies**><br><br>    <**build**><br>        <**plugins**><br>            <**plugin**><br>                <**groupId**>org.springframework.boot</**groupId**><br>                <**artifactId**>spring-boot-maven-plugin</**artifactId**><br>            </**plugin**><br>        </**plugins**><br>    </**build**><br><br></**project**><br><br><br>
+      ```xml
+            <?xml version="1.0" encoding="UTF-8"?>
+      <project xmlns="http://maven.apache.org/POM/4.0.0"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+          <modelVersion>4.0.0</modelVersion>
+
+          <groupId>com.atguigu.redis7</groupId>
+          <artifactId>redis7_study</artifactId>
+          <version>1.0-SNAPSHOT</version>
+
+          <parent>
+              <groupId>org.springframework.boot</groupId>
+              <artifactId>spring-boot-starter-parent</artifactId>
+              <version>2.6.10</version>
+              <relativePath/>
+          </parent>
+
+          <properties>
+              <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+              <maven.compiler.source>1.8</maven.compiler.source>
+              <maven.compiler.target>1.8</maven.compiler.target>
+              <junit.version>4.12</junit.version>
+              <log4j.version>1.2.17</log4j.version>
+              <lombok.version>1.16.18</lombok.version>
+          </properties>
+
+          <dependencies>
+              <!--guava Google开源的Guava中自带的布隆过滤器-->
+      <dependency>
+                  <groupId>com.google.guava</groupId>
+                  <artifactId>guava</artifactId>
+                  <version>23.0</version>
+              </dependency>
+              <!--SpringBoot通用依赖模块-->
+      <dependency>
+                  <groupId>org.springframework.boot</groupId>
+                  <artifactId>spring-boot-starter-web</artifactId>
+              </dependency>
+              <!--jedis-->
+      <dependency>
+                  <groupId>redis.clients</groupId>
+                  <artifactId>jedis</artifactId>
+                  <version>4.3.1</version>
+              </dependency>
+              <!--lettuce-->
+              <!--<dependency>
+                  <groupId>io.lettuce</groupId>
+                  <artifactId>lettuce-core</artifactId>
+                  <version>6.2.1.RELEASE</version>
+              </dependency>-->
+              <!--SpringBoot与Redis整合依赖-->
+      <dependency>
+                  <groupId>org.springframework.boot</groupId>
+                  <artifactId>spring-boot-starter-data-redis</artifactId>
+              </dependency>
+              <dependency>
+                  <groupId>org.apache.commons</groupId>
+                  <artifactId>commons-pool2</artifactId>
+              </dependency>
+              <!--swagger2-->
+      <dependency>
+                  <groupId>io.springfox</groupId>
+                  <artifactId>springfox-swagger2</artifactId>
+                  <version>2.9.2</version>
+              </dependency>
+              <dependency>
+                  <groupId>io.springfox</groupId>
+                  <artifactId>springfox-swagger-ui</artifactId>
+                  <version>2.9.2</version>
+              </dependency>
+              <!--Mysql数据库驱动-->
+      <dependency>
+                  <groupId>mysql</groupId>
+                  <artifactId>mysql-connector-java</artifactId>
+                  <version>5.1.47</version>
+              </dependency>
+              <!--SpringBoot集成druid连接池-->
+      <dependency>
+                  <groupId>com.alibaba</groupId>
+                  <artifactId>druid-spring-boot-starter</artifactId>
+                  <version>1.1.10</version>
+              </dependency>
+              <dependency>
+                  <groupId>com.alibaba</groupId>
+                  <artifactId>druid</artifactId>
+                  <version>1.1.16</version>
+              </dependency>
+              <!--mybatis和springboot整合-->
+      <dependency>
+                  <groupId>org.mybatis.spring.boot</groupId>
+                  <artifactId>mybatis-spring-boot-starter</artifactId>
+                  <version>1.3.0</version>
+              </dependency>
+              <!--hutool-->
+      <dependency>
+                  <groupId>cn.hutool</groupId>
+                  <artifactId>hutool-all</artifactId>
+                  <version>5.2.3</version>
+              </dependency>
+              <!--persistence-->
+      <dependency>
+                  <groupId>javax.persistence</groupId>
+                  <artifactId>persistence-api</artifactId>
+                  <version>1.0.2</version>
+              </dependency>
+              <!--通用Mapper-->
+      <dependency>
+                  <groupId>tk.mybatis</groupId>
+                  <artifactId>mapper</artifactId>
+                  <version>4.1.5</version>
+              </dependency>
+              <dependency>
+                  <groupId>org.springframework.boot</groupId>
+                  <artifactId>spring-boot-autoconfigure</artifactId>
+              </dependency>
+              <!--通用基础配置junit/devtools/test/log4j/lombok/-->
+      <dependency>
+                  <groupId>junit</groupId>
+                  <artifactId>junit</artifactId>
+                  <version>${junit.version}</version>
+              </dependency>
+              <dependency>
+                  <groupId>org.springframework.boot</groupId>
+                  <artifactId>spring-boot-starter-test</artifactId>
+                  <scope>test</scope>
+              </dependency>
+              <dependency>
+                  <groupId>log4j</groupId>
+                  <artifactId>log4j</artifactId>
+                  <version>${log4j.version}</version>
+              </dependency>
+              <dependency>
+                  <groupId>org.projectlombok</groupId>
+                  <artifactId>lombok</artifactId>
+                  <version>${lombok.version}</version>
+                  <optional>true</optional>
+              </dependency>
+          </dependencies>
+
+          <build>
+              <plugins>
+                  <plugin>
+                      <groupId>org.springframework.boot</groupId>
+                      <artifactId>spring-boot-maven-plugin</artifactId>
+                  </plugin>
+              </plugins>
+          </build>
+
+      </project>
+      ```
 
     - 写YML
-      > **server.port**=**7777<br><br>****spring.application.name**=**redis7_study<br><br>***# ========================logging=====================<br>***logging.level.root**=**info<br>****logging.level.com.atguigu.redis7**=**info<br>****logging.pattern.console**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n <br><br>****logging.file.name**=**D:/mylogs2023/redis7_study.log<br>****logging.pattern.file**=**%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n<br><br>***# ========================swagger=====================<br>***spring.swagger2.enabled**=**true<br>***#**在**springboot2.6.X**结合**swagger2.9.X**会提示**documentationPluginsBootstrapper**空指针异常，<br>**#**原因是在**springboot2.6.X**中将**SpringMVC**默认路径匹配策略从**AntPathMatcher**更改为**PathPatternParser**，<br>**#**导致出错，解决办法是**matching-strategy**切换回之前**ant_path_matcher<br>***spring.mvc.pathmatch.matching-strategy**=*ant_path_matcher<br><br>**# ========================redis**单机**=====================<br>***spring.redis.database**=**0<br>***#**修改为自己真实**IP<br>***spring.redis.host**=**192.168.111.185<br>****spring.redis.port**=**6379<br>****spring.redis.password**=**111111<br>****spring.redis.lettuce.pool.max-active**=**8<br>****spring.redis.lettuce.pool.max-wait**=**-1ms<br>****spring.redis.lettuce.pool.max-idle**=**8<br>****spring.redis.lettuce.pool.min-idle**=**0<br><br>***# ========================alibaba.druid=====================<br>***spring.datasource.type**=**com.alibaba.druid.pool.DruidDataSource<br>****spring.datasource.driver-class-name**=**com.mysql.jdbc.Driver<br>****spring.datasource.url**=**jdbc:mysql://localhost:3306/bigdata?useUnicode=true&characterEncoding=utf-8&useSSL=false<br>****spring.datasource.username**=**root<br>****spring.datasource.password**=**123456<br>****spring.datasource.druid.test-while-idle**=**false<br><br>***# ========================mybatis===================<br>***mybatis.mapper-locations**=**classpath:mapper/*.xml<br>****mybatis.type-aliases-package**=**com.atguigu.redis7.entities<br><br>***# ========================redis**集群**=====================<br>#spring.redis.password=111111<br>##**获取失败 最大重定向次数<br>**#spring.redis.cluster.max-redirects=3<br>#spring.redis.lettuce.pool.max-active=8<br>#spring.redis.lettuce.pool.max-wait=-1ms<br>#spring.redis.lettuce.pool.max-idle=8<br>#spring.redis.lettuce.pool.min-idle=0<br>##**支持集群拓扑动态感应刷新**,**自适应拓扑刷新是否使用所有可用的更新，默认**false**关闭<br>**#spring.redis.lettuce.cluster.refresh.adaptive=true<br>##**定时刷新<br>**#spring.redis.lettuce.cluster.refresh.period=2000<br>#spring.redis.cluster.nodes=192.168.111.185:6381,192.168.111.185:6382,192.168.111.172:6383,192.168.111.172:6384,192.168.111.184:6385,192.168.111.184:6386*
+      ```java
+            server.port=7777
+
+      spring.application.name=redis7_study
+
+      # ========================logging=====================
+      logging.level.root=info
+      logging.level.com.atguigu.redis7=info
+      logging.pattern.console=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n
+
+      logging.file.name=D:/mylogs2023/redis7_study.log
+      logging.pattern.file=%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger- %msg%n
+
+      # ========================swagger=====================
+      spring.swagger2.enabled=true
+      #在springboot2.6.X结合swagger2.9.X会提示documentationPluginsBootstrapper空指针异常，
+      #原因是在springboot2.6.X中将SpringMVC默认路径匹配策略从AntPathMatcher更改为PathPatternParser，
+      #导致出错，解决办法是matching-strategy切换回之前ant_path_matcher
+      spring.mvc.pathmatch.matching-strategy=ant_path_matcher
+
+      # ========================redis单机=====================
+      spring.redis.database=0
+      #修改为自己真实IP
+      spring.redis.host=192.168.111.185
+      spring.redis.port=6379
+      spring.redis.password=111111
+      spring.redis.lettuce.pool.max-active=8
+      spring.redis.lettuce.pool.max-wait=-1ms
+      spring.redis.lettuce.pool.max-idle=8
+      spring.redis.lettuce.pool.min-idle=0
+
+      # ========================alibaba.druid=====================
+      spring.datasource.type=com.alibaba.druid.pool.DruidDataSource
+      spring.datasource.driver-class-name=com.mysql.jdbc.Driver
+      spring.datasource.url=jdbc:mysql://localhost:3306/bigdata?useUnicode=true&char acterEncoding=utf-8&useSSL=false
+      spring.datasource.username=root
+      spring.datasource.password=123456
+      spring.datasource.druid.test-while-idle=false
+
+      # ========================mybatis===================
+      mybatis.mapper-locations=class path:mapper/*.xml
+      mybatis.type-aliases-package=com.atguigu.redis7.entities
+
+      # ========================redis集群=====================
+      #spring.redis.password=111111
+      ##获取失败 最大重定向次数
+      #spring.redis.cluster.max-redirects=3
+      #spring.redis.lettuce.pool.max-active=8
+      #spring.redis.lettuce.pool.max-wait=-1ms
+      #spring.redis.lettuce.pool.max-idle=8
+      #spring.redis.lettuce.pool.min-idle=0
+      ##支持集群拓扑动态感应刷新,自适应拓扑刷新是否使用所有可用的更新，默认false关闭
+      #spring.redis.lettuce.cluster.refresh.adaptive=true
+      ##定时刷新
+      #spring.redis.lettuce.cluster.refresh.period=2000
+      #spring.redis.cluster.nodes=192.168.111.185:6381,192.168.111.185:6382,192.168.111.172:6383,192.168.111.172:6384,192.168.111.184:6385,192.168.111.184:6386
+      ```
 
     - 主启动
-      > **package**com.atguigu.redis7;<br><br>**import**org.springframework.boot.SpringApplication;<br>**import**org.springframework.boot.autoconfigure.SpringBootApplication;<br>**import**tk.mybatis.spring.annotation.MapperScan;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-10 23:39<br> */<br>*@SpringBootApplication<br>@MapperScan(**"com.atguigu.redis7.mapper"**) *//import tk.mybatis.spring.annotation.MapperScan;<br>***public class**Redis7Study7777<br>{<br>    **public static void**main(String[] args)<br>    {<br>        SpringApplication.*run*(Redis7Study7777.**class**,args);<br>    }<br>}<br><br>
+      ```java
+            package com.atguigu.redis7;
+
+      import org.springframework.boot.SpringApplication;
+      import org.springframework.boot.autoconfigure.SpringBootApplication;
+      import tk.mybatis.spring.annotation.MapperScan;
+
+      /**
+       @auther zzyy
+       @create 2022-12-10 23:39
+       */
+      @SpringBootApplication
+      @MapperScan("com.atguigu.redis7.mapper") //import tk.mybatis.spring.annotation.MapperScan;
+      public class Redis7Study7777
+      {
+          public static void main(String[] args)
+          {
+              SpringApplication.run(Redis7Study7777.class,args);
+          }
+      }
+      ```
 
     - 业务类
 
       - Case01
 
         - 新建测试案例，hello入门
-          > @Test<br>    **public void**testGuavaWithBloomFilter()<br>    {<br>*//**创建布隆过滤器对象<br>*BloomFilter&lt;Integer> filter = BloomFilter.*create*(Funnels.*integerFunnel*(), 100);<br>*//**判断指定元素是否存在<br>*System.***out***.println(filter.mightContain(1));<br>        System.***out***.println(filter.mightContain(2));<br>*//**将元素添加进布隆过滤器<br>*filter.put(1);<br>        filter.put(2);<br>        System.***out***.println(filter.mightContain(1));<br>        System.***out***.println(filter.mightContain(2));<br>    }
+          ```java
+                    @Test
+              public void testGuavaWithBloomFilter()
+              {
+          //创建布隆过滤器对象
+          BloomFilter<Integer> filter = BloomFilter.create(Funnels.int egerFunnel(), 100);
+          //判断指定元素是否存在
+          System.out.println(filter.mightContain(1));
+                  System.out.println(filter.mightContain(2));
+          //将元素添加进布隆过滤器
+          filter.put(1);
+                  filter.put(2);
+                  System.out.println(filter.mightContain(1));
+                  System.out.println(filter.mightContain(2));
+              }
+          ```
 
       - Case02
 
         - GuavaBloomFilterController
-          > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.service.GuavaBloomFilterService;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.web.bind.annotation.PathVariable;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**javax.annotation.Resource;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-30 16:50<br> */<br>*@Api(tags = **"google****工具****Guava****处理布隆过滤器****"**)<br>@RestController<br>@Slf4j<br>**public class**GuavaBloomFilterController<br>{<br>    @Resource<br>    **private**GuavaBloomFilterService **guavaBloomFilterService**;<br><br>    @ApiOperation(**"guava****布隆过滤器插入****100****万样本数据并额外****10W****测试是否存在****"**)<br>    @RequestMapping(value = **"/guavafilter"**,method = RequestMethod.***GET***)<br>    **public void**guavaBloomFilter()<br>    {<br>        **guavaBloomFilterService**.guavaBloomFilter();<br>    }<br>}<br><br>
+          ```java
+                    package com.atguigu.redis7.controller;
+
+          import com.atguigu.redis7.service.GuavaBloomFilterService;
+          import io.swagger.annotations.Api;
+          import io.swagger.annotations.ApiOperation;
+          import lombok.extern.slf4j.Slf4j;
+          im
+          portorg.springframework.web.
+          bind.annotation.PathVariable;
+          im
+          portorg.springframework.web.
+          bind.annotation.RequestMapping;
+          im
+          portorg.springframework.web.
+          bind.annotation.RequestMethod;
+          im
+          portorg.springframework.web.
+          bind.annotation.RestController;
+
+          import javax.annotation.Resource;
+
+          /**
+           @auther zzyy
+           @create 2022-12-30 16:50
+           */
+          @Api(tags = "google工具Guava处理布隆过滤器")
+          @RestController
+          @Slf4j
+          public class GuavaBloomFilterController
+          {
+              @Resource
+              private GuavaBloomFilterService guavaBloomFilterService;
+
+              @ApiOperation("guava布隆过滤器插入100万样本数据并额外10W测试是否存在")
+              @RequestMapping(value = "/guavafilter",method = RequestMethod.GET)
+              public void guavaBloomFilter()
+              {
+                  guavaBloomFilterService.guavaBloomFilter();
+              }
+          }
+          ```
 
         - GuavaBloomFilterService
-          > **package**com.atguigu.redis7.service;<br><br>**import**com.google.common.hash.BloomFilter;<br>**import**com.google.common.hash.Funnels;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.stereotype.Service;<br><br>**import**java.util.ArrayList;<br>**import**java.util.List;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-30 16:50<br> */<br>*@Service<br>@Slf4j<br>**public class**GuavaBloomFilterService{<br>    **public static final int*****_1W***= 10000;<br>    *//**布隆过滤器里预计要插入多少数据<br>***public static int***size*= 100 * ***_1W***;<br>    *//**误判率**,**它越小误判的个数也就越少**(**思考，是不是可以设置的无限小，没有误判岂不更好**)<br>    //fpp the desired false positive probability<br>***public static double***fpp*= 0.03;<br>    *//**构建布隆过滤器<br>***private static**BloomFilter&lt;Integer> *bloomFilter*= BloomFilter.*create*(Funnels.*integerFunnel*(), *size*,*fpp*);<br>    **public void**guavaBloomFilter(){<br>        *//1**先往布隆过滤器里面插入**100**万的样本数据<br>***for**(**int**i = 1; i <=*size*; i++) {<br>            *bloomFilter*.put(i);<br>        }<br>        *//**故意取**10**万个不在过滤器里的值，看看有多少个会被认为在过滤器里<br>*List&lt;Integer> list = **new**ArrayList<>(10 * ***_1W***);<br>        **for**(**int**i = *size*+1; i <= *size*+ (10 ****_1W***); i++) {<br>            **if**(*bloomFilter*.mightContain(i)) {<br>                ***log***.info(**"****被误判了****:{}"**,i);<br>                list.add(i);<br>            }<br>        }<br>        ***log***.info(**"****误判的总数量：****:{}"**,list.size());<br>    }<br>}<br>
+          ```java
+                    package com.atguigu.redis7.service;
+
+          import com.google.common.hash.BloomFilter;
+          import com.google.common.hash.Funnels;
+          import lombok.extern.slf4j.Slf4j;
+          import org.springframework.stereotype.Service;
+
+          import java.util.ArrayList;
+          import java.util.List;
+
+          /**
+           @auther zzyy
+           @create 2022-12-30 16:50
+           */
+          @Service
+          @Slf4j
+          public class GuavaBloomFilterService{
+              public static final int _1W= 10000;
+              //布隆过滤器里预计要插入多少数据
+          public static int size*= 100 * _1W;
+              //误判率,它越小误判的个数也就越少(思考，是不是可以设置的无限小，没有误判岂不更好)
+              //fpp the desired false positive probability
+          public static double fpp*= 0.03;
+              //构建布隆过滤器
+          private static BloomFilter<Integer> bloomFilter*= BloomFilter.create(Funnels.int egerFunnel(), size*,fpp*);
+              public void guavaBloomFilter(){
+                  //1先往布隆过滤器里面插入100万的样本数据
+          for (int i = 1; i <=size*; i++) {
+                      bloomFilter*.put(i);
+                  }
+                  //故意取10万个不在过滤器里的值，看看有多少个会被认为在过滤器里
+          List<Integer> list = new ArrayList<>(10 * _1W);
+                  for (int i = size*+1; i <= size*+ (10 _1W); i++) {
+                      if (bloomFilter*.mightContain(i)) {
+                          log.info("被误判了:{}",i);
+                          list.add(i);
+                      }
+                  }
+                  log.info("误判的总数量：:{}",list.size());
+              }
+          }
+          ```
 
           - 取样本100W数据，查查不在100W范围内，其它10W数据是否存在
 
           - 上一步结论
-            > 现在总共有10万数据是不存在的，误判了3033次，
-            >
-            > 原始样本：100W
-            >
-            > 不存在数据:1000001W---1100000W
-            >
-            > 我们计算下误判率:===========》  ![示意图](./images/ch07-006.png)
-            >
-            > ![示意图](./images/ch07-007.png)
+            现在总共有10万数据是不存在的，误判了3033次，
+            
+            原始样本：100W
+            
+            不存在数据:1000001W---1100000W
+            
+            我们计算下误判率:===========》  ![示意图](./images/ch07-006.png)
+            
+            ![示意图](./images/ch07-007.png)
 
     - debug源码分析下，看看hash函数
 
     - 布隆过滤器说明
-      > <br>
-      >
-      > ![示意图](./images/ch07-008.png)
+      <br>
+      
+      ![示意图](./images/ch07-008.png)
 
 - 家庭作业思考题：黑名单使用
-  > ![示意图](./images/ch07-009.png)
+  ![示意图](./images/ch07-009.png)
 
 ## 缓存击穿
 
@@ -211,11 +536,11 @@
 #### 方案1：差异失效时间，对于访问频繁的热点key，干脆就不设置过期时间
 
 #### 方案2：互斥跟新，采用双检加锁策略
-> 多个线程同时去查询数据库的这条数据，那么我们可以在第一个查询数据的请求上使用一个 互斥锁来锁住它。
->
-> 其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
->
-> ![示意图](./images/ch07-011.png)
+多个线程同时去查询数据库的这条数据，那么我们可以在第一个查询数据的请求上使用一个 互斥锁来锁住它。
+
+其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
+
+![示意图](./images/ch07-011.png)
 
 ### 案例
 
@@ -226,28 +551,28 @@
 - 是什么
 
   - 生产案例网址
-    > ![示意图](./images/ch07-012.png)
-    >
-    > ![示意图](./images/ch07-013.png)
+    ![示意图](./images/ch07-012.png)
+    
+    ![示意图](./images/ch07-013.png)
 
 - 问题，热点key突然失效导致了缓存击穿
 
 - 技术方案实现
 
   - 分析过程
-    > | 步骤 | 说明 |
-    > | --- | --- |
-    > | 1 | 100%高并发，绝对不可以用mysql实现 |
-    > | 2 | 先把mysql里面参加活动的数据抽取进redis，一般采用定时器扫描来决定上线活动还是下线取消。 |
-    > | 3 | 支持分页功能，一页20条记录 |
-    > |  | 请大家思考，redis里面什么样子的数据类型支持上述功能？ |
-    >
-    > 高并发+定时任务+分页显示。。。。
+    | 步骤 | 说明 |
+    | --- | --- |
+    | 1 | 100%高并发，绝对不可以用mysql实现 |
+    | 2 | 先把mysql里面参加活动的数据抽取进redis，一般采用定时器扫描来决定上线活动还是下线取消。 |
+    | 3 | 支持分页功能，一页20条记录 |
+    |  | 请大家思考，redis里面什么样子的数据类型支持上述功能？ |
+    
+    高并发+定时任务+分页显示。。。。
 
   - redis数据类型选型
-    > <br>
-    >
-    > ![示意图](./images/ch07-014.png)
+    <br>
+    
+    ![示意图](./images/ch07-014.png)
 
   - springboot+redis实现高并发的聚划算业务V2
 
@@ -270,15 +595,176 @@
     - 业务类
 
       - entity
-        > **package**com.atguigu.redis7.entities;<br><br>**import**io.swagger.annotations.ApiModel;<br>**import**lombok.AllArgsConstructor;<br>**import**lombok.Data;<br>**import**lombok.NoArgsConstructor;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:24<br> */<br>*@Data<br>@AllArgsConstructor<br>@NoArgsConstructor<br>@ApiModel(value = **"****聚划算活动****producet****信息****"**)<br>**public class**Product<br>{<br>    *//**产品**ID<br>***private**Long **id**;<br>    *//**产品名称<br>***private**String **name**;<br>    *//**产品价格<br>***private**Integer **price**;<br>    *//**产品详情<br>***private**String **detail**;<br>}<br><br>
+        ```java
+                package com.atguigu.redis7.entities;
+
+        import io.swagger.annotations.ApiModel;
+        import lombok.AllArgsConstructor;
+        import lombok.Data;
+        import lombok.NoArgsConstructor;
+
+        /**
+         @auther zzyy
+         @create 2022-12-31 14:24
+         */
+        @Data
+        @AllArgsConstructor
+        @NoArgsConstructor
+        @ApiModel(value = "聚划算活动producet信息")
+        public class Product
+        {
+            //产品ID
+        private Long id;
+            //产品名称
+        private String name;
+            //产品价格
+        private Integer price;
+            //产品详情
+        private String detail;
+        }
+        ```
 
       - JHSTaskService
-        > **package**com.atguigu.redis7.service;<br><br>**import**cn.hutool.core.date.DateUtil;<br>**import**com.atguigu.redis7.entities.Product;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**javax.annotation.PostConstruct;<br>**import**java.util.ArrayList;<br>**import**java.util.List;<br>**import**java.util.Random;<br>**import**java.util.concurrent.TimeUnit;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:26<br> */<br>*@Service<br>@Slf4j<br>**public class**JHSTaskService<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***偷个懒不加**mybatis**了，模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*******@return<br>*****/<br>***private**List&lt;Product> getProductsFromMysql() {<br>        List&lt;Product> list=**new**ArrayList<>();<br>        **for**(**int**i = 1; i <=20; i++) {<br>            Random rand = **new**Random();<br>            **int**id= rand.nextInt(10000);<br>            Product obj=**new**Product((**long**) id,**"product"**+i,i,**"detail"**);<br>            list.add(obj);<br>        }<br>        **return**list;<br>    }<br><br>    @PostConstruct<br>    **public void**initJHS(){<br>        ***log***.info(**"****启动定时器淘宝聚划算功能模拟****.........."**+ DateUtil.*now*());<br>        **new**Thread(() -> {<br>            *//**模拟定时器一个后台任务，定时把数据库的特价商品，刷新到**redis**中<br>***while**(**true**){<br>                *//**模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*List&lt;Product> list=**this**.getProductsFromMysql();<br>                *//**采用**redis list**数据结构的**lpush**来实现存储<br>***this**.**redisTemplate**.delete(***JHS_KEY***);<br>                *//lpush**命令<br>***this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY***,list);<br>                *//**间隔一分钟 执行一遍，模拟聚划算每**3**天刷新一批次参加活动<br>***try**{ TimeUnit.***MINUTES***.sleep(1); } **catch**(InterruptedException e) { e.printStackTrace(); }<br><br>                ***log***.info(**"runJhs****定时刷新****.............."**);<br>            }<br>        },**"t1"**).start();<br>    }<br>}<br>*<br>*
+        ```java
+                package com.atguigu.redis7.service;
+
+        import cn.hutool.core.date.DateUtil;
+        import com.atguigu.redis7.entities.Product;
+        import lombok.extern.slf4j.Slf4j;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.data.redis.core.RedisTemplate;
+        import org.springframework.stereotype.Service;
+
+        import javax.annotation.PostConstruct;
+        import java.util.ArrayList;
+        import java.util.List;
+        import java.util.Random;
+        import java.util.concurrent.TimeUnit;
+
+        /**
+         @auther zzyy
+         @create 2022-12-31 14:26
+         */
+        @Service
+        @Slf4j
+        public class JHSTaskService
+        {
+            public static final String JHS_KEY="jhs";
+            public static final String JHS_KEY_A="jhs:a";
+            public static final String JHS_KEY_B="jhs:b";
+
+            @Autowired
+            private RedisTemplate redisTemplate;
+
+            /**
+             偷个懒不加mybatis了，模拟从数据库读取100件特价商品，用于加载到聚划算的页面中
+        @return
+        */
+        private List<Product> getProductsFromMysql() {
+                List<Product> list=new ArrayList<>();
+                for (int i = 1; i <=20; i++) {
+                    Random rand = new Random();
+                    int id= rand.nextInt(10000);
+                    Product obj=new Product((long) id,"product"+i,i,"detail");
+                    list.add(obj);
+                }
+                return list;
+            }
+
+            @PostConstruct
+            public void initJHS(){
+                log.info("启动定时器淘宝聚划算功能模拟.........."+ DateUtil.now());
+                new Thread(() -> {
+                    //模拟定时器一个后台任务，定时把数据库的特价商品，刷新到redis中
+        while (true){
+                        //模拟从数据库读取100件特价商品，用于加载到聚划算的页面中
+        List<Product> list=this.getProductsFromMysql();
+                        //采用redis list数据结构的lpush来实现存储
+        this.redisTemplate.delete(JHS_KEY);
+                        //lpush命令
+        this.redisTemplate.opsForList().leftPushAll(JHS_KEY,list);
+                        //间隔一分钟 执行一遍，模拟聚划算每3天刷新一批次参加活动
+        try{ TimeUnit.MINUTES.sleep(1); } catch (InterruptedException e) { e.printStackTrace(); }
+
+                        log.info("runJhs定时刷新..............");
+                    }
+                },"t1").start();
+            }
+        }
+        ```
 
         - 采用定时器将参与聚划算活动的特价商品新增进入redis中
 
       - JHSProductController
-        > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.entities.Product;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.util.CollectionUtils;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**java.util.List;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:29<br> */<br>*@RestController<br>@Slf4j<br>@Api(tags = **"****聚划算商品列表接口****"**)<br>**public class**JHSProductController<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***分页查询：在高并发的情况下，只能走**redis**查询，走**db**的话必定会把**db**打垮<br>*******@param******page<br>*********@param******size<br>*********@return<br>*****/<br>*@RequestMapping(value = **"/pruduct/find"**,method = RequestMethod.***GET***)<br>    @ApiOperation(**"****按照分页和每页显示容量，点击查看****"**)<br>    **public**List&lt;Product> find(**int**page, **int**size) {<br>        List&lt;Product> list=**null**;<br><br>        **long**start = (page - 1) * size;<br>        **long**end = start + size - 1;<br><br>        **try**{<br>            *//**采用**redis list**数据结构的**lrange**命令实现分页查询<br>*list = **this**.**redisTemplate**.opsForList().range(***JHS_KEY***, start, end);<br>            **if**(CollectionUtils.*isEmpty*(list)) {<br>                *//****TODO******走******DB******查询<br>***}<br>            ***log***.info(**"****查询结果：****{}"**, list);<br>        } **catch**(Exception ex) {<br>            *//**这里的异常，一般是**redis**瘫痪 ，或**redis**网络**timeout<br>****log***.error(**"exception:"**, ex);<br>            *//****TODO******走******DB******查询<br>***}<br><br>        **return**list;<br>    }<br>}<br><br>
+        ```java
+                package com.atguigu.redis7.controller;
+
+        import com.atguigu.redis7.entities.Product;
+        import io.swagger.annotations.Api;
+        import io.swagger.annotations.ApiOperation;
+        import lombok.extern.slf4j.Slf4j;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.data.redis.core.RedisTemplate;
+        import org.springframework.util.CollectionUtils;
+        im
+        portorg.springframework.web.
+        bind.annotation.RequestMapping;
+        im
+        portorg.springframework.web.
+        bind.annotation.RequestMethod;
+        im
+        portorg.springframework.web.
+        bind.annotation.RestController;
+
+        import java.util.List;
+
+        /**
+         @auther zzyy
+         @create 2022-12-31 14:29
+         */
+        @RestController
+        @Slf4j
+        @Api(tags = "聚划算商品列表接口")
+        public class JHSProductController
+        {
+            public static final String JHS_KEY="jhs";
+            public static final String JHS_KEY_A="jhs:a";
+            public static final String JHS_KEY_B="jhs:b";
+
+            @Autowired
+            private RedisTemplate redisTemplate;
+
+            /**
+             分页查询：在高并发的情况下，只能走redis查询，走db的话必定会把db打垮
+        @param page
+        @param size
+        @return
+        */
+        @RequestMapping(value = "/pruduct/find",method = RequestMethod.GET)
+            @ApiOperation("按照分页和每页显示容量，点击查看")
+            public List<Product> find(int page, int size) {
+                List<Product> list=null;
+
+                long start = (page - 1) * size;
+                long end = start + size - 1;
+
+                try{
+                    //采用redis list数据结构的lrange命令实现分页查询
+        list = this.redisTemplate.opsForList().range(JHS_KEY, start, end);
+                    if (CollectionUtils.isEmpty(list)) {
+                        //TODO走DB查询
+        }
+                    log.info("查询结果：{}", list);
+                } catch (Exception ex) {
+                    //这里的异常，一般是redis瘫痪 ，或redis网络timeout
+        log.error("exception:", ex);
+                    //TODO走DB查询
+        }
+
+                return list;
+            }
+        }
+        ```
 
     - 备注
 
@@ -287,18 +773,18 @@
     - Bug和隐患说明
 
       - 热点key突然失效导致可怕的缓存击穿
-        > ![示意图](./images/ch07-015.png)
-        >
-        > ![示意图](./images/ch07-016.png)
+        ![示意图](./images/ch07-015.png)
+        
+        ![示意图](./images/ch07-016.png)
 
         - delete命令执行的一瞬间有空隙，其它请求线程继续找Redis为null
 
         - 打到了mysql，暴击......
 
       - 复习again
-        > <br>
-        >
-        > ![示意图](./images/ch07-017.png)
+        <br>
+        
+        ![示意图](./images/ch07-017.png)
 
       - 最终目的
 
@@ -307,23 +793,205 @@
     - 进一步升级加固案例
 
       - 复习，互斥跟新，采用双检加锁策略
-        > 多个线程同时去查询数据库的这条数据，那么我们可以在第一个查询数据的请求上使用一个 互斥锁来锁住它。
-        >
-        > 其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
-        >
-        > ![示意图](./images/ch07-011.png)
+        多个线程同时去查询数据库的这条数据，那么我们可以在第一个查询数据的请求上使用一个 互斥锁来锁住它。
+        
+        其他的线程走到这一步拿不到锁就等着，等第一个线程查询到了数据，然后做缓存。后面的线程进来发现已经有缓存了，就直接走缓存。
+        
+        ![示意图](./images/ch07-011.png)
 
       - 差异失效时间
-        > 差异失效时间
-        >
-        > ![示意图](./images/ch07-018.png)
+        差异失效时间
+        
+        ![示意图](./images/ch07-018.png)
 
       - JHSTaskService
-        > **package**com.atguigu.redis7.service;<br><br>**import**cn.hutool.core.date.DateUtil;<br>**import**com.atguigu.redis7.entities.Product;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.stereotype.Service;<br><br>**import**javax.annotation.PostConstruct;<br>**import**java.util.ArrayList;<br>**import**java.util.List;<br>**import**java.util.Random;<br>**import**java.util.concurrent.TimeUnit;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:26<br> */<br>*@Service<br>@Slf4j<br>**public class**JHSTaskService<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***偷个懒不加**mybatis**了，模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*******@return<br>*****/<br>***private**List&lt;Product> getProductsFromMysql() {<br>        List&lt;Product> list=**new**ArrayList<>();<br>        **for**(**int**i = 1; i <=20; i++) {<br>            Random rand = **new**Random();<br>            **int**id= rand.nextInt(10000);<br>            Product obj=**new**Product((**long**) id,**"product"**+i,i,**"detail"**);<br>            list.add(obj);<br>        }<br>        **return**list;<br>    }<br><br>    *//@PostConstruct<br>***public void**initJHS(){<br>        ***log***.info(**"****启动定时器淘宝聚划算功能模拟****.........."**+ DateUtil.*now*());<br>        **new**Thread(() -> {<br>            *//**模拟定时器，定时把数据库的特价商品，刷新到**redis**中<br>***while**(**true**){<br>                *//**模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*List&lt;Product> list=**this**.getProductsFromMysql();<br>                *//**采用**redis list**数据结构的**lpush**来实现存储<br>***this**.**redisTemplate**.delete(***JHS_KEY***);<br>                *//lpush**命令<br>***this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY***,list);<br>                *//**间隔一分钟 执行一遍<br>***try**{ TimeUnit.***MINUTES***.sleep(1); } **catch**(InterruptedException e) { e.printStackTrace(); }<br><br>                ***log***.info(**"runJhs****定时刷新****.............."**);<br>            }<br>        },**"t1"**).start();<br>    }<br><br>    @PostConstruct<br>    **public void**initJHSAB(){<br>        ***log***.info(**"****启动****AB****定时器计划任务淘宝聚划算功能模拟****.........."**+DateUtil.*now*());<br>        **new**Thread(() -> {<br>            *//**模拟定时器，定时把数据库的特价商品，刷新到**redis**中<br>***while**(**true**){<br>                *//**模拟从数据库读取**100**件特价商品，用于加载到聚划算的页面中<br>*List&lt;Product> list=**this**.getProductsFromMysql();<br>                *//**先更新**B**缓存<br>***this**.**redisTemplate**.delete(***JHS_KEY_B***);<br>                **this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY_B***,list);<br>                **this**.**redisTemplate**.expire(***JHS_KEY_B***,20L,TimeUnit.***DAYS***);<br>                *//**再更新**A**缓存<br>***this**.**redisTemplate**.delete(***JHS_KEY_A***);<br>                **this**.**redisTemplate**.opsForList().leftPushAll(***JHS_KEY_A***,list);<br>                **this**.**redisTemplate**.expire(***JHS_KEY_A***,15L,TimeUnit.***DAYS***);<br>                *//**间隔一分钟 执行一遍<br>***try**{ TimeUnit.***MINUTES***.sleep(1); } **catch**(InterruptedException e) { e.printStackTrace(); }<br><br>                ***log***.info(**"runJhs****定时刷新双缓存****AB****两层****.............."**);<br>            }<br>        },**"t1"**).start();<br>    }<br>}<br><br>
+        ```java
+                package com.atguigu.redis7.service;
+
+        import cn.hutool.core.date.DateUtil;
+        import com.atguigu.redis7.entities.Product;
+        import lombok.extern.slf4j.Slf4j;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.data.redis.core.RedisTemplate;
+        import org.springframework.stereotype.Service;
+
+        import javax.annotation.PostConstruct;
+        import java.util.ArrayList;
+        import java.util.List;
+        import java.util.Random;
+        import java.util.concurrent.TimeUnit;
+
+        /**
+         @auther zzyy
+         @create 2022-12-31 14:26
+         */
+        @Service
+        @Slf4j
+        public class JHSTaskService
+        {
+            public static final String JHS_KEY="jhs";
+            public static final String JHS_KEY_A="jhs:a";
+            public static final String JHS_KEY_B="jhs:b";
+
+            @Autowired
+            private RedisTemplate redisTemplate;
+
+            /**
+             偷个懒不加mybatis了，模拟从数据库读取100件特价商品，用于加载到聚划算的页面中
+        @return
+        */
+        private List<Product> getProductsFromMysql() {
+                List<Product> list=new ArrayList<>();
+                for (int i = 1; i <=20; i++) {
+                    Random rand = new Random();
+                    int id= rand.nextInt(10000);
+                    Product obj=new Product((long) id,"product"+i,i,"detail");
+                    list.add(obj);
+                }
+                return list;
+            }
+
+            //@PostConstruct
+        public void initJHS(){
+                log.info("启动定时器淘宝聚划算功能模拟.........."+ DateUtil.now());
+                new Thread(() -> {
+                    //模拟定时器，定时把数据库的特价商品，刷新到redis中
+        while (true){
+                        //模拟从数据库读取100件特价商品，用于加载到聚划算的页面中
+        List<Product> list=this.getProductsFromMysql();
+                        //采用redis list数据结构的lpush来实现存储
+        this.redisTemplate.delete(JHS_KEY);
+                        //lpush命令
+        this.redisTemplate.opsForList().leftPushAll(JHS_KEY,list);
+                        //间隔一分钟 执行一遍
+        try{ TimeUnit.MINUTES.sleep(1); } catch (InterruptedException e) { e.printStackTrace(); }
+
+                        log.info("runJhs定时刷新..............");
+                    }
+                },"t1").start();
+            }
+
+            @PostConstruct
+            public void initJHSAB(){
+                log.info("启动AB定时器计划任务淘宝聚划算功能模拟.........."+DateUtil.now());
+                new Thread(() -> {
+                    //模拟定时器，定时把数据库的特价商品，刷新到redis中
+        while (true){
+                        //模拟从数据库读取100件特价商品，用于加载到聚划算的页面中
+        List<Product> list=this.getProductsFromMysql();
+                        //先更新B缓存
+        this.redisTemplate.delete(JHS_KEY_B);
+                        this.redisTemplate.opsForList().leftPushAll(JHS_KEY_B,list);
+                        this.redisTemplate.expire(JHS_KEY_B,20L,TimeUnit.DAYS);
+                        //再更新A缓存
+        this.redisTemplate.delete(JHS_KEY_A);
+                        this.redisTemplate.opsForList().leftPushAll(JHS_KEY_A,list);
+                        this.redisTemplate.expire(JHS_KEY_A,15L,TimeUnit.DAYS);
+                        //间隔一分钟 执行一遍
+        try{ TimeUnit.MINUTES.sleep(1); } catch (InterruptedException e) { e.printStackTrace(); }
+
+                        log.info("runJhs定时刷新双缓存AB两层..............");
+                    }
+                },"t1").start();
+            }
+        }
+        ```
 
       - JHSProductController
-        > **package**com.atguigu.redis7.controller;<br><br>**import**com.atguigu.redis7.entities.Product;<br>**import**io.swagger.annotations.Api;<br>**import**io.swagger.annotations.ApiOperation;<br>**import**lombok.extern.slf4j.Slf4j;<br>**import**org.springframework.beans.factory.annotation.Autowired;<br>**import**org.springframework.data.redis.core.RedisTemplate;<br>**import**org.springframework.util.CollectionUtils;<br>**import**org.springframework.web.bind.annotation.RequestMapping;<br>**import**org.springframework.web.bind.annotation.RequestMethod;<br>**import**org.springframework.web.bind.annotation.RestController;<br><br>**import**java.util.List;<br><br>*/**<br> *****@auther****zzyy<br> *****@create****2022-12-31 14:29<br> */<br>*@RestController<br>@Slf4j<br>@Api(tags = **"****聚划算商品列表接口****"**)<br>**public class**JHSProductController<br>{<br>    **public  static final**String ***JHS_KEY***=**"jhs"**;<br>    **public  static final**String ***JHS_KEY_A***=**"jhs:a"**;<br>    **public  static final**String ***JHS_KEY_B***=**"jhs:b"**;<br><br>    @Autowired<br>    **private**RedisTemplate **redisTemplate**;<br><br>    */**<br>     ***分页查询：在高并发的情况下，只能走**redis**查询，走**db**的话必定会把**db**打垮<br>*******@param******page<br>*********@param******size<br>*********@return<br>*****/<br>*@RequestMapping(value = **"/pruduct/find"**,method = RequestMethod.***GET***)<br>    @ApiOperation(**"****按照分页和每页显示容量，点击查看****"**)<br>    **public**List&lt;Product> find(**int**page, **int**size) {<br>        List&lt;Product> list=**null**;<br><br>        **long**start = (page - 1) * size;<br>        **long**end = start + size - 1;<br><br>        **try**{<br>            *//**采用**redis list**数据结构的**lrange**命令实现分页查询<br>*list = **this**.**redisTemplate**.opsForList().range(***JHS_KEY***, start, end);<br>            **if**(CollectionUtils.*isEmpty*(list)) {<br>                *//****TODO******走******DB******查询<br>***}<br>            ***log***.info(**"****查询结果：****{}"**, list);<br>        } **catch**(Exception ex) {<br>            *//**这里的异常，一般是**redis**瘫痪 ，或**redis**网络**timeout<br>****log***.error(**"exception:"**, ex);<br>            *//****TODO******走******DB******查询<br>***}<br><br>        **return**list;<br>    }<br><br>    @RequestMapping(value = **"/pruduct/findab"**,method = RequestMethod.***GET***)<br>    @ApiOperation(**"****防止热点****key****突然失效，****AB****双缓存架构****"**)<br>    **public**List&lt;Product> findAB(**int**page, **int**size) {<br>        List&lt;Product> list=**null**;<br>        **long**start = (page - 1) * size;<br>        **long**end = start + size - 1;<br>        **try**{<br>            *//**采用**redis list**数据结构的**lrange**命令实现分页查询<br>*list = **this**.**redisTemplate**.opsForList().range(***JHS_KEY_A***, start, end);<br>            **if**(CollectionUtils.*isEmpty*(list)) {<br>                ***log***.info(**"=========A****缓存已经失效了，记得人工修补，****B****缓存自动延续****5****天****"**);<br>                *//**用户先查询缓存**A(**上面的代码**)**，如果缓存**A**查询不到（例如，更新缓存的时候删除了），再查询缓存**B<br>***this**.**redisTemplate**.opsForList().range(***JHS_KEY_B***, start, end);<br>                *//****TODO******走******DB******查询<br>***}<br>            ***log***.info(**"****查询结果：****{}"**, list);<br>        } **catch**(Exception ex) {<br>            *//**这里的异常，一般是**redis**瘫痪 ，或**redis**网络**timeout<br>****log***.error(**"exception:"**, ex);<br>            *//****TODO******走******DB******查询<br>***}<br>        **return**list;<br>    }<br>}
+        ```java
+                package com.atguigu.redis7.controller;
+
+        import com.atguigu.redis7.entities.Product;
+        import io.swagger.annotations.Api;
+        import io.swagger.annotations.ApiOperation;
+        import lombok.extern.slf4j.Slf4j;
+        import org.springframework.beans.factory.annotation.Autowired;
+        import org.springframework.data.redis.core.RedisTemplate;
+        import org.springframework.util.CollectionUtils;
+        im
+        portorg.springframework.web.
+        bind.annotation.RequestMapping;
+        im
+        portorg.springframework.web.
+        bind.annotation.RequestMethod;
+        im
+        portorg.springframework.web.
+        bind.annotation.RestController;
+
+        import java.util.List;
+
+        /**
+         @auther zzyy
+         @create 2022-12-31 14:29
+         */
+        @RestController
+        @Slf4j
+        @Api(tags = "聚划算商品列表接口")
+        public class JHSProductController
+        {
+            public static final String JHS_KEY="jhs";
+            public static final String JHS_KEY_A="jhs:a";
+            public static final String JHS_KEY_B="jhs:b";
+
+            @Autowired
+            private RedisTemplate redisTemplate;
+
+            /**
+             分页查询：在高并发的情况下，只能走redis查询，走db的话必定会把db打垮
+        @param page
+        @param size
+        @return
+        */
+        @RequestMapping(value = "/pruduct/find",method = RequestMethod.GET)
+            @ApiOperation("按照分页和每页显示容量，点击查看")
+            public List<Product> find(int page, int size) {
+                List<Product> list=null;
+
+                long start = (page - 1) * size;
+                long end = start + size - 1;
+
+                try{
+                    //采用redis list数据结构的lrange命令实现分页查询
+        list = this.redisTemplate.opsForList().range(JHS_KEY, start, end);
+                    if (CollectionUtils.isEmpty(list)) {
+                        //TODO走DB查询
+        }
+                    log.info("查询结果：{}", list);
+                } catch (Exception ex) {
+                    //这里的异常，一般是redis瘫痪 ，或redis网络timeout
+        log.error("exception:", ex);
+                    //TODO走DB查询
+        }
+
+                return list;
+            }
+
+            @RequestMapping(value = "/pruduct/findab",method = RequestMethod.GET)
+            @ApiOperation("防止热点key突然失效，AB双缓存架构")
+            public List<Product> findAB(int page, int size) {
+                List<Product> list=null;
+                long start = (page - 1) * size;
+                long end = start + size - 1;
+                try{
+                    //采用redis list数据结构的lrange命令实现分页查询
+        list = this.redisTemplate.opsForList().range(JHS_KEY_A, start, end);
+                    if (CollectionUtils.isEmpty(list)) {
+                        log.info("=========A缓存已经失效了，记得人工修补，B缓存自动延续5天");
+                        //用户先查询缓存A(上面的代码)，如果缓存A查询不到（例如，更新缓存的时候删除了），再查询缓存B
+        this.redisTemplate.opsForList().range(JHS_KEY_B, start, end);
+                        //TODO走DB查询
+        }
+                    log.info("查询结果：{}", list);
+                } catch (Exception ex) {
+                    //这里的异常，一般是redis瘫痪 ，或redis网络timeout
+        log.error("exception:", ex);
+                    //TODO走DB查询
+        }
+                return list;
+            }
+        }
+        ```
 
 ## 总结
-> ![示意图](./images/ch07-019.png)
+![示意图](./images/ch07-019.png)
 

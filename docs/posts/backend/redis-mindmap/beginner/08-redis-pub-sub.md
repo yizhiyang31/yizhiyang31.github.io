@@ -26,22 +26,22 @@
 ## 能干嘛
 
 ### Redis客户端可以订阅任意数量的频道，<br>类似我们微信关注多个公众号
-> ![示意图](./images/ch08-001.png)
+![示意图](./images/ch08-001.png)
 
 #### 当有新消息通过PUBLISH命令发送给频道channel1时
-> <br>
->
-> ![示意图](./images/ch08-002.png)
+<br>
+
+![示意图](./images/ch08-002.png)
 
 ### 小总结
-> 发布/订阅其实是一个轻量的队列，只不过数据不会被持久化，一般用来处理实时性较高的异步消息
->
-> ![示意图](./images/ch08-003.png)
+发布/订阅其实是一个轻量的队列，只不过数据不会被持久化，一般用来处理实时性较高的异步消息
+
+![示意图](./images/ch08-003.png)
 
 ## 常用命令
-> <br>
->
-> ![示意图](./images/ch08-004.png)
+<br>
+
+![示意图](./images/ch08-004.png)
 
 ### SUBSCRIBE channel [channel ...]
 
@@ -86,9 +86,9 @@
 #### PUBSUB NUMPAT
 
 - 只统计使用PSUBSCRIBE命令执行的，返回客户端订阅的唯一模式的数量
-  > <br>
-  >
-  > ![示意图](./images/ch08-008.png)
+  <br>
+  
+  ![示意图](./images/ch08-008.png)
 
 ### UNSUBSCRIBE [channel [channel ...]]
 
@@ -103,13 +103,14 @@
 ### 当堂演示
 
 #### 开启3个客户端，演示客户端A、B订阅消息，客户端C发布消息
-> ![示意图](./images/ch08-009.png)
+![示意图](./images/ch08-009.png)
 
 #### 演示批量订阅和发布
-> ![示意图](./images/ch08-010.png)![示意图](./images/ch08-011.png)
+![示意图](./images/ch08-010.png)
+![示意图](./images/ch08-011.png)
 
 #### 取消订阅
-> ![示意图](./images/ch08-012.png)
+![示意图](./images/ch08-012.png)
 
 ### 小总结
 
