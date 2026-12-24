@@ -1,0 +1,85 @@
+<mxfile host="localhost">
+  <diagram id="egfq1cma-ir2i" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="400" width="760" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;rounded=1;arcSize=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="284" width="730" x="25" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="43" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="59" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="75" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=12;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="rmdir 与 rm -rf  —  删除非空目录" vertex="1">
+          <mxGeometry height="20" width="360" x="95" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 dog]#" vertex="1">
+          <mxGeometry height="26" width="180" x="42" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="pwd" vertex="1">
+          <mxGeometry height="26" width="60" x="224" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fillColor=none;strokeColor=none;fontColor=#93C5FD;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="/home/dog" vertex="1">
+          <mxGeometry height="26" width="160" x="42" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 dog]#" vertex="1">
+          <mxGeometry height="26" width="180" x="42" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=14;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="rmdir /home/dog" vertex="1">
+          <mxGeometry height="26" width="190" x="224" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;arcSize=20;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="36" width="152" x="218" y="131" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=none;fontColor=#EF4444;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="rmdir 不能删除非空的目录" vertex="1">
+          <mxGeometry height="30" width="245" x="485" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="13" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=2;rounded=0;html=1;" target="14" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=13;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="rmdir: 删除 &quot;/home/dog&quot; 失败: 目录非空" vertex="1">
+          <mxGeometry height="26" width="520" x="42" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 dog]# cd" vertex="1">
+          <mxGeometry height="26" width="280" x="42" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 dog]#" vertex="1">
+          <mxGeometry height="26" width="180" x="42" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=14;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="rm -rf /home/dog" vertex="1">
+          <mxGeometry height="26" width="200" x="224" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;arcSize=20;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="36" width="160" x="218" y="233" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;fontColor=#EF4444;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="如果希望删除非空的目录，&lt;br&gt;可以使用 rm -rf 目录即可" vertex="1">
+          <mxGeometry height="52" width="245" x="485" y="225" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="20" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=2;rounded=0;html=1;" target="21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 dog]#" vertex="1">
+          <mxGeometry height="26" width="180" x="42" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="fillColor=none;strokeColor=none;fontColor=#22C55E;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="█" vertex="1">
+          <mxGeometry height="26" width="20" x="224" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;rounded=1;arcSize=17;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="730" x="25" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="fillColor=none;strokeColor=none;fontColor=#334155;fontSize=12;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;说明&lt;/b&gt;　&lt;b&gt;rmdir&lt;/b&gt; 只能删除空目录，遇到非空目录会报错；删除非空目录需使用 &lt;b&gt;rm -rf 目录&lt;/b&gt;（-r 递归、-f 强制），执行后无任何输出即表示删除成功。" vertex="1">
+          <mxGeometry height="50" width="696" x="42" y="336" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,67 @@
+<mxfile host="localhost">
+  <diagram id="wfb74b6s-8ajp" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="306" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="282" width="736" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="8" x="26" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="8" x="40" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="8" x="54" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="/etc/fstab  —  永久挂载" vertex="1">
+          <mxGeometry height="16" width="320" x="72" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="# /etc/fstab" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="# Created by anaconda on Mon Mar 18 23:15:21 2019" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="#" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="# Accessible filesystems, by reference, are maintained under &#39;/dev/disk&#39;" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="# See man pages fstab(5), findfs(8), mount(8) and/or blkid(8) for more info" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="#" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=11;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="&lt;font color=&#39;#FBBF24&#39;&gt;/dev/sdb1&lt;/font&gt;    &lt;font color=&#39;#4ADE80&#39;&gt;/home/newdisk&lt;/font&gt;    ext4    defaults    0 0" vertex="1">
+          <mxGeometry height="20" width="400" x="26" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="28" width="392" x="20" y="169" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="永久挂载：/dev/sdb1 → /home/newdisk" vertex="1">
+          <mxGeometry height="20" width="300" x="430" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="UUID=278ce4a9-406c-4b4d-9d97-cf480e0d218f /                       ext4    defaults        1 1" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="UUID=b3ece1f6-9547-4352-b6f5-a36486d09853 /boot                   ext4    defaults        1 2" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="UUID=3320095d-1416-43f9-a9c5-a3758880e4d3 swap                    swap    defaults        0 0" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="tmpfs                   /dev/shm                tmpfs   defaults        0 0" vertex="1">
+          <mxGeometry height="20" width="700" x="26" y="262" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

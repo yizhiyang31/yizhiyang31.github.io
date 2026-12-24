@@ -1,0 +1,82 @@
+<mxfile host="localhost">
+  <diagram id="i7grvzu5-1hm4" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="318" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="Windows 下的磁盘分区（MBR）" vertex="1">
+          <mxGeometry height="24" width="340" x="16" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#E6F4F1;strokeColor=#0F766E;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="120" width="728" x="16" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FED7AA;strokeColor=#F97316;fontColor=#7C2D12;fontSize=12;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="主分区&lt;br&gt;Primary partition" vertex="1">
+          <mxGeometry height="78" width="140" x="32" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FDBA74;strokeColor=#EA580C;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="78" width="544" x="184" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;fontSize=12;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="逻辑分区&lt;br&gt;Logical" vertex="1">
+          <mxGeometry height="38" width="158" x="198" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;fontSize=12;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="逻辑分区&lt;br&gt;Logical" vertex="1">
+          <mxGeometry height="38" width="158" x="372" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;fontSize=12;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="逻辑分区&lt;br&gt;Logical" vertex="1">
+          <mxGeometry height="38" width="158" x="546" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;align=right;verticalAlign=middle;fontSize=11;fontColor=#7C2D12;fillColor=none;strokeColor=none;spacingRight=12;whiteSpace=wrap;html=1;" value="扩展分区（extended partition）：最多容纳多个逻辑分区" vertex="1">
+          <mxGeometry height="24" width="544" x="184" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#0F766E;fillColor=none;strokeColor=none;spacingLeft=6;whiteSpace=wrap;html=1;" value="Disk" vertex="1">
+          <mxGeometry height="14" width="80" x="16" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="142" width="728" x="16" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;whiteSpace=wrap;html=1;" value="磁盘 0&lt;br&gt;基本&lt;br&gt;298.09 GB&lt;br&gt;联机" vertex="1">
+          <mxGeometry height="96" width="130" x="16" y="172" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#FEE2E2;strokeColor=#F87171;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="72" width="104" x="154" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontColor=#7F1D1D;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="1.46 GB&lt;br&gt;恢复分区" vertex="1">
+          <mxGeometry height="72" width="104" x="154" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#94A3B8;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="72" width="150" x="264" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=0;fillColor=#1D4ED8;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="150" x="264" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="(C:) 80.00 GB&lt;br&gt;NTFS · 主分区" vertex="1">
+          <mxGeometry height="64" width="150" x="264" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#94A3B8;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="72" width="150" x="420" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="rounded=0;fillColor=#16A34A;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="150" x="420" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="(D:) 100.00 GB&lt;br&gt;NTFS · 逻辑驱动器" vertex="1">
+          <mxGeometry height="64" width="150" x="420" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#FFFFFF;strokeColor=#94A3B8;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="72" width="154" x="576" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="rounded=0;fillColor=#16A34A;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="8" width="154" x="576" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="新加卷 (E:)&lt;br&gt;104.92 GB · NTFS" vertex="1">
+          <mxGeometry height="64" width="154" x="576" y="184" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fillColor=none;strokeColor=none;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;font color=&#39;#FEE2E2&#39;&gt;■&lt;/font&gt; 未分配　&lt;font color=&#39;#1D4ED8&#39;&gt;■&lt;/font&gt; 主分区　&lt;font color=&#39;#FDBA74&#39;&gt;■&lt;/font&gt; 扩展分区　&lt;font color=&#39;#16A34A&#39;&gt;■&lt;/font&gt; 逻辑驱动器" vertex="1">
+          <mxGeometry height="28" width="720" x="20" y="266" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

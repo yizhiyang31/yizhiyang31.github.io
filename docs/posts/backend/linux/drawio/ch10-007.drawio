@@ -1,0 +1,64 @@
+<mxfile host="localhost">
+  <diagram id="qtkqpd5d-ec0i" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="404" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="ls -l 输出字段详解" vertex="1">
+          <mxGeometry height="24" width="300" x="16" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="76" width="728" x="16" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=12;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[tom@hadoop1 ~]$ ls -l" vertex="1">
+          <mxGeometry height="20" width="300" x="30" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=12;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="总用量 4" vertex="1">
+          <mxGeometry height="18" width="120" x="30" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=13;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="&lt;font color=&#39;#F87171&#39;&gt;-&lt;/font&gt;&lt;font color=&#39;#4ADE80&#39;&gt;rw-&lt;/font&gt;&lt;font color=&#39;#38BDF8&#39;&gt;r--&lt;/font&gt;&lt;font color=&#39;#C084FC&#39;&gt;r--&lt;/font&gt;. &lt;font color=&#39;#FBBF24&#39;&gt;1&lt;/font&gt; &lt;font color=&#39;#FDE047&#39;&gt;tom&lt;/font&gt; &lt;font color=&#39;#FDE047&#39;&gt;police&lt;/font&gt; &lt;font color=&#39;#FB923C&#39;&gt;6&lt;/font&gt; &lt;font color=&#39;#94A3B8&#39;&gt;3月 18 19:24&lt;/font&gt; &lt;font color=&#39;#F87171&#39;&gt;ok.txt&lt;/font&gt;" vertex="1">
+          <mxGeometry height="22" width="700" x="30" y="86" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="权限位（共 10 位）" vertex="1">
+          <mxGeometry height="20" width="200" x="16" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FEF2F2;strokeColor=#FCA5A5;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#DC2626&#39;&gt;-&lt;/font&gt; 文件类型（第 0 位）&lt;/b&gt;&lt;br&gt;- 普通文件　d 目录&lt;br&gt;l 软链接　c 字符设备（键盘/鼠标）&lt;br&gt;b 块文件（硬盘）" vertex="1">
+          <mxGeometry height="78" width="248" x="16" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F0FDF4;strokeColor=#86EFAC;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#15803D&#39;&gt;rw-&lt;/font&gt; 所有者权限&lt;/b&gt;&lt;br&gt;第 1-3 位&lt;br&gt;User（文件所有者）" vertex="1">
+          <mxGeometry height="78" width="152" x="272" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#93C5FD;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#1D4ED8&#39;&gt;r--&lt;/font&gt; 所在组权限&lt;/b&gt;&lt;br&gt;第 4-6 位&lt;br&gt;Group（只有读权限）" vertex="1">
+          <mxGeometry height="78" width="152" x="432" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FAF5FF;strokeColor=#C4B5FD;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;spacingRight=6;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#7C3AED&#39;&gt;r--&lt;/font&gt; 其它组权限&lt;/b&gt;&lt;br&gt;第 7-9 位&lt;br&gt;Other（其它用户）" vertex="1">
+          <mxGeometry height="78" width="152" x="592" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="其余字段" vertex="1">
+          <mxGeometry height="20" width="200" x="16" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#FCD34D;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#D97706&#39;&gt;1&lt;/font&gt; 硬链接数&lt;/b&gt;&lt;br&gt;文件：硬链接数&lt;br&gt;目录：子目录个数" vertex="1">
+          <mxGeometry height="60" width="238" x="16" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#FCD34D;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#CA8A04&#39;&gt;tom&lt;/font&gt; 文件所有者&lt;/b&gt;&lt;br&gt;创建该文件的用户" vertex="1">
+          <mxGeometry height="60" width="238" x="262" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFBEB;strokeColor=#FCD34D;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#CA8A04&#39;&gt;police&lt;/font&gt; 文件所在组&lt;/b&gt;&lt;br&gt;所有者所属的用户组" vertex="1">
+          <mxGeometry height="60" width="236" x="508" y="262" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFF7ED;strokeColor=#FDBA74;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#EA580C&#39;&gt;6&lt;/font&gt; 文件大小&lt;/b&gt;&lt;br&gt;单位：字节；目录显示 4096" vertex="1">
+          <mxGeometry height="60" width="238" x="16" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#64748B&#39;&gt;3月 18 19:24&lt;/font&gt; 最后修改时间&lt;/b&gt;&lt;br&gt;文件最近一次修改的日期时间" vertex="1">
+          <mxGeometry height="60" width="238" x="262" y="332" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FEF2F2;strokeColor=#FCA5A5;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacingLeft=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;&lt;font color=&#39;#DC2626&#39;&gt;ok.txt&lt;/font&gt; 文件名" vertex="1">
+          <mxGeometry height="60" width="236" x="508" y="332" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

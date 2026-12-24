@@ -1,0 +1,85 @@
+<mxfile host="localhost">
+  <diagram id="xz1sbukw-rauv" name="Page-1">
+    <mxGraphModel dx="906" dy="542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="470" width="580" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="446" width="556" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="Internet 协议版本 4 (TCP/IPv4) 属性 — VMware Network Adapter VMnet8" vertex="1">
+          <mxGeometry height="28" width="540" x="12" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="常规" vertex="1">
+          <mxGeometry height="22" width="100" x="12" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=20;whiteSpace=wrap;html=1;" value="○ 自动获得 IP 地址(O)" vertex="1">
+          <mxGeometry height="22" width="240" x="20" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=20;whiteSpace=wrap;html=1;" value="● 使用下面的 IP 地址(S):" vertex="1">
+          <mxGeometry height="22" width="240" x="20" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=44;whiteSpace=wrap;html=1;" value="IP 地址(I):" vertex="1">
+          <mxGeometry height="24" width="120" x="20" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#B91C1C;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="192.168.184.1" vertex="1">
+          <mxGeometry height="24" width="160" x="186" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=44;whiteSpace=wrap;html=1;" value="子网掩码(U):" vertex="1">
+          <mxGeometry height="24" width="120" x="20" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#B91C1C;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="255.255.255.0" vertex="1">
+          <mxGeometry height="24" width="160" x="186" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=44;whiteSpace=wrap;html=1;" value="默认网关(D):" vertex="1">
+          <mxGeometry height="24" width="120" x="20" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#B91C1C;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="192.168.184.2" vertex="1">
+          <mxGeometry height="24" width="160" x="186" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="96" width="168" x="182" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#DC2626;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="VMnet8 与虚拟机&lt;br&gt;同一网段（.x）" vertex="1">
+          <mxGeometry height="48" width="176" x="374" y="152" as="geometry" />
+        </mxCell>
+        <mxCell id="16" edge="1" parent="1" source="14" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=2;rounded=0;html=1;" target="15" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=20;whiteSpace=wrap;html=1;" value="○ 自动获得 DNS 服务器地址(B)" vertex="1">
+          <mxGeometry height="22" width="280" x="20" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=20;whiteSpace=wrap;html=1;" value="● 使用下面的 DNS 服务器地址(E):" vertex="1">
+          <mxGeometry height="22" width="280" x="20" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=44;whiteSpace=wrap;html=1;" value="首选 DNS 服务器(P):" vertex="1">
+          <mxGeometry height="24" width="166" x="20" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="192.168.184.2" vertex="1">
+          <mxGeometry height="24" width="160" x="186" y="296" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=44;whiteSpace=wrap;html=1;" value="备用 DNS 服务器(A):" vertex="1">
+          <mxGeometry height="24" width="166" x="20" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="160" x="186" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=20;whiteSpace=wrap;html=1;" value="☐ 退出时验证设置(L)" vertex="1">
+          <mxGeometry height="22" width="240" x="20" y="362" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="确定" vertex="1">
+          <mxGeometry height="28" width="90" x="344" y="408" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="36" width="98" x="340" y="404" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="取消" vertex="1">
+          <mxGeometry height="28" width="90" x="446" y="408" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

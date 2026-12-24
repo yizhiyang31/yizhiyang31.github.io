@@ -1,0 +1,64 @@
+<mxfile host="localhost">
+  <diagram id="ar5ld33t-jfq5" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="278" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="Linux 操作系统 · 用户与组" vertex="1">
+          <mxGeometry height="24" width="300" x="20" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#ECFCCB;strokeColor=#84CC16;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="96" width="150" x="20" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontColor=#365314;fillColor=none;strokeColor=none;spacingLeft=14;spacingRight=8;whiteSpace=wrap;html=1;" value="&lt;b&gt;文件&lt;/b&gt;&lt;br&gt;1. 所有者&lt;br&gt;2. 所在组&lt;br&gt;3. 其它组" vertex="1">
+          <mxGeometry height="96" width="150" x="20" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#F87171;fontColor=#9F1239;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="root" vertex="1">
+          <mxGeometry height="44" width="90" x="200" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#F87171;fontColor=#9F1239;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="xm" vertex="1">
+          <mxGeometry height="44" width="90" x="200" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#F87171;fontColor=#9F1239;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="xh" vertex="1">
+          <mxGeometry height="44" width="90" x="200" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=8;fillColor=#FEE2E2;strokeColor=#F87171;fontColor=#9F1239;fontSize=14;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="zwj" vertex="1">
+          <mxGeometry height="44" width="90" x="200" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#1E3A8A;fontSize=14;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="组1【root】" vertex="1">
+          <mxGeometry height="44" width="160" x="336" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#1E3A8A;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="xm" vertex="1">
+          <mxGeometry height="44" width="160" x="336" y="106" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#1E3A8A;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="组3" vertex="1">
+          <mxGeometry height="44" width="160" x="336" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DBEAFE;strokeColor=#60A5FA;fontColor=#1E3A8A;fontSize=14;align=left;verticalAlign=middle;spacingLeft=12;whiteSpace=wrap;html=1;" value="wudang" vertex="1">
+          <mxGeometry height="44" width="160" x="336" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="6" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#22C55E;strokeWidth=2;rounded=0;html=1;" target="10" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="7" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#22C55E;strokeWidth=2;rounded=0;html=1;" target="11" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" edge="1" parent="1" source="8" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#22C55E;strokeWidth=2;rounded=0;html=1;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" source="9" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=2;rounded=0;html=1;" target="13" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="218" width="210" x="530" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontColor=#78350F;fillColor=none;strokeColor=none;spacingLeft=14;spacingRight=10;whiteSpace=wrap;html=1;" value="&lt;b&gt;用户家目录的概念&lt;/b&gt;&lt;br&gt;&lt;br&gt;/home/ 目录下有各个创建的用户对应的家目录，当用户登录时，会自动进入到自己的家目录。&lt;br&gt;&lt;br&gt;/home/xm&lt;br&gt;/home/xh&lt;br&gt;/home/zwj" vertex="1">
+          <mxGeometry height="218" width="210" x="530" y="48" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

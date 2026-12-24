@@ -1,0 +1,103 @@
+<mxfile host="localhost">
+  <diagram id="ch13-007" name="Page-1">
+    <mxGraphModel dx="906" dy="542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" h="302" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;html=1;whiteSpace=wrap;" value="" vertex="1" w="760" x="0" y="0">
+          <mxGeometry height="302" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" h="278" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1" w="736" x="12" y="12">
+          <mxGeometry height="278" width="736" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" h="8" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="26" y="22">
+          <mxGeometry height="8" width="8" x="26" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" h="8" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="40" y="22">
+          <mxGeometry height="8" width="8" x="40" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="6" h="8" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="54" y="22">
+          <mxGeometry height="8" width="8" x="54" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" h="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="vi /etc/sysconfig/network-scripts/ifcfg-eth0  —  配置静态 IP" vertex="1" w="440" x="72" y="18">
+          <mxGeometry height="16" width="440" x="72" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="8" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=12;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="DEVICE=eth0" vertex="1" w="390" x="26" y="44">
+          <mxGeometry height="22" width="390" x="26" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="9" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=12;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="TYPE=Ethernet" vertex="1" w="390" x="26" y="66">
+          <mxGeometry height="22" width="390" x="26" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="10" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=12;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="UUID=926a57ba-92c6-4231-bacb-f27e5e6a9f44" vertex="1" w="390" x="26" y="88">
+          <mxGeometry height="22" width="390" x="26" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="11" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=12;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="NM_CONTROLLED=yes" vertex="1" w="390" x="26" y="110">
+          <mxGeometry height="22" width="390" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="12" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=12;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="ONBOOT=yes" vertex="1" w="390" x="26" y="132">
+          <mxGeometry height="22" width="390" x="26" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="13" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=12;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="BOOTPROTO=static" vertex="1" w="390" x="26" y="154">
+          <mxGeometry height="22" width="390" x="26" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="14" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=12;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="IPADDR=192.168.184.130" vertex="1" w="390" x="26" y="176">
+          <mxGeometry height="22" width="390" x="26" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="15" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=12;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="GATEWAY=192.168.184.2" vertex="1" w="390" x="26" y="198">
+          <mxGeometry height="22" width="390" x="26" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="16" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=12;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="DNS1=192.168.184.2" vertex="1" w="390" x="26" y="220">
+          <mxGeometry height="22" width="390" x="26" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="17" h="22" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="166" x="22" y="132">
+          <mxGeometry height="22" width="166" x="22" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="18" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="系统启动时激活网卡" vertex="1" w="220" x="440" y="132">
+          <mxGeometry height="22" width="220" x="440" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="17" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=1.5;rounded=0" target="18" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="20" h="22" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="166" x="22" y="154">
+          <mxGeometry height="22" width="166" x="22" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="21" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="以静态方式获取 IP" vertex="1" w="220" x="440" y="154">
+          <mxGeometry height="22" width="220" x="440" y="154" as="geometry" />
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="20" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=1.5;rounded=0" target="21" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="23" h="22" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="166" x="22" y="176">
+          <mxGeometry height="22" width="166" x="22" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="24" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="指定静态 IP 地址" vertex="1" w="220" x="440" y="176">
+          <mxGeometry height="22" width="220" x="440" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="25" edge="1" parent="1" source="23" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=1.5;rounded=0" target="24" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="26" h="22" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="166" x="22" y="198">
+          <mxGeometry height="22" width="166" x="22" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="27" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="网关（NAT 网关 .2）" vertex="1" w="220" x="440" y="198">
+          <mxGeometry height="22" width="220" x="440" y="198" as="geometry" />
+        </mxCell>
+        <mxCell id="28" edge="1" parent="1" source="26" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=1.5;rounded=0" target="27" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="29" h="22" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="166" x="22" y="220">
+          <mxGeometry height="22" width="166" x="22" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="30" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="DNS 与网关保持一致" vertex="1" w="220" x="440" y="220">
+          <mxGeometry height="22" width="220" x="440" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="31" edge="1" parent="1" source="29" style="edgeStyle=none;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=1.5;rounded=0" target="30" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="32" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="HWADDR=00:0C:29:...   /   LAST_CONNECT=1521450886" vertex="1" w="600" x="26" y="252">
+          <mxGeometry height="22" width="600" x="26" y="252" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

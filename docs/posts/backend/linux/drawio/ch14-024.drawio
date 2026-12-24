@@ -1,0 +1,91 @@
+<mxfile host="localhost">
+  <diagram id="ch14-024" name="Page-1">
+    <mxGraphModel dx="954" dy="571" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" h="330" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;html=1;whiteSpace=wrap;" value="" vertex="1" w="940" x="0" y="0">
+          <mxGeometry height="330" width="940" as="geometry" />
+        </mxCell>
+        <mxCell id="3" h="306" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1" w="916" x="12" y="12">
+          <mxGeometry height="306" width="916" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" h="8" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="26" y="22">
+          <mxGeometry height="8" width="8" x="26" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" h="8" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="40" y="22">
+          <mxGeometry height="8" width="8" x="40" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="6" h="8" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="54" y="22">
+          <mxGeometry height="8" width="8" x="54" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" h="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="top  —  交互式终止指定进程（k）" vertex="1" w="420" x="74" y="18">
+          <mxGeometry height="16" width="420" x="74" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="8" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="top - 20:56:08" vertex="1" w="130" x="26" y="44">
+          <mxGeometry height="20" width="130" x="26" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="9" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="up  2:56,  3 users," vertex="1" w="180" x="162" y="44">
+          <mxGeometry height="20" width="180" x="162" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="10" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="load average: 0.00, 0.01, 0.05" vertex="1" w="280" x="348" y="44">
+          <mxGeometry height="20" width="280" x="348" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="11" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="134" x="22" y="40">
+          <mxGeometry height="28" width="134" x="22" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="12" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="182" x="158" y="40">
+          <mxGeometry height="28" width="182" x="158" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="13" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="284" x="344" y="40">
+          <mxGeometry height="28" width="284" x="344" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="14" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="Tasks: 213 total,   1 running, 212 sleeping,   0 stopped,   0 zombie" vertex="1" w="640" x="26" y="68">
+          <mxGeometry height="20" width="640" x="26" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="15" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="Cpu(s):  0.1%us,  0.1%sy,  0.0%ni, 99.8%id,  0.0%wa,  0.0%hi,  0.0%si,  0.0%st" vertex="1" w="680" x="26" y="90">
+          <mxGeometry height="20" width="680" x="26" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="16" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="Mem:   1012060k total,   784748k used,   227312k free,    84700k buffers" vertex="1" w="640" x="26" y="112">
+          <mxGeometry height="20" width="640" x="26" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="17" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="Swap:  2031608k total,        0k used,  2031608k free,   302890k cached" vertex="1" w="640" x="26" y="134">
+          <mxGeometry height="20" width="640" x="26" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="18" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="系统时间" vertex="1" w="250" x="670" y="44">
+          <mxGeometry height="20" width="250" x="670" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="19" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="运行时间 / 登录用户数" vertex="1" w="250" x="670" y="68">
+          <mxGeometry height="20" width="250" x="670" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="20" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="负载均衡" vertex="1" w="250" x="670" y="92">
+          <mxGeometry height="20" width="250" x="670" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="21" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="总进程数 / CPU / 内存 / 交换分区" vertex="1" w="250" x="670" y="116">
+          <mxGeometry height="20" width="250" x="670" y="116" as="geometry" />
+        </mxCell>
+        <mxCell id="22" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=11;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="PID to kill:" vertex="1" w="160" x="26" y="166">
+          <mxGeometry height="22" width="160" x="26" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="23" h="30" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="150" x="22" y="162">
+          <mxGeometry height="30" width="150" x="22" y="162" as="geometry" />
+        </mxCell>
+        <mxCell id="24" h="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F87171;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="按 k 回车，输入要结束的 PID" vertex="1" w="320" x="210" y="166">
+          <mxGeometry height="22" width="320" x="210" y="166" as="geometry" />
+        </mxCell>
+        <mxCell id="25" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="  PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND" vertex="1" w="780" x="26" y="202">
+          <mxGeometry height="20" width="780" x="26" y="202" as="geometry" />
+        </mxCell>
+        <mxCell id="26" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value=" 2685 root      20   0  253m  24m  5160 S  0.3  2.5   0:31.42 gnome-terminal" vertex="1" w="780" x="26" y="224">
+          <mxGeometry height="20" width="780" x="26" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="27" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value=" 2895 root      20   0  287m  34m  10m S  0.3  3.4   0:16.26 /usr/bin/python" vertex="1" w="780" x="26" y="246">
+          <mxGeometry height="20" width="780" x="26" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="28" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value=" 3120 tom       20   0  148m  18m  4300 S  0.1  1.8   0:04.11 bash" vertex="1" w="780" x="26" y="268">
+          <mxGeometry height="20" width="780" x="26" y="268" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

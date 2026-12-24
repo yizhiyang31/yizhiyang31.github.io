@@ -1,0 +1,118 @@
+<mxfile host="localhost">
+  <diagram id="ch12-006" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" h="400" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;html=1;whiteSpace=wrap;" value="" vertex="1" w="760" x="0" y="0">
+          <mxGeometry height="400" width="760" as="geometry" />
+        </mxCell>
+        <mxCell id="3" h="376" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;html=1;whiteSpace=wrap;" value="" vertex="1" w="220" x="12" y="12">
+          <mxGeometry height="376" width="220" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" h="26" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="虚拟机设置 · 硬件" vertex="1" w="200" x="12" y="20">
+          <mxGeometry height="26" width="200" x="12" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="内存  2 GB" vertex="1" w="200" x="12" y="52">
+          <mxGeometry height="22" width="200" x="12" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="6" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="处理器  2" vertex="1" w="200" x="12" y="76">
+          <mxGeometry height="22" width="200" x="12" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="7" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="CD/DVD (IDE)" vertex="1" w="200" x="12" y="132">
+          <mxGeometry height="22" width="200" x="12" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="8" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="网络适配器  NAT" vertex="1" w="200" x="12" y="156">
+          <mxGeometry height="22" width="200" x="12" y="156" as="geometry" />
+        </mxCell>
+        <mxCell id="9" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="USB 控制器  存在" vertex="1" w="200" x="12" y="180">
+          <mxGeometry height="22" width="200" x="12" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="10" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="声卡  自动检测" vertex="1" w="200" x="12" y="204">
+          <mxGeometry height="22" width="200" x="12" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="11" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="显示器  自动检测" vertex="1" w="200" x="12" y="228">
+          <mxGeometry height="22" width="200" x="12" y="228" as="geometry" />
+        </mxCell>
+        <mxCell id="12" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="打印机  自动检测" vertex="1" w="200" x="12" y="252">
+          <mxGeometry height="22" width="200" x="12" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="13" h="24" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=#DBEAFE;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="硬盘 (SCSI)  20 GB" vertex="1" w="208" x="18" y="100">
+          <mxGeometry height="24" width="208" x="18" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="14" h="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#1E293B;fontSize=11;align=center;verticalAlign=middle;html=1;whiteSpace=wrap;" value="添加(A)..." vertex="1" w="90" x="26" y="344">
+          <mxGeometry height="26" width="90" x="26" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="15" h="34" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="98" x="22" y="340">
+          <mxGeometry height="34" width="98" x="22" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="16" h="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#64748B;fontSize=11;align=center;verticalAlign=middle;html=1;whiteSpace=wrap;" value="移除(R)" vertex="1" w="80" x="126" y="344">
+          <mxGeometry height="26" width="80" x="126" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="17" h="376" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;html=1;whiteSpace=wrap;" value="" vertex="1" w="502" x="246" y="12">
+          <mxGeometry height="376" width="502" x="246" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="18" h="26" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=14;html=1;whiteSpace=wrap;" value="添加硬件向导" vertex="1" w="300" x="246" y="20">
+          <mxGeometry height="26" width="300" x="246" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="19" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=14;html=1;whiteSpace=wrap;" value="硬件类型" vertex="1" w="200" x="246" y="50">
+          <mxGeometry height="20" width="200" x="246" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="20" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#475569;fillColor=none;strokeColor=none;spacingLeft=14;html=1;whiteSpace=wrap;" value="您要安装哪类硬件？" vertex="1" w="260" x="246" y="72">
+          <mxGeometry height="20" width="260" x="246" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="21" h="214" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;html=1;whiteSpace=wrap;" value="" vertex="1" w="226" x="260" y="98">
+          <mxGeometry height="214" width="226" x="260" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="22" h="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=#DBEAFE;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="硬盘" vertex="1" w="218" x="264" y="102">
+          <mxGeometry height="22" width="218" x="264" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="23" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="CD/DVD 驱动器" vertex="1" w="218" x="264" y="126">
+          <mxGeometry height="20" width="218" x="264" y="126" as="geometry" />
+        </mxCell>
+        <mxCell id="24" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="软盘驱动器" vertex="1" w="218" x="264" y="148">
+          <mxGeometry height="20" width="218" x="264" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="25" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="网络适配器" vertex="1" w="218" x="264" y="170">
+          <mxGeometry height="20" width="218" x="264" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="26" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="USB 控制器" vertex="1" w="218" x="264" y="192">
+          <mxGeometry height="20" width="218" x="264" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="27" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="声卡" vertex="1" w="218" x="264" y="214">
+          <mxGeometry height="20" width="218" x="264" y="214" as="geometry" />
+        </mxCell>
+        <mxCell id="28" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="并行端口" vertex="1" w="218" x="264" y="236">
+          <mxGeometry height="20" width="218" x="264" y="236" as="geometry" />
+        </mxCell>
+        <mxCell id="29" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="串行端口" vertex="1" w="218" x="264" y="258">
+          <mxGeometry height="20" width="218" x="264" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="30" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=10;html=1;whiteSpace=wrap;" value="打印机" vertex="1" w="218" x="264" y="280">
+          <mxGeometry height="20" width="218" x="264" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="31" h="214" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#F8FAFC;strokeColor=#CBD5E1;html=1;whiteSpace=wrap;" value="" vertex="1" w="234" x="498" y="98">
+          <mxGeometry height="214" width="234" x="498" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="32" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="解释：" vertex="1" w="220" x="498" y="112">
+          <mxGeometry height="20" width="220" x="498" y="112" as="geometry" />
+        </mxCell>
+        <mxCell id="33" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=12;html=1;whiteSpace=wrap;" value="添加一块虚拟硬盘到虚拟机。" vertex="1" w="220" x="498" y="136">
+          <mxGeometry height="20" width="220" x="498" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="34" h="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=14;html=1;whiteSpace=wrap;" value="步骤：虚拟机设置 → 添加(A)... → 硬盘 → 下一步(N)" vertex="1" w="470" x="260" y="316">
+          <mxGeometry height="20" width="470" x="260" y="316" as="geometry" />
+        </mxCell>
+        <mxCell id="35" h="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#64748B;fontSize=11;align=center;verticalAlign=middle;html=1;whiteSpace=wrap;" value="&lt; 上一步(B)" vertex="1" w="100" x="492" y="344">
+          <mxGeometry height="26" width="100" x="492" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="36" h="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=11;fontStyle=1;align=center;verticalAlign=middle;html=1;whiteSpace=wrap;" value="下一步(N) &gt;" vertex="1" w="120" x="604" y="344">
+          <mxGeometry height="26" width="120" x="604" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="37" h="34" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="128" x="600" y="340">
+          <mxGeometry height="34" width="128" x="600" y="340" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

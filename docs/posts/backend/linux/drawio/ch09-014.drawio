@@ -1,0 +1,82 @@
+<mxfile host="localhost">
+  <diagram id="gte7cr8p-24zd" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="498" width="760" x="10" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;rounded=1;arcSize=2;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="382" width="730" x="25" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="43" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="59" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="10" width="10" x="75" y="42" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=12;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="test/  —  递归复制整个目录（cp -r）" vertex="1">
+          <mxGeometry height="20" width="360" x="95" y="38" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 home]#" vertex="1">
+          <mxGeometry height="26" width="200" x="42" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=14;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="cp -r test/ zwj/" vertex="1">
+          <mxGeometry height="26" width="220" x="224" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fillColor=#EF4444;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="3" width="44" x="274" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fillColor=#EF4444;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="3" width="36" x="342" y="88" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=none;strokeColor=none;fontColor=#EF4444;fontSize=13;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="注意：一定要注意你当前的目录位置，&lt;br&gt;然后要准确定位源目录和目标目录" vertex="1">
+          <mxGeometry height="54" width="295" x="440" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="11" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endFill=1;strokeColor=#EF4444;strokeWidth=2;rounded=0;html=1;" target="12" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 home]# cd zwj/" vertex="1">
+          <mxGeometry height="26" width="320" x="42" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 zwj]# ls" vertex="1">
+          <mxGeometry height="26" width="280" x="42" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#38BDF8;fontSize=14;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="test" vertex="1">
+          <mxGeometry height="26" width="100" x="42" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 zwj]# cd test/" vertex="1">
+          <mxGeometry height="26" width="320" x="42" y="204" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 test]# ls" vertex="1">
+          <mxGeometry height="26" width="280" x="42" y="238" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;fontColor=#93C5FD;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="a.txt  b.txt  d.txt" vertex="1">
+          <mxGeometry height="26" width="260" x="42" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 test]# pwd" vertex="1">
+          <mxGeometry height="26" width="300" x="42" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;fontColor=#93C5FD;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="/home/zwj/test" vertex="1">
+          <mxGeometry height="26" width="220" x="42" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="[root@hadoop1 test]#" vertex="1">
+          <mxGeometry height="26" width="185" x="42" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="fillColor=none;strokeColor=none;fontColor=#22C55E;fontSize=14;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="█" vertex="1">
+          <mxGeometry height="26" width="20" x="224" y="374" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;rounded=1;arcSize=17;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="62" width="730" x="25" y="428" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="fillColor=none;strokeColor=none;fontColor=#334155;fontSize=12;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="&lt;b&gt;说明&lt;/b&gt;　&lt;b&gt;cp -r&lt;/b&gt; 递归复制整个目录；本例将 &lt;b&gt;test/&lt;/b&gt; 复制到 &lt;b&gt;zwj/&lt;/b&gt; 下，&lt;b&gt;cd zwj/&lt;/b&gt; 后 &lt;b&gt;ls&lt;/b&gt; 可见 test，进入后 &lt;b&gt;pwd&lt;/b&gt; 显示 /home/zwj/test。执行前需确认当前目录与源/目标路径。" vertex="1">
+          <mxGeometry height="50" width="696" x="42" y="434" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,70 @@
+<mxfile host="localhost">
+  <diagram id="2x9g0gz1-kl59" name="Page-1">
+    <mxGraphModel dx="1546" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="270" width="800" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="fillColor=none;strokeColor=none;fontColor=#0F172A;fontSize=16;fontStyle=1;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="Linux 开机流程（SysV init）" vertex="1">
+          <mxGeometry height="30" width="520" x="30" y="24" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="开机" vertex="1">
+          <mxGeometry height="64" width="104" x="30" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="BIOS" vertex="1">
+          <mxGeometry height="64" width="104" x="154" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="/boot" vertex="1">
+          <mxGeometry height="64" width="104" x="278" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="init 进程 1" vertex="1">
+          <mxGeometry height="64" width="104" x="402" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="运行级别" vertex="1">
+          <mxGeometry height="64" width="104" x="526" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;arcSize=12;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E3A8A;fontSize=13;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="运行级对应的服务" vertex="1">
+          <mxGeometry height="64" width="120" x="650" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="10" edge="1" parent="1" source="4" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endSize=10;strokeColor=#3B82F6;strokeWidth=3;rounded=0;html=1;" target="5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" edge="1" parent="1" source="5" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endSize=10;strokeColor=#3B82F6;strokeWidth=3;rounded=0;html=1;" target="6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" edge="1" parent="1" source="6" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endSize=10;strokeColor=#3B82F6;strokeWidth=3;rounded=0;html=1;" target="7">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" edge="1" parent="1" source="7" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endSize=10;strokeColor=#3B82F6;strokeWidth=3;rounded=0;html=1;" target="8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="8" style="edgeStyle=orthogonalEdgeStyle;exitX=1;exitY=0.5;entryX=0;entryY=0.5;endArrow=block;endSize=10;strokeColor=#3B82F6;strokeWidth=3;rounded=0;html=1;" target="9">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="加电自检" vertex="1">
+          <mxGeometry height="20" width="104" x="30" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="硬件检测" vertex="1">
+          <mxGeometry height="20" width="104" x="154" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="加载内核" vertex="1">
+          <mxGeometry height="20" width="104" x="278" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="系统初始化" vertex="1">
+          <mxGeometry height="20" width="104" x="402" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="/etc/inittab" vertex="1">
+          <mxGeometry height="20" width="104" x="526" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#64748B;fontSize=10;align=center;verticalAlign=top;spacing=0;whiteSpace=wrap;html=1;" value="chkconfig 配置" vertex="1">
+          <mxGeometry height="20" width="120" x="650" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;fontColor=#475569;fontSize=11;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="开机后由 init 进程依据默认运行级别启动对应服务；服务自启动状态可通过 chkconfig 管理。" vertex="1">
+          <mxGeometry height="24" width="740" x="30" y="222" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

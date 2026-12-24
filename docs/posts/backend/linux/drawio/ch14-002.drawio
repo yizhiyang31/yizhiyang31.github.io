@@ -1,0 +1,109 @@
+<mxfile host="localhost">
+  <diagram id="ch14-002" name="Page-1">
+    <mxGraphModel dx="906" dy="542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" h="336" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;html=1;whiteSpace=wrap;" value="" vertex="1" w="880" x="0" y="0">
+          <mxGeometry height="336" width="880" as="geometry" />
+        </mxCell>
+        <mxCell id="3" h="222" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;html=1;whiteSpace=wrap;" value="" vertex="1" w="856" x="12" y="12">
+          <mxGeometry height="222" width="856" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" h="8" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="26" y="22">
+          <mxGeometry height="8" width="8" x="26" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" h="8" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="40" y="22">
+          <mxGeometry height="8" width="8" x="40" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="6" h="8" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;html=1;whiteSpace=wrap;" value="" vertex="1" w="8" x="54" y="22">
+          <mxGeometry height="8" width="8" x="54" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" h="16" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="ps -aux  —  显示系统执行的进程" vertex="1" w="360" x="74" y="18">
+          <mxGeometry height="16" width="360" x="74" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="8" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#4ADE80;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="[root@hadoop1 桌面]#" vertex="1" w="160" x="26" y="40">
+          <mxGeometry height="20" width="160" x="26" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="9" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#F8FAFC;fontSize=11;fontStyle=1;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="ps -aux" vertex="1" w="100" x="186" y="40">
+          <mxGeometry height="20" width="100" x="186" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="10" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="62" x="180" y="36">
+          <mxGeometry height="28" width="62" x="180" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="11" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="&lt;font color=&#39;#F87171&#39;&gt;USER&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#FBBF24&#39;&gt;PID&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#38BDF8&#39;&gt;%CPU&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#38BDF8&#39;&gt;%MEM&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#C084FC&#39;&gt;VSZ&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#C084FC&#39;&gt;RSS&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#4ADE80&#39;&gt;TTY&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#4ADE80&#39;&gt;STAT&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#FB923C&#39;&gt;START&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#FB923C&#39;&gt;TIME&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;&lt;font color=&#39;#F8FAFC&#39;&gt;COMMAND&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&lt;/font&gt;" vertex="1" w="820" x="26" y="66">
+          <mxGeometry height="20" width="820" x="26" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="12" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;1&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.1&amp;nbsp;&amp;nbsp;&amp;nbsp;2904&amp;nbsp;&amp;nbsp;&amp;nbsp;1520&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ss&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;08:04&amp;nbsp;&amp;nbsp;&amp;nbsp;0:01&amp;nbsp;&amp;nbsp;&amp;nbsp;/sbin/init&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="90">
+          <mxGeometry height="20" width="820" x="26" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="13" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;2&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;S&amp;lt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;08:04&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;[kthreadd]&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="110">
+          <mxGeometry height="20" width="820" x="26" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="14" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;3&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;0&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;S&amp;lt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;08:04&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;[migration/0]&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="130">
+          <mxGeometry height="20" width="820" x="26" y="130" as="geometry" />
+        </mxCell>
+        <mxCell id="15" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;3908&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;6620&amp;nbsp;&amp;nbsp;&amp;nbsp;1144&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ss&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;18:08&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;/usr/sbin/sshd&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="150">
+          <mxGeometry height="20" width="820" x="26" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="16" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;3910&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;6620&amp;nbsp;&amp;nbsp;&amp;nbsp;1144&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ss&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;18:08&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;sshd:&amp;nbsp;root@pts/1&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="170">
+          <mxGeometry height="20" width="820" x="26" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="17" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;4366&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;6620&amp;nbsp;&amp;nbsp;&amp;nbsp;1144&amp;nbsp;&amp;nbsp;&amp;nbsp;?&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Ss&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;18:51&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;/usr/sbin/sshd&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="190">
+          <mxGeometry height="20" width="820" x="26" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="18" h="20" parent="1" style="fillColor=none;strokeColor=none;fontColor=#E2E8F0;fontSize=11;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;html=1;whiteSpace=wrap;" value="root&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;4410&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;0.0&amp;nbsp;&amp;nbsp;&amp;nbsp;5044&amp;nbsp;&amp;nbsp;&amp;nbsp;840&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;pts/1&amp;nbsp;S+&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;18:56&amp;nbsp;&amp;nbsp;&amp;nbsp;0:00&amp;nbsp;&amp;nbsp;&amp;nbsp;grep&amp;nbsp;sshd&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;" vertex="1" w="820" x="26" y="210">
+          <mxGeometry height="20" width="820" x="26" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="19" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="38" x="26" y="62">
+          <mxGeometry height="28" width="38" x="26" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="20" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="32.5" x="75.6" y="62">
+          <mxGeometry height="28" width="32.5" x="75.6" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="21" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="38" x="114.2" y="62">
+          <mxGeometry height="28" width="38" x="114.2" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="22" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="38" x="152.7" y="62">
+          <mxGeometry height="28" width="38" x="152.7" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="23" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="32.5" x="191.3" y="62">
+          <mxGeometry height="28" width="32.5" x="191.3" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="24" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="32.5" x="235.4" y="62">
+          <mxGeometry height="28" width="32.5" x="235.4" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="25" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="32.5" x="279.5" y="62">
+          <mxGeometry height="28" width="32.5" x="279.5" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="26" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="38" x="318" y="62">
+          <mxGeometry height="28" width="38" x="318" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="27" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="43.5" x="356.6" y="62">
+          <mxGeometry height="28" width="43.5" x="356.6" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="28" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="38" x="406.2" y="62">
+          <mxGeometry height="28" width="38" x="406.2" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="29" h="28" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;html=1;whiteSpace=wrap;" value="" vertex="1" w="54.6" x="450.3" y="62">
+          <mxGeometry height="28" width="54.6" x="450.3" y="62" as="geometry" />
+        </mxCell>
+        <mxCell id="30" h="56" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FFFFFF;strokeColor=#CBD5E1;html=1;whiteSpace=wrap;" value="" vertex="1" w="856" x="12" y="244">
+          <mxGeometry height="56" width="856" x="12" y="244" as="geometry" />
+        </mxCell>
+        <mxCell id="31" h="26" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fillColor=none;strokeColor=none;spacingLeft=12;;html=1;whiteSpace=wrap;" value="&lt;font color=&#39;#DC2626&#39;&gt;USER&lt;/font&gt; 用户名称　&lt;font color=&#39;#D97706&#39;&gt;PID&lt;/font&gt; 进程号　&lt;font color=&#39;#0284C7&#39;&gt;%CPU&lt;/font&gt; CPU 百分比　&lt;font color=&#39;#0284C7&#39;&gt;%MEM&lt;/font&gt; 内存百分比　&lt;font color=&#39;#7C3AED&#39;&gt;VSZ&lt;/font&gt; 虚拟内存(KB)　&lt;font color=&#39;#7C3AED&#39;&gt;RSS&lt;/font&gt; 物理内存(KB)" vertex="1" w="856" x="12" y="246">
+          <mxGeometry height="26" width="856" x="12" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="32" h="26" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fillColor=none;strokeColor=none;spacingLeft=12;;html=1;whiteSpace=wrap;" value="&lt;font color=&#39;#059669&#39;&gt;TTY&lt;/font&gt; 终端名称　&lt;font color=&#39;#059669&#39;&gt;STAT&lt;/font&gt; 进程状态　&lt;font color=&#39;#EA580C&#39;&gt;START&lt;/font&gt; 启动时间　&lt;font color=&#39;#EA580C&#39;&gt;TIME&lt;/font&gt; CPU 时间　&lt;font color=&#39;#334155&#39;&gt;COMMAND&lt;/font&gt; 命令和参数" vertex="1" w="856" x="12" y="272">
+          <mxGeometry height="26" width="856" x="12" y="272" as="geometry" />
+        </mxCell>
+        <mxCell id="33" h="24" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;html=1;whiteSpace=wrap;" value="" vertex="1" w="856" x="12" y="306">
+          <mxGeometry height="24" width="856" x="12" y="306" as="geometry" />
+        </mxCell>
+        <mxCell id="34" h="24" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;;html=1;whiteSpace=wrap;" value="ps -a：显示当前终端的所有进程　|　ps -u：以用户的格式显示进程信息　|　ps -x：显示后台进程运行的参数" vertex="1" w="856" x="12" y="306">
+          <mxGeometry height="24" width="856" x="12" y="306" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

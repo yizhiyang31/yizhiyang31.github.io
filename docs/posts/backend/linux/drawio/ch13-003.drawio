@@ -1,0 +1,130 @@
+<mxfile host="localhost">
+  <diagram id="5cl8xecd-g5sg" name="Page-1">
+    <mxGraphModel dx="906" dy="542" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="fillColor=#F8FAFC;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="472" width="720" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="448" width="696" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="text;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="虚拟网络编辑器" vertex="1">
+          <mxGeometry height="26" width="300" x="12" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#F1F5F9;strokeColor=#CBD5E1;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="26" width="668" x="26" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;spacingLeft=8;whiteSpace=wrap;html=1;" value="虚拟网络名称　" vertex="1">
+          <mxGeometry height="26" width="140" x="28" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="已连接　" vertex="1">
+          <mxGeometry height="26" width="90" x="176" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="主机连接　" vertex="1">
+          <mxGeometry height="26" width="120" x="266" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="DHCP　" vertex="1">
+          <mxGeometry height="26" width="70" x="394" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#475569;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="子网地址" vertex="1">
+          <mxGeometry height="26" width="180" x="470" y="48" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=8;whiteSpace=wrap;html=1;" value="VMnet0　桥接模式" vertex="1">
+          <mxGeometry height="22" width="150" x="28" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="已连接" vertex="1">
+          <mxGeometry height="22" width="80" x="176" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="自动桥接" vertex="1">
+          <mxGeometry height="22" width="110" x="266" y="76" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=8;whiteSpace=wrap;html=1;" value="VMnet1　仅主机模式" vertex="1">
+          <mxGeometry height="22" width="150" x="28" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="已连接" vertex="1">
+          <mxGeometry height="22" width="80" x="176" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="仅主机" vertex="1">
+          <mxGeometry height="22" width="110" x="266" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="是" vertex="1">
+          <mxGeometry height="22" width="60" x="394" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#334155;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="192.168.111.0" vertex="1">
+          <mxGeometry height="22" width="180" x="470" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=#DBEAFE;strokeColor=none;rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="24" width="668" x="26" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=8;whiteSpace=wrap;html=1;" value="VMnet8　NAT 模式" vertex="1">
+          <mxGeometry height="24" width="150" x="28" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#1D4ED8;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="已连接" vertex="1">
+          <mxGeometry height="24" width="80" x="176" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#1D4ED8;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="NAT" vertex="1">
+          <mxGeometry height="24" width="110" x="266" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#1D4ED8;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="是" vertex="1">
+          <mxGeometry height="24" width="60" x="394" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#B91C1C;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="192.168.1.0" vertex="1">
+          <mxGeometry height="24" width="180" x="470" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="32" width="122" x="462" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="添加网络(W)..." vertex="1">
+          <mxGeometry height="24" width="114" x="26" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#94A3B8;fontSize=10;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="删除网络(D)" vertex="1">
+          <mxGeometry height="24" width="100" x="148" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="还原默认设置(R)" vertex="1">
+          <mxGeometry height="24" width="128" x="566" y="158" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="VMnet 信息" vertex="1">
+          <mxGeometry height="22" width="200" x="26" y="196" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="子网 IP(I):" vertex="1">
+          <mxGeometry height="24" width="110" x="26" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#B91C1C;fontSize=11;fontStyle=1;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="192.168.1.0" vertex="1">
+          <mxGeometry height="24" width="160" x="140" y="226" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" value="" vertex="1">
+          <mxGeometry height="32" width="168" x="136" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="子网掩码(M):" vertex="1">
+          <mxGeometry height="24" width="110" x="26" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=2;fillColor=#FFFFFF;strokeColor=#94A3B8;fontColor=#334155;fontSize=11;align=left;verticalAlign=middle;spacingLeft=8;whiteSpace=wrap;html=1;" value="255.255.255.0" vertex="1">
+          <mxGeometry height="24" width="160" x="140" y="258" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="● 将主机虚拟适配器连接到此网络(V)" vertex="1">
+          <mxGeometry height="22" width="400" x="26" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="● 使用本地 DHCP 服务将 IP 地址分配给虚拟机(D)" vertex="1">
+          <mxGeometry height="22" width="440" x="26" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#94A3B8;fontColor=#334155;fontSize=10;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="DHCP 设置(P)..." vertex="1">
+          <mxGeometry height="22" width="118" x="480" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="text;align=left;verticalAlign=middle;fontSize=10;fontColor=#64748B;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="说明：子网 IP 的第 3 段可与 VMnet8 保持一致（如 192.168.184.0），修改后宿主机、网关与虚拟机须处于同一网段" vertex="1">
+          <mxGeometry height="24" width="668" x="26" y="354" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1D4ED8;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="确定" vertex="1">
+          <mxGeometry height="26" width="76" x="440" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#334155;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="取消" vertex="1">
+          <mxGeometry height="26" width="76" x="526" y="416" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=3;fillColor=#F1F5F9;strokeColor=#CBD5E1;fontColor=#94A3B8;fontSize=11;align=center;verticalAlign=middle;whiteSpace=wrap;html=1;" value="应用(A)" vertex="1">
+          <mxGeometry height="26" width="82" x="612" y="416" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
