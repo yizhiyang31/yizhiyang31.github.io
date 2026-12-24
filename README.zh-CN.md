@@ -88,10 +88,18 @@ npm run build
 │   ├── .vuepress/
 │   │   ├── config.ts           # 站点、主题、导航、侧边栏、插件配置
 │   │   ├── client.ts           # 客户端布局逻辑：标签首页、分类页默认跳首篇
+│   │   ├── components/
+│   │   │   └── BookShelf.vue   # 书架页面：搜索、分类与 PDF 预览
+│   │   ├── plugins/
+│   │   │   └── booksStatic.ts  # 开发服务器中间件，将 /books/*.pdf 映射到 docs/books/file/
 │   │   ├── styles/
 │   │   │   └── index.scss      # 全局样式、主色、导航与侧边栏视觉
 │   │   ├── public/             # 静态资源：favicon、logo、头像、背景图、.nojekyll
+│   │   ├── books-data.json     # 自动生成的 PDF 清单，供书架使用
 │   │   └── dist/               # 构建产物，本地构建后生成
+│   ├── books/
+│   │   ├── README.md           # 书籍页面（<BookShelf />）
+│   │   └── file/               # PDF 书籍，通过 /books/*.pdf 访问
 │   ├── posts/
 │   │   ├── backend/
 │   │   │   └── golang/         # Go 语言系列文章
@@ -99,6 +107,9 @@ npm run build
 │   ├── public/                 # 旧静态资源目录，当前站点实际使用 .vuepress/public
 │   ├── README.md               # 博客首页
 │   └── 404.md                  # 404 页面
+├── scripts/
+│   ├── sync-books.mjs          # 扫描 docs/books/file/ 生成 docs/.vuepress/books-data.json
+│   └── copy-books.mjs          # 构建后把 PDF 复制到 dist/books/
 ├── package.json                # 依赖与脚本
 ├── pnpm-lock.yaml              # pnpm 依赖锁定文件
 └── package-lock.json           # npm 依赖锁定文件，CI 使用
@@ -160,13 +171,21 @@ tag:
 - Go 系列文章放到 `docs/posts/backend/golang/`
 - 如果修改或迁移文章路径，可在 frontmatter 中使用 `redirectFrom` 保留旧链接
 
+## 新增书籍
+
+将 PDF 文件放到 `docs/books/file/`。执行 `pnpm dev` 或 `pnpm build` 时会先运行 `scripts/sync-books.mjs`，扫描该目录并生成 `docs/.vuepress/books-data.json`（文件名与大小），供书架页面使用。
+
+- 开发环境下，`docs/.vuepress/plugins/booksStatic.ts` 将 `/books/*.pdf` 映射到 `docs/books/file/`，并支持 Range 请求以便浏览器内嵌预览。
+- 构建时，`scripts/copy-books.mjs` 会把 PDF 复制到 `docs/.vuepress/dist/books/`，线上仍通过 `/books/*.pdf` 访问。
+- 书架页面为 `docs/books/README.md`（`<BookShelf />`），书名、简介、分类等目录信息维护在 `docs/.vuepress/components/BookShelf.vue`。
+
 ## 部署
 
 推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动执行：
 
 1. 使用 Node.js `22.18.0`
 2. 执行 `npm install`
-3. 执行 `npm run build`
+3. 执行 `npm run build`（同步书籍清单并复制 PDF）
 4. 确保 `docs/.vuepress/dist/.nojekyll` 存在
 5. 上传并部署 `docs/.vuepress/dist`
 
