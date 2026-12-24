@@ -16,10 +16,6 @@ tag:
 
 预训练模型概述、分类、主流模型与文本分类案例。
 
-<!-- more -->
-
-<!-- PDF 第 200 页 -->
-
 
 **第 8 章 预训练模型**  
 
@@ -33,8 +29,6 @@ tag:
 - 预训练阶段：在大规模未标注语料上训练语言模型，学习词汇、句法和上下文等通  
 用语言规律；  
 - 微调阶段：将预训练模型迁移至具体任务，仅需少量标注数据即可完成任务适配。  
-<!-- PDF 第 201 页 -->
-
 
 这一方法显著提升了模型的通用性和开发效率，已成为当前 NLP 的主流技术路线，并  
 广泛应用于文本分类、问答系统、翻译、对话等任务中。  
@@ -64,8 +58,6 @@ Learning with a Unified Text-to-Text Transformer》。
 自 GPT、BERT 和 T5 等模型发布以来，基于 Transformer 的预训练模型不断涌现，  
 模型架构和能力持续演进。下图总结了 2018 年至 2023 年间具有代表性的模型及其发展脉  
 络。  
-<!-- PDF 第 202 页 -->
-
 
 ![第 202 页配图](./images/ch08-001.jpg)
 
@@ -87,8 +79,6 @@ GPT 首次展示了生成式语言模型在自然语言理解任务中的广泛�
 
 GPT 基于 Transformer 的解码器结构，但与标准的 Transformer 解码器并不完全相同，  
 GPT 具体结构如下图所示：  
-<!-- PDF 第 203 页 -->
-
 
 ![第 203 页配图](./images/ch08-002.jpg)
 
@@ -111,8 +101,6 @@ GPT 不同于原始 Transformer 的一点在于：位置编码采用的是可学
 用于下一个词的生成，输出是词表大小的概率分布，经过 Softmax 获得，预训练阶段使  
 用的便是该任务头。  
 - Task Classifier（任务分类器）  
-<!-- PDF 第 204 页 -->
-
 
 该任务头多用于模型微调阶段，以适配具体的下游任务。通过提取特定位置的表示（如  
 最后一个 token）对整个输入文本进行分类（如情感分析、话题识别等）。  
@@ -141,8 +129,6 @@ GPT 的微调阶段是在完成无监督语言建模预训练之后，使用有�
 力的基础上，利用标注数据对整个模型进行端到端优化，从而实现知识迁移。  
 具体实践中，GPT 采用了如下两个关键措施：  
 - 添加任务输出层  
-<!-- PDF 第 205 页 -->
-
 
 在预训练模型顶部引入一个线性输出层（Linear Head），用于将 GPT 的隐藏状态映射  
 为下游任务所需的标签或输出。  
@@ -162,8 +148,6 @@ GPT 作为自回归语言模型，其输入需为连续的文本序列。因此�
 然后，将转换后的序列送入 GPT 模型。模型逐层处理后，输出每个位置的预测。我们  
 只提取序列中最后一个位置 [Extract] 对应的输出，再通过新添加的线性输出层完成分类预  
 测，最中输出标签“0”或“1”。如下图所示：  
-<!-- PDF 第 206 页 -->
-
 
 ![第 206 页配图](./images/ch08-007.jpg)
 
@@ -184,8 +168,6 @@ BERT（Bidirectional Encoder Representations from Transformers）是由 Google �
 
 在得到每个 token 的表示后，BERT 可通过添加简单的任务特定层，适配不同类型的下  
 游任务。  
-<!-- PDF 第 207 页 -->
-
 
 BERT 的设计更侧重于自然语言理解类任务，广泛应用于文本分类、序列标注、句子匹  
 配等场景。模型发布后，在多个语言理解基准测试中取得了前所未有的领先成绩，推动 NLP  
@@ -211,8 +193,6 @@ BERT 的每个输入 token 表示由三部分嵌入相加组成：
 - Segment Embedding：用于区分句子对任务中的两个句子，分别用一个可学习的向  
 量表示。  
 如下图所示：  
-<!-- PDF 第 208 页 -->
-
 
 ![第 208 页配图](./images/ch08-010.jpg)
 
@@ -240,8 +220,6 @@ MLM） 和 下一句预测（Next Sentence Prediction, NSP），分别用于学�
  80% 的被遮盖 token 替换为 [MASK]；  
  10% 替换为随机词；  
  10% 保持原词不变。  
-<!-- PDF 第 209 页 -->
-
 
 这种机制让模型在预训练时既能看到左侧上下文，也能看到右侧上下文，真正实现深度  
 双向建模。  
@@ -266,8 +244,6 @@ MLM） 和 下一句预测（Next Sentence Prediction, NSP），分别用于学�
 在预训练完成后，BERT 可通过少量微调适配多种下游任务，如文本分类、句子匹配、  
 问答系统、序列标注等。微调时，模型主体结构保持不变，仅在顶部添加一个任务特定的输  
 出层，并使用下游任务数据对整个模型进行训练。  
-<!-- PDF 第 210 页 -->
-
 
 BERT 的输入格式在微调阶段基本保持与预训练一致，仍以 token 序列为输入，使用  
 [CLS] 和 [SEP] 等特殊符号。不同任务的差异主要体现在输出层设计，以及从模型输出中  
@@ -291,8 +267,6 @@ BERT 的输入格式在微调阶段基本保持与预训练一致，仍以 token
 输入格式：[CLS] 句子 [SEP]  
 输出方式：同样使用 [CLS] 的输出向量，经过线性层用于情感极性判断、语法可接受  
 性判断等。  
-<!-- PDF 第 211 页 -->
-
 
 ![第 211 页配图](./images/ch08-014.jpg)
 
@@ -310,8 +284,6 @@ BERT 的输入格式在微调阶段基本保持与预训练一致，仍以 token
 - SQuAD v1.1：Stanford Question Answering Dataset 抽取式问答（起止定位）  
 (d) 序列标注任务  
 输入格式：[CLS] 句子 [SEP]  
-<!-- PDF 第 212 页 -->
-
 
 输出方式：对每个 token 的输出向量单独进行分类，例如判断是否为人名（B-PER）、  
 地名（B-LOC）等。  
@@ -331,8 +303,6 @@ T5 的核心思想是将所有自然语言处理任务统一表示为“文本�
 （Text-to-Text Framework），即无论输入是文本分类、问答还是翻译，模型的输入输出均是  
 自然语言形式的字符串，如下图所示：  
 ![第 212 页配图](./images/ch08-017.jpg)
-
-<!-- PDF 第 213 页 -->
 
 
 这一设计使得 T5 可以通过同一个模型架构、同一套预训练机制完成多种任务，具备  
@@ -376,8 +346,6 @@ HuggingFace 是一个提供预训练模型和相关工具链的平台，具体�
 ### 8.5.1 需求说明
 
 本案例任务是基于预训练 BERT 模型实现评论的情感分析任务。  
-<!-- PDF 第 214 页 -->
-
 
 ### 8.5.2 需求实现
 
@@ -402,8 +370,6 @@ x['review'].strip() != '' and x['label'] in [0, 1])
     dataset = dataset.cast_column("label", ClassLabel(names=["neg",
 "pos"]))
 ```
-
-<!-- PDF 第 215 页 -->
 
 
 ```css
@@ -444,8 +410,6 @@ if __name__ == '__main__':
 from datasets import load_from_disk
 ```
 
-<!-- PDF 第 216 页 -->
-
 
 ```python
 from torch.utils.data import DataLoader
@@ -480,8 +444,6 @@ class ReviewAnalyzeModel(nn.Module):
         super().__init__()
         # 加载本地预训练的 BERT 模型
 ```
-
-<!-- PDF 第 217 页 -->
 
 
 ```python
@@ -521,8 +483,6 @@ from torch.utils.tensorboard import SummaryWriter
 from tqdm import tqdm
 ```
 
-<!-- PDF 第 218 页 -->
-
 
 ```python
 import config
@@ -559,8 +519,6 @@ def train():
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     print(f"device: {device}")
 ```
-
-<!-- PDF 第 219 页 -->
 
 
 ```python
@@ -599,8 +557,6 @@ if __name__ == '__main__':
 ```
 # predict.py
 ```
-
-<!-- PDF 第 220 页 -->
 
 
 ```python
@@ -643,8 +599,6 @@ attention_mask.shape: (1, seq_len)
 # 交互式预测主程序
 ```
 
-<!-- PDF 第 221 页 -->
-
 
 ```python
 def run_predict():
@@ -685,8 +639,6 @@ from tqdm import tqdm
 import config
 ```
 
-<!-- PDF 第 222 页 -->
-
 
 ```python
 from dataset import get_dataloader
@@ -723,8 +675,6 @@ def run_evaluate():
     model.load_state_dict(torch.load(config.MODELS_DIR / 'model.pt',
 map_location=device))
 ```
-
-<!-- PDF 第 223 页 -->
 
 
 ```

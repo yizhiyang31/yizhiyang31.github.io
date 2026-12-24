@@ -13,10 +13,6 @@ tag:
 
 # 第05章：LangChain使用之Tools
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第05章：LangChain使用之Tools
 
@@ -36,8 +32,6 @@ Tools 用于扩展大语言模型（LLM）的能力，使其能够与外部系�
 ![第 1 页配图 2](./images/ch05-002.png)
 
 特点：  
-
-<!-- PDF 第 2 页 -->
 
 增强 LLM 的功能：让 LLM 突破纯文本生成的限制，执行实际操作（如调用搜索引擎、查询数据  
 库、运行代码等）  
@@ -65,8 +59,6 @@ return_direct ：是否应将工具结果直接返回给用户（仅对Agent相�
 下⼀章内容我们可以看到⼯具的调⽤动作可以通过Agent⾃主接管。  
 ![第 2 页配图 1](./images/ch05-003.png)
 
-
-<!-- PDF 第 3 页 -->
 
 
 ## 2、自定义工具
@@ -156,8 +148,6 @@ print(res)
 ````
 
 
-<!-- PDF 第 4 页 -->
-
 name = add_number  
 description = 两个整数相加  
 args = {8a8: {8title8: 8A8, 8type8: 8integer8}, 8b8: {8title8: 8B8, 8type8: 8integer8}}  
@@ -232,8 +222,6 @@ def add_number(a:int,b:int)->int:
 ````
 
 
-<!-- PDF 第 5 页 -->
-
 
 ````
 13
@@ -303,8 +291,6 @@ description = useful for when you need to answer questions about current events
 args = {8query8: {8title8: 8Query8, 8type8: 8string8}}  
 8LangChain8  
 举例2：  
-
-<!-- PDF 第 6 页 -->
 
 
 ````
@@ -396,8 +382,6 @@ chat_model =ChatOpenAI(model="gpt-4o-mini",temperature=0)
 ````
 
 
-<!-- PDF 第 7 页 -->
-
 
 ````
 16
@@ -474,8 +458,6 @@ content=8抱歉，我⽆法提供实时天⽓信息。你可以通过天⽓预�
 8reasoning_tokens8: 0, 8rejected_prediction_tokens8: 0}, 8prompt_tokens_details8:  
 {8audio_tokens8: 0, 8cached_tokens8: 0}}, 8model_name8: 8gpt-4o-mini-2024-07-188,  
 8system_fingerprint8: 8fp_efad92c60b8, 8id8: 8chatcmpl-CBtuCLFV3MpclylCUY2nvyvv4ySLx8,  
-
-<!-- PDF 第 8 页 -->
 
 8service_tier8: None, 8finish_reason8: 8stop8, 8logprobs8: None} id=8run--00930aff-a6c3-45a6-  
 8925-a85c135baedb-08 usage_metadata={8input_tokens8: 74, 8output_tokens8: 27,  
@@ -555,8 +537,6 @@ C:\\Users\\shkst\\Desktop")]
 ````
 
 
-<!-- PDF 第 9 页 -->
-
 
 ````
 13
@@ -625,5 +605,3 @@ if "move_file" in response.additional_kwargs["function_call"]["name"]:
 ````
 
 ⼯具执⾏结果: File moved successfully from abc.txt to C:\Users\shkst\Desktop\abc.txt.  
-
-<!-- PDF 第 10 页 -->

@@ -322,13 +322,6 @@ const goFrameArticles = [
   { text: "实战：图书管理 API", link: "/posts/backend/goframe/08-book-api-practice.html" },
 ];
 
-const dbxArticles = [
-  {
-    text: "DBX 最佳实践：免费开源的数据库客户端",
-    link: "/posts/backend/dbx/dbx-best-practices.html",
-  },
-];
-
 const javaArticles = [
   { text: "第 1 章 Java 语言概述", link: "/posts/backend/java/01-java-overview.html" },
   { text: "第 2 章 变量与运算符", link: "/posts/backend/java/02-variables-operators.html" },
@@ -465,10 +458,10 @@ const backendSeriesSidebar = [
   { text: "GoFrame", prefix: "/posts/backend/goframe/", collapsible: true, children: goFrameArticles },
   mysqlSidebar,
   { text: "go-zero", prefix: "/posts/backend/go-zero/", collapsible: true, children: goZeroArticles },
-  { text: "DBX", prefix: "/posts/backend/dbx/", collapsible: true, children: dbxArticles },
   ...javaSidebar,
   ...linuxSidebar,
   redisSidebar,
+  { text: "DBX 最佳实践", link: "/posts/backend/dbx/dbx-best-practices.html" },
 ];
 
 const pythonArticles = [
@@ -818,13 +811,6 @@ const deployArticles = [
   },
 ];
 
-const rdTrainingArticles = [
-  {
-    text: "研发部 2025 年培训（项目启动、执行与完结）",
-    link: "/posts/engineering/rd-training-full.html",
-  },
-];
-
 const gitArticles = [
   { text: "第 1 章 Git 操作", link: "/posts/engineering/git/01-git-operations.html" },
   { text: "第 2 章 代码风格", link: "/posts/engineering/git/02-code-style.html" },
@@ -837,37 +823,13 @@ const gitSidebar = [
 
 const engineeringSidebar = [
   ...gitSidebar,
-  {
-    text: "VuePress",
-    collapsible: true,
-    children: vuepressArticles,
-  },
-  {
-    text: "部署",
-    collapsible: true,
-    children: deployArticles,
-  },
-  {
-    text: "研发部培训",
-    collapsible: true,
-    children: rdTrainingArticles,
-  },
+  { text: "VuePress", link: "/posts/engineering/vuepress-theme-hope-blog.html" },
+  { text: "部署", link: "/posts/engineering/github-pages-deploy.html" },
+  { text: "研发部培训", link: "/posts/engineering/rd-training-full.html" },
 ];
 
 const engineeringCategorySidebar = [
-  ...gitSidebar,
-  {
-    text: "VuePress",
-    children: vuepressArticles,
-  },
-  {
-    text: "部署",
-    children: deployArticles,
-  },
-  {
-    text: "研发部培训",
-    children: rdTrainingArticles,
-  },
+  ...engineeringSidebar,
 ];
 
 export default defineUserConfig({

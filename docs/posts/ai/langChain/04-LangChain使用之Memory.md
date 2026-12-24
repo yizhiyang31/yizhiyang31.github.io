@@ -13,10 +13,6 @@ tag:
 
 # 第04章：LangChain使用之Memory
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第04章：LangChain使用之Memory
 
@@ -31,8 +27,6 @@ tag:
 ![第 1 页配图 1](./images/ch04-001.png)
 
 但实际上，模型本身是不会记忆任何上下文的，只能依靠用户本身的输入去产生输出。  
-
-<!-- PDF 第 2 页 -->
 
 ![第 2 页配图 1](./images/ch04-002.png)
 
@@ -56,8 +50,6 @@ Memory，是LangChain中用于多轮对话中保存和管理上下文信息（�
 2. 读取历史消息：从Memory中READ历史消息（{"past_messages": [...]}）  
 3. 构建提示（Prompt)：读取到的历史消息和当前问题会被合并，构建一个新的Prompt  
 4. 模型处理：构建好的提示会被传递给语言模型进行处理。语言模型根据提示生成一个输出。  
-
-<!-- PDF 第 3 页 -->
 
 5. 解析输出：输出解析器通过正则表达式 regex("Answer: (.*)")来解析，返回一个回答（{"answer":  
 ...}）给用户  
@@ -130,8 +122,6 @@ def chat_with_model(question):
 ````
 
 
-<!-- PDF 第 4 页 -->
-
 
 ````
 19
@@ -197,8 +187,6 @@ chat_with_model("你好")
 这种形式是最简单的一种让大模型具备上下文知识的存储方式，任何记忆的基础都是所有聊天交互的历  
 史记录。即使这些不全部直接使用，也需要以某种形式存储。  
 
-<!-- PDF 第 5 页 -->
-
 
 ## 2、基础Memory模块的使用
 
@@ -225,8 +213,6 @@ HumanMessage, AIMessage 等），是其它记忆组件的底层存储工具。
 特点：  
 纯粹是消息对象的“ 存储器”，与记忆策略（如缓冲、窗口、摘要等）无关。  
 不涉及消息的格式化（如转成文本字符串）  
-
-<!-- PDF 第 6 页 -->
 
 
 #### 场景1：记忆存储
@@ -301,8 +287,6 @@ llm.invoke(history.messages)
 ````
 
 
-<!-- PDF 第 7 页 -->
-
 AIMessage(content=8你好，小明！我是⼀个⼈⼯智能助⼿，旨在为你提供信息、回答问题，以及  
 帮助你解决各种问题。你可以问我任何事情，⽆论是关于知识、学习还是⽣活中的实际问题，我都  
 会尽⼒帮助你！你今天想聊些什么呢？', additional_kwargs={8refusal8: None},  
@@ -357,8 +341,6 @@ memory.save_context(inputs = {"input": "很开心认识你"}, outputs = {"output
 print(memory.load_memory_variables({}))
 ````
 
-
-<!-- PDF 第 8 页 -->
 
 {8history8: 8Human: 你好，我是⼈类\nAI: 你好，我是AI助⼿\nHuman: 很开⼼认识你\nAI: 我也  
 是'}  
@@ -435,8 +417,6 @@ template = """你可以与人类对话。
 16
 ````
 
-
-<!-- PDF 第 9 页 -->
 
 
 ````
@@ -521,8 +501,6 @@ prompt = PromptTemplate.from_template(template)
 21
 ````
 
-
-<!-- PDF 第 10 页 -->
 
 
 ````
@@ -611,8 +589,6 @@ print(res1,end="\n\n")
 ````
 
 
-<!-- PDF 第 11 页 -->
-
 
 ````
 27
@@ -682,8 +658,6 @@ template = """以下是人类与AI之间的友好对话描述。AI表现得很�
 具体细节。如果AI不知道问题的答案，它会真诚地表示不知道。
 ````
 
-
-<!-- PDF 第 12 页 -->
 
 
 ````
@@ -770,8 +744,6 @@ resut2 = conv_chain.invoke(input="小刚有2只狗")
 ````
 
 
-<!-- PDF 第 13 页 -->
-
 
 ````
 16
@@ -833,8 +805,6 @@ print(memory.load_memory_variables({}))
 举例2：  
 ConversationBufferWindowMemory 也支持使用聊天模型（Chat Model）的情况，同样可以通过  
 return_messages=True 参数，将对话转化为消息列表形式。  
-
-<!-- PDF 第 14 页 -->
 
 
 ````
@@ -926,8 +896,6 @@ conversation_with_summary = LLMChain(
     verbose=True,
 ````
 
-
-<!-- PDF 第 15 页 -->
 
 
 ````
@@ -1021,8 +989,6 @@ Prompt after formatting:
 33
 ````
 
-
-<!-- PDF 第 16 页 -->
 
 
 ````
@@ -1119,8 +1085,6 @@ AI:
 ````
 
 
-<!-- PDF 第 17 页 -->
-
 
 ````
 84
@@ -1214,8 +1178,6 @@ AI:
 ````
 
 
-<!-- PDF 第 18 页 -->
-
 
 ````
 133
@@ -1281,8 +1243,6 @@ AI:
 
 ## 3、其他Memory模块
 
-
-<!-- PDF 第 19 页 -->
 
 
 ### 3.1 ConversationTokenBufferMemory
@@ -1352,8 +1312,6 @@ llm = ChatOpenAI(model="gpt-4o-mini")
 ````
 
 
-<!-- PDF 第 20 页 -->
-
 
 ````
 7
@@ -1397,8 +1355,6 @@ ConversationSummaryMemory是 LangChain 中一种智能压缩对话历史的记�
 动态更新  
 上下文优化  
 原理：  
-
-<!-- PDF 第 21 页 -->
 
 ![第 21 页配图 1](./images/ch04-006.png)
 
@@ -1453,8 +1409,6 @@ describes itself as an all-capable assistant named Xiao Zhi.8}
 from langchain.memory import ConversationSummaryMemory, ChatMessageHistory
 ````
 
-
-<!-- PDF 第 22 页 -->
 
 
 ````
@@ -1522,8 +1476,6 @@ ConversationBufferMemory（完整对话记录）和 ConversationSummaryMemory（
 摘要较早历史：对超出缓冲区的旧对话进行压缩，避免信息过载  
 平衡细节与效率：既不会丢失关键细节，又能处理长对话  
 原理：  
-
-<!-- PDF 第 23 页 -->
 
 ![第 23 页配图 1](./images/ch04-007.png)
 
@@ -1594,8 +1546,6 @@ from langchain_openai import ChatOpenAI
 # 2.定义模型
 ````
 
-
-<!-- PDF 第 24 页 -->
 
 
 ````
@@ -1684,8 +1634,6 @@ prompt = ChatPromptTemplate.from_messages([
 20
 ````
 
-
-<!-- PDF 第 25 页 -->
 
 
 ````
@@ -1783,8 +1731,6 @@ print(memory.load_memory_variables({}))
 ````
 
 
-<!-- PDF 第 26 页 -->
-
 
 ````
 17
@@ -1834,8 +1780,6 @@ print(memory.load_memory_variables({}))
 === 当前记忆内容 ===
 ````
 
-
-<!-- PDF 第 27 页 -->
 
 
 ````
@@ -1898,8 +1842,6 @@ ConversationEntityMemory 是一种基于实体的对话记忆机制，它能够�
 使用ConversationSummaryMemory  
 "患者主诉头痛和⾼⾎压（140/90），正在服⽤阿司匹林。患者对⻘霉素过敏。三天后头痛未缓  
 解，建议更换⽌痛药。"  
-
-<!-- PDF 第 28 页 -->
 
 使用ConversationEntityMemory  
 {  
@@ -1978,8 +1920,6 @@ chain.invoke(input="你好，我叫蜘蛛侠。我的好朋友包括钢铁侠、
 ````
 
 
-<!-- PDF 第 29 页 -->
-
 
 ````
 22
@@ -2043,8 +1983,6 @@ from langchain.memory import ConversationKGMemory
 ````
 
 
-<!-- PDF 第 30 页 -->
-
 
 ````
 3
@@ -2095,8 +2033,6 @@ VectorStoreRetrieverMemory是一种基于向量检索的先进记忆机制，它
 ![第 30 页配图 1](./images/ch04-008.png)
 
 举例：  
-
-<!-- PDF 第 31 页 -->
 
 
 ````
@@ -2172,5 +2108,3 @@ print(memory.load_memory_variables({"prompt": "我最喜欢的食物是"}))
 ````
 
 {8history8: 8Human: 我最喜欢的⻝物是披萨'}  
-
-<!-- PDF 第 32 页 -->

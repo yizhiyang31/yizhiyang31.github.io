@@ -13,10 +13,6 @@ tag:
 
 # 第01章：LangChain使用概述
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第01章：LangChain使用概述
 
@@ -36,8 +32,6 @@ LangChain在Github上的热度变化
 ![第 1 页配图 2](./images/ch01-002.png)
 
 LangChain在Github上的star  
-
-<!-- PDF 第 2 页 -->
 
 ![第 2 页配图 1](./images/ch01-003.png)
 
@@ -60,8 +54,6 @@ LangChain 之于 LLMs，类似 Django、Flask 之于 Python
 ![第 2 页配图 3](./images/ch01-005.png)
 
 LangChain ：这些工具里出现最早、最成熟的，适合复杂任务分解和单智能体应用  
-
-<!-- PDF 第 3 页 -->
 
 LlamaIndex ：专注于高效的索引和检索，适合 RAG 场景。（注意不是Meta开发的）  
 LangChain4J ：LangChain还出了Java、JavaScript（LangChain.js）两个语言的版本，  
@@ -88,8 +80,6 @@ langchain。
 LangChain，可以以统一、规范的方式进行调用，有更好的移植性。  
 现成的链式组装：LangChain提供了一些现成的链式组装，用于完成特定的高级任务。让复杂的逻  
 辑变得结构化、易组合、易扩展  
-
-<!-- PDF 第 4 页 -->
 
 ![第 4 页配图 1](./images/ch01-007.jpg)
 
@@ -126,16 +116,12 @@ VectorDB + LLM + Streamlit
 型）  
 比如：医院智能助手  
 
-<!-- PDF 第 5 页 -->
-
 ![第 5 页配图 1](./images/ch01-008.png)
 
 比如：万象知识库  
 ![第 5 页配图 2](./images/ch01-009.png)
 
 比如：京东助手  
-
-<!-- PDF 第 6 页 -->
 
 ![第 6 页配图 1](./images/ch01-010.png)
 
@@ -150,8 +136,6 @@ LangChain的位置：
 API文档：https://python.langchain.com/api_reference/  
 github地址：https://github.com/langchain-ai/langchain  
 
-<!-- PDF 第 7 页 -->
-
 
 ### 1.6 架构设计
 
@@ -162,8 +146,6 @@ V0.1 版本
 ![第 7 页配图 1](./images/ch01-012.jpg)
 
 V0.2 / V0.3 版本  
-
-<!-- PDF 第 8 页 -->
 
 ![第 8 页配图 1](./images/ch01-013.png)
 
@@ -186,8 +168,6 @@ langchain-Core：基础抽象和LangChain表达式语言 (LCEL)
 结构2：LangGraph  
 LangGraph可以看做基于LangChain的api的进一步封装，能够协调多个Chain、Agent、Tools完成更  
 复杂的任务，实现更高级的功能。  
-
-<!-- PDF 第 9 页 -->
 
 结构3：LangSmith  
 https://docs.smith.langchain.com/  
@@ -227,8 +207,6 @@ Python官网：https://www.python.org/
 方式2 ：使用包管理工具（如Anaconda）进行安装。通过Anaconda可以轻松创建和管理虚拟环境，为  
 项目提供独立的依赖空间，避免不同项目之间的依赖冲突。  
 具体操作见《尚硅谷-conda使用指南.md》  
-
-<!-- PDF 第 10 页 -->
 
 2、创建虚拟环境  
 为了保持项目的独立性与环境的干净，建议使用虚拟环境。可以在Anaconda中创建虚拟环境。  
@@ -306,8 +284,6 @@ conda install langchain
 ````
 
 
-<!-- PDF 第 11 页 -->
-
 
 ````
 5
@@ -344,8 +320,6 @@ conda list   # conda 安装的包显示频道，pip安装的显示 pypi
 
 4、PyCharm开发环境  
 PyCharm作为专业的Python IDE，具有强大的代码编辑、调试和版本控制功能。  
-
-<!-- PDF 第 12 页 -->
 
 ![第 12 页配图 1](./images/ch01-015.png)
 
@@ -386,8 +360,6 @@ v.1943 64 bit (AMD64)]
 LLM在考试的时候面对陌生的领域，答复能力有限，然后就准备放飞自我了。而此时RAG给了一些提示  
 和思路，让LLM懂了开始往这个提示的方向做，最终考试的正确率从60%到了90%！  
 
-<!-- PDF 第 13 页 -->
-
 ![第 13 页配图 1](./images/ch01-016.png)
 
 何为RAG？  
@@ -397,8 +369,6 @@ Retrieval-Augmented Generation（检索增强生成）
 检索-增强-⽣成过程：检索可以理解为第10步，增强理解为第12步（这⾥的提⽰词包含检索到的数  
 据），⽣成理解为第15步。  
 类似的细节图：  
-
-<!-- PDF 第 14 页 -->
 
 
 ````
@@ -481,8 +451,6 @@ Reranker的使用场景：
 逐步完成给定目标的智能体。  
 举例：传统的程序 vs Agent（智能体）  
 
-<!-- PDF 第 15 页 -->
-
 ![第 15 页配图 1](./images/ch01-022.png)
 
 OpenAI的元老翁丽莲(Lilian Weng)于2023年6月在个人博客首次提出了现代AI Agent架构。  
@@ -500,8 +468,6 @@ Agent = LLM + Memory + Tools + Planning +  Action
 了最初的⽬的。  
 能够执⾏上述操作。说走就走，不能纸上谈兵。  
 
-<!-- PDF 第 16 页 -->
-
 智能体核心要素被细化为以下模块：  
 1、大模型（LLM）作为“大脑”：提供推理、规划和知识理解能力，是AI Agent的决策中枢。  
 ⼤脑主要由⼀个⼤型语⾔模型 LLM 组成，承担着信息处理和决策等功能， 并可以呈现推理和规划  
@@ -518,8 +484,6 @@ GPT4：⽀持约32k token的上下⽂
 视频）  
 ⼀般情况下模型中 token 和字数的换算⽐例⼤致如下：  
 
-<!-- PDF 第 17 页 -->
-
 1 个英⽂字符 ≈ 0.3 个 token。  
 1 个中⽂字符 ≈ 0.6 个 token。  
 长期记忆：可以横跨多个任务或时间周期，可存储并调用核心知识，非即时任务。  
@@ -532,8 +496,6 @@ GPT4：⽀持约32k token的上下⽂
 （Chain of Thought）将目标拆解为子任务，并通过反馈优化策略。  
 ![第 17 页配图 2](./images/ch01-027.png)
 
-
-<!-- PDF 第 18 页 -->
 
 ![第 18 页配图 1](./images/ch01-028.png)
 
@@ -550,8 +512,6 @@ GPT4：⽀持约32k token的上下⽂
 Prompt是操作大模型的唯一接口  
 当人看：你说一句，ta回一句，你再说一句，ta再回一句...  
 
-<!-- PDF 第 19 页 -->
-
 ![第 19 页配图 1](./images/ch01-029.png)
 
 
@@ -563,8 +523,6 @@ Function Calling：需要对接外部系统时，AI 要求执行某个函数
 再告诉你要不要带伞  
 ![第 19 页配图 2](./images/ch01-030.png)
 
-
-<!-- PDF 第 20 页 -->
 
 
 #### 场景3：RAG (Retrieval-Augmented Generation)
@@ -585,8 +543,6 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 
 特点：成本最高；在前面的方式解决不了问题的情况下，再使用。  
 
-<!-- PDF 第 21 页 -->
-
 
 #### 如何选择
 
@@ -604,8 +560,6 @@ https://python.langchain.com/v0.1/docs/modules/
 ![第 21 页配图 2](./images/ch01-034.png)
 
 两个红框内容是核⼼。中间的Integrations：集成各种⼯具或云平台。  
-
-<!-- PDF 第 22 页 -->
 
 
 ### 4.1 一个问题引发的思考
@@ -632,8 +586,6 @@ LangChain的核心组件涉及六大模块，这六大模块提供了一个全�
 这个模块使⽤最多，也最简单  
 Model I/O：标准化各个大模型的输入和输出，包含输入模版，模型本身和格式化输出。  
 以下是使用语言模型从输入到输出的基本流程。  
-
-<!-- PDF 第 23 页 -->
 
 ![第 23 页配图 1](./images/ch01-036.png)
 
@@ -676,8 +628,6 @@ AgentExecutor ：用来运行智能体并执行其决策的工具，负责协调
 行。  
 ⽬前最热⻔的智能体开发实践，未来能够真正实现通⽤⼈⼯智能的落地⽅案。  
 
-<!-- PDF 第 24 页 -->
-
 这⾥的Agent，就会涉及到前⾯讲的memory，以及tools。  
 
 #### 核心组件5：Retrieval
@@ -709,8 +659,6 @@ Retrieval模块、Agents模块：大模型的主要落地场景
 在这个基础上，其它组件要么是它们的辅助，要么只是完成常规应用程序的任务。  
 辅助：⽐如，向量数据库的分块和嵌⼊，⽤于追踪、观测的Callbacks  
 任务：⽐如，Tools，Memory  
-
-<!-- PDF 第 25 页 -->
 
 ![第 25 页配图 1](./images/ch01-038.png)
 
@@ -744,8 +692,6 @@ dotenv.load_dotenv()  #加载当前目录下的 .env 文件
 os.environ['OPENAI_API_KEY'] = os.getenv("OPENAI_API_KEY1")
 ````
 
-
-<!-- PDF 第 26 页 -->
 
 
 ````
@@ -797,8 +743,6 @@ OPENAI_BASE_URL="https://api.openai-proxy.org/v1"                  #url是固定
 密钥来自于：https://www.closeai-asia.com/  
 ![第 26 页配图 1](./images/ch01-039.png)
 
-
-<!-- PDF 第 27 页 -->
 
 
 ### 5.2 使用提示词模板
@@ -879,8 +823,6 @@ LangChain是一个开源框架，旨在简化和增强大语言模型（如GPT-3
 23
 ````
 
-
-<!-- PDF 第 28 页 -->
 
 
 ````
@@ -974,8 +916,6 @@ prompt = ChatPromptTemplate.from_messages([
 ````
 
 
-<!-- PDF 第 29 页 -->
-
 
 ````
 15
@@ -1054,8 +994,6 @@ docs = loader.load()
 # 对于嵌入模型，这里通过 API调用
 ````
 
-
-<!-- PDF 第 30 页 -->
 
 
 ````
@@ -1150,8 +1088,6 @@ prompt = template.format(info=docs, question='建设用地使用权是什么？'
 ````
 
 
-<!-- PDF 第 31 页 -->
-
 
 ````
 32
@@ -1235,8 +1171,6 @@ Invoking: `CivilCodeRetriever` with `{'query': '建设用地使用权'}`
 第三百四十七条　设立建设用地使用权，可以采取出让或者划拨等方式。
 ````
 
-
-<!-- PDF 第 32 页 -->
 
 
 ````
@@ -1330,8 +1264,6 @@ Invoking: `CivilCodeRetriever` with `{'query': '建设用地使用权'}`
 ````
 
 
-<!-- PDF 第 33 页 -->
-
 
 ````
 52
@@ -1421,8 +1353,6 @@ Invoking: `CivilCodeRetriever` with `{'query': '建设用地使用权'}`
 87
 ````
 
-
-<!-- PDF 第 34 页 -->
 
 
 ````

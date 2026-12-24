@@ -15,8 +15,6 @@ tag:
 
 认识错误与异常的区别，掌握异常捕获、手动抛出、传递机制与自定义异常类的写法。
 
-<!-- more -->
-
 
 ```python
 print(add.__annotations__)

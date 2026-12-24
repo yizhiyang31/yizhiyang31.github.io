@@ -15,8 +15,6 @@ tag:
 
 认识协程与 async/await 语法，学习多个任务的同步与异步执行、asyncio.gather 及图片下载案例。
 
-<!-- more -->
-
 
 ```python
    dst.write(data)

@@ -16,10 +16,6 @@ tag:
 
 Conda 环境创建、PyTorch 与常用依赖安装。
 
-<!-- more -->
-
-<!-- PDF 第 8 页 -->
-
 
 **第 2 章 环境准备**  
 
@@ -46,8 +42,6 @@ conda activate nlp
 主流模型。  
 - datasets：Hugging Face 提供的数据处理库，用于高效加载和预处理大规模数据集。  
 - TensorBoard：可视化工具，用于展示训练过程中的损失函数、准确率等指标变化。  
-<!-- PDF 第 9 页 -->
-
 
 - tqdm：用于显示进度条，帮助实时监控训练与数据处理的进度。  
 - Jupyter Notebook：交互式开发环境，用于编写、测试和可视化模型代码与实验过  

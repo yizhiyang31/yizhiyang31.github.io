@@ -16,10 +16,6 @@ tag:
 
 PyTorch 环境、张量基础、自动求导与模型构建。
 
-<!-- more -->
-
-<!-- PDF 第 58 页 -->
-
 
 **第 6 章 PyTorch 简介**  
 
@@ -37,8 +33,6 @@ PyTorch 官网：https://pytorch.org/。
 
 PyTorch 分为 CPU 和 GPU 版本。  
 PyTorch 选择安装版本页面：https://pytorch.org/get-started/locally/。  
-<!-- PDF 第 59 页 -->
-
 
 ![第 59 页配图](./images/ch06-001.jpg)
 
@@ -48,8 +42,6 @@ PyTorch 选择安装版本页面：https://pytorch.org/get-started/locally/。
 https://download.pytorch.org/whl/torch/。  
 手 动 下 载 whl 时 ， 需 要 注 意 PyTorch 与 torchvision 之 间 版 本 对 应 关 系 。 可 以 到  
 https://github.com/pytorch/vision 或 https://pytorch.org/get-started/previous-versions/查看。  
-<!-- PDF 第 60 页 -->
-
 
 ![第 60 页配图](./images/ch06-002.jpg)
 
@@ -70,8 +62,6 @@ CUDA（Compute Unified Device Architecture）是 NVIDIA 开发的并行计算平
 平台，允许开发者利用 NVIDIA GPU 的强大计算能力进行通用计算。CUDA 不仅用于图形  
 渲染，还广泛应用于科学计算、深度学习、金融建模等领域。  
 （1）根据 NVIDIA 驱动程序版本确定支持的最高 CUDA 版本  
-<!-- PDF 第 61 页 -->
-
 
 打开 NVIDIA 控制面板→系统信息→组件，查看 NVCUDA64.DLL 的产品名称栏，可查  
 看驱动程序支持的最高 CUDA 版本。  
@@ -83,8 +73,6 @@ CUDA（Compute Unified Device Architecture）是 NVIDIA 开发的并行计算平
 （2）根据 PyTorch 版本选择 CUDA 版本  
 需要安装特定版本的 CUDA 版本，才能使用特定版本的 PyTorch。在 PyTorch 下载页面  
 可查看该版本 PyTorch 支持的 CUDA 版本。  
-<!-- PDF 第 62 页 -->
-
 
 ![第 62 页配图](./images/ch06-006.jpg)
 
@@ -102,8 +90,6 @@ https://developer.nvidia.com/cuda-toolkit-archive 下载。
 
 双击.exe 文件进行安装，首先需要输入临时解压路径，临时解压路径在安装结束后会自  
 动被删除，保持默认即可。点击 OK。  
-<!-- PDF 第 63 页 -->
-
 
 ![第 63 页配图](./images/ch06-009.jpg)
 
@@ -112,15 +98,11 @@ https://developer.nvidia.com/cuda-toolkit-archive 下载。
 ![第 63 页配图](./images/ch06-010.jpg)
 
 同意安装协议并继续。  
-<!-- PDF 第 64 页 -->
-
 
 ![第 64 页配图](./images/ch06-011.jpg)
 
 选择精简，会安装所有组件并覆盖现有驱动程序。点击下一步。  
 ![第 64 页配图](./images/ch06-012.jpg)
-
-<!-- PDF 第 65 页 -->
 
 
 如果出现以下提示，表明缺少 Visual Studio，部分组件不能正常工作。不用在意，选择  
@@ -128,8 +110,6 @@ I understand…。点击 Next。
 ![第 65 页配图](./images/ch06-013.jpg)
 
 点击下一步。  
-<!-- PDF 第 66 页 -->
-
 
 ![第 66 页配图](./images/ch06-014.jpg)
 
@@ -139,8 +119,6 @@ I understand…。点击 Next。
 | pip3 |  | install |  | torch |  | torchvision |  | torchaudio |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | nvcc |  | -- | version |  |  |  |  |  |
-
-<!-- PDF 第 67 页 -->
 
 
 ![第 67 页配图](./images/ch06-016.jpg)
@@ -166,8 +144,6 @@ I understand…。点击 Next。
 编写代码时需在 IDE 中选择新创建的虚拟环境作为 Python 解释器。  
 
 ## 6.3 张量创建
-
-<!-- PDF 第 68 页 -->
 
 
 Tensor（张量）是 PyTorch 的核心数据结构。张量在不同学科中有不同的意义，在深度  
@@ -210,8 +186,6 @@ tensor1 = torch.IntTensor(2, 3)
 tensor2 = torch.tensor([1, 2, 3], dtype=torch.int32)
 print(tensor1)
 ```
-
-<!-- PDF 第 69 页 -->
 
 
 ```python
@@ -258,8 +232,6 @@ print(tensor1)
 tensor2 = torch.arange(6)
 print(tensor2)
 ```
-
-<!-- PDF 第 70 页 -->
 
 
 ```python
@@ -315,8 +287,6 @@ tensor1 = torch.full((2, 3), 6)
 print(tensor1)
 ```
 
-<!-- PDF 第 71 页 -->
-
 
 ```python
 # torch.empty_like(input) 创建与给定张量形状相同的未初始化的张量
@@ -365,8 +335,6 @@ tensor1 = torch.randn(4, 2)
 print(tensor1)
 ```
 
-<!-- PDF 第 72 页 -->
-
 
 ```python
 # torch.normal(mean,std,size) 创建自定义正态分布的，指定形状的张量。mean 为均值，std 为标准差
@@ -414,8 +382,6 @@ print(tensor1, tensor1.dtype)
 tensor1 = tensor1.double()
 print(tensor1)
 ```
-
-<!-- PDF 第 73 页 -->
 
 
 ```python
@@ -467,8 +433,6 @@ print()
 # 使用 copy()方法避免共享内存
 ```
 
-<!-- PDF 第 74 页 -->
-
 
 ```python
 tensor1 = torch.from_numpy(numpy_array.copy())
@@ -518,8 +482,6 @@ print(tensor1)
 print(tensor1 + 10)
 print()
 ```
-
-<!-- PDF 第 75 页 -->
 
 
 ```python
@@ -572,8 +534,6 @@ print(tensor1)
 print()
 ```
 
-<!-- PDF 第 76 页 -->
-
 
 ```python
 print(tensor1.sqrt_())
@@ -624,8 +584,6 @@ print(tensor1.mul(tensor2))
 | mm | () |  |
 
 个张量对应维度为 1，广播后进行运算。  
-<!-- PDF 第 77 页 -->
-
 
 ```python
 import torch
@@ -676,8 +634,6 @@ print(id(X))
 
 ## 6.6 张量运算函数
 
-<!-- PDF 第 78 页 -->
-
 
 常见运算函数：  
 sum()求和  
@@ -719,8 +675,6 @@ print("求最小值索引")
 print(tensor1.argmin())
 print()
 ```
-
-<!-- PDF 第 79 页 -->
 
 
 ```python
@@ -767,8 +721,6 @@ print()
 print(tensor1[1:])
 ```
 
-<!-- PDF 第 80 页 -->
-
 
 ```python
 print()
@@ -814,8 +766,6 @@ print()
 print(tensor1[:, 1, 2] > 5)
 print(tensor1[tensor1[:, 1, 2] > 5])
 ```
-
-<!-- PDF 第 81 页 -->
 
 
 ## 6.8 张量形状操作
@@ -865,8 +815,6 @@ print(tensor1.contiguous().view(-1)) # contiguous()强制内存连续
 
 ### 6.8.3 增加或删除维度
 
-<!-- PDF 第 82 页 -->
-
 
 ```python
 1）unsqueeze()在指定维度上增加 1 个维度
@@ -909,8 +857,6 @@ print(tensor3.shape)
 
 ## 6.10 自动微分模块
 
-<!-- PDF 第 83 页 -->
-
 
 训练神经网络时，框架会根据设计好的模型构建一个计算图（computational graph），  
 来跟踪计算是哪些数据通过哪些操作组合起来产生输出，并通过反向传播算法来根据给定参  
@@ -947,8 +893,6 @@ print("b 的梯度:\n", b.grad)
 print(x.is_leaf) # True
 print(w.is_leaf) # True
 ```
-
-<!-- PDF 第 84 页 -->
 
 
 ```python
@@ -994,8 +938,6 @@ x.grad == u
 
 通过 PyTorch 训练一个模型一般分为以下 4 个步骤：  
 准备数据 → 构建模型 → 定义损失函数与优化器 → 模型训练  
-<!-- PDF 第 85 页 -->
-
 
 接下来，构建数据集并使用 PyTorch 实现线性回归：  
 ```python
@@ -1034,8 +976,6 @@ for epoch in range(1000):
         optimizer.step() # 更新参数
     loss_list.append(total_loss / train_num)
 ```
-
-<!-- PDF 第 86 页 -->
 
 
 ```python

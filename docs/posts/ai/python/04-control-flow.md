@@ -15,8 +15,6 @@ tag:
 
 掌握单分支、双分支、多分支及嵌套分支的写法，以及 while、for 循环与 continue、break 的控制逻辑。
 
-<!-- more -->
-
 
 ```text
 age = int(input('请输入你的年龄：'))

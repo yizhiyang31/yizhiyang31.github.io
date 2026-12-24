@@ -16,16 +16,10 @@ tag:
 
 RNN、LSTM、GRU 等传统序列模型、API 参数与案例实操。
 
-<!-- more -->
-
-<!-- PDF 第 25 页 -->
-
 
 **第 4 章 传统序列模型**  
 
 ## 4.1 RNN
-
-<!-- PDF 第 26 页 -->
 
 
 ### 4.1.1 概述
@@ -50,8 +44,6 @@ RNN（循环神经网络）的核心结构是一个具有循环连接的隐藏�
 在每个时间步，RNN 接收当前 token 的向量和上一个时间步的隐藏状态（即隐藏层的  
 输出），计算并生成新的隐藏状态，并将其传递到下一时间步。  
 具体结构如下图所示  
-<!-- PDF 第 27 页 -->
-
 
 ![第 27 页配图](./images/ch04-001.jpg)
 
@@ -65,8 +57,6 @@ RNN（循环神经网络）的核心结构是一个具有循环连接的隐藏�
 晰地展示这些结构的连接方式，接下来将使用简化的示意图来表示，省略内部细节，突出整  
 体结构。  
 基础 RNN 的示意图如下  
-<!-- PDF 第 28 页 -->
-
 
 ![第 28 页配图](./images/ch04-004.jpg)
 
@@ -79,8 +69,6 @@ RNN（循环神经网络）的核心结构是一个具有循环连接的隐藏�
 多层 RNN 结构中，每一层的输出序列会作为下一层的输入序列，最底层 RNN 接收原  
 始输入序列，顶层 RNN 的输出作为最终结果用于后续任务。  
 ![第 28 页配图](./images/ch04-005.jpg)
-
-<!-- PDF 第 29 页 -->
 
 
 ### 4.1.4 双向结构
@@ -98,8 +86,6 @@ token 预测一个标签，如果只能参考前文信息，往往难以做出�
 反向 RNN：按照逆时间顺序（从后到前）处理序列。  
 每个时间步的输出，是正向和反向隐藏状态的组合（例如拼接或求和）。具体结构如下  
 图所示  
-<!-- PDF 第 30 页 -->
-
 
 ![第 30 页配图](./images/ch04-007.jpg)
 
@@ -113,8 +99,6 @@ token 预测一个标签，如果只能参考前文信息，往往难以做出�
 PyTorch 提供了 torch.nn.RNN 模块用于构建循环神经网络（Recurrent Neural Network,  
 RNN）。该模块支持单层或多层结构，也可通过设置参数启用双向 RNN（bidirectional），  
 适用于处理序列建模相关任务。  
-<!-- PDF 第 31 页 -->
-
 
 #### 4.1.6.1 参数说明
 
@@ -157,8 +141,6 @@ output, h_n = rnn(input, h_0)
 ```
 
 输入输出内容如下  
-<!-- PDF 第 32 页 -->
-
 
 | 输<br>入 | input | 输入序列，形状为(seq_len,batch_size,input_size)，如果 batch_first=True，则<br>为 (batch_size,seq_len,input_size) |
 | --- | --- | --- |
@@ -174,8 +156,6 @@ output, h_n = rnn(input, h_0)
 ![第 32 页配图](./images/ch04-010.jpg)
 
 - 单层双向  
-<!-- PDF 第 33 页 -->
-
 
 ![第 33 页配图](./images/ch04-011.jpg)
 
@@ -191,8 +171,6 @@ output, h_n = rnn(input, h_0)
 最高的 5 个候选词供用户选择。  
 例如：向模型输入“自然语言”，模型输出[“处理”、“理解”、“的”、“描述”、  
 “生成”] ，如下图所示  
-<!-- PDF 第 34 页 -->
-
 
 ![第 34 页配图](./images/ch04-013.jpg)
 
@@ -210,8 +188,6 @@ output, h_n = rnn(input, h_0)
 为了构造适用于“下一词预测”任务的训练样本，首先需要对原始语料进行分词。随后，  
 采用滑动窗口的方式，从分词后的序列中提取连续的上下文片段，并以每个窗口的下一个词  
 作为预测目标，构成输入-输出对，如下图所示  
-<!-- PDF 第 35 页 -->
-
 
 ![第 35 页配图](./images/ch04-014.jpg)
 
@@ -237,8 +213,6 @@ softmax 和交叉熵计算。
 
 1）项目结构  
 项目结构如下图所示  
-<!-- PDF 第 36 页 -->
-
 
 ![第 36 页配图](./images/ch04-016.jpg)
 
@@ -253,8 +227,6 @@ softmax 和交叉熵计算。
 # process.py
 import time
 ```
-
-<!-- PDF 第 37 页 -->
 
 
 ```python
@@ -293,8 +265,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
         total_loss += loss.item()
 ```
 
-<!-- PDF 第 38 页 -->
-
 
 ```python
     avg_loss = total_loss / len(dataloader)
@@ -329,8 +299,6 @@ optimizer, device)
         if avg_loss < best_loss:
             best_loss = avg_loss
 ```
-
-<!-- PDF 第 39 页 -->
 
 
 ```python
@@ -369,8 +337,6 @@ class JiebaTokenizer:
         :param vocab_file: 保存词表的文件路径。
         """
 ```
-
-<!-- PDF 第 40 页 -->
 
 
 ```xml
@@ -413,8 +379,6 @@ enumerate(vocab_list)}
     def encode(self, sentence):
 ```
 
-<!-- PDF 第 41 页 -->
-
 
 ```
         """
@@ -453,8 +417,6 @@ lines=True).to_dict(orient='records')
         return len(self.data)
     def __getitem__(self, index):
 ```
-
-<!-- PDF 第 42 页 -->
 
 
 ```python
@@ -496,8 +458,6 @@ class InputMethodModel(nn.Module):
     """
 ```
 
-<!-- PDF 第 43 页 -->
-
 
 ```python
     输入法预测模型，基于 RNN 的序列模型。
@@ -536,8 +496,6 @@ out_features=vocab_size)
 if __name__ == '__main__':
     model = InputMethodModel(vocab_size=20000).to('cuda')
 ```
-
-<!-- PDF 第 44 页 -->
 
 
 ```python
@@ -579,8 +537,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
     model.train()
 ```
 
-<!-- PDF 第 45 页 -->
-
 
 ```python
     for inputs, targets in tqdm(dataloader, desc='训练'):
@@ -615,8 +571,6 @@ lr=config.LEARNING_RATE)
     # TensorBoard 日志
 ```
 
-<!-- PDF 第 46 页 -->
-
 
 ```python
     writer = SummaryWriter(log_dir=config.LOG_DIR /
@@ -641,8 +595,6 @@ if __name__ == '__main__':
 
 （6）模型预测  
 本模块用于展示模型预测效果，具体效果如下：  
-<!-- PDF 第 47 页 -->
-
 
 ![第 47 页配图](./images/ch04-018.jpg)
 
@@ -663,8 +615,6 @@ def predict_batch(input_tensor, model):
     model.eval()
     with torch.no_grad():
 ```
-
-<!-- PDF 第 48 页 -->
 
 
 ```python
@@ -701,8 +651,6 @@ def run_predict():
     tokenizer = JiebaTokenizer.from_vocab(config.PROCESSED_DATA_DIR /'vocab.txt')
 ```
 
-<!-- PDF 第 49 页 -->
-
 
 ```python
     # 创建并加载模型
@@ -738,8 +686,6 @@ if __name__ == '__main__':
 import torch
 from tqdm import tqdm
 ```
-
-<!-- PDF 第 50 页 -->
 
 
 ```python
@@ -780,8 +726,6 @@ def run_evaluate():
     运行评估流程。
 ```
 
-<!-- PDF 第 51 页 -->
-
 
 ```python
     """
@@ -818,8 +762,6 @@ SEQ_LEN = 5 # 输入序列长度
 BATCH_SIZE = 64 # 批大小
 ```
 
-<!-- PDF 第 52 页 -->
-
 
 ```
 EMBEDDING_DIM = 64 # 嵌入层维度
@@ -850,8 +792,6 @@ EPOCHS = 30 # 训练轮数
 
 RNN计算图.svg  
 根据上述计算图，可以得出  
-<!-- PDF 第 53 页 -->
-
 
 ![第 53 页公式](./images/ch04-023.png)
 
@@ -872,8 +812,6 @@ RNN计算图.svg
 ![第 53 页公式](./images/ch04-029.png)
 
 所以若 也小于 1，那么经过 的多次连乘，早期路径（例如 ）的  
-<!-- PDF 第 54 页 -->
-
 
 由于早期时间步的梯度值几乎为 0，所以总梯度 几乎只会受到最近时间步的输入影  
 ![第 54 页公式](./images/ch04-030.png)
@@ -905,8 +843,6 @@ LSTM 通过引入特殊的记忆单元（Memory Cell，图中的 ），有效提
 
 各部分具体说明如下：  
 - 记忆单元（Memory Cell）  
-<!-- PDF 第 55 页 -->
-
 
 记忆单元负责在序列中长期保存关键信息。它相当于一条“信息通道”，在多个时间步  
 之间直接传递信息（记忆单元是缓解梯度消失和梯度爆炸问题的核心），如下图中的  。  
@@ -929,8 +865,6 @@ LSTM 通过引入特殊的记忆单元（Memory Cell，图中的 ），有效提
 
 图中的⊙符号为阿达玛乘积（Hadamard product），表示逐元素相乘。  
 - 输入门（Input Gate）  
-<!-- PDF 第 56 页 -->
-
 
 输入门控制要从当前时间步的输入向记忆单元存入多少新的信息。例如上述案例中，当  
 前时间步的输入为“小美”，所以此时记忆单元就应该存入新的主语信息“小美”。  
@@ -955,8 +889,6 @@ LSTM 通过引入特殊的记忆单元（Memory Cell，图中的 ），有效提
 输出门同样由当前时间步的输入 和上一个时间步 的隐藏状态计算而成，如下图所  
 ![第 56 页公式](./images/ch04-045.png)
 
-<!-- PDF 第 57 页 -->
-
 
 ![第 57 页配图](./images/ch04-046.jpg)
 
@@ -971,8 +903,6 @@ LSTM 的完整结构如下图所示
 
 思考题：LSTM 为何能缓解梯度消失和梯度爆炸？  
 LSTM 的计算图如下：  
-<!-- PDF 第 58 页 -->
-
 
 ![第 58 页配图](./images/ch04-050.jpg)
 
@@ -999,8 +929,6 @@ LSTM 通过引入记忆单元（Memory Cell），在时间步之间提供了一�
 时每一层都维护独立的记忆单元。通过层层传递和提取信息，多层结构能够捕捉更复杂、更  
 抽象的时序特征。  
 具体结构如下图所示  
-<!-- PDF 第 59 页 -->
-
 
 ![第 59 页配图](./images/ch04-053.jpg)
 
@@ -1016,8 +944,6 @@ LSTM 通过引入记忆单元（Memory Cell），在时间步之间提供了一�
 ![第 59 页配图](./images/ch04-054.jpg)
 
 ### 4.2.5 多层+双向结构
-
-<!-- PDF 第 60 页 -->
 
 
 对于 LSTM 而言，多层结构和双向结构也可组合使用，每层都是一个双向 LSTM，如  
@@ -1042,8 +968,6 @@ device=None, dtype=None)
 ```
 
 各参数含义如下  
-<!-- PDF 第 61 页 -->
-
 
 | 参数名 | 类型 | 说明 |
 | --- | --- | --- |
@@ -1078,8 +1002,6 @@ output, (h_n, c_n) = lstm(input, (h_0, c_0))
 
 输入输出形状如下  
 - 单层单向  
-<!-- PDF 第 62 页 -->
-
 
 ![第 62 页配图](./images/ch04-056.jpg)
 
@@ -1087,8 +1009,6 @@ output, (h_n, c_n) = lstm(input, (h_0, c_0))
 ![第 62 页配图](./images/ch04-057.jpg)
 
 - 单层双向  
-<!-- PDF 第 63 页 -->
-
 
 ![第 63 页配图](./images/ch04-058.jpg)
 
@@ -1108,8 +1028,6 @@ output, (h_n, c_n) = lstm(input, (h_0, c_0))
 本案例的目标对用户评论文本进行性感分类，因此需使用带有情感标签（正面/负面）  
 的评论数据集。  
 数据集来源为 ChineseNLPCorpus，格式 CSV，具体结构如下  
-<!-- PDF 第 64 页 -->
-
 
 | cat | label | review |
 | --- | --- | --- |
@@ -1143,8 +1061,6 @@ sigmod 函数后，大于 0.5 判定为正面情感，小于等于 0.5 判定为
 
 1）项目结构  
 项目结构如下  
-<!-- PDF 第 65 页 -->
-
 
 ![第 65 页配图](./images/ch04-061.jpg)
 
@@ -1169,8 +1085,6 @@ def process():
         encoding='utf-8'
     )
 ```
-
-<!-- PDF 第 66 页 -->
 
 
 ```python
@@ -1210,8 +1124,6 @@ if __name__ == '__main__':
     process()
 ```
 
-<!-- PDF 第 67 页 -->
-
 
 （2）自定义分词器  
 ```xml
@@ -1248,8 +1160,6 @@ class JiebaTokenizer:
         # 将 pad 和 unk 放在词表开头
         vocab_list = [cls.pad_token, cls.unk_token] + list(unique_words)
 ```
-
-<!-- PDF 第 68 页 -->
 
 
 ```python
@@ -1292,8 +1202,6 @@ enumerate(vocab_list)}
 token in tokens]
 ```
 
-<!-- PDF 第 69 页 -->
-
 
 ```
         # 填充或截断
@@ -1333,8 +1241,6 @@ lines=True).to_dict(orient='records')
         """
 ```
 
-<!-- PDF 第 70 页 -->
-
 
 ```python
         获取指定索引的样本。
@@ -1373,8 +1279,6 @@ if __name__ == '__main__':
 import torch
 from torch import nn
 ```
-
-<!-- PDF 第 71 页 -->
 
 
 ```python
@@ -1417,8 +1321,6 @@ out_features=1)
         # LSTM 处理序列
 ```
 
-<!-- PDF 第 72 页 -->
-
 
 ```python
         output, _ = self.lstm(embed) # (batch_size, seq_len, hidden_dim)
@@ -1456,8 +1358,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
     :param model: 模型。
 ```
 
-<!-- PDF 第 73 页 -->
-
 
 ```python
     :param dataloader: 数据加载器。
@@ -1491,8 +1391,6 @@ def train():
     tokenizer = JiebaTokenizer.from_vocab(config.PROCESSED_DATA_DIR /'vocab.txt')
     model = ReviewAnalyzeModel(
 ```
-
-<!-- PDF 第 74 页 -->
 
 
 ```python
@@ -1528,8 +1426,6 @@ from tokenizer import JiebaTokenizer
 from model import ReviewAnalyzeModel
 def predict_batch(input_tensor, model):
 ```
-
-<!-- PDF 第 75 页 -->
 
 
 ```python
@@ -1567,8 +1463,6 @@ def run_predict():
     """
     启动预测交互程序。
 ```
-
-<!-- PDF 第 76 页 -->
 
 
 ```python
@@ -1609,8 +1503,6 @@ from tokenizer import JiebaTokenizer
 import config
 ```
 
-<!-- PDF 第 77 页 -->
-
 
 ```python
 from model import ReviewAnalyzeModel
@@ -1647,8 +1539,6 @@ def run_evaluate():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     tokenizer = JiebaTokenizer.from_vocab(config.PROCESSED_DATA_DIR /'vocab.txt')
 ```
-
-<!-- PDF 第 78 页 -->
 
 
 ```python
@@ -1688,8 +1578,6 @@ LEARNING_RATE = 1e-3 # 学习率
 EPOCHS = 30 # 总训练轮数
 ```
 
-<!-- PDF 第 79 页 -->
-
 
 ### 4.2.8 存在问题
 
@@ -1721,8 +1609,6 @@ Gated Recurrent Unit（GRU）是为了进一步简化 LSTM 结构、降低计算
 - 取消了 LSTM 中独立的记忆单元，只保留隐藏状态。  
 - 通过两个门控结构控制信息流动：更新门（Update Gate）和 重置门（Reset Gate）。  
 具体结构如下图所示：  
-<!-- PDF 第 80 页 -->
-
 
 ![第 80 页配图](./images/ch04-062.jpg)
 
@@ -1742,8 +1628,6 @@ Gated Recurrent Unit（GRU）是为了进一步简化 LSTM 结构、降低计算
 ![第 80 页配图](./images/ch04-066.jpg)
 
 - 更新门（Update Gate）  
-<!-- PDF 第 81 页 -->
-
 
 更新门也由上一时间步的隐藏状态和当前时间步的输入计算得到，如下图所示  
 ![第 81 页配图](./images/ch04-067.jpg)
@@ -1760,8 +1644,6 @@ Gated Recurrent Unit（GRU）是为了进一步简化 LSTM 结构、降低计算
 ![第 81 页配图](./images/ch04-071.jpg)
 
 完整结构如下下图所示  
-<!-- PDF 第 82 页 -->
-
 
 ![第 82 页配图](./images/ch04-072.jpg)
 
@@ -1773,8 +1655,6 @@ GRU 同样支持多层结构
 ### 4.3.4 双向结构
 
 GRU 同样支持双向结构  
-<!-- PDF 第 83 页 -->
-
 
 ![第 83 页配图](./images/ch04-074.jpg)
 
@@ -1788,8 +1668,6 @@ GRU 同样支持多层结构和双向结构
 torch.nn.GRU 是 PyTorch 中实现门控循环单元（Gated Recurrent Unit, GRU）的模块。  
 它用于对序列数据建模，在自然语言处理（NLP）、时间序列预测等任务中广泛使用。该模  
 块支持单层或多层 GRU，可选择是否使用双向结构（bidirectional）。  
-<!-- PDF 第 84 页 -->
-
 
 torch.nn.GRU 与 torch.nn.RNN 的 API 几乎完全相同。  
 
@@ -1830,8 +1708,6 @@ output, h_n = gru(input, h_0)
 | 输<br>出 | output | RNN 层的输出，包含最后一层每个时间步的隐藏状态，形状为 (seq_len,<br>batch_size,num_directions ×hidden_size )，如果如果 batch_first=True，则为<br>(batch_size,seq_len,num_directions×hidden_size) |
 |  | h_n | 最后一个时间步的隐藏状态，包含每一层的每个方向，形状为 (num_layers×<br>num_directions,batch_size,hidden_size) |
 
-<!-- PDF 第 85 页 -->
-
 
 输入输出形状如下  
 - 单层单向  
@@ -1841,8 +1717,6 @@ output, h_n = gru(input, h_0)
 ![第 85 页配图](./images/ch04-077.jpg)
 
 - 单层双向  
-<!-- PDF 第 86 页 -->
-
 
 ![第 86 页配图](./images/ch04-078.jpg)
 
@@ -1855,8 +1729,6 @@ output, h_n = gru(input, h_0)
 外也改用 RNN 实现，对比其效果。  
 1）项目结构  
 项目结构如下：  
-<!-- PDF 第 87 页 -->
-
 
 ![第 87 页配图](./images/ch04-080.jpg)
 
@@ -1881,8 +1753,6 @@ usecols=['review', 'label'], encoding='utf-8')
 random_state=42)
     # 4.构建词表
 ```
-
-<!-- PDF 第 88 页 -->
 
 
 ```python
@@ -1920,8 +1790,6 @@ class JiebaTokenizer:
         分词
         :param sentence: 句子
 ```
-
-<!-- PDF 第 89 页 -->
 
 
 ```python
@@ -1961,8 +1829,6 @@ enumerate(vocab_list)} # 索引到词(实例属性)
     @classmethod
     def from_vocab(cls, vocab_file):
 ```
-
-<!-- PDF 第 90 页 -->
 
 
 ```python
@@ -2007,8 +1873,6 @@ class ReviewAnalyzeDataset(Dataset):
         初始化数据集。
 ```
 
-<!-- PDF 第 91 页 -->
-
 
 ```python
         :param file_path: 数据文件路径（jsonl 格式）
@@ -2050,8 +1914,6 @@ if __name__ == '__main__':
         break
 ```
 
-<!-- PDF 第 92 页 -->
-
 
 （4）模型定义  
 ```python
@@ -2092,8 +1954,6 @@ class ReviewAnalyzeModel(nn.Module):
         :return: 输出 logits，形状 (batch_size,)
         """
 ```
-
-<!-- PDF 第 93 页 -->
 
 
 ```python
@@ -2138,8 +1998,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
         input_tensor = input_tensor.to(device)
 ```
 
-<!-- PDF 第 94 页 -->
-
 
 ```python
         target_tensor = target_tensor.to(device)
@@ -2176,8 +2034,6 @@ optimizer, device)
             best_loss = avg_loss
             torch.save(model.state_dict(), config.MODELS_DIR / 'model.pt')
 ```
-
-<!-- PDF 第 95 页 -->
 
 
 ```python
@@ -2221,8 +2077,6 @@ dtype=torch.long).to(device)
     return probs[0]
 ```
 
-<!-- PDF 第 96 页 -->
-
 
 ```python
 def run_predict():
@@ -2263,8 +2117,6 @@ from predict import predict_batch
 import config
 ```
 
-<!-- PDF 第 97 页 -->
-
 
 ```python
 def evaluate(model, dataloader, device):
@@ -2301,8 +2153,6 @@ def run_evaluate():
     acc = evaluate(model, dataloader, device)
     print("========== 评估结果 ==========")
 ```
-
-<!-- PDF 第 98 页 -->
 
 
 ```python

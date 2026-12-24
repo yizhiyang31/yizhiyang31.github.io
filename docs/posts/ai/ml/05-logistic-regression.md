@@ -16,10 +16,6 @@ tag:
 
 逻辑回归原理、Sigmoid 函数、损失优化与分类实践。
 
-<!-- more -->
-
-<!-- PDF 第 61 页 -->
-
 
 **第 5 章 逻辑回归**  
 
@@ -39,8 +35,6 @@ tag:
 ![第 61 页公式](./images/ch05-003.png)
 
 类，反之输出为 0 类。  
-<!-- PDF 第 62 页 -->
-
 
 线性回归输出结果 逻辑回归结果 预测结果  
 与阈值 比较  
@@ -66,8 +60,6 @@ Cross-Entropy Loss），用于衡量模型输出的概率分布与真实标签�
 ![第 62 页公式](./images/ch05-006.png)
 
 整整整合合合  
-<!-- PDF 第 63 页 -->
-
 
 ![第 63 页公式](./images/ch05-007.png)
 
@@ -87,8 +79,6 @@ Cross-Entropy Loss），用于衡量模型输出的概率分布与真实标签�
 ![第 63 页公式](./images/ch05-012.png)
 
 ![第 63 页公式](./images/ch05-013.png)
-
-<!-- PDF 第 64 页 -->
 
 
 ![第 64 页公式](./images/ch05-014.png)
@@ -125,8 +115,6 @@ Heart Disease 数据集 https://www.kaggle.com/datasets/johnsmith88/heart-diseas
 - 运动后的 ST 下降：连续值  
 - 峰值 ST 段的斜率：0-向上，1-水平，2-向下  
 - 主血管数量：0 到 3  
-<!-- PDF 第 65 页 -->
-
 
 - 地中海贫血：一种先天性贫血，0-正常，1-固定缺陷，2-可逆缺陷  
 - 是否患有心脏病：标签，0-否，1-是  
@@ -167,8 +155,6 @@ preprocessor = ColumnTransformer(
 x_train = preprocessor.fit_transform(x_train) # 计算训练集的统计信息并进行转换
 ```
 
-<!-- PDF 第 66 页 -->
-
 
 ```
 x_test = preprocessor.transform(x_test) # 使用训练集计算的信息对测试集进行转换
@@ -204,8 +190,6 @@ from sklearn.multiclass import OneVsRestClassifier
 model = OneVsRestClassifier(LogisticRegression())
 ```
 
-<!-- PDF 第 67 页 -->
-
 
 ### 5.2.2 Softmax 回归（多项逻辑回归）
 
@@ -240,8 +224,6 @@ Digit Recognizer 数据集：https://www.kaggle.com/competitions/digit-recognize
 文件第 1 列为标签，之后 784 列分别为 784 个像素的亮度值。  
 ![第 67 页公式](./images/ch05-018.png)
 
-<!-- PDF 第 68 页 -->
-
 
 ![第 68 页配图](./images/ch05-019.jpg)
 
@@ -274,8 +256,6 @@ x_test = preprocessor.transform(x_test)
 # 模型训练
 model = LogisticRegression(max_iter=500)
 ```
-
-<!-- PDF 第 69 页 -->
 
 
 ```python

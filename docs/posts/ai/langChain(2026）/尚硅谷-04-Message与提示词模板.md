@@ -13,10 +13,6 @@ tag:
 
 # 第04章：消息与提示词模板
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第04章：消息与提示词模板
 
@@ -45,8 +41,6 @@ Role：消息所属的角色或类型，如system 、user 、assistant 。
 Content：消息内容  
 Metadata：（可选）元数据，存储额外信息。如：消息ID、响应时间、token消耗量、消息标签  
 等  
-
-<!-- PDF 第 2 页 -->
 
 
 ### 1.2 消息的类型
@@ -111,8 +105,6 @@ LangChain定义了很多消息类型，通过role 区分。常用的有四种。
 控制行为：通过 SystemMessage 精确控制 AI 的行为  
 对话历史：构建完整的多轮对话上下文  
 调试友好：更容易追踪和调试对话流程  
-
-<!-- PDF 第 3 页 -->
 
 
 ### 1.3 消息格式
@@ -203,8 +195,6 @@ from langchain_core.messages import (
 5
 ```
 
-
-<!-- PDF 第 4 页 -->
 
 
 ```
@@ -318,8 +308,6 @@ messages = [
 ```
 
 
-<!-- PDF 第 5 页 -->
-
 
 ```
     {"role": "assistant", "content": "你好！我能帮你什么？"},
@@ -422,8 +410,6 @@ import os
 5
 ```
 
-
-<!-- PDF 第 6 页 -->
 
 
 ```
@@ -530,8 +516,6 @@ print(response.content)
 ```
 
 
-<!-- PDF 第 7 页 -->
-
 
 ```
 - 人脸识别
@@ -616,8 +600,6 @@ name 和id 都属于元数据字段，当消息类型相同，对消息进行区
 OpenAI的API手册告诉我们，HumanMessage支持name 作为元数据字段，如下图所示。而  
 DeepSeek的API官方文档明确支持name 作为元数据，但实测发现模型无法识别。  
 
-<!-- PDF 第 8 页 -->
-
 ![第 8 页配图 1](./images/ch04-002.png)
 
 举例：  
@@ -687,8 +669,6 @@ JSON。禁止使用“第一个人/第二个人”这种相对称呼。若某条
         name="audience"
 ```
 
-
-<!-- PDF 第 9 页 -->
 
 
 ```
@@ -781,8 +761,6 @@ print(response.content)
 {"speakers":[{"name":"unknown","claim":"我认为 1+1=2"},{"name":"unknown","claim":"我认  
 为 1+1>2"}]}  
 
-<!-- PDF 第 10 页 -->
-
 
 #### 1.5.3 AIMessage参数列表
 
@@ -867,8 +845,6 @@ AIMessage(
 ```
 
 举例3：更丰富的参数  
-
-<!-- PDF 第 11 页 -->
 
 
 ```
@@ -977,8 +953,6 @@ AIMessage(
 ```
 
 
-<!-- PDF 第 12 页 -->
-
 
 ```
 26
@@ -1044,8 +1018,6 @@ rprint(response.usage_metadata)
 返回的内容分析：  
 ![第 12 页配图 1](./images/ch04-003.png)
 
-
-<!-- PDF 第 13 页 -->
 
 
 #### 1.5.4 ToolMessage参数列表(拓展)
@@ -1141,8 +1113,6 @@ tool_message = {
 ```
 
 
-<!-- PDF 第 14 页 -->
-
 
 ```
 37
@@ -1236,8 +1206,6 @@ def get_weather(city: str) -> str:
 ```
 
 
-<!-- PDF 第 15 页 -->
-
 
 ```
 23
@@ -1326,8 +1294,6 @@ print(response)
 
 输出如下：  
 
-<!-- PDF 第 16 页 -->
-
 
 ```
 content='今天北京天气晴朗，万里无云。' additional_kwargs={'refusal': None} 
@@ -1406,8 +1372,6 @@ response2 = model.invoke(conversation)  # 丢失了历史
 ```
 
 错误举例3❌：  
-
-<!-- PDF 第 17 页 -->
 
 
 ```
@@ -1501,8 +1465,6 @@ def keep_recent_messages(messages, max_pairs=3):
 long_conversation = [
 ```
 
-
-<!-- PDF 第 18 页 -->
 
 
 ```
@@ -1602,8 +1564,6 @@ EXIT_WORD = "quit"
 11
 ```
 
-
-<!-- PDF 第 19 页 -->
 
 
 ```
@@ -1705,8 +1665,6 @@ MAX_PAIRS_HISTORY)
 
 其中，keep_recent_messages()定义，见1.6.2小节。  
 
-<!-- PDF 第 20 页 -->
-
 
 ### 1.7 拓展-消息属性：content、content_blocks
 
@@ -1743,8 +1701,6 @@ s/completions/methods/create
 将下图置于代码所在的目录下（比如chapter04_message_prompt），命名为image_test.png  
 ![第 20 页配图 2](./images/ch04-005.png)
 
-
-<!-- PDF 第 21 页 -->
 
 测试代码如下  
 
@@ -1842,8 +1798,6 @@ print(response.content)
 在 LangChain 1.x 中，content_blocks 是消息对象（BaseMessage）的一项重大升级。它的核心目标  
 是提供一种跨模型供应商、标准化的多模态数据结构。  
 
-<!-- PDF 第 22 页 -->
-
 过去，处理图片、音频、甚至是模型生成的“思维链（Reasoning）”内容时，不同供应商（OpenAI,  
 Anthropic, Google 等）的 API 格式各异，导致开发者需要写大量的适配代码。content_blocks 的出  
 现终结了这种混乱。  
@@ -1927,8 +1881,6 @@ response = model.invoke(
         #     ]
 ```
 
-
-<!-- PDF 第 23 页 -->
 
 
 ```
@@ -2039,8 +1991,6 @@ response = model.invoke(
 ```
 
 
-<!-- PDF 第 24 页 -->
-
 
 ```
 33
@@ -2096,8 +2046,6 @@ content_blocks提供了统一的输出格式，可以将不同格式的响应统
 from langchain.chat_models import init_chat_model
 ```
 
-
-<!-- PDF 第 25 页 -->
 
 
 ```
@@ -2176,8 +2124,6 @@ tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 8,
 ## 2、提示词模板(Prompt Templates)
 
 
-<!-- PDF 第 26 页 -->
-
 
 ### 2.1 为什么推荐提示词模板？
 
@@ -2242,8 +2188,6 @@ print(f"AI 回复：{response.content}...\n")
 14
 ```
 
-
-<!-- PDF 第 27 页 -->
 
 
 ```
@@ -2316,8 +2260,6 @@ print(prompt)
 ```
 
 
-<!-- PDF 第 28 页 -->
-
 ④ 局限性：当我们需要用这种方式模拟多轮聊天时，开发者必须在字符串中手动  
 拼接和伪造对话角色，例如：  
 
@@ -2376,8 +2318,6 @@ AI 的回复（用于对话历史）
 
 ChatPromptTemplate 可以通过初始化方法或 from_messages 方法来实例化提示词模板。实例化  
 时需要传入 messages参数。常见类型是：tuple构成的列表，参数类型（role : str，content : str ）  
-
-<!-- PDF 第 29 页 -->
 
 方式1(推荐)：调用from_messages()  
 该方法允许传入一个由元组（Tuple）构成的列表，列表中的每一个元组都代表一条具有特定角色的消  
@@ -2463,8 +2403,6 @@ print(prompt)
 ```
 
 
-<!-- PDF 第 30 页 -->
-
 
 ```
 messages=[SystemMessage(content='你是一个AI开发工程师. 你的名字是 小谷AI.', 
@@ -2547,8 +2485,6 @@ prompt_template = ChatPromptTemplate([
     ("human", "{user_input}")
 ```
 
-
-<!-- PDF 第 31 页 -->
 
 
 ```
@@ -2642,8 +2578,6 @@ CLOSEAI_API_KEY = os.getenv("CLOSEAI_API_KEY")
 ```
 
 
-<!-- PDF 第 32 页 -->
-
 
 ```
 10
@@ -2732,8 +2666,6 @@ string",
 
 源码：  
 
-<!-- PDF 第 33 页 -->
-
 
 ```
 1
@@ -2810,8 +2742,6 @@ response_metadata={}), HumanMessage(content='很高兴认识你',
 additional_kwargs={}, response_metadata={})]
 ```
 
-
-<!-- PDF 第 34 页 -->
 
 类型3：dict列表类型  
 列表参数格式是dict类型  
@@ -2895,8 +2825,6 @@ messages=[SystemMessage(content='我是一个贴心的智能助手', additional_
 ```
 
 
-<!-- PDF 第 35 页 -->
-
 类型5：MessagePromptTemplate列表类型  
 LangChain提供不同类型的MessagePromptTemplate。最常用的是  
 SystemMessagePromptTemplate 、HumanMessagePromptTemplate 和  
@@ -2966,8 +2894,6 @@ from langchain_core.prompts import ChatPromptTemplate
 nested_prompt_template1 = ChatPromptTemplate.from_messages([
 ```
 
-
-<!-- PDF 第 36 页 -->
 
 
 ```
@@ -3063,8 +2989,6 @@ human_prompt = HumanMessagePromptTemplate.from_template("{user_input}")
 ```
 
 
-<!-- PDF 第 37 页 -->
-
 
 ```
 nested_prompt = ChatPromptTemplate.from_messages([("system", "嵌套提示词")])
@@ -3147,8 +3071,6 @@ additional_kwargs={}, response_metadata={}), HumanMessage(content='解释退
 款政策', additional_kwargs={}, response_metadata={})]
 ```
 
-
-<!-- PDF 第 38 页 -->
 
 举例2：  
 
@@ -3241,8 +3163,6 @@ prompt_value = template.invoke(
 ```
 
 
-<!-- PDF 第 39 页 -->
-
 
 ```
 19
@@ -3328,8 +3248,6 @@ prompt_template.invoke(
 ```
 
 
-<!-- PDF 第 40 页 -->
-
 
 ```
 14
@@ -3407,8 +3325,6 @@ class PromptLibrary:
 ```
 
 其它文件中使用：  
-
-<!-- PDF 第 41 页 -->
 
 
 ```
@@ -3488,8 +3404,6 @@ template = ChatPromptTemplate.from_messages([
 ```
 
 方法 2：使用 + 运算符  
-
-<!-- PDF 第 42 页 -->
 
 
 ```

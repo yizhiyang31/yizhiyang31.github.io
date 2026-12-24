@@ -13,10 +13,6 @@ tag:
 
 # 第03章：LangChain使用之Chains
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第03章：LangChain使用之Chains
 
@@ -64,8 +60,6 @@ OutputParser：将 model 的输出传递给 output_parser，它是一个 BaseOut
 它可以接受字符串或 BaseMessage 作为输入。  
 chain：我们可以使用   |  运算符轻松创建这个Chain。  |  运算符在 LangChain 中用于将两个  
 元素组合在一起。  
-
-<!-- PDF 第 2 页 -->
 
 invoke：所有LCEL对象都实现了 Runnable 协议，保证一致的调用方式  
 （invoke / batch / stream ）  
@@ -134,8 +128,6 @@ chain = prompt | model | parser  # 用管道符组合
 result = chain.invoke({"topic": "猫"})  # 所有组件统一用invoke
 ````
 
-
-<!-- PDF 第 3 页 -->
 
 一致性：无论组件的功能多复杂（模型/提示词/工具），调用方式完全相同  
 组合性：管道操作符 | 背后自动处理类型匹配和中间结果传递  
@@ -217,8 +209,6 @@ chat_model = ChatOpenAI(model="gpt-4o-mini")
 ````
 
 
-<!-- PDF 第 4 页 -->
-
 
 ````
 6
@@ -287,8 +277,6 @@ result = chain.invoke(...)
 print(result)
 ````
 
-
-<!-- PDF 第 5 页 -->
 
 
 #### 2.1.3 参数说明
@@ -394,8 +382,6 @@ None
 
 举例1：  
 
-<!-- PDF 第 6 页 -->
-
 
 ````
 1
@@ -490,8 +476,6 @@ llm_chain = LLMChain(llm=llm, prompt=chat_template, verbose=True)
 ````
 
 
-<!-- PDF 第 7 页 -->
-
 
 ````
 19
@@ -538,8 +522,6 @@ SimpleSequentialChain：最简单的顺序链，多个链串联执行 ，每个�
 ![第 7 页配图 1](./images/ch03-002.png)
 
 
-<!-- PDF 第 8 页 -->
-
 
 #### 2.2.2 使用举例
 
@@ -580,8 +562,6 @@ chainA_chains = LLMChain(llm=llm,
 chainA_chains.invoke({"knowledge":"什么是LangChain？"})
 ````
 
-
-<!-- PDF 第 9 页 -->
 
 
 ````
@@ -661,8 +641,6 @@ chainB_chains = LLMChain(llm=llm,
 ````
 
 
-<!-- PDF 第 10 页 -->
-
 
 ````
 13
@@ -740,8 +718,6 @@ Title: {title}
 """
 ````
 
-
-<!-- PDF 第 11 页 -->
 
 
 ````
@@ -833,8 +809,6 @@ print(review)
 ````
 
 
-<!-- PDF 第 12 页 -->
-
 
 ````
 24
@@ -922,8 +896,6 @@ print(review)
 ````
 
 
-<!-- PDF 第 13 页 -->
-
 
 ````
 67
@@ -1000,8 +972,6 @@ print(review)
 ````
 
 
-<!-- PDF 第 14 页 -->
-
 
 ````
 97
@@ -1044,8 +1014,6 @@ SequentialChain：更通用的顺序链，具体来说：
 和输出）。  
 ![第 14 页配图 1](./images/ch03-003.png)
 
-
-<!-- PDF 第 15 页 -->
 
 
 #### 2.3.2 使用举例
@@ -1147,8 +1115,6 @@ Seq_chain = SequentialChain(
 ````
 
 
-<!-- PDF 第 16 页 -->
-
 
 ````
 51
@@ -1224,8 +1190,6 @@ from langchain_core.prompts import PromptTemplate
 from langchain.chains import SequentialChain
 ````
 
-
-<!-- PDF 第 17 页 -->
 
 
 ````
@@ -1332,8 +1296,6 @@ overall_chain = SequentialChain(
 ````
 
 
-<!-- PDF 第 18 页 -->
-
 
 ````
 58
@@ -1411,8 +1373,6 @@ Prompt after formatting:
 ````
 
 
-<!-- PDF 第 19 页 -->
-
 
 ````
 31
@@ -1488,8 +1448,6 @@ Prompt after formatting:
 64
 ````
 
-
-<!-- PDF 第 20 页 -->
 
 
 ````
@@ -1572,8 +1530,6 @@ michael.johnson@example.com）。
 ````
 
 
-<!-- PDF 第 21 页 -->
-
 
 ````
 103
@@ -1641,8 +1597,6 @@ michael.johnson@example.com）。',
 满正能量和关怀的通知，能够增强团队的凝聚力和向心力。'}
 ````
 
-
-<!-- PDF 第 22 页 -->
 
 
 #### 3.3.3 顺序链使用场景
@@ -1727,8 +1681,6 @@ print(result)
 ````
 
 
-<!-- PDF 第 23 页 -->
-
 {8product8: 8iPhone168,  
 8price8: '6999',  
 8promo_text8: '全新iPhone 16，6999元，体验超⾼清影像与强劲性能，A17芯⽚助你畅享流畅操  
@@ -1793,8 +1745,6 @@ print(res)
 但是随机的，比如第一次输入数学问题、第二次有可能是历史问题... 这时候期待的效果是：可以根据输  
 入的内容是什么，自动将其应用到对应的子链中。RouterChain就为我们提供了这样一种能力。  
 
-<!-- PDF 第 24 页 -->
-
 ![第 24 页配图 1](./images/ch03-004.png)
 
 它会⾸先决定将要传递下去的⼦链，然后把输⼊传递给那个链。并且在设置的时候需要注意为其  
@@ -1838,8 +1788,6 @@ prompt_template = """对以下文字做简洁的总结:
 {text}
 ````
 
-
-<!-- PDF 第 25 页 -->
 
 
 ````
@@ -1927,8 +1875,6 @@ SQL查询
 举例1：  
 这里使用MySQL数据库，需要安装pymysql  
 
-<!-- PDF 第 26 页 -->
-
 
 ````
 1
@@ -2011,8 +1957,6 @@ print(response)
 ````
 
 
-<!-- PDF 第 27 页 -->
-
 
 ````
 1
@@ -2083,8 +2027,6 @@ docs = [
     Document(
 ````
 
-
-<!-- PDF 第 28 页 -->
 
 
 ````

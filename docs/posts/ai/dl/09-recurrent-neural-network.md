@@ -16,10 +16,6 @@ tag:
 
 循环神经网络、LSTM 与序列建模实践。
 
-<!-- more -->
-
-<!-- PDF 第 133 页 -->
-
 
 **第 9 章 循环神经网络**  
 
@@ -30,8 +26,6 @@ Processing，NLP）的目标就是让计算机理解人类语言，进而完成�
 说到计算机可以理解的语言，我们可能会想到编程语言或者标记语言等。这些语言的语  
 法定义可以唯一性地解释代码含义，计算机也能根据确定的规则分析代码。编程语言是一种  
 机械的、缺乏活力的语言。换句话说，它是一种“硬语言”。而汉语或英语等自然语言是“软  
-<!-- PDF 第 134 页 -->
-
 
 语言”，其含义和形式会灵活变化，并且会不断出现新的词语或新的含义。要让计算机去理  
 解自然语言，使用常规方法是无法办到的。  
@@ -66,8 +60,6 @@ Processing，NLP）的目标就是让计算机理解人类语言，进而完成�
 
 除了基于计数的方法，还可以使用推理的方法把词用向量表示出来。  
 我们希望在已知上下文的前提下，“推测”当前位置的词是什么。  
-<!-- PDF 第 135 页 -->
-
 
 利用神经网络，接收上下文信息作为输入，通过模型计算，输出各个单词可能得出现概  
 率；从而就可以根据上下文，预测该出现的单词了。  
@@ -103,8 +95,6 @@ torch.nn.Embedding(num_embeddings, embedding_dim)
 ```
 
 例：  
-<!-- PDF 第 136 页 -->
-
 
 ```python
 import torch
@@ -139,8 +129,6 @@ for idx, word in enumerate(vocab):
 
 文本是连续的，具有序列特性。如果其序列被重排可能就会失去原有的意义。比如“狗  
 咬人”这段文本具有序列关系，如果文字的序列颠倒可能就会表达不同的意思。  
-<!-- PDF 第 137 页 -->
-
 
 目前我们接触的神经网络都是前馈型神经网络。前馈（feedforward）是指网络的传播方  
 向是单向的。具体地说，将输入信号传给下一层，下一层接收到信号后传给下下一层，然后  
@@ -165,8 +153,6 @@ RNN 层的循环的展开：
 ```python
 rnn = torch.nn.RNN(input_size, hidden_size, num_layers)
 ```
-
-<!-- PDF 第 138 页 -->
 
 
 ```
@@ -210,8 +196,6 @@ from torch import nn, optim
 from torch.utils.data import Dataset, DataLoader
 ```
 
-<!-- PDF 第 139 页 -->
-
 
 ```xml
 # 数据预处理
@@ -252,8 +236,6 @@ class PoetryDataset(Dataset):
         self.data = []
         for seq in sequences:
 ```
-
-<!-- PDF 第 140 页 -->
 
 
 ```python
@@ -301,8 +283,6 @@ model = PoetryRNN(len(vocab), 256, 512, 2).to(device)
 def train(model, dataset, lr, epoch_num, batch_size, device):
 ```
 
-<!-- PDF 第 141 页 -->
-
 
 ```python
     model.train() # 设置为训练模式
@@ -349,8 +329,6 @@ line_length=7):
     with torch.no_grad(): # 关闭梯度计算
         for _ in range(line_num): # 生成的行数
 ```
-
-<!-- PDF 第 142 页 -->
 
 
 ```python

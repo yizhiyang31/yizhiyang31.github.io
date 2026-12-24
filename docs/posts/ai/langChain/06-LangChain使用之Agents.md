@@ -13,10 +13,6 @@ tag:
 
 # 第06章：LangChain使用之Agents
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第06章：LangChain使用之Agents
 
@@ -39,8 +35,6 @@ tag:
 需要调用哪些工具  
 以什么顺序调用  
 如何利用好中间结果推进任务  
-
-<!-- PDF 第 2 页 -->
 
 
 ### 1.2 什么是Agent
@@ -69,8 +63,6 @@ ConversationBufferWindowMemory等
 因为大模型虽然非常强大，但是也具备一定的局限性。比如不能回答实时信息、处理复杂数学逻辑问题  
 仍然非常初级等等。因此，可以借助第三方工具来辅助大模型的应用。  
 以MCP工具为例说明：https://bailian.console.aliyun.com/?tab=mcp#/mcp-market  
-
-<!-- PDF 第 3 页 -->
 
 
 ### 1.4 举例
@@ -103,8 +95,6 @@ LangChain 提供了广泛的入门工具，但也支持自定义工具，包括�
 AgentExecutor本质上是代理的运行时，负责协调智能体的决策和实际的工具执行。  
 AgentExecutor是⼀个很好的起点，但是当你开始拥有更多定制化的代理时，它就不够灵活了。  
 为了解决这个问题，我们构建了LangGraph，使其成为这种灵活、⾼度可控的运⾏时。  
-
-<!-- PDF 第 4 页 -->
 
 
 ## 2、Agent 入门使用
@@ -158,8 +148,6 @@ AgentType.OPENAI_MULTI_FUNCTIONS
 ````
 
 工作流程示例：  
-
-<!-- PDF 第 5 页 -->
 
 
 ````
@@ -223,8 +211,6 @@ AgentType.CONVERSATIONAL_REACT_DESCRIPTION
 ````
 
 Agent两种典型类型对比表  
-
-<!-- PDF 第 6 页 -->
 
 特性  
 Function Call模式  
@@ -307,8 +293,6 @@ tools = [search_tool]
 ````
 
 
-<!-- PDF 第 7 页 -->
-
 
 ````
 3
@@ -377,8 +361,6 @@ Tavily的搜索API是一个专门为人工智能Agent(或LLM)构建的搜索引�
 准确和真实的结果。  
 LangChain 中有一个内置工具，可以轻松使用 Tavily 搜索引擎作为工具。  
 TAVILY_API_KEY申请：https://tavily.com/，注册账号并登录，创建 API 密钥。  
-
-<!-- PDF 第 8 页 -->
 
 方式1：ReAct模式  
 AgentType是 ZERO_SHOT_REACT_DESCRIPTION  
@@ -474,8 +456,6 @@ Action: Search
 ````
 
 
-<!-- PDF 第 9 页 -->
-
 
 ````
 5
@@ -486,8 +466,6 @@ Action: Search
 Action Input: '今天 北京 天气'  
 ````
 
-
-<!-- PDF 第 10 页 -->
 
 
 ````
@@ -550,8 +528,6 @@ CMA台风模式\n       海浪模式\n\n1.    当前位置：首页\n2.   北京
 ````
 
 
-<!-- PDF 第 11 页 -->
-
 
 ````
 9
@@ -564,8 +540,6 @@ Action: Search
 Action Input: '今天 北京 天气'  
 ````
 
-
-<!-- PDF 第 12 页 -->
 
 
 ````
@@ -627,8 +601,6 @@ CMA台风模式\n       海浪模式\n\n1.    当前位置：首页\n2.   北京
 'score': 0.71425}]
 ````
 
-
-<!-- PDF 第 13 页 -->
 
 
 ````
@@ -720,8 +692,6 @@ dotenv.load_dotenv()
 ````
 
 
-<!-- PDF 第 14 页 -->
-
 
 ````
 25
@@ -783,8 +753,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京天气'}`
 15
 ````
 
-
-<!-- PDF 第 15 页 -->
 
 
 ````
@@ -852,8 +820,6 @@ Moderate or heavy rain shower\n34°22 °C", 'score': 0.74385756}]今天北京的
 26
 ````
 
-
-<!-- PDF 第 16 页 -->
 
 
 ````
@@ -937,8 +903,6 @@ search = TavilySearchResults(max_results=3)
 search_tool = Tool(
 ````
 
-
-<!-- PDF 第 17 页 -->
 
 
 ````
@@ -1027,8 +991,6 @@ Tesla的股價是多少？\n\nTSLA⽬前的價格是298.26 USD — 在過去24�
 圖表上更密切地關注Tesla股票價格表現。\n\nTesla股票代碼是什麼？ [...] 1.77ZM93  
 20.9a.1.1 0 0 1-.1.1h-2.8a.1.1 0 0 1-.1-.1V10.1c0-.06.04-.1.1-.1h2.8c.06 0  
 
-<!-- PDF 第 18 页 -->
-
 .1.04.1.1v10.8ZM47.54 9.02c1.04 0 1.87-.8 1.87-1.77 0-.99-.83-1.78-1.87-1.78-1 0-1.84.8-  
 1.84 1.78s.85 1.77 1.84 1.77ZM46 20.9c0 .05.04.1.1.1h2.8a.1.1 0 0 0 .1-.1V10.1a.1.1 0 0  
 0-.1-.1h-2.8a.1.1 0 0 0-.1.1v10.8ZM9 20.9a.1.1 0 0 1-.1.1H6.1a.1.1 0 0 1-.1-.1V9.1a.1.1 0 0  
@@ -1081,8 +1043,6 @@ oneydj.com/kmdj/news/newsviewer.aspx?a=d4f4ee1b-e924-44df-bf80-8fcf941c8650',
 8content8: '特斯拉利空纏⾝Q1財報出爐前股價重摔近6% ... 根據FactSet統整分析師預估值，華  
 爾街平均預期，特斯拉第⼀季每股盈餘為0.39美元，遜於去年同期的0.45美元。', 8score8:  
 0.7711725}, {8title8: '特斯拉汽⻋NASDAQ:TSLA Tesla, Inc. - 美股新浪财经 - ⾏情中⼼', 8url8: 'h  
-
-<!-- PDF 第 19 页 -->
 
 ttp://stock.finance.sina.com.cn/usstock/quotes/TSLA.html', 8content8: '| 详细⾏情 | 基本⾯  
 摘要 |\n| --- | --- |\n| 开盘： | 247.61 | 前收盘： | 254.11 | 市盈率： | 108.32 | 市值： | 7769.50  
@@ -1139,8 +1099,6 @@ from langchain_openai import ChatOpenAI
 from langchain.agents import initialize_agent, AgentType
 ````
 
-
-<!-- PDF 第 20 页 -->
 
 
 ````
@@ -1229,8 +1187,6 @@ Invoking: Search with 特斯拉当前股价
 Entering new AgentExecutor chain...  
 Invoking: Search with 特斯拉当前股价  
 
-<!-- PDF 第 21 页 -->
-
 Entering new AgentExecutor chain...  
 Invoking: Search with 特斯拉当前股价  
 [{8title8: '特斯拉(TSLA)股票历史数据 - 英为财情', 8url8: 'https://cn.investing.com/equities/tesla-  
@@ -1283,8 +1239,6 @@ Jonas维持
 买⼊评级，维持⽬标价410美元。根据TipRanks数据显⽰，该分析  
 师近⼀年总胜率为52.5%，总平均回报率为4.4%。提⽰: TipRanks为独⽴第三⽅，提供⾦融分析  
 
-<!-- PDF 第 22 页 -->
-
 师的分析数据，并计算分析师推荐的平均回报率和胜率。提供的信息并⾮投资建议，仅供参考。本  
 ⽂不对评级数据和报告的完整性与准确性做出认可、声明或保证。\n\nmoomoo资讯05/30 07:31  
 (美东) · 评级/⼤⾏评级\n\n为什么埃隆·⻢斯克⽐以往更需要特斯拉？⼈形机器⼈、⽐亚迪以及特  
@@ -1334,8 +1288,6 @@ Santiago\n\n先⽣ 樊2025年3⽉19⽇ 7:12\n\n;)\n\n分享;)\n\n关注此评论
 新⾃选组合)创建;)创建新持仓投资组合)添加;)创建;)+ 添加其他头⼨)结束;)\n\n339.34-1.70-  
 0.50%\n\n - 闭盘. USD 货币 \n\n盘后 \n\n339.90\n\n+0.56\n\n+0.17%8, 8score8: 0.8482825},  
 {8title8: '特斯拉(TSLA)股价、新闻、报价和图表 - Moomoo8, 8url8: 'https://www.moomoo.com/h  
-
-<!-- PDF 第 23 页 -->
 
 ans/stock/TSLA-US', 8content8: 7donwloadimg\nappLogo\n\n## TSLA 特斯拉\n\n暂⽆内容  
 \n\n暂⽆数据\n\n## 资⾦分布\n\n## 资⾦流向\n\n暂⽆数据\n\n暂⽆数据\n\n## 新闻\n\n快讯 |  
@@ -1387,8 +1339,6 @@ Santiago\n\n先⽣ 樊2025年3⽉19⽇ 7:12\n\n;)\n\n分享;)\n\n关注此评论
 所有评论\n       最近观点\n       ⽤⼾排名\n\n   技术分析\n   K线型态\n   分析师⽬标价\n\nTSLAK  
 线型态\n-------- [...] 创建提醒;)\n\n创建提醒;); "我如何收到这些提醒？7)\n\nNew!\n\n创建提醒;  
 "我如何收到这些提醒？7)\n\n⽹站\n   作为提醒通知\n   您需要登录⾄您的账⼾才能使⽤此功能  
-
-<!-- PDF 第 24 页 -->
 
 \n\n移动App\n\n\n   涨跌额;)\n   量;)\n   财报;)\n\n提醒频率\n\n⼀次 % \n提醒频率\n\n循环 ⼀  
 次 \n提醒频率\n\n循环 ⼀次 \n关注特斯拉的财务报告\n\n所有未来的发布 仅限下次发布 - [x] 提  
@@ -1442,8 +1392,6 @@ is/us-stock/how-to-trade-tesla', 8content8: '但此后特斯拉股价经历了�
 价趋势图\n\n特斯拉股票代号： TSLA\n\n历史最低价：5USD\n\n历史最⾼价：  
 1243.49USD\n\n▼ 查看Tesla特斯拉股价趋势图表, 在Mitrade交易TSLA\n\nSellBuy\n\n## 特斯  
 拉Tesla股价分析及预测\n\n⼀、短期挑战（2025-2026年）\n\n市场竞争⽩热化 [...] 由于竞争加  
-
-<!-- PDF 第 25 页 -->
 
 剧、销量波动、市场不确定性等短期因素，特斯拉的股价在接下来的时间内可能会继续波动，投资  
 者需要保持警惕。\n\n中⻓期的乐观前景：\n\n预计随着电动⻋需求的持续增⻓以及特斯拉的新产  
@@ -1495,8 +1443,6 @@ motors-historical-data', 8content8: '| ⽇期 | 收盘 | 开盘 | ⾼ | 低 | �
 2025 | 292.03 | 285.50 | 293.32 | 279.47 | 108.91M | +2.15% |\n| 4⽉ 27, 2025 | 285.88 | 288.98 |  
 294.86 | 272.42 | 151.73M | +0.33% | [...] | 名称 | 最新价 | 看涨 | 公允价值 |\n| --- | --- | --- | --- |\n|  
 
-<!-- PDF 第 26 页 -->
-
 Aaaaaaaaa | 12.18 | +60.67% | 19.57 |\n| Aaaaaa Aaaa | 25.34 | +59.67% | 40.46 |\n| Aaaaaa  
 Aaaaaaaaa Aa | 6.86 | +58.94% | 10.90 |\n| Aaaaaa Aa Aaaaaa | 14.46 | +57.31% | 22.75 |\n|  
 Aaaaaaaaaaaaa | 22.38 | +55.41% | 34.78 |\n| Aaaaaa Aa Aaaaaaaaaa | 19.08 | +54.75% | 29.53  
@@ -1546,8 +1492,6 @@ Jonas维持
 股票在周五开盘前⼏个小时的表现各不相同。Gap（GAP）在盘前下跌了17.7%，继前⼀交易⽇下  
 跌1%之后。\n\nMT Newswires05/30 06:48 (美东)\n\n## 评论", 8score8: 0.73868835}]  
 Invoking: Search with 特斯拉去年股价  
-
-<!-- PDF 第 27 页 -->
 
 [{8title8: '特斯拉(TSLA)股票历史数据 - 英为财情', 8url8: 'https://cn.investing.com/equities/tesla-  
 motors-historical-data', 8content8: '| 名称 | 最新价 | 看涨 | 公允价值 |\n| --- | --- | --- | --- |\n|  
@@ -1601,8 +1545,6 @@ is/us-stock/how-to-trade-tesla', 8content8: '但此后特斯拉股价经历了�
 12.1h4A2.1 2.1 0 0 0 7.9 10v4ZM0 11.9C0 13.06.94 14 2.1 14v-4c1.05 0 1.9.85 1.9  
 1.9H0ZM13.9 8A1.9 1.9 0 0 1 12 6.1h4A2.1 2.1 0 0 0 13.9 4v4ZM2.1 4A2.1 2.1 0 0 0 0  
 6.1h4A1.9 1.9 0 0 1 2.1 8V4Z7 [...] 2.89v5.67ZM82.93 21a.1.1 0 0 0 .1-.06l5.92-14.8a.1.1 0 0  
-
-<!-- PDF 第 28 页 -->
 
 0-.1-.14h-3.28a.1.1 0 0 0-.1.06l-3.88 10.2a.1.1 0 0 1-.19.01L77.03 6.06a.1.1 0 0 0-.1-.06h-  
 3.28a.1.1 0 0 0-.09.14l6.41 14.8a.1.1 0 0 0 .1.06h2.86ZM119.47 20.93a.1.1 0 0 1-.1.07h-  
@@ -1678,8 +1620,6 @@ math_calculator_tool = Tool(
 )
 ````
 
-
-<!-- PDF 第 29 页 -->
 
 
 ````
@@ -1763,8 +1703,6 @@ Final Answer: 9
 最终答案: {'input': '计算3的平方', 'output': '9'}
 ````
 
-
-<!-- PDF 第 30 页 -->
 
 
 ### 3.2 通用方式
@@ -1853,8 +1791,6 @@ agent_executor.invoke({"input": "今天北京的天气怎么样？?"})
 会将intermediate_steps转换为特定格式的字符串，并赋值给agent_scratchpad变量。如果不传递  
 intermediate_steps参数，会导致KeyError: 'intermediate_steps'错误。  
 
-<!-- PDF 第 31 页 -->
-
 
 ````
 1
@@ -1925,8 +1861,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京天气'}`
 以查看[中央气象台的天气预报](https://www.nmc.cn/publish/forecast/ABJ/beijing.html)。'}
 ````
 
-
-<!-- PDF 第 32 页 -->
 
 
 #### 方式2：ReAct模式
@@ -2015,8 +1949,6 @@ tools:
 ````
 
 
-<!-- PDF 第 33 页 -->
-
 
 ````
 40
@@ -2100,8 +2032,6 @@ Final Answer: 今天北京的天气是晴天，气温在21.4℃到30.8℃之间�
 13
 ````
 
-
-<!-- PDF 第 34 页 -->
 
 
 ````
@@ -2193,8 +2123,6 @@ dotenv.load_dotenv()
 # 读取配置文件的信息
 ````
 
-
-<!-- PDF 第 35 页 -->
 
 
 ````
@@ -2299,8 +2227,6 @@ following tools:
 ````
 
 
-<!-- PDF 第 36 页 -->
-
 
 ````
 65
@@ -2377,8 +2303,6 @@ print(result)
 使用ReAct模式时，要求 LLM 的响应必须遵循严格的格式（如包含 Thought: 、Action: 等标  
 记）。  
 但 LLM 直接返回了自由文本（非结构化），导致解析器无法识别。  
-
-<!-- PDF 第 37 页 -->
 
 修改：  
 任务不变，添加 handle_parsing_errors=True 。用于控制 Agent 在解析工具调用或输出时发生错  
@@ -2460,8 +2384,6 @@ llm = ChatOpenAI(
 24
 ````
 
-
-<!-- PDF 第 38 页 -->
 
 
 ````
@@ -2545,8 +2467,6 @@ handle_parsing_errors=False
 适用场景  
 生产环境（保证鲁棒性）  
 开发调试（快速发现问题）  
-
-<!-- PDF 第 39 页 -->
 
 代码修改为：  
 
@@ -2644,8 +2564,6 @@ print(f"分析结果: {result2}")
 ````
 
 
-<!-- PDF 第 40 页 -->
-
 
 ````
 3
@@ -2716,8 +2634,6 @@ service@weather.com.cn客服电话：010-68409444京ICP证010385-2号京公网�
 ````
 
 
-<!-- PDF 第 41 页 -->
-
 
 ````
 15
@@ -2769,8 +2685,6 @@ Action Input: 上海明天的天气
 ```
 ````
 
-
-<!-- PDF 第 42 页 -->
 
 
 ````
@@ -2839,8 +2753,6 @@ additional_kwargs={}, response_metadata={})], 'output': '上海明天的天气�
 # 第一个查询
 ````
 
-
-<!-- PDF 第 43 页 -->
 
 
 ````
@@ -2939,8 +2851,6 @@ llm = ChatOpenAI(
 ````
 
 
-<!-- PDF 第 44 页 -->
-
 
 ````
 31
@@ -3022,8 +2932,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京明天的天气预
 ````
 
 
-<!-- PDF 第 45 页 -->
-
 
 ````
 16
@@ -3084,8 +2992,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京明天的天气预
 32
 ````
 
-
-<!-- PDF 第 46 页 -->
 
 
 ````
@@ -3155,8 +3061,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京明天的天气预
 ````
 
 
-<!-- PDF 第 47 页 -->
-
 
 ````
 55
@@ -3225,8 +3129,6 @@ Invoking: `tavily_search_results_json` with `{'query': '北京明天的天气预
 ````
 
 
-<!-- PDF 第 48 页 -->
-
 
 ````
 77
@@ -3287,8 +3189,6 @@ Invoking: `tavily_search_results_json` with `{'query': '上海明天的天气'}`
 93
 ````
 
-
-<!-- PDF 第 49 页 -->
 
 
 ````
@@ -3352,8 +3252,6 @@ additional_kwargs={}, response_metadata={})], 'output': '明天上海的天气�
 拓展1：如果ChatPromptTemplate.from_messages()中没有提供("placeholder", "{chat_history}")这  
 样操作，会怎样呢？  
 输出如下？  
-
-<!-- PDF 第 50 页 -->
 
 分析结果: {8input8: '上海呢', 8chat_history8: [HumanMessage(content=8北京的天⽓是多少',  
 additional_kwargs={}, response_metadata={}), AIMessage(content=8北京当前的⽓温是  
@@ -3421,8 +3319,6 @@ to engage in discussions and provide explanations and descriptions on a wide ran
 topics.\n\n"
 ````
 
-
-<!-- PDF 第 51 页 -->
 
 
 ````
@@ -3528,8 +3424,6 @@ you MUST use the format:\n\n"
 ````
 
 
-<!-- PDF 第 52 页 -->
-
 
 ````
 64
@@ -3618,8 +3512,6 @@ Final Answer: 你的名字叫Bob。你还有其他问题吗？
 6
 ````
 
-
-<!-- PDF 第 53 页 -->
 
 
 ````
@@ -3713,8 +3605,6 @@ agent_executor = AgentExecutor(agent=agent, tools=tools, memory=memory, verbose=
 ````
 
 
-<!-- PDF 第 54 页 -->
-
 
 ````
 32
@@ -3791,8 +3681,6 @@ Final Answer: 北京明天的天气预报是晴转阵雨，气温在30℃到23�
 ````
 
 
-<!-- PDF 第 55 页 -->
-
 
 ````
 1
@@ -3862,8 +3750,6 @@ Final Answer: 上海明天的天气预报是多云，气温在32℃到27℃之�
 > Finished chain.
 ````
 
-
-<!-- PDF 第 56 页 -->
 
 
 ````

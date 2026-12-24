@@ -13,10 +13,6 @@ tag:
 
 # 第01章：LangChain 1.2 概述
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第01章：LangChain 1.2 概述
 
@@ -35,8 +31,6 @@ tag:
 
 所以要构建真正实用的AI应用，必须将大语言模型与外部工具、数据源和记忆机制有机结合，从而催生  
 了LangChain框架的设计理念。  
-
-<!-- PDF 第 2 页 -->
 
 LangChain，是当前构建生产级 AI 智能体系统的首选。  
 
@@ -59,8 +53,6 @@ LangChain 作为大模型与应用间的中间层，可统一调用各类大模�
 1. 检索增强生成 (RAG)  
 痛点： 解决大模型知识滞后（无实时数据）和幻觉问题。  
 功能： 检索外部知识库（文档/数据库）并向量化，让模型基于最新、最相关的资料回答。  
-
-<!-- PDF 第 3 页 -->
 
 2. Agent 智能体构建  
 痛点： 解决 LLM 无法直接执行复杂任务的问题。  
@@ -89,8 +81,6 @@ LangChain 作为大模型与应用间的中间层，可统一调用各类大模�
 应用开发是大模型最值得关注的方向：应用为王！  
 ![第 3 页配图 2](./images/ch01-006.png)
 
-
-<!-- PDF 第 4 页 -->
 
 学习LangChain框架，高效开发大模型应用。  
 
@@ -122,8 +112,6 @@ LangGraph 与LangServe 的发布是这一阶段的标志。LangGraph 为工作�
 LangChain 之上运行，标志着LangChain 生态进入新阶段，让开发者可构建基于多智能体的复杂化智能  
 体系统。  
 
-<!-- PDF 第 5 页 -->
-
 
 ### 2.2 LangChain的两个重要版本
 
@@ -147,8 +135,6 @@ v1.0.0，这是 AI 智能体（Agent）开发领域的里程碑事件，标志�
 重要的。  
 发布同期完成 1.2亿美元融资，估值超 12 亿美元，印证其作为 AI 基础设施的战略价值。  
 小结：对比 LangChain v0.3  与 LangChain v1.2（了解）  
-
-<!-- PDF 第 6 页 -->
 
 LangChain v0.3  
 LangChain v1.2  
@@ -236,8 +222,6 @@ Python 3.8）。
 ### 2.3 LangChain v1.2的主要模块
 
 
-<!-- PDF 第 7 页 -->
-
 ![第 7 页配图 1](./images/ch01-009.png)
 
 langchain-core ：官方推荐的核心API。比如 Runnable, BaseMessage等  
@@ -247,8 +231,6 @@ langchain-community ：第三方集成，比如：合作伙伴包 langchain-open
 anthropic等，按需安装、避免臃肿。  
 langgraph ：深度整合 LangGraph 1.0，协调多个Chain，Agent，Tools完成更复杂的任务，并  
 且还支持循环调用，是langchain图形化的增强版  
-
-<!-- PDF 第 8 页 -->
 
 ![第 8 页配图 1](./images/ch01-010.png)
 
@@ -263,8 +245,6 @@ langgraph ：深度整合 LangGraph 1.0，协调多个Chain，Agent，Tools完�
 Github地址：https://github.com/langchain-ai  
 中文文档地址：https://docs.langchain.org.cn/oss/python/langchain/overview  
 英文文档地址：https://docs.langchain.com/oss/python/langchain/overview  
-
-<!-- PDF 第 9 页 -->
 
 API文档查询地址：https://reference.langchain.com/python/langchain/  
 
@@ -299,8 +279,6 @@ LangChain 是整个生态的核心与起点，为开发者提供了模型调用�
 节点（Node）：代表独立的功能单元或决策点。  
 边（Edge）：定义了节点之间的流转条件与路径。  
 
-<!-- PDF 第 10 页 -->
-
 状态（State）：作为一个共享上下文，在节点间传递并持久化存储任务信息。  
 通过这种图式结构，LangGraph 让智能体的工作流节点交互变得显式、可控、可观测。  
 官方也强调“快速起步用 LangChain，复杂控制用 LangGraph，二者并行协同”。  
@@ -326,8 +304,6 @@ Deep Agent 的核心能力如下：
 
 官方文档（三者对比）：https://docs.langchain.com/oss/python/langchain/overview  
 
-<!-- PDF 第 11 页 -->
-
 ![第 11 页配图 1](./images/ch01-013.png)
 
 三个框架不是竞争关系，并非互斥，复杂项目完全可以同时用到这三层。  
@@ -336,8 +312,6 @@ Deep Agent 的核心能力如下：
 
 从 LangChain 快速搭建，用 LangGraph 打磨生产稳定性，再用 Deep Agents 赋予 Agent 更强的自主  
 能力——这才是完整的 LangChain 生态玩法。  
-
-<!-- PDF 第 12 页 -->
 
 
 ### 3.5 LangSmith：可视化监控与测试平台
@@ -370,8 +344,6 @@ LangChain 生态支持包括 Python 和 JavaScript 语言实现。其中，Pytho
 了解什么是 LLM、Token、Prompt、Embedding  
 OpenAI API 或其他模型提供商，如 Anthropic、阿里云百炼、DeepSeek等  
 通过浏览器或app使用过大模型（比如：豆包、千问、DeepSeek等）  
-
-<!-- PDF 第 13 页 -->
 
 
 ### 4.2 相关环境安装
@@ -412,8 +384,6 @@ RAG 应用层代码
 ```
 
 方案3-使用venv：Python 自带的轻量级虚拟环境工具  
-
-<!-- PDF 第 14 页 -->
 
 venv 是 Python 官方自带的虚拟环境工具，不需要额外安装。  
 它的特点是简单、轻量：  
@@ -495,8 +465,6 @@ conda activate langchain1.2
 15
 ```
 
-
-<!-- PDF 第 15 页 -->
 
 
 ```
@@ -587,8 +555,6 @@ pip uninstall langchain
 ```
 
 
-<!-- PDF 第 16 页 -->
-
 
 ```
 14
@@ -620,8 +586,6 @@ PyCharm作为专业的Python IDE，具有强大的代码编辑、调试和版本
 ![第 16 页配图 2](./images/ch01-018.png)
 
 
-<!-- PDF 第 17 页 -->
-
 https://www.jetbrains.com/pycharm/download/other/#releases-2025  
 ![第 17 页配图 1](./images/ch01-019.png)
 
@@ -642,8 +606,6 @@ print(langchain.__version__)  
 
 大模型应用技术特点：门槛低，天花板高。  
 
-<!-- PDF 第 18 页 -->
-
 
 ### 5.1 RAG开发
 
@@ -663,8 +625,6 @@ Retrieval-Augmented Generation（检索增强生成）
 ![第 18 页配图 2](./images/ch01-022.png)
 
 图2：  
-
-<!-- PDF 第 19 页 -->
 
 
 ```
@@ -745,8 +705,6 @@ Reranker的使用场景：
 不适合：引入reranker会增加召回时间，增加检索延迟。服务对响应时间要求高时，使用  
 reranker可能不合适。  
 
-<!-- PDF 第 20 页 -->
-
 
 ### 5.2 Agent开发
 
@@ -775,8 +733,6 @@ Agent = LLM + Planning +  Tools + Memory + Action
 2、规划决策（Planning）：通过任务分解、反思与自省框架实现复杂任务处理。例如，利用思维链  
 （Chain of Thought）将目标拆解为子任务，并通过反馈优化策略。  
 
-<!-- PDF 第 21 页 -->
-
 ![第 21 页配图 1](./images/ch01-029.png)
 
 ![第 21 页配图 2](./images/ch01-030.png)
@@ -784,8 +740,6 @@ Agent = LLM + Planning +  Tools + Memory + Action
 3、工具使用（Tool Use）：调用外部工具（如API、数据库）扩展能力边界。  
 ![第 21 页配图 3](./images/ch01-031.png)
 
-
-<!-- PDF 第 22 页 -->
 
 4、记忆（Memory）  
 智能体像人类一样，能留存学到的知识以及交互习惯等，这样的机制能让智能体在处理重复工作时  
@@ -803,8 +757,6 @@ Claude Opus 4.7支持200 万 Token、DeepSeek‐V4‐Pro支持100 万 Token、�
 比如，关于用户的偏好，过去执行过的指令等。  
 长期记忆，可以通过模型参数微调（固化知识）、知识图谱（结构化语义网络）或向量数  
 据库（相似性检索）方式实现。  
-
-<!-- PDF 第 23 页 -->
 
 5、行动（Action）：实际执行决策的模块，涵盖软件接口操作（如自动订票）和物理交互（如机器人  
 执行搬运）。比如：检索、推理、编程等。  
@@ -828,8 +780,6 @@ Function Calling：需要对接外部系统时，AI 要求执行某个函数
 当人看：你问 ta「我明天去杭州出差，要带伞吗？」，ta 让你先看天气预报，你看了告诉ta，ta  
 再告诉你要不要带伞  
 
-<!-- PDF 第 24 页 -->
-
 ![第 24 页配图 1](./images/ch01-034.png)
 
 
@@ -847,8 +797,6 @@ Embeddings：把文字转换为更易于相似度计算的编码。这种编码�
 #### 场景4：Fine-tuning(精调/微调)
 
 举例：努力学习考试内容，长期记住，活学活用。  
-
-<!-- PDF 第 25 页 -->
 
 ![第 25 页配图 1](./images/ch01-036.png)
 

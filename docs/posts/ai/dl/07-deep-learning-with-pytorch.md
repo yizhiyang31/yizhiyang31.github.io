@@ -16,10 +16,6 @@ tag:
 
 用 PyTorch 实现数据集、模型、训练与评估的完整流程。
 
-<!-- more -->
-
-<!-- PDF 第 86 页 -->
-
 
 **第 7 章 用 PyTorch 进行深度学习**  
 
@@ -31,8 +27,6 @@ PyTorch 中已经实现了神经网络中可能用到的各种激活函数，我
 ### 7.1.1 Sigmoid 函数
 
 ![第 86 页公式](./images/ch07-001.png)
-
-<!-- PDF 第 87 页 -->
 
 
 ![第 87 页配图](./images/ch07-002.jpg)
@@ -67,8 +61,6 @@ plt.show()
 
 ![第 87 页公式](./images/ch07-003.png)
 
-<!-- PDF 第 88 页 -->
-
 
 ![第 88 页公式](./images/ch07-004.png)
 
@@ -101,8 +93,6 @@ plt.show()
 
 ### 7.1.3 ReLU 函数
 
-<!-- PDF 第 89 页 -->
-
 
 ![第 89 页公式](./images/ch07-006.png)
 
@@ -132,8 +122,6 @@ plt.show()
 ```
 
 ### 7.1.4 Softmax 函数
-
-<!-- PDF 第 90 页 -->
 
 
 ![第 90 页公式](./images/ch07-008.png)
@@ -173,8 +161,6 @@ print(linear.weight)
 样的值。因为这意味着反向传播时权重全部都会进行相同的更新，被更新为相同的值（对称  
 的值）。这使得神经网络拥有许多不同的权重的意义丧失了。为了防止“权重均一化”（瓦  
 解权重的对称结构），必须随机生成初始值。  
-<!-- PDF 第 91 页 -->
-
 
 ### 7.2.3 秩初始化
 
@@ -223,8 +209,6 @@ Xavier 均匀分布初始化：区间 内均匀分布。
 import torch.nn as nn
 ```
 
-<!-- PDF 第 92 页 -->
-
 
 ```python
 linear = nn.Linear(5, 2)
@@ -271,8 +255,6 @@ print("Dropout 后：", dropout(x))
 
 ## 7.3 搭建神经网络
 
-<!-- PDF 第 93 页 -->
-
 
 ### 7.3.1 自定义模型
 
@@ -299,8 +281,6 @@ class Model(nn.Module):
         self.linear1 = nn.Linear(3, 4) # 第 1 个隐藏层，3 个输入，4 个输出
         nn.init.xavier_normal_(self.linear1.weight) # 初始化权重参数
 ```
-
-<!-- PDF 第 94 页 -->
 
 
 ```python
@@ -338,8 +318,6 @@ from torchsummary import summary
 summary(model, input_size=(3,), batch_size=10, device="cpu")
 ```
 
-<!-- PDF 第 95 页 -->
-
 
 ![第 95 页配图](./images/ch07-014.jpg)
 
@@ -372,8 +350,6 @@ print("输出：\n", output)
 
 Sequential 类使模型构造变得简单，不必自定义类就可以组合新的架构。然而并不是所  
 有的架构都是简单的顺序架构，当需要更强的灵活性时还是需要自定义模型。  
-<!-- PDF 第 96 页 -->
-
 
 ## 7.4 损失函数
 
@@ -405,8 +381,6 @@ print(loss(prediction, target))
 - 为真实值（表示 是否为类别 c，通常为 0 或 1）  
 ![第 96 页公式](./images/ch07-017.png)
 
-<!-- PDF 第 97 页 -->
-
 
 注意：调用 torch.nn.CrossEntropyLoss 相当于调用了 torch.nn.LogSoftmax 之后再调用  
 torch.nn.NLLLoss。即使用 CrossEntropyLoss 时上一层的输出不需要 Softmax 激活函数，因  
@@ -437,8 +411,6 @@ print(loss(input, target))
 L1 Loss 对异常值鲁棒，但在 0 点处不可导。  
 2）MSE  
 均方误差（Mean Squared Error ，MSE），也称 L2 Loss：  
-<!-- PDF 第 98 页 -->
-
 
 ![第 98 页公式](./images/ch07-020.png)
 
@@ -458,8 +430,6 @@ L2 Loss 对异常值敏感，遇到异常值时易发生梯度爆炸。
 import torch
 from torch import nn, optim
 ```
-
-<!-- PDF 第 99 页 -->
 
 
 ```python
@@ -504,8 +474,6 @@ optimizer = optim.SGD(model.parameters(), lr=1)
 optimizer.step()
 ```
 
-<!-- PDF 第 100 页 -->
-
 
 ```python
 # 清空梯度
@@ -548,8 +516,6 @@ X = torch.tensor([-7, 2], dtype=torch.float32, requires_grad=True)
 w = torch.tensor([[0.05], [1.0]], requires_grad=True)
 ```
 
-<!-- PDF 第 101 页 -->
-
 
 ```python
 lr = 1e-2 # 学习率
@@ -581,8 +547,6 @@ plt.show()
 - step_size：间隔  
 - gamma：衰减的比例  
 例如，使学习率每隔 20 epoch 衰减为之前的 0.7：  
-<!-- PDF 第 102 页 -->
-
 
 ![第 102 页配图](./images/ch07-028.jpg)
 
@@ -616,8 +580,6 @@ y_grid = w.detach().numpy()[0, 0] * x1_grid**2 + w.detach().numpy()[1, 0]* x2_gr
 ax[0].contour(x1_grid, x2_grid, y_grid, levels=30, colors="gray")
 ax[0].plot(X_arr[:, 0], X_arr[:, 1], "r")
 ```
-
-<!-- PDF 第 103 页 -->
 
 
 ```python
@@ -655,8 +617,6 @@ for epoch in range(n_iters):
     y.backward() # 反向传播
 ```
 
-<!-- PDF 第 104 页 -->
-
 
 ```python
     optimizer.step() # 更新参数
@@ -690,8 +650,6 @@ import torch
 import numpy as np
 import matplotlib.pyplot as plt
 ```
-
-<!-- PDF 第 105 页 -->
 
 
 ```python
@@ -733,8 +691,6 @@ AdaGrad（Adaptive Gradient，自适应梯度）会为每个参数适当地调�
 ![第 105 页公式](./images/ch07-032.png)
 
 - ：历史梯度的平方和  
-<!-- PDF 第 106 页 -->
-
 
 可以通过 torch.optim.Adagrad()来使用 AdaGrad。  
 ![第 106 页公式](./images/ch07-033.png)
@@ -775,8 +731,6 @@ n_iters=n_iters)
 plt.plot(X_arr1[:, 0], X_arr1[:, 1], "r")
 ```
 
-<!-- PDF 第 107 页 -->
-
 
 ```python
 # AdaGrad
@@ -815,8 +769,6 @@ import matplotlib.pyplot as plt
 def rmspropp(X, lr, alpha, n_iters):
     """rmspropp 手动实现"""
 ```
-
-<!-- PDF 第 108 页 -->
 
 
 ```python
@@ -858,8 +810,6 @@ plt.plot(X_arr2[:, 0], X_arr2[:, 1], "b")
 X_clone = X.clone().detach().requires_grad_(True)
 ```
 
-<!-- PDF 第 109 页 -->
-
 
 ```python
 X_arr1 = rmspropp(X_clone, lr=lr, alpha=0.99, n_iters=n_iters)
@@ -882,8 +832,6 @@ Adam（Adaptive Moment Estimation，自适应矩估计）融合了 Momentum 和 
 ![第 109 页公式](./images/ch07-037.png)
 
 - ：学习率  
-<!-- PDF 第 110 页 -->
-
 
 ![第 110 页配图](./images/ch07-038.jpg)
 
@@ -908,8 +856,6 @@ def adam(X, lr, betas, n_iters):
         X.data -= lr * V_hat / (torch.sqrt(H_hat) + 1e-8) # 更新参数，这
 里 H 后面加 1e-8 防止分母为 0
 ```
-
-<!-- PDF 第 111 页 -->
 
 
 ```python
@@ -949,8 +895,6 @@ x1_grid, x2_grid = np.meshgrid(np.linspace(-7, 7, 100), np.linspace(-2, 2,100))
 y_grid = w.detach().numpy()[0, 0] * x1_grid**2 + w.detach().numpy()[1, 0]* x2_grid**2
 ```
 
-<!-- PDF 第 112 页 -->
-
 
 ```python
 plt.contour(x1_grid, x2_grid, y_grid, levels=30, colors="gray")
@@ -978,8 +922,6 @@ import pandas as pd
 import torch.nn as nn
 import matplotlib.pyplot as plt
 ```
-
-<!-- PDF 第 113 页 -->
 
 
 ```python
@@ -1030,8 +972,6 @@ fill_value="NaN")),
     )
 ```
 
-<!-- PDF 第 114 页 -->
-
 
 ```python
     # 组合特征预处理器
@@ -1081,8 +1021,6 @@ model = nn.Sequential(
 def log_rmse(pred, target):
 ```
 
-<!-- PDF 第 115 页 -->
-
 
 ```python
     mse = nn.MSELoss()
@@ -1127,8 +1065,6 @@ shuffle=True)
             print(f"\repoch:{epoch:0>3}[{'='*(int((batch_count+1) /
 len(train_loader)* 50 )):<50}]", end="")
 ```
-
-<!-- PDF 第 116 页 -->
 
 
 ```python

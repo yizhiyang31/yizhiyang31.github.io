@@ -16,10 +16,6 @@ tag:
 
 损失函数、梯度下降、数值微分与学习率等训练基础。
 
-<!-- more -->
-
-<!-- PDF 第 20 页 -->
-
 
 **第 3 章 神经网络的学习**  
 神经网络的主要特点，就是可以从数据中进行“学习”。这个学习的过程，就是让训练  
@@ -37,8 +33,6 @@ tag:
 1）均方误差（MSE）  
 均方误差（Mean Squared Error ，MSE），也称 L2 Loss：  
 ![第 20 页公式](./images/ch03-001.png)
-
-<!-- PDF 第 21 页 -->
 
 
 其中，y 表示神经网络的输出，t 表示监督数据的标签（正确的解标签），n 则是数据  
@@ -74,8 +68,6 @@ def cross_entropy_error(y, t):
 ### 3.1.2 分类任务损失函数
 
 1）二分类任务损失函数  
-<!-- PDF 第 22 页 -->
-
 
 二分类任务常用二元交叉熵损失函数（Binary Cross-Entropy Loss）。  
 ![第 22 页公式](./images/ch03-004.png)
@@ -95,8 +87,6 @@ def cross_entropy_error(y, t):
 ![第 22 页配图](./images/ch03-008.jpg)
 
 L1 Loss 对异常值鲁棒，但在 0 点处不可导。  
-<!-- PDF 第 23 页 -->
-
 
 2）MSE  
 均方误差（Mean Squared Error ，MSE），也称 L2 Loss：  
@@ -112,8 +102,6 @@ L2 Loss 对异常值敏感，遇到异常值时易发生梯度爆炸。
 ![第 23 页配图](./images/ch03-012.jpg)
 
 ![第 23 页公式](./images/ch03-013.png)
-
-<!-- PDF 第 24 页 -->
 
 
 损失函数的值越小，代表我们选取的参数越适合；想要求得损失函数的最小值，最基本  
@@ -145,8 +133,6 @@ def numerial_diff(f, x):
 ### 3.2.2 偏导数
 
 如果函数 的自变量并非单个元素，而是多个元素，例如：  
-<!-- PDF 第 25 页 -->
-
 
 ![第 25 页公式](./images/ch03-016.png)
 
@@ -165,8 +151,6 @@ def numerial_diff(f, x):
 ![第 25 页公式](./images/ch03-020.png)
 
 ![第 25 页公式](./images/ch03-021.png)
-
-<!-- PDF 第 26 页 -->
 
 
 ![第 26 页公式](./images/ch03-022.png)
@@ -190,8 +174,6 @@ def _numerical_gradient(f, x):
         fxh2 = f(x) # f(x-h)
         grad[idx] = (fxh1 - fxh2) / (2*h)
 ```
-
-<!-- PDF 第 27 页 -->
 
 
 ```
@@ -226,8 +208,6 @@ x = np.array([0.6, 0.9])
 t = np.array([0, 0, 1])
 ```
 
-<!-- PDF 第 28 页 -->
-
 
 ```python
 net = simpleNet()
@@ -256,8 +236,6 @@ print(dW)
 def gradient_descent(f, init_x, lr=0.01, step_num=100):
     x = init_x
 ```
-
-<!-- PDF 第 29 页 -->
 
 
 ```python
@@ -291,8 +269,6 @@ Batch 个数为 2000//64+1=31+1=32 个（最后一个 Batch 仅有 16 个样本�
 总训练样本数为 10×2000=20000。  
 
 ### 3.4.3 SGD
-
-<!-- PDF 第 30 页 -->
 
 
 在神经网络的学习过程中，可以使用梯度下降法来更新参数，目标就是减小损失函数的  
@@ -328,8 +304,6 @@ weight_init_std=0.01):
         self.params['W1'] = weight_init_std * np.random.randn(input_size,hidden_size)
 ```
 
-<!-- PDF 第 31 页 -->
-
 
 ```python
         self.params['b1'] = np.zeros(hidden_size)
@@ -360,8 +334,6 @@ weight_init_std=0.01):
         grads['W1'] = numerical_gradient(loss_W, self.params['W1'])
         grads['b1'] = numerical_gradient(loss_W, self.params['b1'])
 ```
-
-<!-- PDF 第 32 页 -->
 
 
 ```
@@ -395,8 +367,6 @@ for i in range(iters_num):
     # 更新参数
     for key in ('W1', 'b1', 'W2', 'b2'):
 ```
-
-<!-- PDF 第 33 页 -->
 
 
 ```python

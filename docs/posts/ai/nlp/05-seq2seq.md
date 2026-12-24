@@ -16,16 +16,10 @@ tag:
 
 Seq2Seq 的模型结构、编码器、解码器与案例实现。
 
-<!-- more -->
-
-<!-- PDF 第 98 页 -->
-
 
 **第 5 章 Seq2Seq 模型**  
 
 ## 5.1 概述
-
-<!-- PDF 第 99 页 -->
 
 
 传统的自然语言处理任务（如文本分类、序列标注）以​ ​ 静态输出​ ​ 为主，其目标  
@@ -57,8 +51,6 @@ Seq2Seq 模型由一个编码器（Encoder）和一个解码器（Decoder）构�
 在模型处理输入序列时，循环神经网络会依次接收每个 token 的输入，并在每个时间步  
 步更新隐藏状态。每个隐藏状态都携带了截止到当前位置为止的信息。随着序列推进，信息  
 不断累积，最终会在最后一个时间步形成一个包含整句信息的隐藏状态。  
-<!-- PDF 第 100 页 -->
-
 
 这个最后的隐藏状态就会作为上下文向量（context vector），传递给解码器，用于指导  
 后续的序列生成。  
@@ -82,8 +74,6 @@ Seq2Seq 模型由一个编码器（Encoder）和一个解码器（Decoder）构�
 表示句子生成完成。  
 说明：起始标记和结束标记会在训练数据中显式添加，模型会在训练中学会何时开始、  
 如何续写，以及何时结束，从而掌握完整的生成流程。  
-<!-- PDF 第 101 页 -->
-
 
 ## 5.3 模型训练和推理机制
 
@@ -111,8 +101,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 而在训练阶段，通常使用一种称为 Teacher Forcing 的策略，即：  
 解码器每一步的输入不是模型上一步的预测结果，而是目标序列中真实的前一个 token。  
 如图下图所示  
-<!-- PDF 第 102 页 -->
-
 
 ![第 102 页配图](./images/ch05-005.jpg)
 
@@ -130,8 +118,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 度展开计算图，自动完成所有参数的梯度计算，无需手动推导，实现简洁高效。  
 
 ### 5.3.2 模型推理
-
-<!-- PDF 第 103 页 -->
 
 
 模型推理是 Seq2Seq 模型在实际任务中生成目标序列的过程，通常包括以下几个环节：  
@@ -167,8 +153,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 
 ### 5.4.2 需求分析
 
-<!-- PDF 第 104 页 -->
-
 
 1）数据处理  
 本案例使用的数据集来自阿里云天池平台，共包含 29,155 对中英文平行语句。原始文  
@@ -198,8 +182,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 输入。  
 损失函数：使用 CrossEntropyLoss。  
 优化器：使用 Adam 优化器进行参数更新。  
-<!-- PDF 第 105 页 -->
-
 
 4）推理方案  
 推理阶段采用自回归生成策略（Autoregressive Generation）。  
@@ -219,8 +201,6 @@ Seq2Seq 模型的训练目标，是在给定输入序列的条件下，逐步生
 ### 5.4.3 需求实现
 
 1）项目结构  
-<!-- PDF 第 106 页 -->
-
 
 ![第 106 页配图](./images/ch05-008.jpg)
 
@@ -245,8 +225,6 @@ def process():
         usecols=[0, 1],
         names=['en', 'zh']
 ```
-
-<!-- PDF 第 107 页 -->
 
 
 ```
@@ -289,8 +267,6 @@ add_sos_eos=True)
     test_df['zh'] = test_df['zh'].apply(
 ```
 
-<!-- PDF 第 108 页 -->
-
 
 ```python
         lambda x: zh_tokenizer.encode(x, seq_len=config.SEQ_LEN,
@@ -331,8 +307,6 @@ class BaseTokenizer:
     def decode(self, indexes):
         """
 ```
-
-<!-- PDF 第 109 页 -->
 
 
 ```python
@@ -375,8 +349,6 @@ enumerate(vocab_list)}
     def from_vocab(cls, vocab_file):
 ```
 
-<!-- PDF 第 110 页 -->
-
 
 ```python
         """
@@ -414,8 +386,6 @@ class ChineseTokenizer(BaseTokenizer):
     def decode(self, indexes):
         return "".join([self.index2word[index] for index in indexes])
 ```
-
-<!-- PDF 第 111 页 -->
 
 
 ```python
@@ -456,8 +426,6 @@ shuffle=True)
 if __name__ == '__main__':
     train_loader = get_dataloader(train=True)
 ```
-
-<!-- PDF 第 112 页 -->
 
 
 ```python
@@ -501,8 +469,6 @@ class TranslationEncoder(nn.Module):
         )
 ```
 
-<!-- PDF 第 113 页 -->
-
 
 ```python
     def forward(self, src):
@@ -545,8 +511,6 @@ class TranslationDecoder(nn.Module):
         )
 ```
 
-<!-- PDF 第 114 页 -->
-
 
 ```python
     def forward(self, tgt, hidden):
@@ -588,8 +552,6 @@ from tqdm import tqdm
 from dataset import get_dataloader
 ```
 
-<!-- PDF 第 115 页 -->
-
 
 ```python
 from tokenizer import ChineseTokenizer, EnglishTokenizer
@@ -626,8 +588,6 @@ def train_one_epoch(dataloader, encoder, decoder, loss_function, optimizer,devic
         for step in range(1, config.SEQ_LEN):
 ```
 
-<!-- PDF 第 116 页 -->
-
 
 ```python
             decoder_output, decoder_hidden = decoder(decoder_input,
@@ -663,8 +623,6 @@ def train():
         padding_index=en_tokenizer.pad_token_index
     ).to(device)
 ```
-
-<!-- PDF 第 117 页 -->
 
 
 ```python
@@ -703,8 +661,6 @@ def predict_batch(input_tensor, encoder, decoder, en_tokenizer, device):
     """
     对一个 batch 的输入进行翻译预测。
 ```
-
-<!-- PDF 第 118 页 -->
 
 
 ```python
@@ -746,8 +702,6 @@ decoder_hidden)
             generated[i].append(token_id)
 ```
 
-<!-- PDF 第 119 页 -->
-
 
 ```python
             if all(finished):
@@ -782,8 +736,6 @@ def run_predict():
     en_tokenizer = EnglishTokenizer.from_vocab(config.PROCESSED_DATA_DIR
 / 'en_vocab.txt')
 ```
-
-<!-- PDF 第 120 页 -->
 
 
 ```python
@@ -826,8 +778,6 @@ from dataset import get_dataloader
 from predict import predict_batch
 ```
 
-<!-- PDF 第 121 页 -->
-
 
 ```python
 def evaluate(dataloader, encoder, decoder, zh_tokenizer, en_tokenizer,device):
@@ -866,8 +816,6 @@ def run_evaluate():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 ```
 
-<!-- PDF 第 122 页 -->
-
 
 ```python
     zh_tokenizer = ChineseTokenizer.from_vocab(config.PROCESSED_DATA_DIR
@@ -904,8 +852,6 @@ BASE_DIR = Path(__file__).parent.parent
 MODELS_DIR = BASE_DIR / 'models' # 模型保存路径
 PROCESSED_DATA_DIR = BASE_DIR / 'data' / 'processed' # 处理后的数据保存路径
 ```
-
-<!-- PDF 第 123 页 -->
 
 
 ```

@@ -16,10 +16,6 @@ tag:
 
 计算图、链式法则与各层反向传播的实现。
 
-<!-- more -->
-
-<!-- PDF 第 33 页 -->
-
 
 **第 4 章 反向传播算法**  
 反向传播（Backward Propagation 或 Back Propagation，BP 算法）指的是计算神经网络  
@@ -30,8 +26,6 @@ tag:
 
 计算图将计算过程用图表示出来。这里说的图是数据结构中的图，通过多个节点和边表  
 示（连接节点的直线称为边）。  
-<!-- PDF 第 34 页 -->
-
 
 ![第 34 页配图](./images/ch04-001.jpg)
 
@@ -47,8 +41,6 @@ tag:
 
 如果我们进一步考虑，当衣服的价格上涨（输入变化）时，会多大程度上影响最后要支  
 付的金额（输出结果）？  
-<!-- PDF 第 35 页 -->
-
 
 将输入的衣服价格记为 x，输出的支付金额记为 L，这其实就是要求导数值 。在计  
 算图上，我们可以利用反向（从右到左）的传递来方便地计算导数。这个过程，就可以叫做  
@@ -66,8 +58,6 @@ tag:
 ![第 35 页公式](./images/ch04-007.png)
 
 现用计算图表示：  
-<!-- PDF 第 36 页 -->
-
 
 ![第 36 页配图](./images/ch04-008.jpg)
 
@@ -90,8 +80,6 @@ tag:
 ![第 36 页配图](./images/ch04-012.jpg)
 
 ## 4.4 激活层的反向传播和实现
-
-<!-- PDF 第 37 页 -->
 
 
 现在将计算图应用到神经网络中。神经网络中一步重要的计算操作就是激活函数，下面  
@@ -122,8 +110,6 @@ class Relu:
         dx = dout
 ```
 
-<!-- PDF 第 38 页 -->
-
 
 ```
         return dx
@@ -148,8 +134,6 @@ Sigmoid 层可以在代码中实现为一个类 Sigmoid：
 class Sigmoid:
     def __init__(self):
 ```
-
-<!-- PDF 第 39 页 -->
 
 
 ```python
@@ -180,8 +164,6 @@ m×n 的权重矩阵，n 就是 Affine 层输出神经元的个数。
 ![第 39 页公式](./images/ch04-022.png)
 
 用计算图的反向传播计算如下：  
-<!-- PDF 第 40 页 -->
-
 
 ![第 40 页配图](./images/ch04-023.jpg)
 
@@ -209,8 +191,6 @@ class Affine:
         dx = np.dot(dout, self.W.T)
 ```
 
-<!-- PDF 第 41 页 -->
-
 
 ```python
         self.dW = np.dot(self.x.T, dout)
@@ -235,8 +215,6 @@ class Affine:
 ![第 41 页配图](./images/ch04-027.jpg)
 
 简化得：  
-<!-- PDF 第 42 页 -->
-
 
 ![第 42 页配图](./images/ch04-028.jpg)
 
@@ -264,8 +242,6 @@ class SoftmaxWithLoss:
 ```
 
 ## 4.7 反向传播的综合代码实现
-
-<!-- PDF 第 43 页 -->
 
 
 现在可以在之前手写数字识别案例的基础上，对 SGD 的计算过程进行优化。核心就是  
@@ -299,8 +275,6 @@ self.params['b2'])
     def predict(self, x):
 ```
 
-<!-- PDF 第 44 页 -->
-
 
 ```python
         for layer in self.layers.values():
@@ -332,8 +306,6 @@ self.params['b2'])
         dout = 1
         dout = self.lastLayer.backward(dout)
 ```
-
-<!-- PDF 第 45 页 -->
 
 
 ```

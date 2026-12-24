@@ -16,16 +16,10 @@ tag:
 
 Attention 机制的工作原理、评分函数与中英翻译案例。
 
-<!-- more -->
-
-<!-- PDF 第 123 页 -->
-
 
 **第 6 章 Attention 机制**  
 
 ## 6.1 概述
-
-<!-- PDF 第 124 页 -->
 
 
 传统的 Seq2Seq 模型中，编码器在处理源句时，无论其长度如何，最终都只能将整句  
@@ -51,8 +45,6 @@ Attention 机制的工作原理、评分函数与中英翻译案例。
 
 ### 6.2.1 相关性计算
 
-<!-- PDF 第 125 页 -->
-
 
 在目标序列生成的每一步，解码器都会计算当前时间步的隐藏状态与编码器各个时间步  
 输出之间的相关性。这些相关性衡量了源句中每个位置对当前生成内容的重要程度，从而决  
@@ -70,8 +62,6 @@ function）。常见的评分函数实现方式将在下一节中详细介绍。
 
 ### 6.2.3 上下文向量计算
 
-<!-- PDF 第 126 页 -->
-
 
 将所有编码器输出按照注意力权重进行加权求和，得到一个上下文向量。这个向量就表  
 示当前时间步，模型从源句中提取出的关键信息。  
@@ -81,8 +71,6 @@ function）。常见的评分函数实现方式将在下一节中详细介绍。
 
 在得到上下文向量后，解码器将其与当前时间步的隐藏状态进行拼接，以融合两者信息，  
 最终通过线性变换和 Softmax，生成当前时间步目标词的概率分布。  
-<!-- PDF 第 127 页 -->
-
 
 ![第 127 页配图](./images/ch06-005.jpg)
 
@@ -105,8 +93,6 @@ function）。常见的评分函数实现方式将在下一节中详细介绍。
 相关性越强，模型应当给予更多注意力。  
 
 ### 6.3.3 通用点积评分（General）
-
-<!-- PDF 第 128 页 -->
 
 
 通用点积评分在点积的基础上引入了一个可学习的权重矩阵 W,用于先对编码器隐藏状  
@@ -140,8 +126,6 @@ function）。常见的评分函数实现方式将在下一节中详细介绍。
 为引入 Attention 机制，模型结构做出如下改变：  
 - 编码器  
 编码器无需任何改变。  
-<!-- PDF 第 129 页 -->
-
 
 - 解码器  
 解码器在每个时间步，都需要将当前隐藏状态与编码器输出序列共同用于计算注意力权  
@@ -166,8 +150,6 @@ def process():
     数据预处理主函数。
     """
 ```
-
-<!-- PDF 第 130 页 -->
 
 
 ```python
@@ -211,8 +193,6 @@ add_sos_eos=False)
         lines=True
 ```
 
-<!-- PDF 第 131 页 -->
-
 
 ```python
     )
@@ -254,8 +234,6 @@ class BaseTokenizer:
     def tokenize(sentence):
 ```
 
-<!-- PDF 第 132 页 -->
-
 
 ```python
         """
@@ -294,8 +272,6 @@ cls.eos_token] + list(unique_words)
         :param vocab_list: 词表列表。
         """
 ```
-
-<!-- PDF 第 133 页 -->
 
 
 ```xml
@@ -338,8 +314,6 @@ token in tokens]
             indexes += [self.pad_token_index] * (seq_len - len(indexes))
 ```
 
-<!-- PDF 第 134 页 -->
-
 
 ```python
         return indexes
@@ -378,8 +352,6 @@ dtype=torch.long)
 dtype=torch.long)
         return input_tensor, target_tensor
 ```
-
-<!-- PDF 第 135 页 -->
 
 
 ```python
@@ -421,8 +393,6 @@ decoder_hidden_dim)
         attention_scores = torch.bmm(
 ```
 
-<!-- PDF 第 136 页 -->
-
 
 ```python
             decoder_hidden.transpose(0, 1), # (batch_size, 1, hidden_dim)
@@ -461,8 +431,6 @@ class TranslationEncoder(nn.Module):
         """
         前向传播。
 ```
-
-<!-- PDF 第 137 页 -->
 
 
 ```python
@@ -505,8 +473,6 @@ out_features=vocab_size)
         :param hidden: 上一时间步隐藏状态 (1, batch_size, hidden_dim)
 ```
 
-<!-- PDF 第 138 页 -->
-
 
 ```python
         :param encoder_outputs: 编码器所有输出 (batch_size, seq_len,
@@ -544,8 +510,6 @@ dummy_decoder_hidden, dummy_encoder_outputs])
 import time
 from itertools import chain
 ```
-
-<!-- PDF 第 139 页 -->
 
 
 ```python
@@ -586,8 +550,6 @@ decoder_hidden, encoder_outputs)
             decoder_outputs.append(decoder_output)
 ```
 
-<!-- PDF 第 140 页 -->
-
 
 ```python
             decoder_input = tgt[:, step:step + 1]
@@ -625,8 +587,6 @@ CrossEntropyLoss(ignore_index=en_tokenizer.pad_token_index)
     optimizer = torch.optim.Adam(params=chain(encoder.parameters(),
 decoder.parameters()), lr=config.LEARNING_RATE)
 ```
-
-<!-- PDF 第 141 页 -->
 
 
 ```python
@@ -666,8 +626,6 @@ def predict_batch(input_tensor, encoder, decoder, en_tokenizer, device):
     对一个 batch 的中文输入进行翻译。
     :param input_tensor: 中文输入张量 (batch_size, seq_len)
 ```
-
-<!-- PDF 第 142 页 -->
 
 
 ```xml
@@ -709,8 +667,6 @@ decoder_hidden, encoder_output)
             generated[i].append(token_id)
 ```
 
-<!-- PDF 第 143 页 -->
-
 
 ```python
             if all(finished):
@@ -746,8 +702,6 @@ def run_predict():
 / 'en_vocab.txt')
     encoder = TranslationEncoder(
 ```
-
-<!-- PDF 第 144 页 -->
 
 
 ```python
@@ -789,8 +743,6 @@ from dataset import get_dataloader
 from predict import predict_batch
 ```
 
-<!-- PDF 第 145 页 -->
-
 
 ```python
 def evaluate(dataloader, encoder, decoder, zh_tokenizer, en_tokenizer,device):
@@ -829,8 +781,6 @@ def run_evaluate():
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
 ```
 
-<!-- PDF 第 146 页 -->
-
 
 ```python
     zh_tokenizer = ChineseTokenizer.from_vocab(config.PROCESSED_DATA_DIR
@@ -868,8 +818,6 @@ LOGS_DIR = BASE_DIR / 'logs' # TensorBoard 日志目录
 EMBEDDING_DIM = 128 # 词向量维度
 ENCODER_HIDDEN_DIM = 512 # GRU 隐藏状态维度
 ```
-
-<!-- PDF 第 147 页 -->
 
 
 ```

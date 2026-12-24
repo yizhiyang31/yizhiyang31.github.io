@@ -13,10 +13,6 @@ tag:
 
 # 第07章：LangChain使用之Retrieval
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第07章：LangChain使用之Retrieval
 
@@ -47,8 +43,6 @@ Retrieval直接翻译过来即“检索”，本章Retrieval模块包括与检�
 型外，RAG 就是非常有效的一种缓解大模型推理的“幻觉”问题的解决方案。  
 LangChain对这一流程提供了解决方案。  
 
-<!-- PDF 第 2 页 -->
-
 如果说LangChain相当于给LLM这个“⼤脑”安装了“四肢和躯⼲”，RAG则是为LLM提供了接  
 ⼊“⼈类知识图书馆”的能⼒。  
 目前，已经出现了非常多的产品几乎完全建立在 RAG 之上，包括客服系统、基于大模型的数据分析，  
@@ -71,8 +65,6 @@ RAG的缺点
 
 ![第 2 页配图 2](./images/ch07-003.jpg)
 
-
-<!-- PDF 第 3 页 -->
 
 环节1：Source（数据源）  
 指的是RAG架构中所外挂的知识库。这里有三点说明：  
@@ -111,8 +103,6 @@ print(docs)
 制。  
 冗余过滤器(Redundancy Filters) ：识别并过滤重复的文档。  
 
-<!-- PDF 第 4 页 -->
-
 元数据提取器(Metadata Extractors) ：从文档中提取标题、语调等结构化元数据。  
 多语言转换器(Multi-lingual Transformers) ：实现文档的机器翻译。  
 对话转换器(Conversational Transformers) ：将非结构化对话转换为问答格式的文档。  
@@ -143,8 +133,6 @@ Markdown、JSON、HTML、代码等特殊格式的文本。
 续深入。  
 关键特性：相似的词在向量空间中距离相近，例如"猫"和"犬"的向量夹角小于"猫"和"汽车"。  
 
-<!-- PDF 第 5 页 -->
-
 ![第 5 页配图 1](./images/ch07-006.jpg)
 
 文本嵌入为 LangChain 中的问答、检索、推荐等功能提供了重要支持。具体为：  
@@ -166,8 +154,6 @@ LangChain 还支持把文本嵌入存储到向量存储或临时缓存，以避�
 LangChain 提供了一些常用的检索器，如向量检索器、文档检索器、网站研究检索器等。  
 通过配置不同的检索器，LangChain 可以灵活地平衡检索的精度、召回率与效率。检索结果将为后续的  
 问答生成提供信息支持，以产生更加准确和完整的回答。  
-
-<!-- PDF 第 6 页 -->
 
 
 ## 2、文档加载器 Document Loaders
@@ -236,8 +222,6 @@ pip install pypdf
 # 1.导入相关的依赖  PyPDFLoader()
 ````
 
-
-<!-- PDF 第 7 页 -->
 
 
 ````
@@ -315,8 +299,6 @@ print(len(docs))  # 8
 ````
 
 
-<!-- PDF 第 8 页 -->
-
 
 ````
 11
@@ -374,8 +356,6 @@ print(docs)
 
 同样，对于PyPDFLoader ，依然是使用.page_content 和.metadata 去访问数据，也就是说，每一个  
 文档加载器虽然代码逻辑不同，应用需求不同，但使用方式是相同的。  
-
-<!-- PDF 第 9 页 -->
 
 
 ### 2.3 加载CSV
@@ -446,8 +426,6 @@ print(data)
 Introduction to Python\ncontent: Python is a popular programming language.\nauthor:  
 John Doe8), Document(metadata={8source8: 8Jane Smith8, 8row8: 1}, page_content=8id:  
 2\ntitle: Data Science Basics\ncontent: Data science involves statistics and machine  
-
-<!-- PDF 第 10 页 -->
 
 learning.\nauthor: Jane Smith8), Document(metadata={8source8: 8Mike Johnson8, 8row8: 2},  
 page_content=8id: 3\ntitle: Web Development\ncontent: HTML, CSS and JavaScript are  
@@ -526,8 +504,6 @@ pprint(docs)
 ````
 
 
-<!-- PDF 第 11 页 -->
-
 [Document(metadata={8source8:  
 8D:\develop\workspace\vscode\langchain\asset\load\load.json8, 8seq_num8: 1},  
 page_content=8Hello, how are you today?8),  
@@ -602,8 +578,6 @@ pprint(data)
 pprint(data[0].page_content)
 ````
 
-
-<!-- PDF 第 12 页 -->
 
 [Document(metadata={8source8:  
 8D:\code\workspace_pycharm_test\langchain_test\chapter_new7_RAG\asset\load\04-  
@@ -692,8 +666,6 @@ loader = JSONLoader(
 #                 id,
 ````
 
-
-<!-- PDF 第 13 页 -->
 
 
 ````
@@ -789,8 +761,6 @@ for doc in docs:
 ````
 
 
-<!-- PDF 第 14 页 -->
-
 16  
 page_content=8⾸发于⾃然语⾔处理算法与实践' metadata={8source8: 8asset/load/05-  
 load.html8, 8last_modified8: 82025-07-17T15:38:368, 8languages8: [8zho8], 8file_directory8:  
@@ -843,8 +813,6 @@ seq2seq的⽣成模型。在检索中，使⽤的是最⼤内积搜索的⽅法�
 8text/html8, 8parent_id8: 822ca96c9bf71395b8fbbf0928bd7f2928, 8category8: 8NarrativeText8,  
 8element_id8: 86bbc63aaa7b3afb8d2685e9b3de78a4c8}  
 
-<!-- PDF 第 15 页 -->
-
 page_content=83、实验' metadata={8source8: 8asset/load/05-load.html8, 8category_depth8: 1,  
 8last_modified8: 82025-07-17T15:38:368, 8languages8: [8zho8], 8file_directory8: 8asset/load8,  
 8filename8: 805-load.html8, 8filetype8: 8text/html8, 8parent_id8:  
@@ -891,8 +859,6 @@ page_content=8⾃然语⾔处理算法与实践' metadata={8source8: 8asset/load
 8file_directory8: 8asset/load8, 8filename8: 805-load.html8, 8filetype8: 8text/html8, 8parent_id8:  
 895bc5bffaa5cfd41f5242f9f8b3307618, 8category8: 8Title8, 8element_id8:  
 895058f2148219d97462c5c4bfe1755028}  
-
-<!-- PDF 第 16 页 -->
 
 
 ### 2.6 加载Markdown(了解)
@@ -971,8 +937,6 @@ md_loader = UnstructuredMarkdownLoader(
 ````
 
 
-<!-- PDF 第 17 页 -->
-
 
 ````
 9
@@ -1048,8 +1012,6 @@ directory_loader = DirectoryLoader(
 ````
 
 
-<!-- PDF 第 18 页 -->
-
 
 ````
 9
@@ -1078,8 +1040,6 @@ for doc in docs:
     pprint(doc)
 ````
 
-
-<!-- PDF 第 19 页 -->
 
 
 ````
@@ -1143,8 +1103,6 @@ printInfo(num,**vardict):\n    print(num)\n    print(vardict)\n    #
 return\n\nprintInfo(10,key1 = 20,key2 = 30)')
 ````
 
-
-<!-- PDF 第 20 页 -->
 
 
 ### 2.8 BaseLoader、Document源码分析
@@ -1229,8 +1187,6 @@ class Document(Serializable):
 ````
 
 
-<!-- PDF 第 21 页 -->
-
 
 ````
 2
@@ -1299,8 +1255,6 @@ PDF，那么大模型肯定无法容纳如此多的信息。
 切断句子。  
 方法3：按固定字符数来切分，结合重叠窗口（overlapping windows）：此方法与按字符数切分相  
 似，但通过重叠窗口技术避免切分关键内容，确保信息连贯性。  
-
-<!-- PDF 第 22 页 -->
 
 方法4：递归字符切分方法：通过递归字符方式动态确定切分点，这种方法可以根据文档的复杂性和内  
 容密度来调整块的大小。  
@@ -1377,8 +1331,6 @@ Unicode字符计数，所以一个汉字、一个英文字母、一个符号都�
         if chunk_overlap > chunk_size:
 ````
 
-
-<!-- PDF 第 23 页 -->
 
 
 ````
@@ -1485,8 +1437,6 @@ Unicode字符计数，所以一个汉字、一个英文字母、一个符号都�
 ````
 
 
-<!-- PDF 第 24 页 -->
-
 
 ````
 84
@@ -1570,8 +1520,6 @@ split_documents(xxx)  #底层调用了create_documents()
 
 此外，这里提供了一个可视化展示文本如何分割的工具，https://chunkviz.up.railway.app/  
 
-<!-- PDF 第 25 页 -->
-
 
 ### 3.4 具体实现
 
@@ -1649,8 +1597,6 @@ LangChain 是一个用于开发由语言模型驱动的应用程序的框架的�
 ````
 
 说明：若必须禁用分隔符（如处理无空格文本），需容忍实际块长略小于 chunk_size （尤其对中文）  
-
-<!-- PDF 第 26 页 -->
 
 举例2：指定分割符  
 
@@ -1732,8 +1678,6 @@ separator优先原则：当设置了 separator （如"。"），分割器会首�
 2. 避免产生无意义的碎片（如半个单词/不完整句子）  
 3. 如果 chunk_size 比片段小，无法拆分片段，导致 overlap失效。  
 
-<!-- PDF 第 27 页 -->
-
 4. chunk_overlap仅在合并后的片段之间生效（如果 chunk_size 足够大）。如果没有合并的片  
 段，则 overlap失效。见举例3。  
 举例3：指定分割符  
@@ -1804,8 +1748,6 @@ for  i,chunk in enumerate(chunks):
 此外，还可以考虑添加，。等分割字符。  
 特点：  
 保留上下文：优先在自然语言边界（如段落、句子结尾）处分割，减少信息碎片化。  
-
-<!-- PDF 第 28 页 -->
 
 智能分段：通过递归尝试多种分隔符，将文本分割为大小接近chunk_size的片段。  
 灵活适配：适用于多种文本类型（代码、Markdown、普通文本等），是LangChain中最通用的  
@@ -1891,8 +1833,6 @@ LangChain框
 -------
 ````
 
-
-<!-- PDF 第 29 页 -->
 
 举例2：使用create_documents()方法演示，传入字符串列表，返回Document对象列表  
 
@@ -1980,8 +1920,6 @@ page_content='格式。' metadata={'start_index': 69}
 逐步分割过程  
 第一阶段：顶级分割（按\n\n ）  
 
-<!-- PDF 第 30 页 -->
-
 1. 首次分割：  
 
 ````
@@ -2044,8 +1982,6 @@ list("LangChain框架特性") →
 3. 分割"链式调用设计。文档分析场景示例：需要处理PDF/Word等格式。" ：  
 尝试：无空格  
 回退到"" ：  
-
-<!-- PDF 第 31 页 -->
 
 按10字符分段：  
 
@@ -2133,8 +2069,6 @@ AI依赖多种关键技术：
 棋冠军便是典型案例。
 ````
 
-
-<!-- PDF 第 32 页 -->
 
 
 ````
@@ -2230,8 +2164,6 @@ for para in paragraphs:
 ````
 
 
-<!-- PDF 第 33 页 -->
-
 
 ````
 1
@@ -2299,8 +2231,6 @@ text_splitter = RecursiveCharacterTextSplitter(
 TokenTextSplitter 使用说明：  
 核心依据：Token数量 + 自然边界。（TokenTextSplitter 严格按照 token 数量进行分割，但同时  
 会优先在自然边界（如句尾）处切断，以尽量保证语义的完整性。）  
-
-<!-- PDF 第 34 页 -->
 
 优点：与LLM的Token计数逻辑一致，能尽量保持语义完整  
 缺点：对非英语或特定领域文本，Token化效果可能不佳  
@@ -2373,8 +2303,6 @@ for i, chunk in enumerate(texts):
 token 的限制。  
 注意：“50” 之后被切断，是因为编码器很可能将“50”识别为一个独立的 token，而“年代”是另  
 一个 token。为了保证 token 的完整性，它不会在“50”字符中间切断。  
-
-<!-- PDF 第 35 页 -->
 
 3、第三块 (19字符) ：是第二块中断内容的剩余部分，形成了一个较短的块。这是因为剩余内容本身的  
 token 数量就较少。  
@@ -2458,8 +2386,6 @@ for i, chunk in enumerate(texts):
 ````
 
 
-<!-- PDF 第 36 页 -->
-
 
 #### 3.3.4 SemanticChunker：语义分块
 
@@ -2542,8 +2468,6 @@ for doc in docs:
 ````
 
 
-<!-- PDF 第 37 页 -->
-
 
 ````
 30
@@ -2625,8 +2549,6 @@ NLP技术广泛应用于机器翻译、情感分析、文本分类等领域。�
 ````
 
 
-<!-- PDF 第 38 页 -->
-
 
 ````
 29
@@ -2697,8 +2619,6 @@ NLP技术广泛应用于机器翻译、情感分析、文本分类等领域。�
 1. breakpoint_threshold_type （断点阈值类型）  
 作用：定义文本语义边界的检测算法，决定何时分割文本块。  
 可选值及原理：  
-
-<!-- PDF 第 39 页 -->
 
 类型  
 原理说明  
@@ -2794,8 +2714,6 @@ html_string = """
 ````
 
 
-<!-- PDF 第 40 页 -->
-
 
 ````
 19
@@ -2860,8 +2778,6 @@ CodeTextSplitter是一个专为代码文件设计的文本分割器（Text Split
 pip install  langchain-text-splitters
 ````
 
-
-<!-- PDF 第 41 页 -->
 
 
 ````
@@ -2941,8 +2857,6 @@ pprint(python_docs)
 Document(metadata={}, page_content=8def hello_world1():\n    print(7Hello, World1!7)8)]  
 类型3：MarkdownTextSplitter：md数据类型  
 
-<!-- PDF 第 42 页 -->
-
 因为Markdown格式有特定的语法，一般整体内容由h1、h2、h3 等多级标题组织，所以  
 MarkdownHeaderTextSplitter的切分策略就是根据标题来分割文本内容。  
 举例：  
@@ -3016,8 +2930,6 @@ for i, doc in enumerate(docs):
 Text Embedding Models：文档嵌入模型，提供将文本编码为向量的能力，即文档向量化。文档写入  
 和用户查询匹配前都会先执行文档嵌入编码，即向量化。  
 
-<!-- PDF 第 43 页 -->
-
 ![第 43 页配图 1](./images/ch07-008.png)
 
 LangChain提供了超过25种不同的嵌入提供商和方法的集成，从开源到专有API，总有一款适合  
@@ -3057,8 +2969,6 @@ embeddings_model = OpenAIEmbeddings(model="text-embedding-ada-002")
 #embeddings_model = OpenAIEmbeddings(model="text-embedding-3-large")
 ````
 
-
-<!-- PDF 第 44 页 -->
 
 
 ````
@@ -3147,8 +3057,6 @@ for i in range(len(texts)):
 ````
 
 
-<!-- PDF 第 45 页 -->
-
 Hi there!:[-0.020325319841504097, -0.007096723187714815, -0.022839006036520004]  
 Oh, hello!:[0.00445469468832016, -0.014359182678163052, 0.0019080477068200707]  
 What8s your name?:[-0.00477176159620285, -0.009507440961897373, 0.00713208457455039]  
@@ -3207,8 +3115,6 @@ print(embeded_docs[0][:10])
 ## 5、向量存储(Vector Stores)
 
 
-<!-- PDF 第 46 页 -->
-
 
 ### 5.1 理解向量存储
 
@@ -3220,8 +3126,6 @@ print(embeded_docs[0][:10])
 
 ![第 46 页配图 2](./images/ch07-010.png)
 
-
-<!-- PDF 第 47 页 -->
 
 
 ### 5.2 常用的向量数据库
@@ -3254,8 +3158,6 @@ Pinecone
 具有广泛功能的向量数据库  
 Redis  
 基于Redis的检索器  
-
-<!-- PDF 第 48 页 -->
 
 
 ### 5.3 向量数据库的理解
@@ -3327,8 +3229,6 @@ docs = text_splitter.split_documents(documents)
 ````
 
 
-<!-- PDF 第 49 页 -->
-
 
 ````
 19
@@ -3393,8 +3293,6 @@ from langchain_openai import OpenAIEmbeddings
 from langchain_chroma import Chroma
 ````
 
-
-<!-- PDF 第 50 页 -->
 
 
 ````
@@ -3490,8 +3388,6 @@ raw_documents = [
 ````
 
 
-<!-- PDF 第 51 页 -->
-
 
 ````
 20
@@ -3581,8 +3477,6 @@ db = Chroma.from_documents(
 ① 相似性检索（similarity_search）  
 接收字符串作为参数：  
 
-<!-- PDF 第 52 页 -->
-
 
 ````
 1
@@ -3646,8 +3540,6 @@ for i, doc in enumerate(docs, 1):
 捕猎⽼⿏。家猫的品种包括波斯猫、暹罗猫等，毛⾊和花纹多样。  
 元数据: {8source8: '动物', 8type8: '哺乳动物'}  
 
-<!-- PDF 第 53 页 -->
-
 结果 2:  
 内容: 狗是⼈类最早驯化的动物之⼀，属于⽝科。它们具有⾼度社会性，能理解⼈类情绪，常被⽤  
 作宠物、导盲⽝或警⽝。不同品种的狗在体型、毛⾊和性格上有很⼤差异。  
@@ -3707,8 +3599,6 @@ for doc, score in docs:
 ````
 
 
-<!-- PDF 第 54 页 -->
-
 [L2距离得分=0.182] 量⼦⼒学是研究微观粒⼦运动规律的物理学分⽀。它提出了波粒⼆象性、测  
 不准原理等概念，彻底改变了⼈类对物质世界的认知。量⼦计算机正是基于这⼀理论发展而来。  
 [{8type8: '科学', 8source8: '物理'}]  
@@ -3756,8 +3646,6 @@ for doc, score in docs:
 ⑥ MMR（最大边际相关性，max_marginal_relevance_search）  
 MMR 是一种平衡相关性 和多样性的检索策略，避免返回高度相似的冗余结果。  
 
-<!-- PDF 第 55 页 -->
-
 
 ````
 1
@@ -3803,8 +3691,6 @@ Retrievers 的执行步骤：
 步骤2：在向量存储中搜索与查询向量最相似的文档向量（通常使用余弦相似度或欧几里得距离等度量方  
 法）。  
 步骤3：返回与查询最相关的文档或文本片段，以及它们的相似度得分。  
-
-<!-- PDF 第 56 页 -->
 
 
 ### 6.2 代码实现
@@ -3891,8 +3777,6 @@ for  doc  in  docs:
 ````
 
 
-<!-- PDF 第 57 页 -->
-
 3  
 ⭐page_content=8⼈⼯智能综述：发展、应⽤与未来展望  
 摘要  
@@ -3943,8 +3827,6 @@ NLP模型（如BERT、GPT）在语⾔理解任务中取得了突破性进展。
 4.1 医疗健康  
 ⼈⼯智能在医疗健康领域的应⽤包括疾病诊断、药物研发、个性化医疗等。通过分析医学影  
 像和患者数据，⼈⼯智能可以帮助医⽣更准确地诊断疾病，提⾼治疗效果。  
-
-<!-- PDF 第 58 页 -->
 
 4.2 ⾦融  
 ⼈⼯智能在⾦融领域的应⽤包括⻛险评估、欺诈检测、算法交易等。通过分析市场数据和交  
@@ -4012,8 +3894,6 @@ document_2 = Document(
 document_3 = Document(
 ````
 
-
-<!-- PDF 第 59 页 -->
 
 
 ````
@@ -4123,8 +4003,6 @@ for i, doc in enumerate(docs):
 ````
 
 
-<!-- PDF 第 60 页 -->
-
 结果 1:  
 经济复苏：美国经济正在从疫情中强劲复苏，失业率降⾄历史低点。！  
 结果 2:  
@@ -4192,8 +4070,6 @@ for doc, score in docs_with_scores:
 11
 ````
 
-
-<!-- PDF 第 61 页 -->
 
 
 #### ③ MMR搜索
@@ -4275,8 +4151,6 @@ print(response.content)
 2. 天安门：坐落在故宫的南端，是古代皇城的正门，也是现代中国政权和国家形象的象征。
 ````
 
-
-<!-- PDF 第 62 页 -->
 
 
 ````
@@ -4368,8 +4242,6 @@ embedding_model = OpenAIEmbeddings(model="text-embedding-3-large")
 ````
 
 
-<!-- PDF 第 63 页 -->
-
 
 ````
 35
@@ -4442,8 +4314,6 @@ print("\n回答:", result.content)
 9. 北京⼤兴国际机场 - 超⼤型国际航空枢纽，被誉为"新世界七⼤奇迹"之⼀。  
 10. ⿎楼和钟楼 - 古代中国的计时中⼼，展现了古代的计时智慧。  
 举例2：使用Chroma数据库 （与举例1类似）  
-
-<!-- PDF 第 64 页 -->
 
 阶段1：文档的切分  
 
@@ -4539,8 +4409,6 @@ from langchain.prompts import PromptTemplate
 ````
 
 
-<!-- PDF 第 65 页 -->
-
 
 ````
 3
@@ -4611,8 +4479,6 @@ print(response.content)
 
 ### 7.2 代码实现
 
-
-<!-- PDF 第 66 页 -->
 
 
 #### 7.2.1 定义工具
@@ -4708,8 +4574,6 @@ vector = FAISS.from_documents(documents, embedding_model)
 ````
 
 
-<!-- PDF 第 67 页 -->
-
 
 ````
 32
@@ -4788,8 +4652,6 @@ retriever_tool = create_retriever_tool(
 
 创建工具集：  
 
-<!-- PDF 第 68 页 -->
-
 
 ````
 1
@@ -4856,8 +4718,6 @@ HumanMessagePromptTemplate(prompt=PromptTemplate(input_variables=[8input8],
 template=8{input}8)), MessagesPlaceholder(variable_name=8agent_scratchpad8)]  
 现在，我们可以使用LLM、提示和工具初始化Agent。Agent 负责接收输入并决定采取什么行动。关键  
 的是，Agent 不执行这些操作 - 这是由AgentExecutor（下一步）完成的。  
-
-<!-- PDF 第 69 页 -->
 
 
 ````
@@ -4930,8 +4790,6 @@ from langchain_core.runnables.history import RunnableWithMessageHistory
 store = {}
 ````
 
-
-<!-- PDF 第 70 页 -->
 
 
 ````
@@ -5015,8 +4873,6 @@ print(response)
 ````
 
 
-<!-- PDF 第 71 页 -->
-
 {8input8: '我叫什么名字?', 8chat_history8: [], 8output8: '我⽆法知道你的名字，因为你并没有告诉  
 我。 如果你愿意，可以告诉我你的名字，我很乐意记住它并与之交流！'}  
 
@@ -5051,8 +4907,6 @@ from langchain_community.document_loaders import UnstructuredExcelLoader,
 Docx2txtLoader, PyPDFLoader
 ````
 
-
-<!-- PDF 第 72 页 -->
 
 
 ````
@@ -5163,8 +5017,6 @@ class ChatDoc():
 ````
 
 
-<!-- PDF 第 73 页 -->
-
 
 ````
 58
@@ -5262,8 +5114,6 @@ response = chat_doc.chatWithDoc("尚硅地址在哪")
 print(response.content)
 ````
 
-
-<!-- PDF 第 74 页 -->
 
 AIMessage(content=8尚硅⾕教育科技有限公司的总部地址是：北京市海淀区中关村软件园创新⼤  
 厦B座5层。', additional_kwargs={8refusal8: None}, response_metadata={8token_usage8:  

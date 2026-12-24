@@ -13,10 +13,6 @@ tag:
 
 # 第02章：LangChain使用之Model I/O
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第02章：LangChain使用之Model I/O
 
@@ -47,8 +43,6 @@ OpenAI、Anthropic、Hugging Face 、LlaMA、阿里Qwen、ChatGLM等平台的模
 角度2：模型调用时，几个重要参数的书写位置的不同：  
 硬编码：写在代码文件中  
 
-<!-- PDF 第 2 页 -->
-
 使用环境变量  
 使用配置文件（推荐）  
 角度3：具体调用的API  
@@ -76,8 +70,6 @@ LLMs，也叫Text Model、非对话模型，是许多语言模型应用程序的
 本）。  
 局限性：无法处理角色分工或复杂对话逻辑。  
 举例：  
-
-<!-- PDF 第 3 页 -->
 
 
 ````
@@ -131,8 +123,6 @@ ChatModels，也叫聊天模型、对话模型，底层使用LLMs。
 SystemMessage、HumanMessage、AIMessage）  
 输出：总是返回带角色的消息对象（BaseMessage 子类），通常是AIMessage  
 
-<!-- PDF 第 4 页 -->
-
 ![第 4 页配图 1](./images/ch02-003.png)
 
 原生支持多轮对话。通过消息列表维护上下文（例如：[SystemMessage, HumanMessage,  
@@ -181,8 +171,6 @@ print(response.content)
 
 &lt;class 8langchain_core.messages.ai.AIMessage8&gt;  
 你好，小明！很⾼兴认识你，有什么我可以帮你的吗？  
-
-<!-- PDF 第 5 页 -->
 
 
 #### 类型3：Embedding Model(嵌入模型)
@@ -236,8 +224,6 @@ OpenAI(...) / ChatOpenAI(...) ：创建一个模型对象（非对话类/对话�
 model.invoke(xxx) ：执行调用，将用户输入发送给模型  
 .content ：提取模型返回的实际文本内容  
 
-<!-- PDF 第 6 页 -->
-
 模型调用函数使用时需初始化模型，并设置必要的参数。  
 1）必须设置的参数：  
 base_url ：大模型 API 服务的根地址  
@@ -276,8 +262,6 @@ https://www.closeai-asia.com
 #### 2.3.3 方式1：硬编码
 
 直接将 API Key 和模型参数写入代码，仅适用于临时测试，存在密钥泄露风险，在生产环境不推荐。  
-
-<!-- PDF 第 7 页 -->
 
 
 ````
@@ -330,8 +314,6 @@ set OPENAI_API_KEY="sk-xxxxxxxxxxxxxxxxxxxx"    # Windows
 ![第 7 页配图 1](./images/ch02-005.png)
 
 
-<!-- PDF 第 8 页 -->
-
 ![第 8 页配图 1](./images/ch02-006.png)
 
 举例：  
@@ -381,8 +363,6 @@ pip install python-dotenv
 conda install python-dotenv
 ````
 
-
-<!-- PDF 第 9 页 -->
 
 2）创建 .env 文件（项目根目录）：  
 
@@ -473,8 +453,6 @@ print(response.content)
 ````
 
 
-<!-- PDF 第 10 页 -->
-
 &lt;class 8langchain_core.messages.ai.AIMessage8&gt;  
 “猫王”是对美国著名歌⼿埃尔维斯·普雷斯利（Elvis Presley）的昵称，他被称为“猫王”是因  
 为他的⾳乐⻛格和独特的魅⼒，而不是因为他是⼀只猫。埃尔维斯是摇滚乐的传奇⼈物，对⾳乐和  
@@ -543,8 +521,6 @@ response = client.completions.create(
 print(response.choices[0].text.strip())
 ````
 
-
-<!-- PDF 第 11 页 -->
 
 调用对话模型：  
 写法1：  
@@ -624,8 +600,6 @@ print(response.choices[0])
 ````
 
 
-<!-- PDF 第 12 页 -->
-
 
 #### 2.4.2 百度千帆平台
 
@@ -673,8 +647,6 @@ print(completion.choices[0].message)
 注册与key的获取：  
 提前开通百炼平台账号并申请API KEY：https://bailian.console.aliyun.com/#/home  
 
-<!-- PDF 第 13 页 -->
-
 ![第 13 页配图 1](./images/ch02-007.png)
 
 对应的配置文件：  
@@ -691,8 +663,6 @@ DASHSCOPE_BASE_URL="https://dashscope.aliyuncs.com/compatible-mode/v1"
 ![第 13 页配图 2](./images/ch02-008.png)
 
 举例1：通过OpenAI SDK  
-
-<!-- PDF 第 14 页 -->
 
 
 ````
@@ -788,8 +758,6 @@ print(response.output.choices[0].message.content)
 ````
 
 
-<!-- PDF 第 15 页 -->
-
 
 #### 2.4.4 智谱的GLM
 
@@ -811,8 +779,6 @@ ZHIPUAI_API_KEY="63a0f275b3a9###############rA4Y8daGaLydxQ"
 ![第 15 页配图 3](./images/ch02-011.png)
 
 
-<!-- PDF 第 16 页 -->
-
 ![第 16 页配图 1](./images/ch02-012.png)
 
 或者选择如下《参考文档》皆可：  
@@ -820,8 +786,6 @@ https://www.bigmodel.cn/dev/api/normal-model/glm-4
 ![第 16 页配图 2](./images/ch02-013.png)
 
 代码举例  
-
-<!-- PDF 第 17 页 -->
 
 举例1：使用OpenAI SDK  
 
@@ -923,8 +887,6 @@ memory = ConversationBufferMemory(memory_key="chat_history", return_messages=Tru
 ````
 
 
-<!-- PDF 第 18 页 -->
-
 
 ````
 29
@@ -1007,8 +969,6 @@ print(response.content)  # 显示 AI 生成的诗
 编码世界藏诗意，  
 共融未来路⽆穷。  
 
-<!-- PDF 第 19 页 -->
-
 
 #### 2.4.5 硅基流动平台
 
@@ -1062,8 +1022,6 @@ for chunk in response:
 ````
 
 或者：  
-
-<!-- PDF 第 20 页 -->
 
 ![第 20 页配图 1](./images/ch02-015.png)
 
@@ -1121,8 +1079,6 @@ print(response.json())
 不妨反问：「无论做什么，有都表现最好的员工吗？」  
 划重点：没有最好的大模型，只有最适合的大模型  
 基础模型选型，合规和安全是首要考量因素！  
-
-<!-- PDF 第 21 页 -->
 
 为什么不要依赖榜单?  
 榜单已被应试教育污染，还算值得相信的榜单：LMSYS Chatbot Arena Leaderboard  
@@ -1192,8 +1148,6 @@ chat_model = ChatOpenAI(   #对话模型
 ````
 
 
-<!-- PDF 第 22 页 -->
-
 
 ````
 13
@@ -1248,8 +1202,6 @@ print(messages)
 response_metadata={}), HumanMessage(content=8你好，请你介绍⼀下你⾃⼰',  
 additional_kwargs={}, response_metadata={})]  
 举例2：  
-
-<!-- PDF 第 23 页 -->
 
 
 ````
@@ -1338,8 +1290,6 @@ from langchain_core.messages import (
 ````
 
 
-<!-- PDF 第 24 页 -->
-
 
 ````
 9
@@ -1422,8 +1372,6 @@ print(type(response))  #<class 'langchain_core.messages.ai.AIMessage'>
 8
 ````
 
-
-<!-- PDF 第 25 页 -->
 
 
 ````
@@ -1511,8 +1459,6 @@ messages = [sys_message, human_message]
 response = chat_model.invoke(messages)
 ````
 
-
-<!-- PDF 第 26 页 -->
 
 
 ````
@@ -1607,8 +1553,6 @@ sys_message = SystemMessage(
 ````
 
 
-<!-- PDF 第 27 页 -->
-
 
 ````
 6
@@ -1697,8 +1641,6 @@ chat_model.invoke(messages2)
 ````
 
 
-<!-- PDF 第 28 页 -->
-
 
 ### 3.3 关于模型调用的方法
 
@@ -1755,8 +1697,6 @@ os.environ['OPENAI_BASE_URL'] = os.getenv("OPENAI_BASE_URL")
 10
 ````
 
-
-<!-- PDF 第 29 页 -->
 
 
 ````
@@ -1835,8 +1775,6 @@ response = chat_model.invoke(messages)
 print(response.content)
 ````
 
-
-<!-- PDF 第 30 页 -->
 
 我叫于⽼师，是⼀位乐于助⼈的助⼿。在这⾥我可以帮助你解答问题、提供信息或是进⾏交流。有  
 需要帮助的地⽅吗？  
@@ -1921,8 +1859,6 @@ chat_model = ChatOpenAI(model="gpt-4o-mini",
 # 创建消息
 ````
 
-
-<!-- PDF 第 31 页 -->
 
 
 ````
@@ -2014,8 +1950,6 @@ print(response)
 ````
 
 
-<!-- PDF 第 32 页 -->
-
 [AIMessage(content=8机器学习是⼈⼯智能（AI）的⼀种分⽀，它使计算机能够通过经验⾃动改  
 进其性能，而不需要明确的编程指令。简而⾔之，机器学习关注的是让计算机从数据中学习，并在  
 此基础上做出决策或预测。\n\n机器学习的基本流程通常包括以下⼏个步骤：\n\n1. 数据收集：收  
@@ -2067,8 +2001,6 @@ Content）是指利⽤⼈⼯智能技术⾃动⽣成各种内容的过程。这�
 常具有数亿甚⾄数万亿个参数，能够在多个领域中执⾏各种任务，如⾃然语⾔处理、计算机视觉、  
 语⾳识别等。\n\n以下是⼤模型技术的⼀些关键特点和应⽤：\n\n1. 规模与复杂性：⼤模型通常由  
 多层神经⽹络构成，具备⾼维度和显著的表达能⼒。这使得它们可以捕捉到数据中的复杂模式。  
-
-<!-- PDF 第 33 页 -->
 
 \n\n2. 预训练与微调：⼤模型通常采⽤预训练和微调的⽅法。模型先在⼤规模通⽤数据集上进⾏预  
 训练，然后再在特定任务的数据集上进⾏微调，以提⾼在特定任务上的性能。\n\n3. 迁移学习：⼤  
@@ -2144,8 +2076,6 @@ print(main_time)
 ````
 
 
-<!-- PDF 第 34 页 -->
-
 开始调⽤模型...  
 模型调⽤完成。  
 执⾏其他任务 1  
@@ -2219,8 +2149,6 @@ result = await run_async_tasks()
 print(result)
 ````
 
-
-<!-- PDF 第 35 页 -->
 
 异步调⽤完成  
 其他任务完成  
@@ -2297,8 +2225,6 @@ print("invoke 是协程函数:", inspect.iscoroutinefunction(chat_model.invoke))
 
 ainvoke 是协程函数: True  
 invoke 是协程函数: False  
-
-<!-- PDF 第 36 页 -->
 
 举例2：（不能在Jupyter Notebook中测试）  
 
@@ -2398,8 +2324,6 @@ if __name__ == "__main__":
 ````
 
 
-<!-- PDF 第 37 页 -->
-
 
 ````
 53
@@ -2475,8 +2399,6 @@ Prompt Template 是LangChain中的一个概念，接收用户输入，返回一�
 在应用开发中，固定的提示词限制了模型的灵活性和适用范围。所以，prompt template 是一个模板化  
 的字符串，你可以将变量插入到模板中，从而创建出不同的提示。调用时：  
 
-<!-- PDF 第 38 页 -->
-
 以字典作为输入，其中每个键代表要填充的提示模板中的变量。  
 输出一个PromptValue 。这个 PromptValue 可以传递给 LLM 或 ChatModel，并且还可以转换  
 为字符串或消息列表。  
@@ -2539,8 +2461,6 @@ print(info)
 ````
 
 Name: Jerry, Age: 25  
-
-<!-- PDF 第 39 页 -->
 
 带有关键字参数的用法  
 
@@ -2606,8 +2526,6 @@ print(template)
 8
 ````
 
-
-<!-- PDF 第 40 页 -->
 
 
 ````
@@ -2684,8 +2602,6 @@ print(prompt)
 请给我⼀个关于量⼦⼒学的详细解释。  
 举例2：模板支持任意数量的变量，包括不含变量：  
 
-<!-- PDF 第 41 页 -->
-
 
 ````
 1
@@ -2747,8 +2663,6 @@ print(prompt2)
 ````
 
 方式2：使用 PromptTemplate.partial() 方法创建部分提示模板  
-
-<!-- PDF 第 42 页 -->
 
 
 ````
@@ -2831,8 +2745,6 @@ print(prompt)
 
 请评价笔记本电脑的优缺点，包括电池和屏幕。  
 
-<!-- PDF 第 43 页 -->
-
 形式2：组合提示词(了解)  
 举例：  
 
@@ -2890,8 +2802,6 @@ prompt_template.invoke({"adjective":"funny", "content":"chickens"})
 
 StringPromptValue(text=8Tell me a funny joke about chickens.8)  
 举例2：  
-
-<!-- PDF 第 44 页 -->
 
 
 ````
@@ -2967,8 +2877,6 @@ llm = OpenAI()
 
 提供大模型：（对话大模型）  
 
-<!-- PDF 第 45 页 -->
-
 
 ````
 1
@@ -3042,8 +2950,6 @@ AIMessage(content=8电脑的优缺点可以从多个⽅⾯进⾏分析，包括�
 {8token_usage8: {8completion_tokens8: 589, 8prompt_tokens8: 20, 8total_tokens8: 609,  
 8completion_tokens_details8: {8accepted_prediction_tokens8: 0, 8audio_tokens8: 0,  
 
-<!-- PDF 第 46 页 -->
-
 8reasoning_tokens8: 0, 8rejected_prediction_tokens8: 0}, 8prompt_tokens_details8:  
 {8audio_tokens8: 0, 8cached_tokens8: 0}}, 8model_name8: 8gpt-4o-mini-2024-07-188,  
 8system_fingerprint8: 8fp_efad92c60b8, 8id8: 8chatcmpl-BzjJi5AmgpC71coOr6IgrIRRRlsdB8,  
@@ -3111,8 +3017,6 @@ print(prompt)
 messages=[SystemMessage(content=8你是⼀个AI开发⼯程师. 你的名字是 小⾕AI.8,  
 additional_kwargs={}, response_metadata={}), HumanMessage(content=8你能开发哪些AI应  
 ⽤?', additional_kwargs={}, response_metadata={}), AIMessage(content=8我能开发很多AI应  
-
-<!-- PDF 第 47 页 -->
 
 ⽤, ⽐如聊天机器⼈, 图像识别, ⾃然语⾔处理等.', additional_kwargs={}, response_metadata=  
 {}), HumanMessage(content=8你能帮我做什么?', additional_kwargs={}, response_metadata=  
@@ -3197,8 +3101,6 @@ from langchain_core.messages import SystemMessage, HumanMessage
 prompt = ChatPromptTemplate.from_messages([
 ````
 
-
-<!-- PDF 第 48 页 -->
 
 
 ````
@@ -3287,8 +3189,6 @@ print(prompt)
 ````
 
 
-<!-- PDF 第 49 页 -->
-
 &lt;class 8str8&gt;  
 System: 你是⼀个AI开发⼯程师. 你的名字是 小⾕AI.  
 Human: 你能开发哪些AI应⽤?  
@@ -3363,8 +3263,6 @@ print(type(prompt.to_messages()))
 15
 ````
 
-
-<!-- PDF 第 50 页 -->
 
 
 ````
@@ -3444,8 +3342,6 @@ chat_template = ChatPromptTemplate.from_messages(
 ````
 
 
-<!-- PDF 第 51 页 -->
-
 
 ````
 11
@@ -3515,8 +3411,6 @@ additional_kwargs={}, response_metadata={})]
 使用 BaseChatPromptTemplate，可以理解为ChatPromptTemplate里嵌套了  
 ChatPromptTemplate。  
 举例1：不带参数  
-
-<!-- PDF 第 52 页 -->
 
 
 ````
@@ -3589,8 +3483,6 @@ AIMessagePromptTemplate ，分别创建系统消息、人工消息和AI消息，
 ChatMessagePromptTemplate的特定角色子类。  
 基本概念：  
 
-<!-- PDF 第 53 页 -->
-
 HumanMessagePromptTemplate，专用于生成用户消息（HumanMessage）的模板类，是  
 ChatMessagePromptTemplate的特定角色子类。  
 本质：预定义了 role="human" 的 MessagePromptTemplate，且无需无需手动指定角色  
@@ -3661,8 +3553,6 @@ from langchain_core.prompts import ChatMessagePromptTemplate
 3
 ````
 
-
-<!-- PDF 第 54 页 -->
 
 
 ````
@@ -3759,8 +3649,6 @@ from langchain_core.prompts import ChatPromptTemplate
 ````
 
 
-<!-- PDF 第 55 页 -->
-
 
 ````
 4
@@ -3851,8 +3739,6 @@ output = chat_model.invoke(messages)
 ````
 
 
-<!-- PDF 第 56 页 -->
-
 
 ````
 30
@@ -3941,8 +3827,6 @@ print(response.content)
 ````
 
 
-<!-- PDF 第 57 页 -->
-
 我是Bob，AGI课堂的客服助⼿。有什么我可以帮助你的吗？  
 
 #### 4.4.6 插入消息列表：MessagesPlaceholder
@@ -4019,8 +3903,6 @@ prompt.format_messages(
 #         "question": "now multiply that by 4"
 ````
 
-
-<!-- PDF 第 58 页 -->
 
 
 ````
@@ -4115,8 +3997,6 @@ ai_message = AIMessage(
 ````
 
 
-<!-- PDF 第 59 页 -->
-
 
 ````
 17
@@ -4193,8 +4073,6 @@ dotenv.load_dotenv()
 os.environ['OPENAI_API_KEY'] = os.getenv("OPENAI_API_KEY1")
 ````
 
-
-<!-- PDF 第 60 页 -->
 
 
 ````
@@ -4275,8 +4153,6 @@ print(prompt)
 30
 ````
 
-
-<!-- PDF 第 61 页 -->
 
 
 ````
@@ -4366,8 +4242,6 @@ examples = [
 ````
 
 
-<!-- PDF 第 62 页 -->
-
 
 ````
 12
@@ -4444,8 +4318,6 @@ print(result.content)  # 使用: 乘法运算
 from langchain.prompts import (
 ````
 
-
-<!-- PDF 第 63 页 -->
 
 
 ````
@@ -4545,8 +4417,6 @@ few_shot_prompt = FewShotChatMessagePromptTemplate(
 ````
 
 
-<!-- PDF 第 64 页 -->
-
 
 ````
 20
@@ -4644,8 +4514,6 @@ final_prompt = ChatPromptTemplate.from_messages(
 ````
 
 
-<!-- PDF 第 65 页 -->
-
 
 ````
 23
@@ -4715,8 +4583,6 @@ dotenv.load_dotenv()
 os.environ['OPENAI_API_KEY'] = os.getenv("OPENAI_API_KEY1")
 ````
 
-
-<!-- PDF 第 66 页 -->
 
 
 ````
@@ -4829,8 +4695,6 @@ example_selector = SemanticSimilarityExampleSelector.from_examples(
 ````
 
 
-<!-- PDF 第 67 页 -->
-
 
 ````
 67
@@ -4922,8 +4786,6 @@ embeddings = OpenAIEmbeddings(
 ````
 
 
-<!-- PDF 第 68 页 -->
-
 
 ````
 30
@@ -4996,8 +4858,6 @@ Output:
 之前不会删除它。  
 https://python.langchain.com/api_reference/core/prompts/langchain_core.prompts.pipeline.Pi  
 pelinePromptTemplate.html  
-
-<!-- PDF 第 69 页 -->
 
 举例：  
 
@@ -5085,8 +4945,6 @@ analysis_template = PromptTemplate.from_template("""
 ````
 
 
-<!-- PDF 第 70 页 -->
-
 
 ````
 5
@@ -5172,8 +5030,6 @@ print(my_output)
 步骤：  
 自定义类继承提示词基类模版BasePromptTemplate  
 重写format、format_prompt、from_template方法  
-
-<!-- PDF 第 71 页 -->
 
 举例：  
 
@@ -5270,8 +5126,6 @@ print(formatted)
 
 请回答关于⼈⼯智能的问题：什么是LLM？  
 
-<!-- PDF 第 72 页 -->
-
 
 ### 4.8 从文档中加载Prompt(了解)
 
@@ -5340,8 +5194,6 @@ asset下创建json文件：prompt.json
 
 代码：  
 
-<!-- PDF 第 73 页 -->
-
 
 ````
 1
@@ -5392,8 +5244,6 @@ LLM 的输出时，通过调用另一个 LLM 自动修正错误，并重新尝�
 StrOutputParser 简单地将任何输入转换为字符串。它是一个简单的解析器，从结果中提取content字  
 段  
 举例：将一个对话模型的输出结果，解析为字符串输出  
-
-<!-- PDF 第 74 页 -->
 
 
 ````
@@ -5460,8 +5310,6 @@ content=8今天是个好天。' additional_kwargs={8refusal8: None} response_met
 {8audio8: 0, 8reasoning8: 0}}  
 &lt;class 8str8&gt;  
 今天是个好天。  
-
-<!-- PDF 第 75 页 -->
 
 
 #### ② JSON解析器 JsonOutputParser
@@ -5531,8 +5379,6 @@ adf6-4a53ef8b640c-08 usage_metadata={8input_tokens8: 40, 8output_tokens8: 28,
 {8audio8: 0, 8reasoning8: 0}}  
 &lt;class 8langchain_core.messages.ai.AIMessage8&gt;  
 {8q8: '⼈⼯智能⽤英⽂怎么说？', 8a8: 8Artificial Intelligence8}  
-
-<!-- PDF 第 76 页 -->
 
 举例2：使用指定的JSON格式  
 
@@ -5610,8 +5456,6 @@ XMLOutputParser，将模型的自由文本输出转换为可编程处理的 XML 
 注意：XMLOutputParser 不会直接将模型的输出保持为原始XML字符串，而是会解析XML并转换成  
 Python字典（或类似结构化的数据）。目的是为了方便程序后续处理数据，而不是单纯保留XML格  
 式。  
-
-<!-- PDF 第 77 页 -->
 
 举例1：不使用XMLOutputParser，通过大模型的能力，返回xml格式数据  
 
@@ -5703,8 +5547,6 @@ print(output.content)
 ````
 
 
-<!-- PDF 第 78 页 -->
-
 
 ````
 35
@@ -5794,8 +5636,6 @@ None
 ````
 
 举例3：XMLOutputParser 的使用  
-
-<!-- PDF 第 79 页 -->
 
 
 ````
@@ -5896,8 +5736,6 @@ print(response.content)
 ````
 
 
-<!-- PDF 第 80 页 -->
-
 
 ````
 24
@@ -5987,8 +5825,6 @@ prompt = PromptTemplate(
 ````
 
 
-<!-- PDF 第 81 页 -->
-
 
 ````
 17
@@ -6070,8 +5906,6 @@ chat_prompt = PromptTemplate.from_template(
     "生成5个关于{text}的列表.\n\n{format_instructions}",
 ````
 
-
-<!-- PDF 第 82 页 -->
 
 
 ````
@@ -6169,8 +6003,6 @@ chat_prompt = ChatPromptTemplate.from_messages([
 ````
 
 
-<!-- PDF 第 83 页 -->
-
 
 ````
 35
@@ -6243,8 +6075,6 @@ output_parser = DatetimeOutputParser()
 ````
 
 
-<!-- PDF 第 84 页 -->
-
 
 ````
 15
@@ -6302,8 +6132,6 @@ Ollama官方地址：https://ollama.com
 Ollama项目支持跨平台部署，目前已兼容Mac、Linux和Windows操作系统。特别地对于Windows用  
 户提供了非常直观的预览版。  
 
-<!-- PDF 第 85 页 -->
-
 ![第 85 页配图 1](./images/ch02-017.png)
 
 无论使用哪个操作系统，Ollama项目的安装过程都设计得非常简单。  
@@ -6337,8 +6165,6 @@ ollama run deepseek-r1:7b
 ### 6.4 调用本地私有模型
 
 举例1：  
-
-<!-- PDF 第 86 页 -->
 
 
 ````
@@ -6411,8 +6237,6 @@ chat_prompt = ChatPromptTemplate.from_messages([
 # 格式化变量输入
 ````
 
-
-<!-- PDF 第 87 页 -->
 
 
 ````

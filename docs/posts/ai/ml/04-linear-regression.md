@@ -16,16 +16,10 @@ tag:
 
 线性回归模型、损失函数、梯度下降与正则化。
 
-<!-- more -->
-
-<!-- PDF 第 48 页 -->
-
 
 **第 4 章 线性回归**  
 
 ## 4.1 线性回归简介
-
-<!-- PDF 第 49 页 -->
 
 
 ### 4.1.1 什么是线性回归
@@ -42,8 +36,6 @@ tag:
 
 2）多元线性回归  
 ![第 49 页公式](./images/ch04-004.png)
-
-<!-- PDF 第 50 页 -->
 
 
 ![第 50 页配图](./images/ch04-005.jpg)
@@ -74,8 +66,6 @@ y = [55, 65, 70, 75, 85, 50, 60, 72, 80, 58]
 model = LinearRegression()
 ```
 
-<!-- PDF 第 51 页 -->
-
 
 ```python
 # 模型训练
@@ -95,8 +85,6 @@ print(model.predict([[11]]))
 ### 4.2.1 损失函数
 
 模型的预测值与真实值之间存在误差。  
-<!-- PDF 第 52 页 -->
-
 
 ![第 52 页配图](./images/ch04-007.jpg)
 
@@ -117,8 +105,6 @@ print(model.predict([[11]]))
 - 均方误差是凸函数，存在全局的唯一最小值，平方项又使损失函数处处可  
 导，便于求解最优参数。  
 ![第 52 页公式](./images/ch04-010.png)
-
-<!-- PDF 第 53 页 -->
 
 
 - 若误差服从正态分布，则均方误差对应极大似然估计，是最优的损失函数。  
@@ -144,8 +130,6 @@ print(model.predict([[11]]))
 对于一元线性回归，有  
 ![第 53 页公式](./images/ch04-017.png)
 
-<!-- PDF 第 54 页 -->
-
 
 ![第 54 页公式](./images/ch04-018.png)
 
@@ -158,8 +142,6 @@ print(model.predict([[11]]))
 ![第 54 页公式](./images/ch04-022.png)
 
 ![第 54 页公式](./images/ch04-023.png)
-
-<!-- PDF 第 55 页 -->
 
 
 ![第 55 页公式](./images/ch04-024.png)
@@ -179,8 +161,6 @@ y = [55, 65, 70, 75, 85, 50, 60, 72, 80, 58]
 正规方程法（Normal Equation）是一种用于求解线性回归的解析解的方法。它基于最小  
 二乘法，通过求解矩阵方程来直接获得参数值。  
 将损失函数转换为矩阵形式：  
-<!-- PDF 第 56 页 -->
-
 
 ![第 56 页公式](./images/ch04-027.png)
 
@@ -190,8 +170,6 @@ y = [55, 65, 70, 75, 85, 50, 60, 72, 80, 58]
 
 著增加，此时梯度下降法更为适用。  
 2）API 使用  
-<!-- PDF 第 57 页 -->
-
 
 ```python
 # fit_intercept: 是否计算偏置
@@ -220,8 +198,6 @@ print(model.intercept_)
 
 ![第 57 页公式](./images/ch04-033.png)
 
-<!-- PDF 第 58 页 -->
-
 
 ![第 58 页公式](./images/ch04-034.png)
 
@@ -245,8 +221,6 @@ y = np.array([[55], [65], [70], [75], [85], [50], [60], [72], [80], [58]]) #因�
 beta = np.array([[1], [1]]) # 初始化参数
 n = X.shape[0] # 样本数
 ```
-
-<!-- PDF 第 59 页 -->
 
 
 ```python
@@ -292,8 +266,6 @@ print(model.intercept_)
 
 ### 4.3.1 数据集说明
 
-<!-- PDF 第 60 页 -->
-
 
 Advertising 数据集：https://www.kaggle.com/datasets/tawfikelmetwally/advertising-dataset。  
 - ID：序号  
@@ -332,8 +304,6 @@ normal_equation.fit(x_train, y_train)
 print("正规方程法解得模型系数:", normal_equation.coef_)
 print("正规方程法解得模型偏置:", normal_equation.intercept_)
 ```
-
-<!-- PDF 第 61 页 -->
 
 
 ```python

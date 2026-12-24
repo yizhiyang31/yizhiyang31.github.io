@@ -13,10 +13,6 @@ tag:
 
 # 第05章：Tools
 
-<!-- more -->
-
-<!-- PDF 第 1 页 -->
-
 
 # 第05章：Tools
 
@@ -36,8 +32,6 @@ tag:
 工具是构建智能体的核心要素之一！  
 ![第 1 页配图 2](./images/ch05-002.png)
 
-
-<!-- PDF 第 2 页 -->
 
 
 ### 1.2 工具调用的方式
@@ -124,8 +118,6 @@ model = init_chat_model(
 ```
 
 
-<!-- PDF 第 3 页 -->
-
 
 ```
 1
@@ -180,8 +172,6 @@ AI 想调用工具： [{'name': 'get_weather', 'args': {'city': '北京'}, 'id':
 ![第 3 页配图 1](./images/ch05-003.png)
 
 我们现在编写的LangChain应用对应上图中的AI助手或应用。  
-
-<!-- PDF 第 4 页 -->
 
 
 ### 1.4 从Message流转看工具的调用
@@ -281,8 +271,6 @@ for tool_call in tool_calls:
 33
 ```
 
-
-<!-- PDF 第 5 页 -->
 
 
 ```
@@ -385,8 +373,6 @@ ToolMessage 实例，我们不再需要手动拼接ToolMessage 。
 ```
 
 
-<!-- PDF 第 6 页 -->
-
 
 ```
 6
@@ -438,8 +424,6 @@ tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens':
 
 工具调用流程总结：  
 所以如果真正要大模型根据工具调用结果进行回复，完整的调用流程包括如下四个步骤：  
-
-<!-- PDF 第 7 页 -->
 
 步骤1：模型绑定工具：通过model.bind_tools([...])绑定一个或者多个工具。  
 步骤2：模型生成工具调用请求：用户输入问题，调用模型（比如invoke()）。如果需要调用工具，模  
@@ -516,8 +500,6 @@ rprint(response)
 ```
 
 输出如下  
-
-<!-- PDF 第 8 页 -->
 
 
 ```
@@ -631,8 +613,6 @@ AIMessage(
 ```
 
 
-<!-- PDF 第 9 页 -->
-
 
 ### 2.2 工具描述的各部分详解
 
@@ -720,8 +700,6 @@ elif callable(function):
 ```
 
 
-<!-- PDF 第 10 页 -->
-
 相当于加了@tool修饰的函数走上面的分支，没有加@tool修饰的函数走下面的分支，后者会基于函数定  
 义和docstring生成pydantic模式的描述，然后转换为规范的tool_schema。  
 
@@ -798,8 +776,6 @@ Google 风格docstring 示例：https://www.sphinx-doc.org/en/master/usage/exten
 mple_google.html  
 Python docstring 通用约定：https://peps.python.org/pep-0257/  
 基础用法不必完整阅读规范，只需要按照下面的示例仿写即可。  
-
-<!-- PDF 第 11 页 -->
 
 
 ```
@@ -884,8 +860,6 @@ def tool1(x: str) -> str:
     ...
 ```
 
-
-<!-- PDF 第 12 页 -->
 
 
 ```
@@ -976,8 +950,6 @@ rprint(convert_to_openai_tool(get_weather))
 
 删除了参数类型注解，则工具描述中不包含参数类型说明  
 注意：如果docstring中包含参数说明，则对应的参数必须有类型注解，否则报错  
-
-<!-- PDF 第 13 页 -->
 
 
 ```
@@ -1083,8 +1055,6 @@ rprint(convert_to_openai_tool(get_weather))
 ```
 
 
-<!-- PDF 第 14 页 -->
-
 
 ```
 16
@@ -1182,8 +1152,6 @@ rprint(convert_to_openai_tool(get_weather))
 
 使用@tool 装饰器修饰，可以自动将普通 Python 函数转化为智能体可调用的工具。  
 此方式最直接，代码量极少，非常适合快速验证想法或创建参数简单的工具。  
-
-<!-- PDF 第 15 页 -->
 
 
 ### 3.1 自定义工具描述：description
@@ -1288,8 +1256,6 @@ print(convert_to_openai_tool(get_weather))
 ```
 
 
-<!-- PDF 第 16 页 -->
-
 
 #### 情况2：添加工具描述：description
 
@@ -1391,8 +1357,6 @@ False) -> str:
 11
 ```
 
-
-<!-- PDF 第 17 页 -->
 
 
 ```
@@ -1503,8 +1467,6 @@ False) -> str:
 12
 ```
 
-
-<!-- PDF 第 18 页 -->
 
 
 ```
@@ -1617,8 +1579,6 @@ False) -> str:
 ```
 
 
-<!-- PDF 第 19 页 -->
-
 
 ```
 11
@@ -1719,8 +1679,6 @@ print(convert_to_openai_tool(get_weather))
 
 说明：@tool中参数name_or_callable名称可以省略  
 
-<!-- PDF 第 20 页 -->
-
 
 ```
 1
@@ -1801,8 +1759,6 @@ print(convert_to_openai_tool(get_weather))
 3.3.1.1 pydantic类型的定义  
 ① BaseModel基类  
 通过继承核心基类BaseModel 定义数据模型，从而声明字段结构、类型约束、默认值以0及校验规则。  
-
-<!-- PDF 第 21 页 -->
 
 
 ```
@@ -1892,8 +1848,6 @@ city='北京'
 
 举例2：设置参数的描述信息  
 
-<!-- PDF 第 22 页 -->
-
 每个字段的 description 参数至关重要，它直接影响大模型理解参数含义的能力。  
 
 ```
@@ -1968,8 +1922,6 @@ except Exception as e:
 ```
 
 输出  
-
-<!-- PDF 第 23 页 -->
 
 
 ```
@@ -2071,8 +2023,6 @@ class WeatherInput(BaseModel):
     )
 ```
 
-
-<!-- PDF 第 24 页 -->
 
 
 ```
@@ -2176,8 +2126,6 @@ convert_to_openai_tool(get_weather)
 ```
 
 
-<!-- PDF 第 25 页 -->
-
 
 #### 3.3.2 方式2：使用Json Schema定义
 
@@ -2273,8 +2221,6 @@ weather_schema = {
     "required": ["location", "units", "include_forecast"]
 ```
 
-
-<!-- PDF 第 26 页 -->
 
 
 ```
@@ -2380,8 +2326,6 @@ import os
 ```
 
 
-<!-- PDF 第 27 页 -->
-
 
 ```
 4
@@ -2482,8 +2426,6 @@ for msg in messages:
 
 输出  
 
-<!-- PDF 第 28 页 -->
-
 
 ```
 1
@@ -2579,8 +2521,6 @@ model = init_chat_model(
 from langchain.tools import tool
 ```
 
-
-<!-- PDF 第 29 页 -->
 
 
 ```
@@ -2681,8 +2621,6 @@ Tool Calls:
 get_weather_and_forecast (call_y5vpFccj2DfWSAF6ng5dZOYH)
 ```
 
-
-<!-- PDF 第 30 页 -->
 
 
 ```
@@ -2787,8 +2725,6 @@ def search_news(company: str) -> str:
 36
 ```
 
-
-<!-- PDF 第 31 页 -->
 
 
 ```
@@ -2902,8 +2838,6 @@ while True:
 ```
 
 
-<!-- PDF 第 32 页 -->
-
 
 ```
 95
@@ -3004,8 +2938,6 @@ Name: search_news
 36
 ```
 
-
-<!-- PDF 第 33 页 -->
 
 
 ```
@@ -3108,8 +3040,6 @@ messages.append(response)
 ```
 
 
-<!-- PDF 第 34 页 -->
-
 
 ```
 3
@@ -3211,8 +3141,6 @@ Name: get_news
 ```
 
 
-<!-- PDF 第 35 页 -->
-
 
 ```
 28
@@ -3245,8 +3173,6 @@ Deepseek官方文档
 none ：模型不会调用任何工具。  
 auto ：默认值，模型可以自主决定不调用或调用任意数量的工具。  
 required ：模型必须调用工具，数量不限。  
-
-<!-- PDF 第 36 页 -->
 
 此外，tool_choice 还支持传递any ，等价于required 。  
 
@@ -3331,8 +3257,6 @@ response.pretty_print()
 
 用户要求查询天气，并提供了天气查询工具，但模型不会调用。  
 输出  
-
-<!-- PDF 第 37 页 -->
 
 
 ```
@@ -3433,8 +3357,6 @@ from langchain.messages import HumanMessage
 ```
 
 
-<!-- PDF 第 38 页 -->
-
 
 ```
 3
@@ -3531,8 +3453,6 @@ response.pretty_print()
 
 输出  
 
-<!-- PDF 第 39 页 -->
-
 
 ```
 1
@@ -3626,8 +3546,6 @@ from langchain.messages import HumanMessage
 3
 ```
 
-
-<!-- PDF 第 40 页 -->
 
 
 ```
@@ -3733,8 +3651,6 @@ def get_weather1(city: str) -> str:
 ```
 
 
-<!-- PDF 第 41 页 -->
-
 
 ```
 15
@@ -3836,8 +3752,6 @@ def do_everything(action: str, data: str) -> str:
 ```
 
 
-<!-- PDF 第 42 页 -->
-
 
 ```
     """做各种事情"""
@@ -3927,8 +3841,6 @@ agent = create_agent(
 在大模型应用（如 LangChain）中，网络请求和外部工具调用是最容易掉链子的地方。@retry 就像是  
 一个容错保险。  
 
-<!-- PDF 第 43 页 -->
-
 
 ```
 1
@@ -3997,8 +3909,6 @@ json.dumps()是 Python 标准库 json模块中的函数，用于将 Python 对�
 ensure_ascii=False : 这个参数默认值为 True，表示所有非 ASCII 字符（如中文）会被转换成  
 \uXXXX形式的转义序列。设置为 False后，中文、表情符号等字符就能在 JSON 字符串中正常显  
 示，而不是一堆乱码。  
-
-<!-- PDF 第 44 页 -->
 
 5. 选择同步 vs 异步  
 同步工具：简单场景，CPU 密集型任务  

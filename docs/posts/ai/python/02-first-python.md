@@ -15,8 +15,6 @@ tag:
 
 认识 Python 的起源与特点，完成解释器和 PyCharm 的安装配置，并掌握三种运行 Python 程序的方式。
 
-<!-- more -->
-
 
 ## 1. Python 概述
 

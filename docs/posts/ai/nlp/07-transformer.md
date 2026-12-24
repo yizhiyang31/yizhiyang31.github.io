@@ -16,10 +16,6 @@ tag:
 
 Transformer 的整体结构、自注意力、位置编码与翻译案例。
 
-<!-- more -->
-
-<!-- PDF 第 147 页 -->
-
 
 **第 7 章 Transformer 模型**  
 
@@ -32,8 +28,6 @@ Transformer 的整体结构、自注意力、位置编码与翻译案例。
 力机制直接建模序列中各位置之间的关系。通过这种方式，Transformer 不仅显著提升了训  
 练效率，也增强了模型对长距离依赖的建模能力。  
 ![第 147 页配图](./images/ch07-001.jpg)
-
-<!-- PDF 第 148 页 -->
 
 
 Transformer 的提出对自然语言处理产生了深远影响。在机器翻译任务中，它首次超越  
@@ -62,8 +56,6 @@ RNN。
 任意位置间可直接建立联系，更适合捕捉长距离依赖。因此，它不仅具备替代的可能，也在  
 效率与效果上表现更优。  
 既然如此，是否可以将 Seq2Seq 中的 RNN 结构全部替换为注意力机制呢？  
-<!-- PDF 第 149 页 -->
-
 
 ![第 149 页配图](./images/ch07-002.jpg)
 
@@ -76,8 +68,6 @@ Transformer 模型正是在这一思路下诞生的。它摒弃了传统的循�
 Transformer 的整体结构延续了 Seq2Seq 模型中 “编码器-解码器” 的设计理念，其中，  
 编码器（Encoder）负责对输入序列进行理解和表示，而解码器（Decoder）则根据编码器的  
 输出逐步生成目标序列。  
-<!-- PDF 第 150 页 -->
-
 
 与基于 RNN 的 Seq2Seq 模型一样，Transformer 的解码器采用自回归方式生成目标  
 序列。不同之处在于，每一步的输入是此前已生成的全部词，模型会输出一个与输入长度相  
@@ -96,8 +86,6 @@ Transformer 的整体结构延续了 Seq2Seq 模型中 “编码器-解码器”
 
 Transformer 的编码器用于理解输入序列的语义信息，并生成每个 token 的上下文表示，  
 为解码器生成目标序列提供基础。  
-<!-- PDF 第 151 页 -->
-
 
 ![第 151 页配图](./images/ch07-005.jpg)
 
@@ -107,8 +95,6 @@ Transformer 的编码器用于理解输入序列的语义信息，并生成每�
 每个 Encoder Layer 的主要任务都是对其输入序列进行上下文建模，使每个位置的表示  
 都能融合来自整个序列的全局信息。每个 Encoder Layer 都包含两个子层（sublayer），分别  
 是自注意力子层（Self-Attention Sublayer）和前馈神经网络子层（Feed-Forward Sublayer）。  
-<!-- PDF 第 152 页 -->
-
 
 ![第 152 页配图](./images/ch07-007.jpg)
 
@@ -127,8 +113,6 @@ Transformer 的编码器用于理解输入序列的语义信息，并生成每�
 之所以被称为“自”注意力，是因为模型在计算每个位置的表示时，所参考的信息全部  
 来自同一个输入序列本身，而不是来自另一个序列。  
 1）自注意力计算过程  
-<!-- PDF 第 153 页 -->
-
 
 自注意力的完整计算过程如下：  
 （1）生成 Query、Key、Value 向量  
@@ -151,8 +135,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 
 完成 Query、Key、Value 向量的生成后，模型会使用每个位置的 Query 向量与所有位  
 置的 Key 向量进行相关性评分。  
-<!-- PDF 第 154 页 -->
-
 
 ![第 154 页配图](./images/ch07-012.jpg)
 
@@ -169,8 +151,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 （3）计算注意力权重  
 在得到每个位置与所有位置之间的相关性评分后，模型会使用 softmax 函数进行归一  
 化，确保每个位置对所有位置的关注程度之和为 1，从而形成一个有效的加权分布。  
-<!-- PDF 第 155 页 -->
-
 
 ![第 155 页配图](./images/ch07-015.jpg)
 
@@ -181,8 +161,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 （4）加权汇总生成输出  
 最后，模型会根据注意力权重对所有位置的 Value 向量进行加权求和，得到每个位置  
 融合全局信息后的新表示。  
-<!-- PDF 第 156 页 -->
-
 
 ![第 156 页配图](./images/ch07-017.jpg)
 
@@ -193,8 +171,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 ![第 156 页配图](./images/ch07-019.jpg)
 
 对应原始论文中的：  
-<!-- PDF 第 157 页 -->
-
 
 ![第 157 页公式](./images/ch07-020.png)
 
@@ -214,8 +190,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 多头注意力的计算过程如下：  
 （1）分别计算各头注意力  
 每个 Self-Attention Head 独立计算一套注意力输出。  
-<!-- PDF 第 158 页 -->
-
 
 ![第 158 页配图](./images/ch07-021.jpg)
 
@@ -228,8 +202,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 前馈神经网络（Feed-Forward Network，简称 FFN）是 Transformer 编码器中每个子层  
 的重要组成部分，紧接在多头注意力子层之后。它通过对每个位置的表示进行逐位置、非线  
 性的特征变换，进一步提升模型对复杂语义的建模能力。  
-<!-- PDF 第 159 页 -->
-
 
 ![第 159 页配图](./images/ch07-023.jpg)
 
@@ -245,8 +217,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 其输出都要经过残差连接（Residual Connection）和层归一化（Layer Normalization）处理。  
 这两者是深层神经网络中常用的结构，用于缓解模型训练中的梯度消失、收敛困难等问题，  
 对于 Transformer 能够堆叠多层至关重要。  
-<!-- PDF 第 160 页 -->
-
 
 ![第 160 页配图](./images/ch07-026.jpg)
 
@@ -255,8 +225,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 域被提出，用于缓解深层神经网络中的梯度消失问题。其核心思想是：  
 将子层的输入直接与其输出相加，形成一条跨越子层的“捷径”，其数学形式为：  
 ![第 160 页公式](./images/ch07-027.png)
-
-<!-- PDF 第 161 页 -->
 
 
 ![第 161 页配图](./images/ch07-028.jpg)
@@ -267,8 +235,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 每个子层在残差连接之后都会进行层归一化（Layer Normalization，简称 LayerNorm）。  
 它的主要作用是规范输入序列中每个 token 的特征分布（某个 token 的表示可能在不同维度  
 上有较大数值差异），提升模型训练的稳定性。  
-<!-- PDF 第 162 页 -->
-
 
 ![第 162 页配图](./images/ch07-029.jpg)
 
@@ -285,8 +251,6 @@ Key 向量进行相关性计算，从而得到注意力权重，并据此对对�
 
 （2）标准差计算  
 计算向量各维度的标准差  
-<!-- PDF 第 163 页 -->
-
 
 ![第 163 页公式](./images/ch07-033.png)
 
@@ -310,8 +274,6 @@ Transformer 无法像 RNN 那样天然地捕捉词语之间的顺序关系。换
 Encoding）。该机制为每个词引入一个表示其位置信息的向量，并将其与对应的词向量相加，  
 作为模型输入的一部分。这样一来，模型在处理每个词时，既能获取词义信息，也能感知其  
 在句子中的位置，从而具备对基本语序的理解能力。  
-<!-- PDF 第 164 页 -->
-
 
 ![第 164 页配图](./images/ch07-036.jpg)
 
@@ -329,8 +291,6 @@ Encoding）。该机制为每个词引入一个表示其位置信息的向量，
 
 这种方式虽然使数值范围更平稳，但也引入了一个严重的问题：  
 相同位置的词在不同长度句子中的位置编码不再一致。  
-<!-- PDF 第 165 页 -->
-
 
 ![第 165 页公式](./images/ch07-040.png)
 
@@ -356,8 +316,6 @@ Encoding）。该机制为每个词引入一个表示其位置信息的向量，
 
 Position  
 Encoding.html  
-<!-- PDF 第 166 页 -->
-
 
 ![第 166 页配图](./images/ch07-045.jpg)
 
@@ -379,8 +337,6 @@ Transformer 编码器通过多个结构一致的编码器层堆叠构成，每�
 另外，在这两个子层之后，Transformer 引入了两个关键结构：  
 - 残差连接（Residual Connection）：缓解深层网络中的梯度消失问题；  
 - 层归一化（Layer Normalization）：规范向量分布，提升训练稳定性。  
-<!-- PDF 第 167 页 -->
-
 
 最后，为弥补模型并行结构下缺乏顺序感的缺陷，Transformer 使用基于正余弦函数的  
 位置编码来提供序列中每个词的位置信息。  
@@ -398,8 +354,6 @@ Transformer 解码器的主要功能是：根据编码器的输出，逐步生�
 完成。  
 ![第 167 页配图](./images/ch07-047.jpg)
 
-<!-- PDF 第 168 页 -->
-
 
 编码器也由多个结构相同的解码器层堆叠组成。  
 ![第 168 页配图](./images/ch07-048.jpg)
@@ -412,8 +366,6 @@ Transformer 解码器的主要功能是：根据编码器的输出，逐步生�
 - Masked 自注意力子层（Masked Self Attention）  
 用于建模当前位置与前文词之间的依赖关系。为了在训练时模拟逐词生成的过程，引入  
 遮盖机制（Mask），限制每个位置只能关注它前面的词。  
-<!-- PDF 第 169 页 -->
-
 
 - 编码器-解码器注意力子层（Encoder-Decoder Attention）  
 用于建模当前解码位置与源序列各位置之间的依赖关系。通过注意力机制，模型能够根  
@@ -429,8 +381,6 @@ Transformer 解码器的主要功能是：根据编码器的输出，逐步生�
 中的位置信息，其计算方式与编码器中相同。  
 在输出端，解码器的隐藏向量会送入一个线性变换层（Linear），映射为词表大小的向  
 量，并通过 Softmax 生成一个概率分布，用于预测当前应输出的词。  
-<!-- PDF 第 170 页 -->
-
 
 #### 7.2.4.2 Masked 自注意力子层
 
@@ -451,8 +401,6 @@ Transformer 解码器的主要功能是：根据编码器的输出，逐步生�
 这种方式虽然逻辑合理，但训练效率极低，完全无法利用 Transformer 并行计算的优势。  
 为提升效率，Transformer 采用了并行训练策略：一次性输入完整目标序列，同时预测  
 每个位置的词。如下图所示：  
-<!-- PDF 第 171 页 -->
-
 
 ![第 171 页配图](./images/ch07-053.jpg)
 
@@ -464,8 +412,6 @@ Transformer 解码器的主要功能是：根据编码器的输出，逐步生�
 算注意力时，阻止模型访问当前位置之后的词，只允许它依赖自身及前文的信息。这样，即  
 使在并行训练时，模型也只能像逐词生成一样“看见”它应该看到的内容，从而保持训练与推  
 理阶段的一致性。如下图所示：  
-<!-- PDF 第 172 页 -->
-
 
 ![第 172 页配图](./images/ch07-055.jpg)
 
@@ -477,8 +423,6 @@ Mask 机制的实现非常简单：只需将注意力得分矩阵中当前位置
 自未来位置的信息几乎不会参与计算，从而实现了“当前词只能看到它前面的词”的约束。如  
 下图所示：  
 ![第 172 页配图](./images/ch07-057.jpg)
-
-<!-- PDF 第 173 页 -->
 
 
 #### 7.2.4.3 编码器-解码器注意力子层
@@ -513,8 +457,6 @@ Softmax 层将隐藏表示映射为词表概率分布，从而逐步生成目标
 率分布，逐步生成完整的目标句子。  
 整体来看，Transformer 解码器通过合理设计的多层结构与注意力机制，既保持了训练  
 效率，又满足了生成任务的因果约束，是现代自然语言生成模型的核心组件之一。  
-<!-- PDF 第 174 页 -->
-
 
 解码器完整结构如下图所示：  
 ![第 174 页配图](./images/ch07-058.jpg)
@@ -535,8 +477,6 @@ Transformer 的训练与推理都基于自回归生成机制（Autoregressive Ge
 练效率。  
 
 ### 7.3.2 模型推理
-
-<!-- PDF 第 175 页 -->
 
 
 推理时，每一步都要重新输入整个已生成序列，模型需要基于全量前文重新计算注意力  
@@ -568,8 +508,6 @@ PyTorch 中的 Transformer 模块由以下几个核心类构成：
 实现了 Transformer 编码器结构，由多个编码器层的堆叠而成，用于将输入序列编码为  
 上下文相关的表示。  
 - nn.TransformerDecoder  
-<!-- PDF 第 176 页 -->
-
 
 实现了 Transformer 解码器结构，由多个解码器层堆叠而成，用于基于编码结果逐步生  
 成目标序列。  
@@ -612,8 +550,6 @@ torch.nn.Transformer(d_model=512,
 | dim_feedforward | 2048 | 前馈神经网络中的隐藏层维度，默认是 d_model 的 4<br>倍。 |
 | dropout | 0.1 | Dropout 概率，用于缓解过拟合，作用于注意力层和前<br>馈层。 |
 
-<!-- PDF 第 177 页 -->
-
 
 | batch_first | False | 若设为 True，输入和输出张量的维度格式为<br>(batch_size,seq_len,d_model)；否则为 (seq_len,<br>batch_size,d_model)。推荐设为 True。 |
 | --- | --- | --- |
@@ -651,8 +587,6 @@ nn.Transformer 封装了完整的前向传播逻辑，其 forward() 方法定义
 ![第 177 页配图](./images/ch07-061.jpg)
 
 示例代码如下：  
-<!-- PDF 第 178 页 -->
-
 
 ```
 output = transformer(
@@ -678,8 +612,6 @@ output = transformer(
 
 ![第 178 页配图](./images/ch07-064.jpg)
 
-<!-- PDF 第 179 页 -->
-
 
 | src_key_padding_mask | 用于编码器中的自注意力<br>机制，用以屏蔽源序列中填<br>充（&lt;pad&gt;）的位置，防止<br>模型在计算注意力时关注<br>无意义的内容。其张量形状<br>为 (batch_size,src_len)，其<br>中值为 True 的位置表示<br>应被忽略（即不参与注意力<br>计算）。 |  |
 | --- | --- | --- |
@@ -696,8 +628,6 @@ output = transformer(
 ![第 179 页配图](./images/ch07-065.jpg)
 
 - 输出  
-<!-- PDF 第 180 页 -->
-
 
 | output | 解码器输出的隐藏状态序<br>列，形状为 (batch_size,<br>tgt_len, d_model)。表示目<br>标序列中每个位置的上下<br>文表示，通常会送入线性层<br>和 softmax，用于生成词表<br>上的预测概率。 |  |
 | --- | --- | --- |
@@ -727,8 +657,6 @@ memory = transformer.encoder(
 )
 ```
 
-<!-- PDF 第 181 页 -->
-
 
 假如源序列为：  
 ![第 181 页配图](./images/ch07-070.jpg)
@@ -744,8 +672,6 @@ memory = transformer.encoder(
 ![第 181 页配图](./images/ch07-065.jpg)
 
 - 输出  
-<!-- PDF 第 182 页 -->
-
 
 | memory | 编码器的输出表示，包含每个<br>token 的上下文语义信息，作为<br>解码器的输入。其形状为<br>(batch_size,src_len,d_model)。 |  |
 | --- | --- | --- |
@@ -774,8 +700,6 @@ memory = transformer.encoder(
     src_key_padding_mask=src_pad_mask
 ```
 
-<!-- PDF 第 183 页 -->
-
 
 ```
 )
@@ -799,8 +723,6 @@ output = transformer.decoder(
 
 ![第 183 页配图](./images/ch07-064.jpg)
 
-<!-- PDF 第 184 页 -->
-
 
 | memory | 编码器的输出表示，包含源<br>序列每个 token 的上下文语<br>义信息，作为解码器的输入。<br>其 形 状 为 (batch_size,<br>src_len,d_model)。 |  |
 | --- | --- | --- |
@@ -817,8 +739,6 @@ output = transformer.decoder(
 ![第 184 页配图](./images/ch07-065.jpg)
 
 - 输出  
-<!-- PDF 第 185 页 -->
-
 
 | output | 解码器输出的隐藏状态序<br>列，形状为 (batch_size,<br>tgt_len, d_model)。表示目<br>标序列中每个位置的上下<br>文表示，通常会送入线性层<br>和 softmax，用于生成词表<br>上的预测概率。 |  |
 | --- | --- | --- |
@@ -845,8 +765,6 @@ Transformer 的输入。
 ### 7.5.3 需求实现
 
 1）项目结构  
-<!-- PDF 第 186 页 -->
-
 
 ![第 186 页配图](./images/ch07-073.jpg)
 
@@ -871,8 +789,6 @@ def process():
         names=['en', 'zh']
     )
 ```
-
-<!-- PDF 第 187 页 -->
 
 
 ```python
@@ -913,8 +829,6 @@ if __name__ == '__main__':
     process()
 ```
 
-<!-- PDF 第 188 页 -->
-
 
 （2）自定义分词器  
 ```xml
@@ -953,8 +867,6 @@ cls.eos_token] + list(unique_words)
         with open(vocab_file, 'w', encoding='utf-8') as f:
             for word in vocab_list:
 ```
-
-<!-- PDF 第 189 页 -->
 
 
 ```python
@@ -996,8 +908,6 @@ class EnglishTokenizer(BaseTokenizer):
     @staticmethod
 ```
 
-<!-- PDF 第 190 页 -->
-
 
 ```python
     def tokenize(sentence):
@@ -1037,8 +947,6 @@ lines=True).to_dict(orient='records')
         :return: (input_tensor, target_tensor)
         """
 ```
-
-<!-- PDF 第 191 页 -->
 
 
 ```python
@@ -1080,8 +988,6 @@ class PositionEncoding(nn.Module):
 dtype=torch.float).unsqueeze(1) # pos.shape: (max_len, 1)
 ```
 
-<!-- PDF 第 192 页 -->
-
 
 ```python
         _2i = torch.arange(0, self.d_model, step=2, dtype=torch.float) #
@@ -1119,8 +1025,6 @@ ECODER_LAYERS,
         self.linear = nn.Linear(config.DIM_MODEL, en_vocab_size)
     def encode(self, src, src_pad_mask):
 ```
-
-<!-- PDF 第 193 页 -->
 
 
 ```python
@@ -1161,8 +1065,6 @@ def train_one_epoch(dataloader, model, loss_function, optimizer, device):
     total_loss = 0
 ```
 
-<!-- PDF 第 194 页 -->
-
 
 ```python
     for src, tgt in tqdm(dataloader, desc='训练'):
@@ -1196,8 +1098,6 @@ def train():
         en_tokenizer.vocab_size,
         zh_tokenizer.pad_token_index,
 ```
-
-<!-- PDF 第 195 页 -->
 
 
 ```python
@@ -1237,8 +1137,6 @@ def predict_batch(input_tensor, model, en_tokenizer, device):
     """
     批量生成翻译结果。
 ```
-
-<!-- PDF 第 196 页 -->
 
 
 ```python
@@ -1280,8 +1178,6 @@ en_tokenizer.eos_token_index:
             break
 ```
 
-<!-- PDF 第 197 页 -->
-
 
 ```python
             decoder_input = torch.cat([decoder_input,
@@ -1320,8 +1216,6 @@ def run_predict():
         en_padding_index=en_tokenizer.pad_token_index
     ).to(device)
 ```
-
-<!-- PDF 第 198 页 -->
 
 
 ```python
@@ -1362,8 +1256,6 @@ zh_tokenizer.eos_token_index, zh_tokenizer.sos_token_index]
         tgt = tgt.tolist()
 ```
 
-<!-- PDF 第 199 页 -->
-
 
 ```python
         predict_indexes = predict_batch(src, model, en_tokenizer, device)
@@ -1401,8 +1293,6 @@ if __name__ == '__main__':
 ```
 # config.py
 ```
-
-<!-- PDF 第 200 页 -->
 
 
 ```python
