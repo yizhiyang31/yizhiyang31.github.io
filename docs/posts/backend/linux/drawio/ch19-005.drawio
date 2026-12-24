@@ -1,0 +1,76 @@
+<mxfile host="localhost">
+  <diagram id="s2t3weel-96z5" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="430" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="360" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#E2E8F0;strokeColor=#CBD5E1;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="34" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#EF4444;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="30" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#FBBF24;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="44" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#10B981;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="58" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;align=center;verticalAlign=middle;fontSize=11;fontColor=#334155;whiteSpace=wrap;html=1;" value="Ubuntu 镜像使用帮助 - 清华大学开源软件镜像站" vertex="1">
+          <mxGeometry height="28" width="320" x="90" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=2;align=left;verticalAlign=middle;fontSize=11;fontFamily=Courier New;fontColor=#0F172A;spacingLeft=10;whiteSpace=wrap;html=1;" value="https://mirrors.tuna.tsinghua.edu.cn/help/ubuntu/" vertex="1">
+          <mxGeometry height="24" width="520" x="94" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="text;align=left;verticalAlign=middle;fontSize=18;fontStyle=1;fontColor=#0F172A;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="Ubuntu 镜像使用帮助" vertex="1">
+          <mxGeometry height="32" width="460" x="40" y="98" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacing=0;whiteSpace=wrap;html=1;" value="Ubuntu 的软件源配置文件是 /etc/apt/sources.list。将系统自带的该文件做个备份，将该文件替换为下面内容，即可使用 TUNA 的软件源镜像。" vertex="1">
+          <mxGeometry height="44" width="700" x="40" y="136" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#0F172A;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="选择你的ubuntu版本：" vertex="1">
+          <mxGeometry height="22" width="260" x="40" y="186" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=2;align=left;verticalAlign=middle;fontSize=12;fontFamily=Courier New;fontColor=#0F172A;spacingLeft=14;whiteSpace=wrap;html=1;" value="16.04 LTS" vertex="1">
+          <mxGeometry height="30" width="300" x="40" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#DC2626;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="选择对应的 Linux 版本 16.04" vertex="1">
+          <mxGeometry height="30" width="360" x="360" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#3B82F6;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="118" width="700" x="40" y="246" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=14;whiteSpace=wrap;html=1;" value="12.04 LTS" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=14;whiteSpace=wrap;html=1;" value="14.04 LTS" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="268" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#FFFFFF;fontStyle=1;fillColor=#2563EB;whiteSpace=wrap;html=1;" value="16.04 LTS" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="286" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=14;whiteSpace=wrap;html=1;" value="15.04" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="304" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=14;whiteSpace=wrap;html=1;" value="15.10" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=14;whiteSpace=wrap;html=1;" value="16.10" vertex="1">
+          <mxGeometry height="18" width="700" x="40" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="32" width="748" x="16" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="选择 Ubuntu 16.04 LTS 后，将页面给出的 sources.list 内容替换系统默认源即可使用清华 TUNA 镜像" vertex="1">
+          <mxGeometry height="32" width="748" x="16" y="386" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

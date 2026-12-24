@@ -1,0 +1,61 @@
+<mxfile host="localhost">
+  <diagram id="1mxl9flc-hy4u" name="Page-1">
+    <mxGraphModel dx="1886" dy="767" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="312" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="Shell 在 Linux 系统中的位置（命令行解释器）" vertex="1">
+          <mxGeometry height="24" width="620" x="16" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FCE7F3;strokeColor=#EC4899;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="210" width="460" x="40" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#FBCFE8;strokeColor=#EC4899;fontColor=#9D174D;whiteSpace=wrap;html=1;" value="外层应用程序" vertex="1">
+          <mxGeometry height="28" width="460" x="40" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="150" width="380" x="80" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#BBF7D0;strokeColor=#16A34A;fontColor=#166534;whiteSpace=wrap;html=1;" value="Shell 解释器" vertex="1">
+          <mxGeometry height="28" width="380" x="80" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#E2E8F0;strokeColor=#64748B;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="90" width="300" x="120" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#CBD5E1;strokeColor=#64748B;fontColor=#334155;whiteSpace=wrap;html=1;" value="内核" vertex="1">
+          <mxGeometry height="28" width="300" x="120" y="132" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#FEF9C3;strokeColor=#EAB308;fontColor=#854D0E;whiteSpace=wrap;html=1;" value="硬件" vertex="1">
+          <mxGeometry height="34" width="220" x="160" y="174" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F1F5F9;strokeColor=#CBD5E1;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="210" width="236" x="524" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#E2E8F0;strokeColor=#CBD5E1;fontColor=#334155;whiteSpace=wrap;html=1;" value="各层职责" vertex="1">
+          <mxGeometry height="28" width="236" x="524" y="52" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#E2E8F0;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;whiteSpace=wrap;html=1;" value="外层应用程序：用户运行的各类程序" vertex="1">
+          <mxGeometry height="36" width="212" x="536" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#E2E8F0;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;whiteSpace=wrap;html=1;" value="Shell：接收命令并向内核发送请求" vertex="1">
+          <mxGeometry height="36" width="212" x="536" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#E2E8F0;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;whiteSpace=wrap;html=1;" value="内核：管理进程、内存与设备" vertex="1">
+          <mxGeometry height="36" width="212" x="536" y="176" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#E2E8F0;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;spacingLeft=10;whiteSpace=wrap;html=1;" value="硬件：CPU、内存、磁盘等" vertex="1">
+          <mxGeometry height="36" width="212" x="536" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="748" x="16" y="276" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="Shell 是命令行解释器：用户通过 Shell 启动、挂起、停止程序，或编写脚本交由内核执行" vertex="1">
+          <mxGeometry height="28" width="748" x="16" y="276" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

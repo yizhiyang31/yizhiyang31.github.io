@@ -1,0 +1,64 @@
+<mxfile host="localhost">
+  <diagram id="qrxxp6k7-y6bd" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="288" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="216" width="756" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="26" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="40" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="54" y="22" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="yum install firefox  —  安装完成（终端提示「完毕！」）" vertex="1">
+          <mxGeometry height="16" width="520" x="74" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;fontStyle=1;whiteSpace=wrap;html=1;" value="已安装：" vertex="1">
+          <mxGeometry height="20" width="160" x="26" y="46" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;fontColor=#F8FAFC;fontStyle=1;fontSize=12;whiteSpace=wrap;html=1;" value="  firefox.x86_64 0:52.7.0-1.el6.centos" vertex="1">
+          <mxGeometry height="22" width="480" x="26" y="68" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fillColor=none;strokeColor=#10B981;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="330" x="22" y="64" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#FBBF24;fontStyle=1;whiteSpace=wrap;html=1;" value="作为依赖被升级：" vertex="1">
+          <mxGeometry height="20" width="220" x="26" y="102" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;fontColor=#E2E8F0;fontSize=10;whiteSpace=wrap;html=1;" value="  nssr.x86_64 0:4.13.1-1.el6            nss.x86_64 0:3.28.4-4.el6_9" vertex="1">
+          <mxGeometry height="18" width="720" x="26" y="124" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;fontColor=#E2E8F0;fontSize=10;whiteSpace=wrap;html=1;" value="  nss-sysinit.x86_64 0:3.28.4-4.el6_9   nss-tools.x86_64 0:3.28.4-4.el6_9" vertex="1">
+          <mxGeometry height="18" width="720" x="26" y="144" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;fontColor=#E2E8F0;fontSize=10;whiteSpace=wrap;html=1;" value="  nss-util.x86_64 0:3.28.4-1.el6_9" vertex="1">
+          <mxGeometry height="18" width="420" x="26" y="164" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;fontStyle=1;fontSize=12;whiteSpace=wrap;html=1;" value="完毕！" vertex="1">
+          <mxGeometry height="22" width="76" x="30" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=#10B981;strokeWidth=1.5;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="72" x="24" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;whiteSpace=wrap;html=1;" value="[root@hadoop1 opt]#" vertex="1">
+          <mxGeometry height="22" width="220" x="118" y="192" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="36" width="756" x="12" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="安装成功标志：终端输出「完毕！」；yum 自动安装 firefox.x86_64 并升级 nss 等依赖包" vertex="1">
+          <mxGeometry height="36" width="756" x="12" y="240" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

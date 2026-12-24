@@ -1,0 +1,46 @@
+<mxfile host="localhost">
+  <diagram id="mfly86gd-nqct" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="260" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="228" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#E2E8F0;strokeColor=#CBD5E1;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="34" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#EF4444;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="30" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#FBBF24;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="44" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#10B981;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="58" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;align=center;verticalAlign=middle;fontSize=11;fontColor=#334155;whiteSpace=wrap;html=1;" value="demo/hello.jsp" vertex="1">
+          <mxGeometry height="28" width="190" x="90" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=14;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="←   →   ⟳" vertex="1">
+          <mxGeometry height="28" width="70" x="18" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=2;align=left;verticalAlign=middle;fontSize=12;fontFamily=Courier New;fontColor=#0F172A;spacingLeft=10;whiteSpace=wrap;html=1;" value="192.168.184.130:8080/demo/hello.jsp" vertex="1">
+          <mxGeometry height="24" width="480" x="94" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fontSize=28;fontStyle=1;fontColor=#0F172A;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="hello from Linux" vertex="1">
+          <mxGeometry height="48" width="480" x="40" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="36" width="700" x="40" y="178" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="JSP 页面由部署在 Linux 上的 Tomcat 执行，浏览器输出 hello from Linux 即表示 Web 应用运行正常" vertex="1">
+          <mxGeometry height="36" width="700" x="40" y="178" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

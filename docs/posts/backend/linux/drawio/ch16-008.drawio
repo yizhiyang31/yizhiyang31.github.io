@@ -1,0 +1,142 @@
+<mxfile host="localhost">
+  <diagram id="4jnah3vy-bzay" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="405" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#0F172A;strokeColor=#334155;strokeWidth=2;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="116" width="756" x="12" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="shape=ellipse;fillColor=#EF4444;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="26" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;fillColor=#FBBF24;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;fillColor=#10B981;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="54" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="fillColor=none;strokeColor=none;fontColor=#94A3B8;fontSize=11;align=left;verticalAlign=middle;spacing=0;whiteSpace=wrap;html=1;" value="Tomcat bin 目录 — 解压后的脚本与文件列表" vertex="1">
+          <mxGeometry height="16" width="460" x="74" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;whiteSpace=wrap;html=1;" value="[root@hadoop101 opt]#" vertex="1">
+          <mxGeometry height="20" width="160" x="26" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#F8FAFC;fontStyle=1;whiteSpace=wrap;html=1;" value="cd apache-tomcat-7.0.70/bin/" vertex="1">
+          <mxGeometry height="20" width="300" x="186" y="44" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="290" x="180" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;whiteSpace=wrap;html=1;" value="[root@hadoop101 bin]# pwd" vertex="1">
+          <mxGeometry height="20" width="230" x="26" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#E2E8F0;whiteSpace=wrap;html=1;" value="/opt/apache-tomcat-7.0.70/bin" vertex="1">
+          <mxGeometry height="20" width="280" x="258" y="72" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="fillColor=none;strokeColor=none;fontFamily=Courier New;fontSize=11;align=left;verticalAlign=middle;spacing=0;fontColor=#4ADE80;fontStyle=1;whiteSpace=wrap;html=1;" value="[root@hadoop101 bin]# ls" vertex="1">
+          <mxGeometry height="20" width="220" x="30" y="96" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=#EF4444;strokeWidth=2;rounded=1;absoluteArcSize=1;arcSize=4;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="180" x="24" y="92" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="130" width="370" x="12" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;spacingLeft=10;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;whiteSpace=wrap;html=1;" value="核心启停脚本" vertex="1">
+          <mxGeometry height="24" width="370" x="12" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="catalina.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="catalina.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="catalina-tasks.xml" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="startup.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="startup.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="shutdown.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="204" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="shutdown.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="204" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="130" width="370" x="398" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;spacingLeft=10;fillColor=#FDE68A;strokeColor=#F59E0B;fontColor=#92400E;whiteSpace=wrap;html=1;" value="配置 / 检测 / 守护脚本" vertex="1">
+          <mxGeometry height="24" width="370" x="398" y="140" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="configtest.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="412" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="configtest.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="412" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="setclasspath.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="412" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="setclasspath.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="412" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="daemon.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="590" y="170" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="digest.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="590" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="32" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="digest.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="590" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="33" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F3E8FF;strokeColor=#A855F7;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="115" width="370" x="12" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="34" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;spacingLeft=10;fillColor=#E9D5FF;strokeColor=#A855F7;fontColor=#6B21A8;whiteSpace=wrap;html=1;" value="工具脚本" vertex="1">
+          <mxGeometry height="24" width="370" x="12" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="35" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="tool-wrapper.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="36" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="tool-wrapper.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="26" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="37" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="version.sh" vertex="1">
+          <mxGeometry height="16" width="160" x="204" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="38" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="version.bat" vertex="1">
+          <mxGeometry height="16" width="160" x="204" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="39" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="115" width="370" x="398" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="40" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;spacingLeft=10;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#166534;whiteSpace=wrap;html=1;" value="JAR 包与压缩包" vertex="1">
+          <mxGeometry height="24" width="370" x="398" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="41" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="bootstrap.jar" vertex="1">
+          <mxGeometry height="16" width="180" x="412" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="42" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="tomcat-juli.jar" vertex="1">
+          <mxGeometry height="16" width="180" x="412" y="326" as="geometry" />
+        </mxCell>
+        <mxCell id="43" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="commons-daemon.jar" vertex="1">
+          <mxGeometry height="16" width="180" x="412" y="344" as="geometry" />
+        </mxCell>
+        <mxCell id="44" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="commons-daemon-native.tar.gz" vertex="1">
+          <mxGeometry height="16" width="180" x="590" y="308" as="geometry" />
+        </mxCell>
+        <mxCell id="45" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#334155;spacingLeft=0;whiteSpace=wrap;html=1;" value="tomcat-native.tar.gz" vertex="1">
+          <mxGeometry height="16" width="180" x="590" y="326" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

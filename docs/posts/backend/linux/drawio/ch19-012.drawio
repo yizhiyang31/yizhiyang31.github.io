@@ -1,0 +1,76 @@
+<mxfile host="localhost">
+  <diagram id="q22fg6jq-daet" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="348" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#1E293B;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="SSH 远程登录原理：客户端通过 22 端口连接服务端 sshd" vertex="1">
+          <mxGeometry height="24" width="720" x="16" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="220" width="220" x="24" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#DBEAFE;strokeColor=#3B82F6;fontColor=#1E3A8A;whiteSpace=wrap;html=1;" value="Windows 客户机" vertex="1">
+          <mxGeometry height="28" width="220" x="24" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="text;align=left;verticalAlign=middle;fontSize=12;fontStyle=1;fontColor=#1E3A8A;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="XShell 5 / Xftp 5" vertex="1">
+          <mxGeometry height="24" width="220" x="24" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="Secure Shell（SSH）客户端" vertex="1">
+          <mxGeometry height="24" width="220" x="24" y="134" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontFamily=Courier New;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="ssh 用户名@IP" vertex="1">
+          <mxGeometry height="24" width="220" x="24" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#64748B;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="输入用户名与密码登录" vertex="1">
+          <mxGeometry height="24" width="220" x="24" y="206" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="120" width="366" x="390" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontSize=12;fontStyle=1;fillColor=#DCFCE7;strokeColor=#16A34A;fontColor=#166534;whiteSpace=wrap;html=1;" value="Linux 服务器（Ubuntu）" vertex="1">
+          <mxGeometry height="28" width="366" x="390" y="56" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#166534;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="默认未安装 sshd，22 端口无监听" vertex="1">
+          <mxGeometry height="24" width="366" x="390" y="94" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="安装 openssh-server 并启动 sshd 后，监听 22 端口" vertex="1">
+          <mxGeometry height="24" width="366" x="390" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#334155;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="提供加密的远程登录会话与文件传输" vertex="1">
+          <mxGeometry height="24" width="366" x="390" y="146" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#166534;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="SSH 连接（端口 22）" vertex="1">
+          <mxGeometry height="22" width="136" x="248" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="16" edge="1" parent="1" source="4" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#16A34A;strokeWidth=3;exitX=1;exitY=0.5;entryX=0;entryY=0.5;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="78" width="366" x="390" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;align=center;verticalAlign=middle;fontStyle=1;fillColor=#FDE68A;strokeColor=#F59E0B;fontColor=#92400E;fontSize=11;whiteSpace=wrap;html=1;" value="Linux 主机（Ubuntu）" vertex="1">
+          <mxGeometry height="26" width="366" x="390" y="224" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontColor=#92400E;fillColor=none;strokeColor=none;spacingLeft=14;whiteSpace=wrap;html=1;" value="安装 openssh-server 后也可用 ssh 用户名@IP 登录其他 Linux 主机；大数据集群管理常用" vertex="1">
+          <mxGeometry height="46" width="366" x="390" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="17" style="edgeStyle=none;endArrow=block;endFill=1;strokeColor=#16A34A;strokeWidth=3;exitX=0.5;exitY=0;entryX=0.5;entryY=1;html=1;" target="10">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="text;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#166534;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="ssh 远程登录" vertex="1">
+          <mxGeometry height="22" width="100" x="592" y="188" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="28" width="748" x="16" y="312" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="Ubuntu 默认无 sshd，需 sudo apt-get install openssh-server 并 service sshd restart 启动服务后方可远程登录" vertex="1">
+          <mxGeometry height="28" width="748" x="16" y="312" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

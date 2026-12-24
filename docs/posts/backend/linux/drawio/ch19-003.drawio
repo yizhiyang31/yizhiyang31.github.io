@@ -1,0 +1,100 @@
+<mxfile host="localhost">
+  <diagram id="i4hd3w5t-lxnm" name="Page-1">
+    <mxGraphModel dx="645" dy="687" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" parent="1" style="rounded=0;fillColor=#F8FAFC;strokeColor=none;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="430" width="780" as="geometry" />
+        </mxCell>
+        <mxCell id="3" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1.5;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="360" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="4" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=5;fillColor=#E2E8F0;strokeColor=#CBD5E1;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="34" width="748" x="16" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="5" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#EF4444;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="30" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="6" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#FBBF24;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="44" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="7" parent="1" style="shape=ellipse;strokeColor=none;fillColor=#10B981;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="8" width="8" x="58" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="8" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#CBD5E1;align=center;verticalAlign=middle;fontSize=11;fontColor=#334155;whiteSpace=wrap;html=1;" value="清华大学开源软件镜像站" vertex="1">
+          <mxGeometry height="28" width="200" x="90" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="9" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=4;fillColor=#FFFFFF;strokeColor=#EF4444;strokeWidth=2;align=left;verticalAlign=middle;fontSize=11;fontFamily=Courier New;fontColor=#0F172A;spacingLeft=10;whiteSpace=wrap;html=1;" value="https://mirrors.tuna.tsinghua.edu.cn" vertex="1">
+          <mxGeometry height="24" width="470" x="94" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="10" parent="1" style="shape=ellipse;fillColor=#0EA5E9;strokeColor=none;align=center;verticalAlign=middle;fontSize=10;fontStyle=1;fontColor=#FFFFFF;whiteSpace=wrap;html=1;" value="TUNA" vertex="1">
+          <mxGeometry height="28" width="52" x="40" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="11" parent="1" style="text;align=left;verticalAlign=middle;fontSize=16;fontStyle=1;fontColor=#0F172A;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="清华大学开源软件镜像站" vertex="1">
+          <mxGeometry height="28" width="420" x="104" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="12" parent="1" style="text;align=left;verticalAlign=middle;fontSize=14;fontStyle=1;fontColor=#0F172A;fillColor=none;strokeColor=none;whiteSpace=wrap;html=1;" value="镜像列表" vertex="1">
+          <mxGeometry height="26" width="240" x="40" y="138" as="geometry" />
+        </mxCell>
+        <mxCell id="13" parent="1" style="rounded=0;fillColor=#F1F5F9;strokeColor=#E2E8F0;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="24" width="700" x="40" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="14" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontStyle=1;fontColor=#475569;whiteSpace=wrap;html=1;" value="Name" vertex="1">
+          <mxGeometry height="24" width="300" x="40" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="15" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontStyle=1;fontColor=#475569;whiteSpace=wrap;html=1;" value="Last Update" vertex="1">
+          <mxGeometry height="24" width="260" x="440" y="168" as="geometry" />
+        </mxCell>
+        <mxCell id="16" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="AOSP" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="17" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="2018-01-09 20:15" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="194" as="geometry" />
+        </mxCell>
+        <mxCell id="18" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="AUR" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="19" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="-" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="218" as="geometry" />
+        </mxCell>
+        <mxCell id="20" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="CRAN" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="21" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="2018-01-09 19:48" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="242" as="geometry" />
+        </mxCell>
+        <mxCell id="22" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="CTAN" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="23" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="2018-01-09 23:11" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="266" as="geometry" />
+        </mxCell>
+        <mxCell id="24" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="CocoaPods" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="25" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="2018-01-09 20:31" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="26" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#0284C7;fontStyle=1;whiteSpace=wrap;html=1;" value="ELK" vertex="1">
+          <mxGeometry height="22" width="300" x="40" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="27" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=10;fontFamily=Courier New;fontColor=#64748B;spacingLeft=14;whiteSpace=wrap;html=1;" value="2018-01-09 14:27" vertex="1">
+          <mxGeometry height="22" width="260" x="440" y="314" as="geometry" />
+        </mxCell>
+        <mxCell id="28" parent="1" style="rounded=0;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="24" width="700" x="40" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="29" parent="1" style="fillColor=none;strokeColor=none;align=left;verticalAlign=middle;fontSize=11;spacingLeft=14;fontColor=#1D4ED8;fontStyle=1;whiteSpace=wrap;html=1;" value="ubuntu  （进入 Ubuntu 镜像使用帮助）" vertex="1">
+          <mxGeometry height="24" width="400" x="40" y="338" as="geometry" />
+        </mxCell>
+        <mxCell id="30" parent="1" style="rounded=1;absoluteArcSize=1;arcSize=6;fillColor=#EFF6FF;strokeColor=#BFDBFE;whiteSpace=wrap;html=1;" vertex="1">
+          <mxGeometry height="32" width="748" x="16" y="386" as="geometry" />
+        </mxCell>
+        <mxCell id="31" parent="1" style="text;align=left;verticalAlign=middle;fontSize=11;fontStyle=1;fontColor=#1D4ED8;fillColor=none;strokeColor=none;spacingLeft=12;whiteSpace=wrap;html=1;" value="国内镜像源：访问 https://mirrors.tuna.tsinghua.edu.cn/，在镜像列表中找到 ubuntu 进入使用帮助" vertex="1">
+          <mxGeometry height="32" width="748" x="16" y="386" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
