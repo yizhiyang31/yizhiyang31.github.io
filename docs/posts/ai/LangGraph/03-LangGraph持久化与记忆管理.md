@@ -146,7 +146,7 @@
 
 启用可恢复执行通常需要两步：
 
-1. 在编译图时传入检查点存储器对象 **`checkpointer`** 
+1. 在编译图时传入检查点存储器对象 **`checkpointer`**
 2. 在调用图时传递带有 **`thread_id`** 的配置对象
 
 底层的持久化机制会按照 **`thread_id`** 将运行时检查点记录在编译时传入的 **`checkpointer`** 中。
@@ -459,8 +459,8 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer:
 
 因此，**`PostgresSaver`** 和 **`InMemorySaver`** 的关键区别在于：
 
-* **`InMemorySaver`**：状态保存在当前进程内存中，进程结束或对象重建后丢失。
-* **`PostgresSaver`**：状态保存在 **`PostgreSQL`** 中，只要数据库记录存在，程序重启后仍可读取。
+- **`InMemorySaver`**：状态保存在当前进程内存中，进程结束或对象重建后丢失。
+- **`PostgresSaver`**：状态保存在 **`PostgreSQL`** 中，只要数据库记录存在，程序重启后仍可读取。
 
 所以，基于数据库的 **`Checkpointer`** 可靠性更高、更适合需要长期保存会话状态的场景。
 
@@ -603,8 +603,8 @@ durability="sync"
 
 本节主要介绍两个常用方法：
 
-* **`graph.get_state_history(config)`**：查看指定会话的完整历史检查点。
-* **`graph.get_state(config)`**：查看指定会话的**最新**检查点，或者查看某个**指定** **`checkpoint_id`** 对应的检查点。
+- **`graph.get_state_history(config)`**：查看指定会话的完整历史检查点。
+- **`graph.get_state(config)`**：查看指定会话的**最新**检查点，或者查看某个**指定** **`checkpoint_id`** 对应的检查点。
 
 ### 6.4.1. 查看完整历史检查点列表
 
@@ -942,7 +942,7 @@ res: {} {'final_output': '关于 猫咪 的七言绝句：\n《戏猫》\n狸奴
 - **`next`**：从该检查点继续执行时，下一步将要执行的节点，即归属于下一个超步的节点
 
 - **`config`**：当前检查点配置。常见结构如下：
-  
+
     ```json
     {
         "configurable": {
@@ -952,17 +952,17 @@ res: {} {'final_output': '关于 猫咪 的七言绝句：\n《戏猫》\n狸奴
         }
     }
     ```
-  
+
   其中
-  
-  - **`configurable`**：用于记录检查点的可配置信息，可能包含用户自定义字段，它一定包含以下三个字段：
-  
-    - **`thread_id`**：会话唯一标识
-    - **`checkpoint_ns`**：检查点命名空间。根图的命名空间通常为空字符串 **`""`**；子图会使用非空命名空间。
-    - **`checkpoint_id`**：检查点唯一标识
-  
+
+- **`configurable`**：用于记录检查点的可配置信息，可能包含用户自定义字段，它一定包含以下三个字段：
+
+- **`thread_id`**：会话唯一标识
+- **`checkpoint_ns`**：检查点命名空间。根图的命名空间通常为空字符串 **`""`**；子图会使用非空命名空间。
+- **`checkpoint_id`**：检查点唯一标识
+
     这三个字段可以唯一标识一条检查点记录，在大多数检查点存储器实现中，写入检查点后端时都会将它们作为检查点的**唯一键**
-  
+
 - **`metadata`**：检查点元数据，本节只需要关注 **`step`** 字段，后者是当前检查点对应的超步编号
 
 - **`created_at`**：检查点创建时间
@@ -1054,7 +1054,7 @@ Step 2 → Step 1 → Step 0 → Step -1
    这是图计算循环的第三个检查点，同样 **`metadata["source"] == "loop"`**
 
    此时，**`node_output`** 已经执行完成，最终输出也已经写入状态，因此：
-   
+
    ```python
    values={
        "topic": "猫咪",
@@ -1065,7 +1065,7 @@ Step 2 → Step 1 → Step 0 → Step -1
    ```
 
    此时，图已经执行结束，所以：
-   
+
    ```python
    next=()
    ```
@@ -1099,21 +1099,21 @@ PregelTask(
 
 这看起来像是“上一个检查点中提前保存了下一个超步的执行结果”。实际上：
 
-* 完整的检查点（主检查点）是在超步末尾保存的
+- 完整的检查点（主检查点）是在超步末尾保存的
 
-* 但在一个超步内部，**`LangGraph`** 还会记录节点级别的计算结果
+- 但在一个超步内部，**`LangGraph`** 还会记录节点级别的计算结果
 
-* **`checkpoint["id"]`** 会在保存主检查点前由 **`create_checkpoint()`** 推进为新的 **`ID`**，然后用这个 **`ID`** 写入主检查点（假设当前超步为 **`S1`**）。下一轮（超步为 **`S2`**）计算循环中，任务执行完毕后的中间结果会用相同的 **`ID`** 写入。
+- **`checkpoint["id"]`** 会在保存主检查点前由 **`create_checkpoint()`** 推进为新的 **`ID`**，然后用这个 **`ID`** 写入主检查点（假设当前超步为 **`S1`**）。下一轮（超步为 **`S2`**）计算循环中，任务执行完毕后的中间结果会用相同的 **`ID`** 写入。
 
   因此，下一轮（超步为 **`S2`**）任务的计算结果绑定到了“当前超步（超步为 **`S1`**）的主检查点”。
 
-* 从检查点后端检索时，会按照 **`checkpoint_id`** 将主检查点和中间结果组织起来
+- 从检查点后端检索时，会按照 **`checkpoint_id`** 将主检查点和中间结果组织起来
 
-* 因此，检索到的历史检查点列表中，主检查点（超步为 **`S1`**）和下一个超步（超步为 **`S2`**）的中间结果会被放在同一个 **`StateSnapshot`** 中
+- 因此，检索到的历史检查点列表中，主检查点（超步为 **`S1`**）和下一个超步（超步为 **`S2`**）的中间结果会被放在同一个 **`StateSnapshot`** 中
 
-* 如果同一个超步里有多个并行任务，其中部分任务已经成功，另一个任务失败，那么成功任务的结果可以被保存下来；
+- 如果同一个超步里有多个并行任务，其中部分任务已经成功，另一个任务失败，那么成功任务的结果可以被保存下来；
 
-* 后续恢复时，**`LangGraph`** 可以复用这些已成功任务的结果，避免重复执行已经成功的节点。
+- 后续恢复时，**`LangGraph`** 可以复用这些已成功任务的结果，避免重复执行已经成功的节点。
 
 在 **`6.5.3.` 失败恢复** 一节，我们将看到某个超步中部分任务执行成功、部分任务失败导致计算异常终止，恢复运行时已成功任务未被重新执行。
 
@@ -1286,16 +1286,15 @@ print(latest_history_checkpoint)
    ```
 
    **`graph.get_state(config=config)`** 只返回当前会话的最新检查点。
-   
+
    在本例中，图已经执行完成，所以最新检查点具有以下特征：
-   
+
    ```python
    next=()
    tasks=()
    ```
-   
+
    这表示没有后续节点需要继续执行。
-   
 
 ### 6.4.3. 根据ID查看指定检查点
 
@@ -1722,8 +1721,10 @@ StateSnapshot(
 要在失败后基于历史检查点恢复运行，需要满足以下条件：
 
 1. 启用检查点存储器
-   - 如果是 **`InMemorySaver`**，不要重建检查点存储器对象，否则历史检查点丢失，无法恢复
-   - 如果希望跨进程、服务重启后仍可恢复，应使用基于 **`SQLite、Postgres`** 等持久化检查点后端的存储器
+
+- 如果是 **`InMemorySaver`**，不要重建检查点存储器对象，否则历史检查点丢失，无法恢复
+- 如果希望跨进程、服务重启后仍可恢复，应使用基于 **`SQLite、Postgres`** 等持久化检查点后端的存储器
+
 2. 再次运行时用 **`None`** 作为计算图的状态输入
 3. 传递的配置信息应包含 **`thread_id`** 而不能包含 **`checkpoint_id`**
 
@@ -2045,8 +2046,8 @@ list(graph.get_state_history(config=config))
 
 可以看到，失败后的检查点中（**`step=1`**）记录了当前超步相关任务的执行情况：
 
-* **`node_poem`** 执行成功，结果记录在 **`result`** 字段中。
-* **`node_joke`** 执行失败，**`result`** 为空，异常信息记录在 **`error`** 字段中。
+- **`node_poem`** 执行成功，结果记录在 **`result`** 字段中。
+- **`node_joke`** 执行失败，**`result`** 为空，异常信息记录在 **`error`** 字段中。
 
 本例中，**`node_poem`** 和 **`node_joke`** 属于同一个超步。虽然 **`node_joke`** 失败了，但 **`node_poem`** 已成功，其计算结果会被持久化机制保存下来。因此，后续恢复运行时，**`node_poem`** 不会重复执行。
 
@@ -2108,9 +2109,9 @@ print(res)
 
 运行结果中可以观察到：
 
-* **`node_joke`** 被重新执行。
-* **`node_output`** 被执行。
-* **`node_poem`** 没有被重新执行。
+- **`node_joke`** 被重新执行。
+- **`node_output`** 被执行。
+- **`node_poem`** 没有被重新执行。
 
 最终输出中的七言绝句和历史检查点中 **`node_poem.result`** 记录的内容一致，说明 **`node_poem`** 的执行结果被成功复用了。
 
@@ -3175,10 +3176,10 @@ graph.invoke(None, skip_router_config)
 
 这种方式常用于测试场景。例如：
 
-* 跳过不稳定的大模型路由节点。
-* 手动指定路由结果，测试不同分支。
-* 修改历史状态，验证后续节点能否正常运行。
-* 基于同一个历史检查点探索多条可能的执行路径。
+- 跳过不稳定的大模型路由节点。
+- 手动指定路由结果，测试不同分支。
+- 修改历史状态，验证后续节点能否正常运行。
+- 基于同一个历史检查点探索多条可能的执行路径。
 
 不过在正式业务流程中，应谨慎使用这种方式。因为它是在伪造某个节点的输出，如果伪造的状态不符合后续节点的预期，可能导致逻辑混乱，甚至抛出运行时异常。
 
@@ -3190,9 +3191,9 @@ graph.invoke(None, skip_router_config)
 
 - **长期记忆**：通过长期记忆存储器 **`Store`** 访问和存储。数据通常按照元组类型的命名空间组织，以键值对的形式存储，提供跨会话的记忆共享。
 
-  - 可以按照命名空间+可选的过滤条件精确检索
+- 可以按照命名空间+可选的过滤条件精确检索
 
-  - 也可以通过语义模糊匹配。
+- 也可以通过语义模糊匹配。
 
 - **运行时上下文**：通过上下文对象 **`Context`** 访问，只对本次调用生效，不会被持久化。
 
@@ -3212,7 +3213,7 @@ graph.invoke(None, skip_router_config)
 
 长期记忆存储器在编译图时通过 **`store`** 参数传递，图节点中可以通过 **`Runtime`** 对象访问。
 
-本节会在一个案例中同时用到短期记忆和长期记忆，两者均使用 **`PostgreSQL`** 作为持久化后端——短期记忆通过 **`PostgresSaver`**，长期记忆通过 **`PostgresStore`**，数据不会随进程退出而丢失。 
+本节会在一个案例中同时用到短期记忆和长期记忆，两者均使用 **`PostgreSQL`** 作为持久化后端——短期记忆通过 **`PostgresSaver`**，长期记忆通过 **`PostgresStore`**，数据不会随进程退出而丢失。
 
 ### 7.2.1. 准备长期记忆
 
@@ -3507,10 +3508,10 @@ with PostgresSaver.from_conn_string(DB_URL) as checkpointer, \
 
 第二次运行前，状态中已经包含：
 
-* **`username`**
-* **`preferences`**
-* **`messages`**
-* 上一次调用生成的 **`output`**
+- **`username`**
+- **`preferences`**
+- **`messages`**
+- 上一次调用生成的 **`output`**
 
 因此路由函数会直接判断：
 
@@ -3719,7 +3720,7 @@ async def async_node(state: State) -> State:
   可以通过 **`config`** 访问当前线程的 **`thread_id`**、超步序号、递归限制等配置信息。如下
 
   ```python
-  config["configurable"]["thread_id"] 
+  config["configurable"]["thread_id"]
   config["recursion_limit"]
   config["metadata"]
   ```
@@ -3728,16 +3729,16 @@ async def async_node(state: State) -> State:
 
 - **`writer`**：流式写入器，通常用于自定义流式输出。详见流处理章节。
 
-典型写法如下： 
+典型写法如下：
 
 ```python
 def node(state: State, config: RunnableConfig, runtime: Runtime[Context]) -> State:
     ...
 ```
 
-* 编译图时传入 **`checkpointer`**，并在调用时传入 **`config`**，可以在节点中通过 **`config`** 间接访问当前调用的配置信息，如 **`thread_id`**。
-* 编译图时传入 **`store`** 后，可以在节点中通过 **`runtime.store`** 访问长期记忆存储器。
-* 初始化状态图时传入 **`context_schema`**，并在调用时传入 **`context`** 后，可以在节点中通过 **`runtime.context`** 访问运行时上下文。
+- 编译图时传入 **`checkpointer`**，并在调用时传入 **`config`**，可以在节点中通过 **`config`** 间接访问当前调用的配置信息，如 **`thread_id`**。
+- 编译图时传入 **`store`** 后，可以在节点中通过 **`runtime.store`** 访问长期记忆存储器。
+- 初始化状态图时传入 **`context_schema`**，并在调用时传入 **`context`** 后，可以在节点中通过 **`runtime.context`** 访问运行时上下文。
 
 ### 7.4.3. 节点的触发和执行
 
@@ -3747,12 +3748,12 @@ def node(state: State, config: RunnableConfig, runtime: Runtime[Context]) -> Sta
 
 从用户层面看，节点由图中的控制流关系（普通边、条件边和动态控制指令）触发：
 
-* 普通边决定固定的后继节点。
-* 条件边根据路由函数的返回值决定后继节点。
-  * 可以返回普通节点名称
-  * 也可以返回 **`Send`** 实例，从而动态派发多个并行任务，常用于 **`Map-Reduce`** 场景。
+- 普通边决定固定的后继节点。
+- 条件边根据路由函数的返回值决定后继节点。
+- 可以返回普通节点名称
+- 也可以返回 **`Send`** 实例，从而动态派发多个并行任务，常用于 **`Map-Reduce`** 场景。
 
-* **`Command.goto`** 可以在节点返回时动态指定后继节点。
+- **`Command.goto`** 可以在节点返回时动态指定后继节点。
 
 ##### 7.4.3.1.2. 源码视角
 
@@ -3849,9 +3850,9 @@ self.nodes[key] = PregelNode(
 
 其中：
 
-* **`bound`** 保存节点的业务逻辑；
-* **`writers`** 保存节点执行完成后需要调用的写入器；
-* **`triggers`** 保存能够触发该节点的通道。
+- **`bound`** 保存节点的业务逻辑；
+- **`writers`** 保存节点执行完成后需要调用的写入器；
+- **`triggers`** 保存能够触发该节点的通道。
 
 可以近似表示为：
 
@@ -3866,7 +3867,6 @@ PregelNode
 
 > 执行业务逻辑，生成状态和控制流写入，并通过目标节点触发通道或动态任务写入，为下一超步生成待调度任务，持续推动计算图运行。
 
-
 ---
 
 # 附录A. PostgreSQL的部署与配置
@@ -3879,10 +3879,10 @@ PregelNode
 
 **`PostgreSQL`** 的主要特点包括：
 
-* **`ACID`事务**：完整支持原子性（`Atomicity`）、一致性（`Consistency`）、隔离性（`Isolation`）、持久性（`Durability`），确保数据操作的可靠性；
-* **丰富的数据类型**：不仅支持传统的整数、浮点数、字符串，还原生支持 **`JSON`/`JSONB`**、数组、范围类型等，使其可以同时承担”关系型”和”文档型”数据库的角色；
-* **可扩展性**：支持自定义数据类型、函数、索引类型，拥有丰富的扩展生态；
-* **跨平台**：支持 **`Windows`**、**`Linux`**、**`macOS`** 等主流操作系统。
+- **`ACID`事务**：完整支持原子性（`Atomicity`）、一致性（`Consistency`）、隔离性（`Isolation`）、持久性（`Durability`），确保数据操作的可靠性；
+- **丰富的数据类型**：不仅支持传统的整数、浮点数、字符串，还原生支持 **`JSON`/`JSONB`**、数组、范围类型等，使其可以同时承担”关系型”和”文档型”数据库的角色；
+- **可扩展性**：支持自定义数据类型、函数、索引类型，拥有丰富的扩展生态；
+- **跨平台**：支持 **`Windows`**、**`Linux`**、**`macOS`** 等主流操作系统。
 
 在 **`LangGraph`** 的上下文中，**`PostgreSQL`** 主要被用作**检查点（`Checkpoint`）的持久化后端**，同时也支持作为**长期记忆存储**使用。
 
@@ -3903,9 +3903,10 @@ PregelNode
 **`InMemorySaver`** 将检查点保存在当前 **`Python`** 进程的内存中。每次重启程序，内存中的数据就会丢失——这对于需要跨多次调用记住对话历史的多轮对话场景显然是不够的。
 
 **`PostgresSaver`** 则将检查点写入 **`PostgreSQL`** 数据库。与程序进程的生命周期解耦：
-* 多次运行同一个 **`thread_id`** 的对话，历史消息会持续累积；
-* 重启 **`Python`** 程序后，只要数据库中的记录还在，历史检查点就能被恢复；
-* 多个 **`Python`** 进程可以共享同一个 **`PostgreSQL`** 实例，实现跨进程的状态共享。
+
+- 多次运行同一个 **`thread_id`** 的对话，历史消息会持续累积；
+- 重启 **`Python`** 程序后，只要数据库中的记录还在，历史检查点就能被恢复；
+- 多个 **`Python`** 进程可以共享同一个 **`PostgreSQL`** 实例，实现跨进程的状态共享。
 
 **`PostgresSaver`** 来自 **`langgraph-checkpoint-postgres`** 包，本节附录将完整介绍如何部署和配置它所需的 **`PostgreSQL`** 环境。
 
@@ -3924,7 +3925,6 @@ PregelNode
 | **连接URL**     | **`postgresql://langgraph_user:123456@localhost:5432/langgraph_db?sslmode=disable`**                                               |
 
 > **注意**：这里的 **`sslmode=disable`** 表示关闭 **`SSL`** 连接，仅适用于本地开发和测试环境。生产环境中建议启用 **`SSL`** 并修改为强密码。
-
 
 ## A.2. PostgreSQL的安装与部署
 
@@ -4042,7 +4042,6 @@ docker compose up -d
 
 **`volumes`** 配置将数据库文件映射到宿主机，**即使容器被删除，数据也不会丢失**——这对于保存检查点数据非常重要。
 
-
 ### A.2.2. 方式二：Windows直接安装
 
 如果你不想安装 **`Docker`**，也可以直接在 **`Windows`** 上安装 **`PostgreSQL`**。
@@ -4096,7 +4095,6 @@ net stop postgresql-x64-16
 
 也可以通过 **`services.msc`**（服务管理器）图形界面管理。
 
-
 ### A.2.3. 安装Python依赖
 
 无论选择哪一种安装方式，都需要安装 **`Python`** 侧的依赖包：
@@ -4112,7 +4110,6 @@ pip install psycopg[binary]
 | **`psycopg[binary]`** | **`Python`** 的 **`PostgreSQL`** 驱动，负责底层数据库通信 |
 
 > **`langgraph-checkpoint-postgres`** 内部依赖 **`psycopg`**，但建议显式安装以确保版本正确。**`[binary]`** 后缀表示安装包含预编译二进制文件的版本，避免从源码编译的麻烦。
-
 
 ## A.3. PostgreSQL基本操作
 
@@ -4182,7 +4179,6 @@ PostgreSQL 版本：PostgreSQL 16.x on x86_64-pc-linux-gnu, compiled by gcc ...
 
 > **注意**：如果在 `pip install psycopg` 时没有加 `[binary]` 后缀，可能会因为缺少编译环境而报错。遇到这种情况执行 `pip install psycopg[binary]` 即可。
 
-
 ### A.3.2. 创建数据库和用户
 
 > **Docker 用户请注意**：通过 **`docker run`** 的 **`-e`** 环境变量启动容器时，数据库和用户已经自动创建并配置好权限，**可以跳过本节**，直接阅读 **A.3.3节**。
@@ -4238,7 +4234,6 @@ psql -h localhost -p 5432 -U langgraph_user -d langgraph_db
 
 如果能成功连接，说明用户和数据库配置正确。
 
-
 ### A.3.3. 基本CRUD操作
 
 了解基本的 **`SQL`** 增删改查有助于查看和理解 **`PostgresSaver`** 内部的数据存储。
@@ -4255,9 +4250,9 @@ CREATE TABLE IF NOT EXISTS messages (
 );
 ```
 
-* **`SERIAL PRIMARY KEY`**：自增主键，**`PostgreSQL`** 会自动为新插入的行分配唯一的 **`id`**；
-* **`TEXT`**：变长文本类型，适合存储聊天消息内容；
-* **`TIMESTAMP DEFAULT CURRENT_TIMESTAMP`**：时间戳类型，默认为插入时的当前时间。
+- **`SERIAL PRIMARY KEY`**：自增主键，**`PostgreSQL`** 会自动为新插入的行分配唯一的 **`id`**；
+- **`TEXT`**：变长文本类型，适合存储聊天消息内容；
+- **`TIMESTAMP DEFAULT CURRENT_TIMESTAMP`**：时间戳类型，默认为插入时的当前时间。
 
 #### A.3.3.2. 插入数据
 
@@ -4295,7 +4290,6 @@ DELETE FROM messages WHERE id = 2;
 -- 删除整个表（注意：操作不可逆）
 DROP TABLE IF EXISTS messages;
 ```
-
 
 ### A.3.4. 查看PostgresSaver创建的表结构
 
@@ -4368,8 +4362,8 @@ DROP TABLE IF EXISTS messages;
 | **`checkpoint`** | **`jsonb`** | 检查点核心数据（状态快照），以 **`JSON`** 格式存储 |
 | **`metadata`** | **`jsonb`** | 检查点元数据（创建时间、来源、步骤序号等），预设为 `'{}'::jsonb` |
 
-* 主键为 **(thread_id, checkpoint_ns, checkpoint_id)** 联合主键。
-* 另有 **`thread_id`** 单列索引，加速按线程筛选查询。
+- 主键为 **(thread_id, checkpoint_ns, checkpoint_id)** 联合主键。
+- 另有 **`thread_id`** 单列索引，加速按线程筛选查询。
 
 **（2）checkpoint_writes 表**
 
@@ -4408,7 +4402,7 @@ DROP TABLE IF EXISTS messages;
 | **`blob`** | **`bytea`** | 写入的二进制数据 |
 | **`task_path`** | **`text`** | 任务路径，用于追踪节点在子图中的层级关系 |
 
-* 主键为 **(thread_id, checkpoint_ns, checkpoint_id, task_id, idx)** 联合主键，确保同一任务下的写入顺序唯一。
+- 主键为 **(thread_id, checkpoint_ns, checkpoint_id, task_id, idx)** 联合主键，确保同一任务下的写入顺序唯一。
 
 **（3）checkpoint_blobs 表**
 
@@ -4441,8 +4435,8 @@ DROP TABLE IF EXISTS messages;
 | **`type`** | **`text`** | 数据类型 |
 | **`blob`** | **`bytea`** | 二进制数据本体 |
 
-* 主键为 **(thread_id, checkpoint_ns, channel, version)** 联合主键。
-* 与 **`checkpoint_writes`** 不同，**`checkpoint_blobs`** 以 **(channel, version)** 维度管理数据版本，不直接关联某个具体的 **`checkpoint_id`**，允许多个检查点共享同一通道的大型二进制数据。
+- 主键为 **(thread_id, checkpoint_ns, channel, version)** 联合主键。
+- 与 **`checkpoint_writes`** 不同，**`checkpoint_blobs`** 以 **(channel, version)** 维度管理数据版本，不直接关联某个具体的 **`checkpoint_id`**，允许多个检查点共享同一通道的大型二进制数据。
 
 **（4）checkpoint_migrations 表**
 
@@ -4464,8 +4458,8 @@ DROP TABLE IF EXISTS messages;
 | ---- | ---- | ---- |
 | **`v`** | **`integer`** | 当前数据库迁移版本号 |
 
-* 单列主键，仅一条记录，**`setup()`** 执行时自动检查并更新。
-* 该表由 **`LangGraph`** 内部管理，用户无需手动操作。未来 **`LangGraph`** 版本升级时，若表结构有变更，**`setup()`** 会根据此版本号自动执行对应的迁移 **`SQL`**。
+- 单列主键，仅一条记录，**`setup()`** 执行时自动检查并更新。
+- 该表由 **`LangGraph`** 内部管理，用户无需手动操作。未来 **`LangGraph`** 版本升级时，若表结构有变更，**`setup()`** 会根据此版本号自动执行对应的迁移 **`SQL`**。
 
 > **四张表的关系**：
 > * **`checkpoints`** 存储每次 **`graph.invoke()`** 产生的检查点快照；
@@ -4530,8 +4524,7 @@ LIMIT 1;
 
 #### 补充说明
 
-* **`setup()`** 是幂等的——多次调用不会重复创建表，也不会清空已有数据；
-* 实际项目中，建议将 **`setup()`** 作为独立的数据库初始化/迁移步骤执行，而不是每次启动应用时都调用（这也是 **6.2.4节** 代码注释中提到的建议）；
-* 如果需要主动清理某个线程的检查点数据，可以使用 **`checkpointer.delete_thread(thread_id)`** 方法，或者从数据库层面删除对应记录；
-* 关于连接池：如果需要在生产环境中处理高并发请求，建议使用 **`psycopg_pool`** 提供的连接池功能，而不是每次创建新连接。
-
+- **`setup()`** 是幂等的——多次调用不会重复创建表，也不会清空已有数据；
+- 实际项目中，建议将 **`setup()`** 作为独立的数据库初始化/迁移步骤执行，而不是每次启动应用时都调用（这也是 **6.2.4节** 代码注释中提到的建议）；
+- 如果需要主动清理某个线程的检查点数据，可以使用 **`checkpointer.delete_thread(thread_id)`** 方法，或者从数据库层面删除对应记录；
+- 关于连接池：如果需要在生产环境中处理高并发请求，建议使用 **`psycopg_pool`** 提供的连接池功能，而不是每次创建新连接。

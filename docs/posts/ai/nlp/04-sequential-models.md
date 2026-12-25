@@ -16,93 +16,58 @@ tag:
 
 RNN、LSTM、GRU 等传统序列模型、API 参数与案例实操。
 
-
-**第 4 章 传统序列模型**  
-
 ## 4.1 RNN
-
 
 ### 4.1.1 概述
 
-在自然语言中，词语的顺序对于理解句子的含义至关重要。虽然词向量能够表示词语的  
-语义，但它本身并不包含词语之间的顺序信息。  
-为了解决这一问题，研究者提出 RNN（Recurrent Neural Network，循环神经网络）。  
-RNN 会逐个读取句子中的词语，并在每一步结合当前词和前面的上下文信息，不断更  
-新对句子的理解。通过这种机制，RNN 能够持续建模上下文，从而更准确地把握句子的整  
-体语义。因此 RNN 曾是序列建模领域的主流模型，被广泛应用于各类 NLP 任务。  
-说明：  
-随着技术的发展，RNN 已经逐渐被结构更灵活、计算效率更高的 Transformer 模型所  
-取代，后者已经成为当前自然语言处理的主流方法。  
-尽管如此，RNN 仍然具有重要的学习价值。它所体现的“循环建模上下文”的思想，  
-不仅为 LSTM 和 GRU 等改进模型奠定了基础，也有助于我们更好地理解 Transformer 等  
-更复杂的架构。  
+在自然语言中，词语的顺序对于理解句子的含义至关重要。虽然词向量能够表示词语的语义，但它本身并不包含词语之间的顺序信息。为了解决这一问题，研究者提出 RNN（Recurrent Neural Network，循环神经网络）。RNN 会逐个读取句子中的词语，并在每一步结合当前词和前面的上下文信息，不断更新对句子的理解。通过这种机制，RNN 能够持续建模上下文，从而更准确地把握句子的整体语义。因此 RNN 曾是序列建模领域的主流模型，被广泛应用于各类 NLP 任务。说明：随着技术的发展，RNN 已经逐渐被结构更灵活、计算效率更高的 Transformer 模型所取代，后者已经成为当前自然语言处理的主流方法。尽管如此，RNN 仍然具有重要的学习价值。它所体现的“循环建模上下文”的思想，不仅为 LSTM 和 GRU 等改进模型奠定了基础，也有助于我们更好地理解 Transformer 等更复杂的架构。
 
 ### 4.1.2 基础结构
 
-RNN（循环神经网络）的核心结构是一个具有循环连接的隐藏层，它以时间步（time step）  
-为单位，依次处理输入序列中的每个 token。  
-在每个时间步，RNN 接收当前 token 的向量和上一个时间步的隐藏状态（即隐藏层的  
-输出），计算并生成新的隐藏状态，并将其传递到下一时间步。  
-具体结构如下图所示  
+RNN（循环神经网络）的核心结构是一个具有循环连接的隐藏层，它以时间步（time step）为单位，依次处理输入序列中的每个 token。在每个时间步，RNN 接收当前 token 的向量和上一个时间步的隐藏状态（即隐藏层的输出），计算并生成新的隐藏状态，并将其传递到下一时间步。具体结构如下图所示
 
 ![第 27 页配图](./images/ch04-001.jpg)
 
-其中隐藏层的计算公式为 ，计算细节如下图所示：  
+其中隐藏层的计算公式为 ，计算细节如下图所示：
+
 ![第 27 页公式](./images/ch04-002.png)
 
 ![第 27 页配图](./images/ch04-003.jpg)
 
-说明：  
-前面详细展示了基础 RNN 的内部结构，但 RNN 还存在更复杂的结构形式。为了更清  
-晰地展示这些结构的连接方式，接下来将使用简化的示意图来表示，省略内部细节，突出整  
-体结构。  
-基础 RNN 的示意图如下  
+说明：前面详细展示了基础 RNN 的内部结构，但 RNN 还存在更复杂的结构形式。为了更清晰地展示这些结构的连接方式，接下来将使用简化的示意图来表示，省略内部细节，突出整体结构。基础 RNN 的示意图如下
 
 ![第 28 页配图](./images/ch04-004.jpg)
 
 ### 4.1.3 多层结构
 
-为了让模型捕捉更复杂的语言特征，可以将多个 RNN 层按层次堆叠起来，使不同层  
-学习不同层次的语义信息。  
-这种设计的核心假设是：底层网络更容易捕捉局部模式（如词组、短语），而高层网络  
-则能学习更抽象的语义信息（如句子主题或语境）。  
-多层 RNN 结构中，每一层的输出序列会作为下一层的输入序列，最底层 RNN 接收原  
-始输入序列，顶层 RNN 的输出作为最终结果用于后续任务。  
-![第 28 页配图](./images/ch04-005.jpg)
+为了让模型捕捉更复杂的语言特征，可以将多个 RNN 层按层次堆叠起来，使不同层学习不同层次的语义信息。这种设计的核心假设是：底层网络更容易捕捉局部模式（如词组、短语），而高层网络则能学习更抽象的语义信息（如句子主题或语境）。多层 RNN 结构中，每一层的输出序列会作为下一层的输入序列，最底层 RNN 接收原始输入序列，顶层 RNN 的输出作为最终结果用于后续任务。
 
+![第 28 页配图](./images/ch04-005.jpg)
 
 ### 4.1.4 双向结构
 
-基础的 RNN 在每个时间步只输出一个隐藏状态，该状态仅包含来自上文的信息，而  
-无法利用当前词之后的下文。  
-对于一些任务而言，这是一个明显的限制。比如在序列标注任务中，模型需要为每个  
-token 预测一个标签，如果只能参考前文信息，往往难以做出准确判断。  
+基础的 RNN 在每个时间步只输出一个隐藏状态，该状态仅包含来自上文的信息，而无法利用当前词之后的下文。对于一些任务而言，这是一个明显的限制。比如在序列标注任务中，模型需要为每个token 预测一个标签，如果只能参考前文信息，往往难以做出准确判断。
+
 ![第 29 页配图](./images/ch04-006.jpg)
 
-而使用双向 RNN（Bidirectional RNN），模型可以在每个时间步同时利用前文和后文  
-的信息，从而获得更全面的上下文表示，有助于提升序列标注等任务的预测效果。  
-双向 RNN 同时使用两层 RNN：  
-正向 RNN：按照时间顺序（从前到后）处理序列；  
-反向 RNN：按照逆时间顺序（从后到前）处理序列。  
-每个时间步的输出，是正向和反向隐藏状态的组合（例如拼接或求和）。具体结构如下  
-图所示  
+而使用双向 RNN（Bidirectional RNN），模型可以在每个时间步同时利用前文和后文的信息，从而获得更全面的上下文表示，有助于提升序列标注等任务的预测效果。双向 RNN 同时使用两层 RNN：正向 RNN：按照时间顺序（从前到后）处理序列；反向 RNN：按照逆时间顺序（从后到前）处理序列。每个时间步的输出，是正向和反向隐藏状态的组合（例如拼接或求和）。具体结构如下图所示
 
 ![第 30 页配图](./images/ch04-007.jpg)
 
 ### 4.1.5 多层+双向结构
 
-多层结构和双向结构还可组合使用，每层都是一个双向 RNN，如下图所示  
+多层结构和双向结构还可组合使用，每层都是一个双向 RNN，如下图所示
+
 ![第 30 页配图](./images/ch04-008.jpg)
 
 ### 4.1.6 API 使用
 
-PyTorch 提供了 torch.nn.RNN 模块用于构建循环神经网络（Recurrent Neural Network,  
-RNN）。该模块支持单层或多层结构，也可通过设置参数启用双向 RNN（bidirectional），  
-适用于处理序列建模相关任务。  
+PyTorch 提供了 torch.nn.RNN 模块用于构建循环神经网络（Recurrent Neural Network,RNN）。该模块支持单层或多层结构，也可通过设置参数启用双向 RNN（bidirectional），适用于处理序列建模相关任务。
 
 #### 4.1.6.1 参数说明
 
-构造 RNN 层所需的参数如下：  
+构造 RNN 层所需的参数如下：
+
 ```python
 torch.nn.RNN(
     input_size,
@@ -118,7 +83,8 @@ torch.nn.RNN(
 )
 ```
 
-各参数含义如下  
+各参数含义如下
+
 | 参数名 | 类型 | 说明 |
 | --- | --- | --- |
 | input_size | int | 每个时间步输入特征的维度（词向量维度） |
@@ -134,13 +100,14 @@ torch.nn.RNN(
 
 #### 4.1.6.2 输入输出
 
-示例代码如下  
+示例代码如下
+
 ```python
 rnn = torch.nn.RNN()
 output, h_n = rnn(input, h_0)
 ```
 
-输入输出内容如下  
+输入输出内容如下
 
 | 输<br>入 | input | 输入序列，形状为(seq_len,batch_size,input_size)，如果 batch_first=True，则<br>为 (batch_size,seq_len,input_size) |
 | --- | --- | --- |
@@ -148,86 +115,80 @@ output, h_n = rnn(input, h_0)
 | 输<br>出 | output | RNN 层的输出，包含最后一层每个时间步的隐藏状态，形状为 (seq_len,<br>batch_size,num_directions ×hidden_size )，如果如果 batch_first=True，则为<br>(batch_size,seq_len,num_directions×hidden_size) |
 |  | h_n | 最后一个时间步的隐藏状态，包含每一层的每个方向，形状为 (num_layers×<br>num_directions,batch_size,hidden_size) |
 
-输入输出形状如下  
-- 单层单向  
+输入输出形状如下
+
+- 单层单向
+
 ![第 32 页配图](./images/ch04-009.jpg)
 
-- 多层单向  
+- 多层单向
+
 ![第 32 页配图](./images/ch04-010.jpg)
 
-- 单层双向  
+- 单层双向
 
 ![第 33 页配图](./images/ch04-011.jpg)
 
-- 多层双向  
+- 多层双向
+
 ![第 33 页配图](./images/ch04-012.jpg)
 
 ### 4.1.7 案例实操（智能输入法）
 
 #### 4.1.7.1 需求说明
 
-本案例旨在实现一个用于手机输入法的智能词语联想模型。  
-具体需求为：根据用户当前已输入的文本内容，预测下一个可能输入的词语，要求返回概率  
-最高的 5 个候选词供用户选择。  
-例如：向模型输入“自然语言”，模型输出[“处理”、“理解”、“的”、“描述”、  
-“生成”] ，如下图所示  
+本案例旨在实现一个用于手机输入法的智能词语联想模型。具体需求为：根据用户当前已输入的文本内容，预测下一个可能输入的词语，要求返回概率最高的 5 个候选词供用户选择。例如：向模型输入“自然语言”，模型输出[“处理”、“理解”、“的”、“描述”、“生成”] ，如下图所示
 
 ![第 34 页配图](./images/ch04-013.jpg)
 
 #### 4.1.7.2 需求分析
 
-1）数据集处理  
-在本任务中，模型需要根据用户已输入的文本预测下一个可能输入的词语，因此训练数  
-据应具备自然语言上下文连续性和贴近真实使用场景的特点。  
-可选数据来源包括：  
-- 用户真实输入内容：如聊天记录、搜索历史、输入法日志等。这类数据最能反映真  
-实输入场景，有助于模型学习用户输入习惯和上下文联想模式。  
-- 开放领域对话语料：如论坛回复、社交平台评论、闲聊对话等。这类语料具有较强  
-的口语化特征，能够提升模型在真实输入场景中的泛化能力。  
-本任务使用的数据集为 https://huggingface.co/datasets/Jax-dan/HundredCV-Chat  
-为了构造适用于“下一词预测”任务的训练样本，首先需要对原始语料进行分词。随后，  
-采用滑动窗口的方式，从分词后的序列中提取连续的上下文片段，并以每个窗口的下一个词  
-作为预测目标，构成输入-输出对，如下图所示  
+1）数据集处理
+
+在本任务中，模型需要根据用户已输入的文本预测下一个可能输入的词语，因此训练数据应具备自然语言上下文连续性和贴近真实使用场景的特点。可选数据来源包括：
+
+- 用户真实输入内容：如聊天记录、搜索历史、输入法日志等。这类数据最能反映真实输入场景，有助于模型学习用户输入习惯和上下文联想模式。
+- 开放领域对话语料：如论坛回复、社交平台评论、闲聊对话等。这类语料具有较强的口语化特征，能够提升模型在真实输入场景中的泛化能力。
+
+本任务使用的数据集为 https://huggingface.co/datasets/Jax-dan/HundredCV-Chat为了构造适用于“下一词预测”任务的训练样本，首先需要对原始语料进行分词。随后，采用滑动窗口的方式，从分词后的序列中提取连续的上下文片段，并以每个窗口的下一个词作为预测目标，构成输入-输出对，如下图所示
 
 ![第 35 页配图](./images/ch04-014.jpg)
 
-2）模型结构设计  
-本任务采用基于循环神经网络（RNN）的语言模型结构来实现“下一词预测”功能。  
-模型整体由以下三个主要部分组成：  
+2）模型结构设计
+
+本任务采用基于循环神经网络（RNN）的语言模型结构来实现“下一词预测”功能。模型整体由以下三个主要部分组成：
+
 ![第 35 页配图](./images/ch04-015.jpg)
 
-- 嵌入层（Embedding）  
-将输入的词或字索引映射为稠密向量表示，便于后续神经网络处理。  
-- 循环神经网络层（RNN）  
-用于建模输入序列的上下文信息，输出最后一个时间步的隐藏状态作为上下文表示。  
-- 输出层（Linear）  
-将隐藏状态映射到词表大小的维度，生成对下一个词的概率预测。  
-3）训练方案  
-- 损失函数  
-下一个词的预测本质为多分类问题，所以损失函数采用 CrossEntropyLoss，其结合了  
-softmax 和交叉熵计算。  
-- 优化器  
-使用 Adam 优化器，具有较强的收敛能力和稳定性。  
+- 嵌入层（Embedding）将输入的词或字索引映射为稠密向量表示，便于后续神经网络处理。
+- 循环神经网络层（RNN）用于建模输入序列的上下文信息，输出最后一个时间步的隐藏状态作为上下文表示。
+- 输出层（Linear）将隐藏状态映射到词表大小的维度，生成对下一个词的概率预测。
+
+3）训练方案
+
+- 损失函数下一个词的预测本质为多分类问题，所以损失函数采用 CrossEntropyLoss，其结合了softmax 和交叉熵计算。
+- 优化器使用 Adam 优化器，具有较强的收敛能力和稳定性。
 
 #### 4.1.7.3 需求实现
 
-1）项目结构  
-项目结构如下图所示  
+1）项目结构
+
+项目结构如下图所示
 
 ![第 36 页配图](./images/ch04-016.jpg)
 
-2）完整代码  
-（1）数据预处理  
-本模块负责将原始数据进行清洗、分词、编码与划分，最终生成模型可直接读取的标准  
-格式数据集，并保存到 jsonl 文件中，如下图所示  
+2）完整代码
+
+（1）数据预处理本模块负责将原始数据进行清洗、分词、编码与划分，最终生成模型可直接读取的标准格式数据集，并保存到 jsonl 文件中，如下图所示
+
 ![第 36 页配图](./images/ch04-017.jpg)
 
-具体代码如下：  
+具体代码如下：
+
 ```python
 # process.py
 import time
 ```
-
 
 ```python
 import torch
@@ -265,7 +226,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
         total_loss += loss.item()
 ```
 
-
 ```python
     avg_loss = total_loss / len(dataloader)
     return avg_loss
@@ -300,7 +260,6 @@ optimizer, device)
             best_loss = avg_loss
 ```
 
-
 ```python
             torch.save(model.state_dict(), config.MODELS_DIR / 'model.pt')
             print('模型保存成功！')
@@ -308,8 +267,8 @@ if __name__ == '__main__':
     train()
 ```
 
-（2）自定义分词器  
-本模块负责分词、词表构建等功能。  
+（2）自定义分词器本模块负责分词、词表构建等功能。
+
 ```xml
 # tokenizer.py
 import jieba
@@ -337,7 +296,6 @@ class JiebaTokenizer:
         :param vocab_file: 保存词表的文件路径。
         """
 ```
-
 
 ```xml
         unique_words = set()
@@ -379,7 +337,6 @@ enumerate(vocab_list)}
     def encode(self, sentence):
 ```
 
-
 ```
         """
         将句子编码为索引列表。
@@ -391,7 +348,8 @@ enumerate(vocab_list)}
         return [self.word2index.get(token, self.unk_token_index) for tokenin tokens]
 ```
 
-（3）自定义数据集  
+（3）自定义数据集
+
 ```python
 # dataset.py
 import torch
@@ -417,7 +375,6 @@ lines=True).to_dict(orient='records')
         return len(self.data)
     def __getitem__(self, index):
 ```
-
 
 ```python
         """
@@ -447,7 +404,8 @@ if __name__ == '__main__':
         break
 ```
 
-（4）模型定义  
+（4）模型定义
+
 ```python
 # model.py
 import torch
@@ -457,7 +415,6 @@ import config
 class InputMethodModel(nn.Module):
     """
 ```
-
 
 ```python
     输入法预测模型，基于 RNN 的序列模型。
@@ -497,7 +454,6 @@ if __name__ == '__main__':
     model = InputMethodModel(vocab_size=20000).to('cuda')
 ```
 
-
 ```python
     # 创建随机 dummy 输入用于展示模型结构
     dummy_input = torch.randint(
@@ -511,7 +467,8 @@ if __name__ == '__main__':
     summary(model, input_data=dummy_input)
 ```
 
-（5）模型训练  
+（5）模型训练
+
 ```python
 # train.py
 import time
@@ -536,7 +493,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
     total_loss = 0
     model.train()
 ```
-
 
 ```python
     for inputs, targets in tqdm(dataloader, desc='训练'):
@@ -571,7 +527,6 @@ lr=config.LEARNING_RATE)
     # TensorBoard 日志
 ```
 
-
 ```python
     writer = SummaryWriter(log_dir=config.LOG_DIR /
 time.strftime('%Y-%m-%d_%H-%M-%S'))
@@ -593,12 +548,12 @@ if __name__ == '__main__':
     train()
 ```
 
-（6）模型预测  
-本模块用于展示模型预测效果，具体效果如下：  
+（6）模型预测本模块用于展示模型预测效果，具体效果如下：
 
 ![第 47 页配图](./images/ch04-018.jpg)
 
-具体代码如下：  
+具体代码如下：
+
 ```python
 # predict.py
 import torch
@@ -615,7 +570,6 @@ def predict_batch(input_tensor, model):
     model.eval()
     with torch.no_grad():
 ```
-
 
 ```python
         # 前向传播获取输出 logits
@@ -651,7 +605,6 @@ def run_predict():
     tokenizer = JiebaTokenizer.from_vocab(config.PROCESSED_DATA_DIR /'vocab.txt')
 ```
 
-
 ```python
     # 创建并加载模型
     model = InputMethodModel(vocab_size=tokenizer.vocab_size).to(device)
@@ -676,17 +629,17 @@ if __name__ == '__main__':
     run_predict()
 ```
 
-（7）模型评估  
-本模块用于评估模型效果，评估指标为 Top-1 准确率和 Top-5 准确率。  
+（7）模型评估本模块用于评估模型效果，评估指标为 Top-1 准确率和 Top-5 准确率。
+
 ![第 49 页配图](./images/ch04-019.jpg)
 
-具体代码如下：  
+具体代码如下：
+
 ```python
 # evaluate.py
 import torch
 from tqdm import tqdm
 ```
-
 
 ```python
 from tokenizer import JiebaTokenizer
@@ -726,7 +679,6 @@ def run_evaluate():
     运行评估流程。
 ```
 
-
 ```python
     """
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -745,7 +697,8 @@ if __name__ == '__main__':
     run_evaluate()
 ```
 
-（8）配置文件  
+（8）配置文件
+
 ```python
 # config.py
 from pathlib import Path
@@ -762,7 +715,6 @@ SEQ_LEN = 5 # 输入序列长度
 BATCH_SIZE = 64 # 批大小
 ```
 
-
 ```
 EMBEDDING_DIM = 64 # 嵌入层维度
 HIDDEN_SIZE = 128 # RNN 隐藏层维度
@@ -774,200 +726,185 @@ EPOCHS = 30 # 训练轮数
 
 #### 4.1.8.1 概述
 
-尽管循环神经网络（RNN）在处理序列数据方面具有天然优势，但它在实际应用中面  
-临一个非常严重的问题：长期依赖建模困难。这指的是：在训练过程中，当输入序列很长时，  
-模型难以有效学习早期输入对最终输出的影响。  
+尽管循环神经网络（RNN）在处理序列数据方面具有天然优势，但它在实际应用中面临一个非常严重的问题：长期依赖建模困难。这指的是：在训练过程中，当输入序列很长时，模型难以有效学习早期输入对最终输出的影响。
+
 ![第 52 页配图](./images/ch04-020.jpg)
 
 #### 4.1.8.2 问题分析
 
-上述问题的根本原因在于训练过程中存在的梯度消失或梯度爆炸问题。  
-在训练 RNN 时，采用的是时间反向传播（Backpropagation Through Time, BPTT）方法，  
-在反向传播过程中，梯度需要在每个时间步上不断链式传递，下图为 RNN 在训练过程中的  
-计算图：  
+上述问题的根本原因在于训练过程中存在的梯度消失或梯度爆炸问题。在训练 RNN 时，采用的是时间反向传播（Backpropagation Through Time, BPTT）方法，在反向传播过程中，梯度需要在每个时间步上不断链式传递，下图为 RNN 在训练过程中的计算图：
+
 ![第 52 页配图](./images/ch04-021.jpg)
 
-高清大图：  
+高清大图：
+
 ![第 52 页配图](./images/ch04-022.jpg)
 
-RNN计算图.svg  
-根据上述计算图，可以得出  
+RNN计算图.svg根据上述计算图，可以得出
 
 ![第 53 页公式](./images/ch04-023.png)
 
 ![第 53 页公式](./images/ch04-024.png)
 
-展开早期时间步的某一条路径（例如 ）可以得到  
-展开其中一环 （为简单起见，按照标量推导）  
+展开早期时间步的某一条路径（例如 ）可以得到展开其中一环 （为简单起见，按照标量推导）
+
 ![第 53 页公式](./images/ch04-025.png)
 
-现有 ，令  
+现有 ，令
+
 ![第 53 页公式](./images/ch04-026.png)
 
-所以，早期路径的展开可以写为：  
+所以，早期路径的展开可以写为：
+
 ![第 53 页公式](./images/ch04-027.png)
 
 ![第 53 页配图](./images/ch04-028.jpg)
 
 ![第 53 页公式](./images/ch04-029.png)
 
-所以若 也小于 1，那么经过 的多次连乘，早期路径（例如 ）的  
+所以若 也小于 1，那么经过 的多次连乘，早期路径（例如 ）的
 
-由于早期时间步的梯度值几乎为 0，所以总梯度 几乎只会受到最近时间步的输入影  
+由于早期时间步的梯度值几乎为 0，所以总梯度 几乎只会受到最近时间步的输入影
+
 ![第 54 页公式](./images/ch04-030.png)
 
-响，换句话说，在权重参数 更新（ ）时，早期输入的信息几乎不会对  
+响，换句话说，在权重参数 更新（ ）时，早期输入的信息几乎不会对
+
 ![第 54 页公式](./images/ch04-031.png)
 
-这就导致模型只能学到短期依赖，而无法学到长期依赖。  
-另外，若 大于 1（大到 大于 1），那么经过 的多次连乘，  
+这就导致模型只能学到短期依赖，而无法学到长期依赖。另外，若 大于 1（大到 大于 1），那么经过 的多次连乘，
+
 ![第 54 页公式](./images/ch04-032.png)
 
-这两个问题是制约 RNN 学习长期依赖的主要瓶颈。  
+这两个问题是制约 RNN 学习长期依赖的主要瓶颈。
 
 ## 4.2 LSTM
 
 ### 4.2.1 概述
 
-为了缓解 RNN 梯度消失或者梯度爆炸的问题，Hochreiter 和 Schmidhuber 于 1997 年  
-提出了长短期记忆网络（Long Short-Term Memory, LSTM）。  
+为了缓解 RNN 梯度消失或者梯度爆炸的问题，Hochreiter 和 Schmidhuber 于 1997 年提出了长短期记忆网络（Long Short-Term Memory, LSTM）。
 
 ### 4.2.2 基础结构
 
-LSTM 通过引入特殊的记忆单元（Memory Cell，图中的 ），有效提升了模型对长序  
-列依赖关系的建模能力。其沿时间步展开后的结构如下图所示：  
+LSTM 通过引入特殊的记忆单元（Memory Cell，图中的 ），有效提升了模型对长序列依赖关系的建模能力。其沿时间步展开后的结构如下图所示：
+
 ![第 54 页配图](./images/ch04-033.jpg)
 
-其内部结构如下图所示，核心结构是三个“门”，分别是遗忘门、输入门和输出门。  
+其内部结构如下图所示，核心结构是三个“门”，分别是遗忘门、输入门和输出门。
+
 ![第 54 页配图](./images/ch04-034.jpg)
 
-各部分具体说明如下：  
-- 记忆单元（Memory Cell）  
+各部分具体说明如下：
 
-记忆单元负责在序列中长期保存关键信息。它相当于一条“信息通道”，在多个时间步  
-之间直接传递信息（记忆单元是缓解梯度消失和梯度爆炸问题的核心），如下图中的  。  
+- 记忆单元（Memory Cell）
+
+记忆单元负责在序列中长期保存关键信息。它相当于一条“信息通道”，在多个时间步之间直接传递信息（记忆单元是缓解梯度消失和梯度爆炸问题的核心），如下图中的  。
+
 ![第 55 页公式](./images/ch04-035.png)
 
 ![第 55 页配图](./images/ch04-036.jpg)
 
-- 遗忘门（Forget Gate）  
-遗忘门决定当前时间步要忘记多少过去的记忆。  
-例如在上一节的输入法智能提示案例中，假如历史输入为：“小帅是一名程序员，他每  
-天都加班；”，然后当前时间步的输入为“小美”，意味着当前的主语变为了“小美”，后  
-续应该生成和“小美”相关的内容，所以此时记忆单元就应该忘记之前的主语信息“小帅”。  
-遗忘门会根据上一个时间步的隐藏状态 和当前时间步的输入 ，生成一个 0 到 1 之  
+- 遗忘门（Forget Gate）遗忘门决定当前时间步要忘记多少过去的记忆。
+
+例如在上一节的输入法智能提示案例中，假如历史输入为：“小帅是一名程序员，他每天都加班；”，然后当前时间步的输入为“小美”，意味着当前的主语变为了“小美”，后续应该生成和“小美”相关的内容，所以此时记忆单元就应该忘记之前的主语信息“小帅”。遗忘门会根据上一个时间步的隐藏状态 和当前时间步的输入 ，生成一个 0 到 1 之
+
 ![第 55 页公式](./images/ch04-037.png)
 
 ![第 55 页配图](./images/ch04-038.jpg)
 
-遗忘门的计算公式为：  
+遗忘门的计算公式为：
+
 ![第 55 页配图](./images/ch04-039.jpg)
 
-图中的⊙符号为阿达玛乘积（Hadamard product），表示逐元素相乘。  
-- 输入门（Input Gate）  
+图中的⊙符号为阿达玛乘积（Hadamard product），表示逐元素相乘。
 
-输入门控制要从当前时间步的输入向记忆单元存入多少新的信息。例如上述案例中，当  
-前时间步的输入为“小美”，所以此时记忆单元就应该存入新的主语信息“小美”。  
-当前时间步的信息由当前输入 和上一个隐藏状态 计算而成，同时输入门也由当前  
+- 输入门（Input Gate）
+
+输入门控制要从当前时间步的输入向记忆单元存入多少新的信息。例如上述案例中，当前时间步的输入为“小美”，所以此时记忆单元就应该存入新的主语信息“小美”。当前时间步的信息由当前输入 和上一个隐藏状态 计算而成，同时输入门也由当前
+
 ![第 56 页公式](./images/ch04-040.png)
 
 ![第 56 页配图](./images/ch04-041.jpg)
 
-当前时间步的信息计算公式为：  
+当前时间步的信息计算公式为：
+
 ![第 56 页配图](./images/ch04-042.jpg)
 
-输入门的计算公式为：  
+输入门的计算公式为：
+
 ![第 56 页配图](./images/ch04-043.jpg)
 
-综上所述可以得到记忆单元更新的完整公式为：  
+综上所述可以得到记忆单元更新的完整公式为：
+
 ![第 56 页配图](./images/ch04-044.jpg)
 
-- 输出门（Output Gate）  
-输出门控制从记忆单元中读取多少信息作为当前时间步的隐藏状态进行输出。例如上述  
-输入法智能提示案例中，记忆单元中存入新主语信息“小美”之后，当前时间步就应该从记  
-忆单元中提取该主语信息，生成与“小美”相关的内容。  
-输出门同样由当前时间步的输入 和上一个时间步 的隐藏状态计算而成，如下图所  
-![第 56 页公式](./images/ch04-045.png)
+- 输出门（Output Gate）输出门控制从记忆单元中读取多少信息作为当前时间步的隐藏状态进行输出。例如上述输入法智能提示案例中，记忆单元中存入新主语信息“小美”之后，当前时间步就应该从记忆单元中提取该主语信息，生成与“小美”相关的内容。
 
+输出门同样由当前时间步的输入 和上一个时间步 的隐藏状态计算而成，如下图所
+
+![第 56 页公式](./images/ch04-045.png)
 
 ![第 57 页配图](./images/ch04-046.jpg)
 
-输出门的计算公式为：  
+输出门的计算公式为：
+
 ![第 57 页配图](./images/ch04-047.jpg)
 
-当前时间步输出的隐藏状态计算公式为：  
+当前时间步输出的隐藏状态计算公式为：
+
 ![第 57 页配图](./images/ch04-048.jpg)
 
-LSTM 的完整结构如下图所示  
+LSTM 的完整结构如下图所示
+
 ![第 57 页配图](./images/ch04-049.jpg)
 
-思考题：LSTM 为何能缓解梯度消失和梯度爆炸？  
-LSTM 的计算图如下：  
+思考题：LSTM 为何能缓解梯度消失和梯度爆炸？LSTM 的计算图如下：
 
 ![第 58 页配图](./images/ch04-050.jpg)
 
-高清大图：  
+高清大图：
+
 ![第 58 页配图](./images/ch04-051.jpg)
 
-LSTM计算图.svg  
-LSTM 通过引入记忆单元（Memory Cell），在时间步之间提供了一条稳定的梯度传播  
-路径。  
-记忆单元的更新公式为  
+LSTM计算图.svg LSTM 通过引入记忆单元（Memory Cell），在时间步之间提供了一条稳定的梯度传播路径。记忆单元的更新公式为
+
 ![第 58 页公式](./images/ch04-052.png)
 
-的取值小于 1，但通常较接近于 1。这是因为 由遗忘门生成，在一般任务中，遗忘门倾向  
-于“记得多、忘得少”，因此 的值通常较大。  
-由于乘积中的每一项 较接近 1，整体衰减速度远小于传统 RNN 中隐藏状态链式传播  
-时的指数衰减。这使得早期时间步的输入，能够通过记忆单元路径稳定地影响到最终的总梯  
-度，从而有效参与参数的更新，保证了模型对长序列依赖的学习能力。  
+的取值小于 1，但通常较接近于 1。这是因为 由遗忘门生成，在一般任务中，遗忘门倾向于“记得多、忘得少”，因此 的值通常较大。由于乘积中的每一项 较接近 1，整体衰减速度远小于传统 RNN 中隐藏状态链式传播时的指数衰减。这使得早期时间步的输入，能够通过记忆单元路径稳定地影响到最终的总梯度，从而有效参与参数的更新，保证了模型对长序列依赖的学习能力。
 
 ### 4.2.3 多层结构
 
-与 RNN 类似，LSTM 也可以通过堆叠多个层来构建更深的网络，以增强模型对序列特  
-征的建模能力。  
-在多层 LSTM 中，每一层 LSTM 的输出隐藏状态，会作为下一层 LSTM 的输入，同  
-时每一层都维护独立的记忆单元。通过层层传递和提取信息，多层结构能够捕捉更复杂、更  
-抽象的时序特征。  
-具体结构如下图所示  
+与 RNN 类似，LSTM 也可以通过堆叠多个层来构建更深的网络，以增强模型对序列特征的建模能力。在多层 LSTM 中，每一层 LSTM 的输出隐藏状态，会作为下一层 LSTM 的输入，同时每一层都维护独立的记忆单元。通过层层传递和提取信息，多层结构能够捕捉更复杂、更抽象的时序特征。具体结构如下图所示
 
 ![第 59 页配图](./images/ch04-053.jpg)
 
 ### 4.2.4 双向结构
 
-对于 LSTM，同样可以通过双向机制，利用序列中的过去信息和未来信息，进一步提  
-升模型的建模能力。  
-在双向 LSTM 中，使用两套独立的 LSTM 网络：  
-正向 LSTM 按时间顺序处理输入序列；  
-反向 LSTM 按逆时间顺序处理输入序列。  
-每个时间步同时得到两个隐藏状态，通常将它们进行拼接，形成最终的输出，具体结构  
-如下图所示：  
+对于 LSTM，同样可以通过双向机制，利用序列中的过去信息和未来信息，进一步提升模型的建模能力。在双向 LSTM 中，使用两套独立的 LSTM 网络：正向 LSTM 按时间顺序处理输入序列；反向 LSTM 按逆时间顺序处理输入序列。每个时间步同时得到两个隐藏状态，通常将它们进行拼接，形成最终的输出，具体结构如下图所示：
+
 ![第 59 页配图](./images/ch04-054.jpg)
 
 ### 4.2.5 多层+双向结构
 
+对于 LSTM 而言，多层结构和双向结构也可组合使用，每层都是一个双向 LSTM，如下图所示
 
-对于 LSTM 而言，多层结构和双向结构也可组合使用，每层都是一个双向 LSTM，如  
-下图所示  
 ![第 60 页配图](./images/ch04-055.jpg)
 
 ### 4.2.6 API 使用
 
-torch.nn.LSTM 是 PyTorch 中实现长短期记忆网络（Long Short-Term Memory, LSTM）  
-的模块。它用于对序列数据建模，在自然语言处理（NLP）、时间序列预测等任务中广泛使  
-用。该模块支持单层或多层 LSTM，可选择是否使用双向结构（bidirectional）。  
-torch.nn.LSTM 与 torch.nn.RNN 的 API 十分相似，主要区别在于相较于 RNN，多了一  
-个记忆单元需要处理。  
+torch.nn.LSTM 是 PyTorch 中实现长短期记忆网络（Long Short-Term Memory, LSTM）的模块。它用于对序列数据建模，在自然语言处理（NLP）、时间序列预测等任务中广泛使用。该模块支持单层或多层 LSTM，可选择是否使用双向结构（bidirectional）。torch.nn.LSTM 与 torch.nn.RNN 的 API 十分相似，主要区别在于相较于 RNN，多了一个记忆单元需要处理。
 
 #### 4.2.6.1 参数说明
 
-构造 RNN 层所需的参数如下：  
+构造 RNN 层所需的参数如下：
+
 ```python
 torch.nn.LSTM(input_size, hidden_size, num_layers=1, bias=True,
 batch_first=False, dropout=0.0, bidirectional=False, proj_size=0,
 device=None, dtype=None)
 ```
 
-各参数含义如下  
+各参数含义如下
 
 | 参数名 | 类型 | 说明 |
 | --- | --- | --- |
@@ -985,13 +922,15 @@ device=None, dtype=None)
 
 #### 4.2.6.2 输入输出
 
-示例代码如下  
+示例代码如下
+
 ```python
 lstm = torch.nn.LSTM()
 output, (h_n, c_n) = lstm(input, (h_0, c_0))
 ```
 
-输入输出内容如下  
+输入输出内容如下
+
 | 输<br>入 | input | 输入序列，形状为(seq_len,batch_size,input_size)，如果 batch_first=True，则<br>为 (batch_size,seq_len,input_size) |
 | --- | --- | --- |
 |  | h_0 | 可选，初始隐藏状态，形状为 (num_layers × num_directions, batch_size,<br>hidden_size) |
@@ -1000,34 +939,35 @@ output, (h_n, c_n) = lstm(input, (h_0, c_0))
 |  | h_n | 最后一个时间步的隐藏状态，包含每一层的每个方向，形状为 (num_layers×<br>num_directions,batch_size,hidden_size) |
 |  | c_n | 最后一个时间步的细胞状态，包含每一层的每个方向，形状为 (num_layers×<br>num_directions,batch_size,hidden_size) |
 
-输入输出形状如下  
-- 单层单向  
+输入输出形状如下
+
+- 单层单向
 
 ![第 62 页配图](./images/ch04-056.jpg)
 
-- 多层单向  
+- 多层单向
+
 ![第 62 页配图](./images/ch04-057.jpg)
 
-- 单层双向  
+- 单层双向
 
 ![第 63 页配图](./images/ch04-058.jpg)
 
-- 多层双向  
+- 多层双向
+
 ![第 63 页配图](./images/ch04-059.jpg)
 
 ### 4.2.7 案例实操（AI 智评 V1.0）
 
 #### 4.2.7.1 需求说明
 
-本案例的目标是基于 LSTM 构建一个文本情感分类模型，对评论内容进行二分类判断  
-（正面或负面）。  
+本案例的目标是基于 LSTM 构建一个文本情感分类模型，对评论内容进行二分类判断（正面或负面）。
 
 #### 4.2.7.2 需求分析
 
-1）数据集处理  
-本案例的目标对用户评论文本进行性感分类，因此需使用带有情感标签（正面/负面）  
-的评论数据集。  
-数据集来源为 ChineseNLPCorpus，格式 CSV，具体结构如下  
+1）数据集处理
+
+本案例的目标对用户评论文本进行性感分类，因此需使用带有情感标签（正面/负面）的评论数据集。数据集来源为 ChineseNLPCorpus，格式 CSV，具体结构如下
 
 | cat | label | review |
 | --- | --- | --- |
@@ -1036,37 +976,44 @@ output, (h_n, c_n) = lstm(input, (h_0, c_0))
 | 水果 | 1 | 苹果酸甜可口，大小适中，好吃。 |
 | 水果 | 0 | 不是很大，比较甜，不会回购，感觉加运费后不划算。 |
 
-本案例只需选取数据集中的 review 和 label 字段，构造输入-输出对即可。  
-2）模型结构设计  
-模型整体由以下三个主要部分组成：  
+本案例只需选取数据集中的 review 和 label 字段，构造输入-输出对即可。
+
+2）模型结构设计
+
+模型整体由以下三个主要部分组成：
+
 ![第 64 页配图](./images/ch04-060.jpg)
 
-- 嵌入层（Embedding）  
-将输入的词或字索引映射为稠密向量表示，便于后续神经网络处理。  
-- 长短期记忆网络（LSTM）  
-用于建模输入序列的上下文信息，输出最后一个时间步的隐藏状态作为上下文表示。  
-- 输出层（Linear）  
-将 LSTM 的隐藏状态输出映射为一个标量，表示该评论为正面情感的倾向得分（经  
-sigmod 函数后，大于 0.5 判定为正面情感，小于等于 0.5 判定为负面情感）。  
-3）训练方案  
-- 损失函数：  
-使用 BCEWithLogitsLoss，结合了 sigmoid 激活和二分类交叉熵计算，数值稳定且适合  
-二分类任务。  
-- 优化器：  
-使用 Adam 优化器进行参数更新，提升训练效率。  
-4）评估方案  
-模型训练完毕后，使用测试集统计正确率。  
+- 嵌入层（Embedding）将输入的词或字索引映射为稠密向量表示，便于后续神经网络处理。
+- 长短期记忆网络（LSTM）用于建模输入序列的上下文信息，输出最后一个时间步的隐藏状态作为上下文表示。
+- 输出层（Linear）将 LSTM 的隐藏状态输出映射为一个标量，表示该评论为正面情感的倾向得分（经sigmod 函数后，大于 0.5 判定为正面情感，小于等于 0.5 判定为负面情感）。
+
+3）训练方案
+
+- 损失函数：
+
+使用 BCEWithLogitsLoss，结合了 sigmoid 激活和二分类交叉熵计算，数值稳定且适合二分类任务。
+
+- 优化器：
+
+使用 Adam 优化器进行参数更新，提升训练效率。
+
+4）评估方案
+
+模型训练完毕后，使用测试集统计正确率。
 
 #### 4.2.7.3 需求实现
 
-1）项目结构  
-项目结构如下  
+1）项目结构
+
+项目结构如下
 
 ![第 65 页配图](./images/ch04-061.jpg)
 
-2）完整代码  
-完整代码如下  
-（1）数据预处理  
+2）完整代码
+
+完整代码如下（1）数据预处理
+
 ```python
 # process.py
 import pandas as pd
@@ -1085,7 +1032,6 @@ def process():
         encoding='utf-8'
     )
 ```
-
 
 ```python
     # 2. 数据清洗：去除空值和空字符串
@@ -1124,8 +1070,8 @@ if __name__ == '__main__':
     process()
 ```
 
+（2）自定义分词器
 
-（2）自定义分词器  
 ```xml
 # tokenizer.py
 import jieba
@@ -1160,7 +1106,6 @@ class JiebaTokenizer:
         # 将 pad 和 unk 放在词表开头
         vocab_list = [cls.pad_token, cls.unk_token] + list(unique_words)
 ```
-
 
 ```python
         # 保存词表到文件
@@ -1202,7 +1147,6 @@ enumerate(vocab_list)}
 token in tokens]
 ```
 
-
 ```
         # 填充或截断
         if len(indexes) >= seq_len:
@@ -1212,7 +1156,8 @@ token in tokens]
 len(indexes))
 ```
 
-（3）自定义数据集  
+（3）自定义数据集
+
 ```python
 # dataset.py
 import torch
@@ -1240,7 +1185,6 @@ lines=True).to_dict(orient='records')
     def __getitem__(self, index):
         """
 ```
-
 
 ```python
         获取指定索引的样本。
@@ -1273,13 +1217,13 @@ if __name__ == '__main__':
         break
 ```
 
-（4）模型定义  
+（4）模型定义
+
 ```python
 # model.py
 import torch
 from torch import nn
 ```
-
 
 ```python
 import config
@@ -1321,7 +1265,6 @@ out_features=1)
         # LSTM 处理序列
 ```
 
-
 ```python
         output, _ = self.lstm(embed) # (batch_size, seq_len, hidden_dim)
         # 取最后时间步隐藏状态用于分类
@@ -1341,7 +1284,8 @@ if __name__ == '__main__':
     summary(model, input_data=dummy_input)
 ```
 
-（5）模型训练  
+（5）模型训练
+
 ```python
 # train.py
 import time
@@ -1357,7 +1301,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
     训练一个 epoch。
     :param model: 模型。
 ```
-
 
 ```python
     :param dataloader: 数据加载器。
@@ -1392,7 +1335,6 @@ def train():
     model = ReviewAnalyzeModel(
 ```
 
-
 ```python
         vocab_size=tokenizer.vocab_size,
         padding_idx=tokenizer.pad_token_index
@@ -1417,7 +1359,8 @@ if __name__ == '__main__':
     train()
 ```
 
-（6）模型预测  
+（6）模型预测
+
 ```python
 # predict.py
 import torch
@@ -1426,7 +1369,6 @@ from tokenizer import JiebaTokenizer
 from model import ReviewAnalyzeModel
 def predict_batch(input_tensor, model):
 ```
-
 
 ```python
     """
@@ -1464,7 +1406,6 @@ def run_predict():
     启动预测交互程序。
 ```
 
-
 ```python
     """
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
@@ -1495,14 +1436,14 @@ if __name__ == '__main__':
     run_predict()
 ```
 
-（7）模型评估  
+（7）模型评估
+
 ```python
 # evaluate.py
 import torch
 from tokenizer import JiebaTokenizer
 import config
 ```
-
 
 ```python
 from model import ReviewAnalyzeModel
@@ -1540,7 +1481,6 @@ def run_evaluate():
     tokenizer = JiebaTokenizer.from_vocab(config.PROCESSED_DATA_DIR /'vocab.txt')
 ```
 
-
 ```python
     model = ReviewAnalyzeModel(
         vocab_size=tokenizer.vocab_size,
@@ -1556,7 +1496,8 @@ if __name__ == '__main__':
     run_evaluate()
 ```
 
-（8）配置文件  
+（8）配置文件
+
 ```python
 # config.py
 # 项目根目录
@@ -1578,109 +1519,112 @@ LEARNING_RATE = 1e-3 # 学习率
 EPOCHS = 30 # 总训练轮数
 ```
 
-
 ### 4.2.8 存在问题
 
-尽管 LSTM 相较传统 RNN 解决了长期依赖问题，性能大幅提升，但在实际应用中，  
-仍存在一些明显的局限性和问题，主要包括：  
-- 难以并行计算  
-LSTM 的时间步之间具有强依赖性（后一个时间步的输入依赖前一个时间步的输出），  
-导致无法进行大规模并行加速，训练和推理速度受限。  
-- 参数量大，计算开销高  
-每个 LSTM 单元内部包含多个门控机制（输入门、遗忘门、输出门），每个门都需要  
-独立计算，导致参数数量和计算量远大于普通 RNN。  
-在资源受限的场景下（如移动端、嵌入式设备），部署 LSTM 会面临挑战。  
-- 长期依赖建模仍然有限  
-虽然 LSTM 延缓了梯度消失问题，但并不能完全消除。当序列极长时，模型依然难以  
-有效捕捉非常远距离的依赖关系。  
+尽管 LSTM 相较传统 RNN 解决了长期依赖问题，性能大幅提升，但在实际应用中，仍存在一些明显的局限性和问题，主要包括：
+
+- 难以并行计算LSTM 的时间步之间具有强依赖性（后一个时间步的输入依赖前一个时间步的输出），导致无法进行大规模并行加速，训练和推理速度受限。
+- 参数量大，计算开销高每个 LSTM 单元内部包含多个门控机制（输入门、遗忘门、输出门），每个门都需要独立计算，导致参数数量和计算量远大于普通 RNN。
+
+在资源受限的场景下（如移动端、嵌入式设备），部署 LSTM 会面临挑战。
+
+- 长期依赖建模仍然有限虽然 LSTM 延缓了梯度消失问题，但并不能完全消除。当序列极长时，模型依然难以有效捕捉非常远距离的依赖关系。
 
 ## 4.3 GRU
 
 ### 4.3.1 概述
 
-Gated Recurrent Unit（GRU）是为了进一步简化 LSTM 结构、降低计算成本而提出的  
-一种变体。GRU 保留了门控机制的核心思想，但相比 LSTM，结构更为简洁，参数更少，  
-训练效率更高。  
-在许多实际任务中，GRU 能在保持类似性能的同时，显著减少训练时间。  
+Gated Recurrent Unit（GRU）是为了进一步简化 LSTM 结构、降低计算成本而提出的一种变体。GRU 保留了门控机制的核心思想，但相比 LSTM，结构更为简洁，参数更少，训练效率更高。在许多实际任务中，GRU 能在保持类似性能的同时，显著减少训练时间。
 
 ### 4.3.2 基础结构
 
-与 LSTM 相比，GRU 做出了以下改进：  
-- 取消了 LSTM 中独立的记忆单元，只保留隐藏状态。  
-- 通过两个门控结构控制信息流动：更新门（Update Gate）和 重置门（Reset Gate）。  
-具体结构如下图所示：  
+与 LSTM 相比，GRU 做出了以下改进：
+
+- 取消了 LSTM 中独立的记忆单元，只保留隐藏状态。
+- 通过两个门控结构控制信息流动：更新门（Update Gate）和 重置门（Reset Gate）。
+
+具体结构如下图所示：
 
 ![第 80 页配图](./images/ch04-062.jpg)
 
-各部分说明如下：  
-- 重置门（Reset Gate）  
-重置门由上一个时间步的隐藏状态和当前时间步的输入计算得到：  
+各部分说明如下：
+
+- 重置门（Reset Gate）重置门由上一个时间步的隐藏状态和当前时间步的输入计算得到：
+
 ![第 80 页配图](./images/ch04-063.jpg)
 
-计算公式如下：  
+计算公式如下：
+
 ![第 80 页配图](./images/ch04-064.jpg)
 
-重置门会在计算当前时间步信息（候选隐藏状态）时，作用在上一个时间步的隐藏状态，  
-用于控制遗忘多少旧信息，如下图所示：  
+重置门会在计算当前时间步信息（候选隐藏状态）时，作用在上一个时间步的隐藏状态，用于控制遗忘多少旧信息，如下图所示：
+
 ![第 80 页配图](./images/ch04-065.jpg)
 
-当前时间步的信息（候选隐藏状态）的计算公式为：  
+当前时间步的信息（候选隐藏状态）的计算公式为：
+
 ![第 80 页配图](./images/ch04-066.jpg)
 
-- 更新门（Update Gate）  
+- 更新门（Update Gate）
 
-更新门也由上一时间步的隐藏状态和当前时间步的输入计算得到，如下图所示  
+更新门也由上一时间步的隐藏状态和当前时间步的输入计算得到，如下图所示
+
 ![第 81 页配图](./images/ch04-067.jpg)
 
-计算公式为  
+计算公式为
+
 ![第 81 页配图](./images/ch04-068.jpg)
 
-更新门会在计算当前时间步最终的隐藏状态 时，分别作用在上一时刻的隐藏状态  
+更新门会在计算当前时间步最终的隐藏状态 时，分别作用在上一时刻的隐藏状态
+
 ![第 81 页公式](./images/ch04-069.png)
 
 ![第 81 页配图](./images/ch04-070.jpg)
 
-最终隐藏状态的计算公式为：  
+最终隐藏状态的计算公式为：
+
 ![第 81 页配图](./images/ch04-071.jpg)
 
-完整结构如下下图所示  
+完整结构如下下图所示
 
 ![第 82 页配图](./images/ch04-072.jpg)
 
 ### 4.3.3 多层结构
 
-GRU 同样支持多层结构  
+GRU 同样支持多层结构
+
 ![第 82 页配图](./images/ch04-073.jpg)
 
 ### 4.3.4 双向结构
 
-GRU 同样支持双向结构  
+GRU 同样支持双向结构
 
 ![第 83 页配图](./images/ch04-074.jpg)
 
 ### 4.3.5 多层+双向结构
 
-GRU 同样支持多层结构和双向结构  
+GRU 同样支持多层结构和双向结构
+
 ![第 83 页配图](./images/ch04-075.jpg)
 
 ### 4.3.6 API 使用
 
-torch.nn.GRU 是 PyTorch 中实现门控循环单元（Gated Recurrent Unit, GRU）的模块。  
-它用于对序列数据建模，在自然语言处理（NLP）、时间序列预测等任务中广泛使用。该模  
-块支持单层或多层 GRU，可选择是否使用双向结构（bidirectional）。  
+torch.nn.GRU 是 PyTorch 中实现门控循环单元（Gated Recurrent Unit, GRU）的模块。它用于对序列数据建模，在自然语言处理（NLP）、时间序列预测等任务中广泛使用。该模块支持单层或多层 GRU，可选择是否使用双向结构（bidirectional）。
 
-torch.nn.GRU 与 torch.nn.RNN 的 API 几乎完全相同。  
+torch.nn.GRU 与 torch.nn.RNN 的 API 几乎完全相同。
 
 #### 4.3.6.1 参数说明
 
-构造 GRU 层所需的参数如下：  
+构造 GRU 层所需的参数如下：
+
 ```python
 torch.nn.GRU(input_size, hidden_size, num_layers=1, bias=True,
 batch_first=False, dropout=0.0, bidirectional=False, device=None,
 dtype=None)
 ```
 
-各参数含义如下  
+各参数含义如下
+
 | 参数名 | 类型 | 说明 |
 | --- | --- | --- |
 | input_size | int | 每个时间步输入特征的维度（词向量维度） |
@@ -1695,45 +1639,53 @@ dtype=None)
 
 #### 4.3.6.2 输入输出
 
-示例代码如下  
+示例代码如下
+
 ```python
 gru= torch.nn.GRU()
 output, h_n = gru(input, h_0)
 ```
 
-输入输出内容如下  
+输入输出内容如下
+
 | 输<br>入 | input | 输入序列，形状为(seq_len,batch_size,input_size)，如果 batch_first=True，则<br>为 (batch_size,seq_len,input_size) |
 | --- | --- | --- |
 |  | h_0 | 可选，初始隐藏状态，形状为 (num_layers × num_directions, batch_size,<br>hidden_size) |
 | 输<br>出 | output | RNN 层的输出，包含最后一层每个时间步的隐藏状态，形状为 (seq_len,<br>batch_size,num_directions ×hidden_size )，如果如果 batch_first=True，则为<br>(batch_size,seq_len,num_directions×hidden_size) |
 |  | h_n | 最后一个时间步的隐藏状态，包含每一层的每个方向，形状为 (num_layers×<br>num_directions,batch_size,hidden_size) |
 
+输入输出形状如下
 
-输入输出形状如下  
-- 单层单向  
+- 单层单向
+
 ![第 85 页配图](./images/ch04-076.jpg)
 
-- 多层单向  
+- 多层单向
+
 ![第 85 页配图](./images/ch04-077.jpg)
 
-- 单层双向  
+- 单层双向
 
 ![第 86 页配图](./images/ch04-078.jpg)
 
-- 多层双向  
+- 多层双向
+
 ![第 86 页配图](./images/ch04-079.jpg)
 
 ### 4.3.7 案例实操（AI 智评 V2.0）
 
-将上一节使用 LSTM 实现的评论情感分析模型改为使用 GRU，并对比两者的效果，另  
-外也改用 RNN 实现，对比其效果。  
-1）项目结构  
-项目结构如下：  
+将上一节使用 LSTM 实现的评论情感分析模型改为使用 GRU，并对比两者的效果，另外也改用 RNN 实现，对比其效果。
+
+1）项目结构
+
+项目结构如下：
 
 ![第 87 页配图](./images/ch04-080.jpg)
 
-2）完整代码  
-（1）数据预处理  
+2）完整代码
+
+（1）数据预处理
+
 ```python
 # process.py
 import pandas as pd
@@ -1753,7 +1705,6 @@ usecols=['review', 'label'], encoding='utf-8')
 random_state=42)
     # 4.构建词表
 ```
-
 
 ```python
     JiebaTokenizer.build_vocab(train_df['review'].tolist(),
@@ -1775,7 +1726,8 @@ if __name__ == '__main__':
     process()
 ```
 
-（2）自定义分词器  
+（2）自定义分词器
+
 ```xml
 # tokenizer.py
 import jieba
@@ -1790,7 +1742,6 @@ class JiebaTokenizer:
         分词
         :param sentence: 句子
 ```
-
 
 ```python
         :return: token 列表
@@ -1830,7 +1781,6 @@ enumerate(vocab_list)} # 索引到词(实例属性)
     def from_vocab(cls, vocab_file):
 ```
 
-
 ```python
         """
         加载词表并创建 Tokenizer 对象
@@ -1857,7 +1807,8 @@ token in tokens]
 len(indexes))
 ```
 
-（3）自定义数据集  
+（3）自定义数据集
+
 ```python
 # dataset.py
 import torch
@@ -1872,7 +1823,6 @@ class ReviewAnalyzeDataset(Dataset):
         """
         初始化数据集。
 ```
-
 
 ```python
         :param file_path: 数据文件路径（jsonl 格式）
@@ -1914,8 +1864,8 @@ if __name__ == '__main__':
         break
 ```
 
+（4）模型定义
 
-（4）模型定义  
 ```python
 # model.py
 import torch
@@ -1955,7 +1905,6 @@ class ReviewAnalyzeModel(nn.Module):
         """
 ```
 
-
 ```python
         embed = self.embedding(x) # 嵌入层输出: (batch_size, seq_len,
 embedding_dim)
@@ -1971,7 +1920,8 @@ config.SEQ_LEN), dtype=torch.long)
     summary(model, input_data=dummy_input)
 ```
 
-（5）模型训练  
+（5）模型训练
+
 ```python
 # train.py
 import time
@@ -1997,7 +1947,6 @@ def train_one_epoch(model, dataloader, loss_function, optimizer, device):
     for input_tensor, target_tensor in tqdm(dataloader, desc='训练'):
         input_tensor = input_tensor.to(device)
 ```
-
 
 ```python
         target_tensor = target_tensor.to(device)
@@ -2035,14 +1984,14 @@ optimizer, device)
             torch.save(model.state_dict(), config.MODELS_DIR / 'model.pt')
 ```
 
-
 ```python
             print('模型保存成功')
 if __name__ == '__main__':
     train()
 ```
 
-（6）模型预测  
+（6）模型预测
+
 ```python
 # predict.py
 import torch
@@ -2077,7 +2026,6 @@ dtype=torch.long).to(device)
     return probs[0]
 ```
 
-
 ```python
 def run_predict():
     """
@@ -2106,7 +2054,8 @@ if __name__ == '__main__':
     run_predict()
 ```
 
-（7）模型评估  
+（7）模型评估
+
 ```python
 # evaluate.py
 import torch
@@ -2116,7 +2065,6 @@ from dataset import get_dataloader
 from predict import predict_batch
 import config
 ```
-
 
 ```python
 def evaluate(model, dataloader, device):
@@ -2154,7 +2102,6 @@ def run_evaluate():
     print("========== 评估结果 ==========")
 ```
 
-
 ```python
     print(f"准确率：{acc:.4f}")
     print("=============================")
@@ -2162,7 +2109,8 @@ if __name__ == '__main__':
     run_evaluate()
 ```
 
-（8）配置文件  
+（8）配置文件
+
 ```python
 # config.py
 # 配置文件，定义项目路径和超参数
@@ -2186,5 +2134,4 @@ EPOCHS = 30 # 训练轮数
 
 ### 4.3.8 存在问题
 
-GRU 在简化结构、提高训练效率方面表现优秀，但在超长依赖建模、灵活性和并行计  
-算方面仍存在天然限制。
+GRU 在简化结构、提高训练效率方面表现优秀，但在超长依赖建模、灵活性和并行计算方面仍存在天然限制。

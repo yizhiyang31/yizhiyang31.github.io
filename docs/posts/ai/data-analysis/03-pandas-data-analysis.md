@@ -9,11 +9,10 @@ tag:
   - 大模型
   - 学习笔记
 ---
+
 # 3.Pandas数据分析
 
-
 ## 3.1 Pandas 简介
-
 
 ### 3.1.1  Pandas 是什么？
 
@@ -22,6 +21,7 @@ Pandas 是一个开源的数据分析和数据处理库，它是基于 Python �
 Pandas 提供了易于使用的数据结构和数据分析工具，特别适用于处理结构化数据，如表格型数据（类似于Excel表格）。
 Pandas 是数据科学和分析领域中常用的工具之一，它使得用户能够轻松地从各种数据源中导入数据，并对数据进行高效的操作和分析。
 Pandas是基于NumPy构建的专门为处理表格和混杂数据设计的Python库，其核心设计理念包括：
+
 - **标签化数据结构**：提供带标签的轴(行索引和列名)
 - **灵活处理缺失数据**：内置NaN处理机制
 - **智能数据对齐**：自动按标签对齐数据
@@ -33,11 +33,12 @@ pandas这个名字源于panel data（面板数据，这是多维结构化数据�
 
 pandas兼具numpy高性能的数组计算功能以及电子表格和关系型数据库（如SQL）灵活的数据处理功能。它提供了复杂精细的索引功能，能更加便捷地完成重塑、切片和切块、聚合以及选取数据子集等操作。
 pandas功能：
+
 - 有标签轴的数据结构
+
 在数据结构中，每个轴都被赋予了特定的标签，这些标签用于标识和引用轴上的数据元素，使得数据的组织、访问和操作更加直观和方便
 
 **应用场景**
-
 
 | **工具** | **功能特色** | **适用场景** |
 | ---- | ---- | ---- |
@@ -68,17 +69,19 @@ pandas功能：
 - 丰富的数据透视功能
 - 局限：
 - 需要额外学习Pandas API
-![图片 28](./images/ch03-001.png)
-**行业洞见**：根据2023年Kaggle调查，Pandas是数据科学家使用率最高的工具（占比93%），远超第二名Excel（占比32%）
 
+![图片 28](./images/ch03-001.png)
+
+**行业洞见**：根据2023年Kaggle调查，Pandas是数据科学家使用率最高的工具（占比93%），远超第二名Excel（占比32%）
 
 ### 3.1.2 了解 Pandas 核心数据结构：Series 和 DataFrame
 
 Pandas 基于 Numpy，并提供了 2 大核心数据结构：
+
 - **Series**：一维带有标签的数组
 - **DataFrame**：二维表格结构，可看作多个 Series 的组合
-用得最多的pandas对象是Series，一个一维的标签化数组对象，另一个是DataFrame，它是一个面向列的二维表结构。
 
+用得最多的pandas对象是Series，一个一维的标签化数组对象，另一个是DataFrame，它是一个面向列的二维表结构。
 
 | 特性 | Series | DataFrame |
 | ---- | ---- | ---- |
@@ -88,17 +91,13 @@ Pandas 基于 Numpy，并提供了 2 大核心数据结构：
 | **类比** | Excel单列 | 整张Excel工作表 |
 | **创建方式** | pd.Series([1,2,3]) | pd.DataFrame({'col':[1,2,3]}) |
 
-
 | ![图片 27](./images/ch03-002.png) | ![图片 26](./images/ch03-003.png) |
 | ---- | ---- |
-
 
 Pandas 与 Numpy 的关系与区别
 就像学习数学要先掌握算术才能学代数一样，NumPy就是数据分析的"算术基础"。虽然可以直接用计算器（Pandas），但理解底层原理才能走得更远。
 
-
 ## 3.2 核心数据结构：Series
-
 
 ### 3.2.1 创建与访问
 
@@ -106,8 +105,11 @@ Pandas 与 Numpy 的关系与区别
 类似于 NumPy 一维数组，但增加了 "标签"，可以理解为「一维标签化数组」
 Series 是 Pandas 中的一个核心数据结构，类似于一个一维的数组，具有数据和索引。
 Series 可以存储任何数据类型（整数、浮点数、字符串等），并通过标签（索引）来访问元素。Series 的数据结构是非常有用的，因为它可以处理各种数据类型，同时保持了高效的数据操作能力，比如可以通过标签来快速访问和操作数据。
+
 ![图片 29](./images/ch03-004.png)
+
 Series 特点：
+
 - 一维数组：Series 中的每个元素都有一个对应的索引值。
 - 索引： 每个数据元素都可以通过标签（索引）来访问，默认情况下索引是从 0 开始的整数，但你也可以自定义索引。
 - 数据类型： Series 可以容纳不同数据类型的元素，包括整数、浮点数、字符串、Python 对象等。
@@ -115,8 +117,8 @@ Series 特点：
 - 操作：Series 支持各种操作，如数学运算、统计分析、字符串处理等。
 - 缺失数据：Series 可以包含缺失数据，Pandas 使用NaN（Not a Number）来表示缺失或无值。
 - 自动对齐：当对多个 Series 进行运算时，Pandas 会自动根据索引对齐数据，这使得数据处理更加高效。
-我们可以使用 Pandas 库来创建一个 Series 对象，并且可以为其指定索引（Index）、名称（Name）以及值（Values）：
 
+我们可以使用 Pandas 库来创建一个 Series 对象，并且可以为其指定索引（Index）、名称（Name）以及值（Values）：
 
 ```python
 Python
@@ -127,7 +129,6 @@ s = pd.Series([10, 20, 30], index=["a", "b", "c"])
 **创建Series**
 
 直接通过列表创建Series
-
 
 ```python
 Python
@@ -141,12 +142,9 @@ print(s)
 # dtype: int64
 ```
 
-
 Series的字符串表现形式为：索引在左边，值在右边。由于我们没有为数据指定索引，于是会自动创建一个0到N-1（N为数据的长度）的整数型索引。
 
-
 - 通过列表创建Series时指定索引
-
 
 ```python
 Python
@@ -159,9 +157,7 @@ print(s)
 # dtype: int64
 ```
 
-
 - 通过列表创建Series时指定索引和名称
-
 
 ```python
 Python
@@ -173,7 +169,6 @@ print(s)
 # d    3
 # Name: hello_python, dtype: int6
 ```
-
 
 **名称的作用，与变量名的区别**
 在 Pandas 的 `Series` 中，`name` 参数用于给整个 Series 对象赋予一个名称。这个名称有以下几个用途：
@@ -188,7 +183,6 @@ print(s)
 - 如果你将一个 `Series` 转换成 `DataFrame` 或与其他 `DataFrame` 合并，`name` 会自动成为列名。
 - 例如：
 
-
 ```python
 Python
 df = s.to_frame()  # 转换为 DataFrame，列名就是 "hello_python"
@@ -197,14 +191,12 @@ print(df)
 
 输出：
 
-
 `Plain Text
    hello_python
 a             4
 b             7
 c            -5
 d             3`
-
 
 # 3. 对齐操作
 
@@ -217,7 +209,6 @@ d             3`
 `name` 的主要作用是 给 Series 一个标识，方便后续数据处理、合并或导出。如果只是单独使用 Series，`name` 可能看起来作用不大，但在更复杂的数据操作中（如 DataFrame 整合），它会很有用。
 
 - 直接通过字典创建Series
-
 
 ```python
 Python
@@ -236,10 +227,8 @@ print(s1)
 # Name: aacc, dtype: int64
 ```
 
-
 **访问Series数据**
 以下是 Pandas 中访问 Series 数据的主要方法汇总表格：
-
 
 | **方法分类** | **语法示例** | **描述** | **返回值** | **是否支持切片/布尔索引** |
 | ---- | ---- | ---- | ---- | ---- |
@@ -258,13 +247,11 @@ print(s1)
 | **取唯一值** | `s.unique()` | 返回唯一值数组 | ndarray | 否 |
 | **值计数** | `s.value_counts()` | 统计各值出现次数 | Series |  |
 
-
 1. **优先使用**`\*\*loc\*\*`\*\*/\*\*`\*\*iloc\*\*`：直接索引`[]`的行为可能因索引类型不同而变化，明确场景时建议显式使用`loc`（标签）或`iloc`（位置）。
 1. **切片差异**：
 - `loc`切片为闭区间（包含两端）
 - `iloc`切片为左闭右开（与Python列表一致）
 1. **布尔索引**：常用于条件过滤，如`s[s > 3 & s < 10]`。
-
 
 ```python
 Python
@@ -298,7 +285,6 @@ print(s.where(s > 20, -1))  # 小于等于20的值替换为-1
 
 **Series的常用属性**
 
-
 | **属性** | **说明** |
 | ---- | ---- |
 | **index** | Series的索引对象 |
@@ -312,7 +298,6 @@ print(s.where(s > 20, -1))  # 小于等于20的值替换为-1
 | **iloc[]** | 隐式索引，按位置索引或切片 |
 | **at[]** | 使用标签访问单个元素 |
 | **iat[]** | 使用位置访问单个元素 |
-
 
 ```python
 Python
@@ -344,9 +329,7 @@ print(arrs.at["a"])
 print(arrs.iat[3])
 ```
 
-
 ### 3.2.2 Series的运算
-
 
 ```python
 Plain Text
@@ -357,9 +340,7 @@ print(s1 + s2)  # 对应位置相加
 print(s1 * 2)   # 标量乘法
 ```
 
-
 ### 3.2.3 常用方法与统计
-
 
 | **用途分类** | **方法** | **说明** | **示例代码** |
 | ---- | ---- | ---- | ---- |
@@ -393,7 +374,6 @@ print(s1 * 2)   # 标量乘法
 | 统计关系 | cov() | 协方差 | s1.cov(s2) |
 | 可视化 | hist() | 绘制直方图（需安装 matplotlib） | s.hist() |
 | 遍历操作 | items() | 返回索引和值的迭代器 | for i, v in s.items(): print(i, v) |
-
 
 ```python
 Python
@@ -501,12 +481,10 @@ print(arr5.corr(arr6))
 print(arr1.cov(arr3))
 ```
 
-
 ### 3.2.4  统计实例
 
 **学生成绩统计**
 创建一个包含10名学生数学成绩的Series，成绩范围在50-100之间。计算平均分、最高分、最低分，并找出高于平均分的学生人数。
-
 
 ```python
 Python
@@ -520,7 +498,6 @@ scores = pd.Series(np.random.randint(50, 101, 10),
 
 # 你的代码...
 ```
-
 
 ```python
 Python
@@ -544,14 +521,12 @@ print(f"最低分: {min_score}")
 print(f"高于平均分的学生人数: {above_avg}")
 ```
 
-
 **温度数据分析**
 给定某城市一周每天的最高温度Series，完成以下任务：
 找出温度超过30度的天数
 计算平均温度
 将温度从高到低排序
 找出温度变化最大的两天
-
 
 ```
 Python
@@ -563,7 +538,6 @@ diff
 abs
 nlargest()
 tolist()
-
 
 ```python
 Python
@@ -589,20 +563,17 @@ print("温度排序:\n", sorted_temp)
 print(f"温度变化最大的两天: {max_diff_days}")
 ```
 
-
 **股票价格分析**
 给定某股票连续10个交易日的收盘价Series：
 计算每日收益率（当日收盘价/前日收盘价 - 1）
 找出收益率最高和最低的日期
 计算波动率（收益率的标准差）
 
-
 ```
 Python
 prices = pd.Series([102.3, 103.5, 105.1, 104.8, 106.2, 107.0, 106.5, 108.1, 109.3, 110.2],
                   index=pd.date_range('2023-01-01', periods=10))
 ```
-
 
 ```python
 Python
@@ -625,14 +596,12 @@ print(f"收益率最低的日期: {min_return_date}")
 print(f"波动率: {volatility:.4f}")
 ```
 
-
 **销售数据分析**
 某产品过去12个月的销售量Series：
 计算季度平均销量（每3个月为一个季度）
 找出销量最高的月份
 计算月环比增长率
 找出连续增长超过2个月的月份
-
 
 ```
 Python
@@ -642,7 +611,6 @@ sales = pd.Series([120, 135, 145, 160, 155, 170, 180, 175, 190, 200, 210, 220],
 
 resample('Q')
 常用频率别名（`rule` 参数）
-
 
 ```python
 Python
@@ -669,13 +637,11 @@ print("月环比增长率:\n", mom_growth)
 print("连续增长超过2个月的月份:", growth_months.tolist())
 ```
 
-
 **数据合并与计算**
 有两个Series分别记录了某产品在两个城市的日销量：
 计算两个城市的总日销量
 找出哪个城市的销量更高
 计算两个城市销量的相关系数
-
 
 ```
 Python
@@ -686,7 +652,6 @@ city_b = pd.Series([110, 125, 150, 140, 130],
 ```
 
 答案：
-
 
 ```python
 Python
@@ -711,16 +676,13 @@ print(f"总销量更高的城市: {higher_sales_city}")
 print(f"两个城市销量的相关系数: {correlation:.2f}")
 ```
 
-
 ## 3.3 核心数据结构：DataFrame
-
 
 ### 3.3.1  创建与访问
 
 **什么是 DataFrame？**
 DataFrame 是 Pandas 中的核心数据结构之一，多行多列表格数据，类似于 **Excel 表格** 或 **SQL 查询结果**。
  它是一个 **二维表格结构**，具有行索引（index）和列标签（columns）。
-
 
 ```
 Python
@@ -731,10 +693,12 @@ df = pd.DataFrame({
 ```
 
 ![图片 31](./images/ch03-005.png)
-DataFrame中的数据是以一个或多个二维块存放的（而不是列表、字典或别的一维数据结构）。它可以被看做由Series组成的字典（共同用一个索引）。提供了各种功能来进行数据访问、筛选、分割、合并、重塑、聚合以及转换等操作，广泛用于数据分析、清洗、转换、可视化等任务。
-![图片 30](./images/ch03-006.png)
-**DataFrame的创建**
 
+DataFrame中的数据是以一个或多个二维块存放的（而不是列表、字典或别的一维数据结构）。它可以被看做由Series组成的字典（共同用一个索引）。提供了各种功能来进行数据访问、筛选、分割、合并、重塑、聚合以及转换等操作，广泛用于数据分析、清洗、转换、可视化等任务。
+
+![图片 30](./images/ch03-006.png)
+
+**DataFrame的创建**
 
 ```python
 Python
@@ -749,7 +713,6 @@ df = pd.DataFrame({"s1":s1,"s2":s2})
 ```
 
 直接通过字典创建DataFrame
-
 
 ```python
 Python
@@ -767,7 +730,6 @@ print(df)
 
 通过字典创建时指定列的顺序和行索引
 
-
 ```python
 Bash
 df = pd.DataFrame(
@@ -783,7 +745,6 @@ print(df)
 ```
 
 **获取DataFrame数据**
-
 
 | **方法分类** | **语法示例** | **描述** | **返回值类型** | **是否支持切片/条件索引** |
 | ---- | ---- | ---- | ---- | ---- |
@@ -805,7 +766,6 @@ print(df)
 | **索引重置** | `df.reset_index()` | 重置索引（原索引变为列） | DataFrame |  |
 | **设置索引** | `df.set_index('col')` | 指定某列作为新索引 | DataFrame |  |
 
-
 1. `loc`\*\* vs \*\*`\*\*iloc\*\*`
 - `loc`：基于\*\*标签\*\*（index/column names），切片为\*\*闭区间\*\*（如`df.loc['a':'c']`包含`'c'`）。
 - `iloc`：基于\*\*整数位置\*\*（从0开始），切片为\*\*左闭右开\*\*（如`df.iloc[0:2]`不包含索引2）。
@@ -813,18 +773,16 @@ print(df)
 1. **布尔条件筛选**
 - 支持组合条件（需用`&`、`|`，并用括号分隔条件）：
 
-
 ```
 Python
 df[(df['col1'] > 3) & (df['col2'] == 'A')]
 ```
 
-
 1. `at`\*\*/\*\*`\*\*iat\*\*`\*\* vs \*\*`\*\*loc\*\*`\*\*/\*\*`\*\*iloc\*\*`
 - `at`/`iat`：仅用于\*\*访问单个值\*\*，速度更快。
 - `loc`/`iloc`：支持多行/列选择，功能更灵活。
-获取一列数据
 
+获取一列数据
 
 ```python
 Python
@@ -840,7 +798,6 @@ df[["name"]]     # 返回 DataFrame
 
 获取多列数据
 
-
 ```python
 Python
 df[["date", "temp_max", "temp_min"]]  # 获取多列数据
@@ -850,21 +807,17 @@ print(df[['name','score']]) # 访问多列数据
 获取行数据
 **loc：**通过行标签获取数据
 
-
 `Python
 df.loc[1]  # `获取行标签为`1`的数据`
 df.loc[[1, 10, 100]]  # `获取行标签分别为`1`、`10`、`100`的数据
 
-
 **iloc：**通过行位置获取数据
-
 
 `Python
 df.iloc[0]  # `获取行位置为`0`的数据`
 df.iloc[-1]  # `获取行位置为最后一位的数据
 
 获取指定单元格
-
 
 `Python
 df.loc[101, "name"]    # `标签访问`
@@ -875,10 +828,8 @@ df.iloc[:, [3, 5, -1]]  # `获取所有行，列位置为`3`，`5`，最后一�
 df.iloc[:10, 2:6]  # `获取前`10`行，列位置为`2`、`3`、`4`、`5`的数据`
 df.loc[:10, ["date", "precipitation", "temp_max", "temp_min"]]  # `通过行列标签获取数据
 
-
 查看部分数据
 通过head()、tail()获取前n行或后n行
-
 
 ```python
 Python
@@ -887,7 +838,6 @@ print(df.tail(10))
 ```
 
 使用布尔索引筛选数据
-
 
 ```python
 Bash
@@ -900,7 +850,6 @@ df.sample(2)
 ```
 
 **常用属性**
-
 
 | **属性** | **说明** |
 | ---- | ---- |
@@ -916,7 +865,6 @@ df.sample(2)
 | **iloc[]** | 隐式索引，按行列位置索引或切片 |
 | **at[]** | 使用行列标签访问单个元素 |
 | **iat[]** | 使用行列位置访问单个元素 |
-
 
 ```python
 Python
@@ -951,9 +899,7 @@ print(df.at["aa","name"])
 print(df.iat[0,1])
 ```
 
-
 ### 3.3.2 常用方法与统计
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -987,7 +933,6 @@ print(df.iat[0,1])
 | **sort_values()** | 按某列的值排序，可传入列表来按多列排序，并通过ascending参数设置升序或降序 |
 | **nlargest()** | 返回某列最大的n条数据 |
 | **nsmallest()** | 返回某列最小的n条数据 |
-
 
 ```python
 Bash
@@ -1061,6 +1006,7 @@ print(df.nsmallest(n=1,columns="age"))
 
 在Pandas的 DataFrame 方法里，axis 是一个非常重要的参数，它用于指定操作的方向。
 axis 参数可以取两个主要的值，即 0 或 'index'，以及 1 或 'columns' ，其含义如下：
+
 - axis=0 或 axis='index'：表示操作沿着行的方向进行，也就是对每一列的数据进行处理。例如，当计算每列的均值时，就是对每列中的所有行数据进行计算。
 - axis=1 或 axis='columns'：表示操作沿着列的方向进行，也就是对每行的数据进行处理。例如，当计算每行的总和时，就是对每行中的所有列数据进行计算。
 
@@ -1068,7 +1014,6 @@ axis 参数可以取两个主要的值，即 0 或 'index'，以及 1 或�
 
 标量运算
 标量与每个元素进行计算。
-
 
 ```python
 Python
@@ -1102,15 +1047,14 @@ print(df1 + df2)
 # 105   NaN   NaN
 ```
 
-
 ### 3.3.4  案例练习
 
 **案例1：学生成绩分析**
 **场景**：某班级的学生成绩数据如下，请完成以下任务：
+
 1. 计算每位学生的总分和平均分。
 1. 找出数学成绩高于90分或英语成绩高于85分的学生。
 1. 按总分从高到低排序，并输出前3名学生。
-
 
 ```python
 Python
@@ -1139,13 +1083,12 @@ print("\n数学>90或英语>85的学生：\n", high_scores)
 print("\n总分前3名学生：\n", top3)
 ```
 
-
 **案例2：销售数据分析**
 **场景**：某公司销售数据如下，请完成以下任务：
+
 1. 计算每种产品的总销售额（销售额 = 单价 × 销量）。
 1. 找出销售额最高的产品。
 1. 按销售额从高到低排序，并输出所有产品信息。
-
 
 ```python
 Python
@@ -1172,13 +1115,12 @@ print("\n销售额最高的产品：\n", max_sales)
 print("\n按销售额排序：\n", sorted_df)
 ```
 
-
 **案例3：员工考勤统计**
 **场景**：某部门员工考勤数据如下，请完成以下任务：
+
 1. 计算每位员工的出勤率（出勤率 = 出勤天数 / 工作日总数）。
 1. 标记出勤率低于80%的员工。
 1. 按出勤率从高到低排序。
-
 
 ```python
 Python
@@ -1204,13 +1146,12 @@ print("出勤率统计：\n", df)
 print("\n出勤率排序：\n", sorted_df)
 ```
 
-
 **案例4：电影评分分析**
 **场景**：某电影评分数据如下，请完成以下任务：
+
 1. 计算每部电影的平均评分。
 1. 找出评分高于8.5的电影。
 1. 按平均评分从高到低排序。
-
 
 ```python
 Python
@@ -1238,13 +1179,12 @@ print("\n评分>8.5的电影：\n", high_rated)
 print("\n按评分排序：\n", sorted_df)
 ```
 
-
 **案例5：股票价格分析**
 **场景**：某股票价格数据如下，请完成以下任务：
+
 1. 计算每日股价的涨跌幅（涨跌幅 = (当日收盘价 - 前一日收盘价) / 前一日收盘价）。
 1. 找出涨幅超过5%的日期。
 1. 按日期排序，并输出涨跌幅最高的日期。
-
 
 ```python
 Python
@@ -1274,11 +1214,11 @@ print("\n涨跌幅最高的日期：\n", max_increase_date)
 
 **案例6：电商用户行为分析（基础版）**
 **场景**：某电商平台的用户行为数据如下，请完成以下任务：
+
 1. 计算每位用户的\*\*总消费金额\*\*（消费金额 = 商品单价 × 购买数量）
 1. 找出\*\*消费金额最高的用户\*\*，并输出其所有信息
 1. 计算所有用户的\*\*平均消费金额\*\*（保留2位小数）
 1. 统计\*\*电子产品\*\*的总购买数量
-
 
 ```python
 Python
@@ -1295,7 +1235,6 @@ df = pd.DataFrame(data)
 ```
 
 参考答案（不使用groupby和apply）
-
 
 ```python
 Python
@@ -1328,9 +1267,7 @@ print("\n平均消费金额：", avg_spend)
 print("电子产品总购买数量：", electronic_total)
 ```
 
-
 **输出示例**：
-
 
 `Plain Text
 `用户消费分析：`
@@ -1348,11 +1285,9 @@ print("电子产品总购买数量：", electronic_total)
 `平均消费金额：` 1050.0
 `电子产品总购买数量：` 3`
 
-
 ## 3.4 数据的导入与导出
 
 导出数据
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -1366,7 +1301,6 @@ print("电子产品总购买数量：", electronic_total)
 | **to_json()** | 保存为JSON格式。 |
 | **to_feather()** | feather是一种文件格式，用于存储二进制对象。feather对象也可以加载到R语言中使用。feather格式的主要优点是在Python和R语言之间的读写速度要比csv文件快。feather数据格式通常只用中间数据格式，用于Python和R之间传递数据，一般不用做保存最终数据。需安装pyarrow包。 |
 | **to_sql()** | 保存到数据库。 |
-
 
 ```python
 Python
@@ -1390,9 +1324,7 @@ df.to_json("data/df.json")
 df.to_feather("data/df.feather")
 ```
 
-
 导入数据
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -1405,7 +1337,6 @@ df.to_feather("data/df.feather")
 | **read_json()** | 加载JSON格式的数据。 |
 | **read_feather()** | 加载feather格式的数据。 |
 | **read_sql()** | 加载数据库中的数据。 |
-
 
 ```python
 Python
@@ -1432,9 +1363,7 @@ print(df_json)
 print(df_feather)
 ```
 
-
 ## 3.5 数据清洗与预处理
-
 
 | **章节** | **核心内容** | **关键知识点** |
 | ---- | ---- | ---- |
@@ -1446,9 +1375,7 @@ print(df_feather)
 | # 6. 数据分箱与离散化 | 数值分箱（等宽/等频） | `pd.cut()`, `pd.qcut()`, 离散化应用场景 |
 | # 7. 其他常用转换 | 重命名列、索引操作、函数应用、内存优化 | `rename()`, `set_index()`, `apply()`, 类型优化减少内存占用 |
 
-
 # 1.  缺失值处理
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
@@ -1463,13 +1390,14 @@ print(df_feather)
 |  | `df.fillna(df.mean())` | 用列均值填充 |
 
 pandas中的缺失值
+
 - NaN (Not a Number) 是缺失值的标志
 - 方法： isna(), notna()
+
 pandas使用浮点值NaN（Not a Number）表示缺失数据，使用NA（Not Available）表示缺失值。可以通过isnull()、isna()或notnull()、notna()方法判断某个值是否为缺失值。
 Nan通常表示一个无效的或未定义的数字值，是浮点数的一种特殊取值，用于表示那些不能表示为正常数字的情况，如 0/0、∞-∞等数学运算的结果。nan与任何值（包括它自身）进行比较的结果都为False。例如在 Python 中，nan == nan返回False。
 NA一般用于表示数据不可用或缺失的情况，它的含义更侧重于数据在某种上下文中是缺失或不存在的，不一定特指数字类型的缺失。
 na和nan都用于表示缺失值，但nan更强调是数值计算中的特殊值，而na更强调数据的可用性或存在性。
-
 
 ```python
 Plain Text
@@ -1486,9 +1414,7 @@ print(s.isnull())
 # dtype: bool
 ```
 
-
 加载数据中包含缺失值
-
 
 ```python
 Python
@@ -1502,9 +1428,7 @@ print(df.tail(5))
 # 1460  2015-12-31           20.6      12.2       5.0   3.8    rain
 ```
 
-
 可以通过keep_default_na参数设置是否将空白值设置为缺失值。
-
 
 ```python
 Python
@@ -1518,9 +1442,7 @@ print(df.tail(5))
 # 1460  2015-12-31          20.6     12.2      5.0  3.8    rain
 ```
 
-
 可通过na_values参数将指定值设置为缺失值。
-
 
 ```python
 Python
@@ -1537,7 +1459,6 @@ print(df.tail(5))
 查看缺失值
 通过isnull()查看缺失值数量
 
-
 ```python
 Python
 df = pd.read_csv("data/weather_withna.csv")
@@ -1551,11 +1472,9 @@ print(df.isnull().sum())
 # dtype: int64
 ```
 
-
 剔除缺失值
 通过dropna()方法来剔除缺失值。
 Series剔除缺失值
-
 
 ```python
 Python
@@ -1570,10 +1489,8 @@ print(s.dropna())
 # dtype: object
 ```
 
-
 DataFrame剔除缺失值
 无法从DataFrame中单独剔除一个值，只能剔除缺失值所在的整行或整列。默认情况下，dropna()会剔除任何包含缺失值的整行数据。
-
 
 ```python
 Python
@@ -1588,8 +1505,8 @@ print(df.dropna())
 # 1  2  3  5
 ```
 
-
 可以设置按不同的坐标轴剔除缺失值，比如axis=1（或 axis='columns'）会剔除任何包含缺失值的整列数据。
+
 ```
 df = pd.DataFrame([[1, pd.NA, 2], [2, 3, 5], [pd.NA, 4, 6]])
 print(df)
@@ -1603,7 +1520,9 @@ print(df.dropna(axis=1))
 # 1  5
 # 2  6
 ```
+
 有时只需要剔除全部是缺失值的行或列，或者绝大多数是缺失值的行或列。这些需求可以通过设置how或thresh参数来满足，它们可以设置剔除行或列缺失值的数量阈值。
+
 ```
 df = pd.DataFrame([[1, pd.NA, 2], [pd.NA, pd.NA, 5], [pd.NA, pd.NA, pd.NA]])
 print(df)
@@ -1619,7 +1538,9 @@ print(df.dropna(thresh=2))  # 如果至少有2个值不是缺失值,则保留�
 #    0     1  2
 # 0  1  <NA>  2
 ```
+
 可以通过设置subset参数来设置某一列有缺失值则进行剔除。
+
 ```
 df = pd.DataFrame([[1, pd.NA, 2], [pd.NA, pd.NA, 5], [pd.NA, pd.NA, pd.NA]])
 print(df)
@@ -1631,66 +1552,109 @@ print(df.dropna(subset=[0]))  # 如果0列有缺失值,则删除这一行
 #    0     1  2
 # 0  1  <NA>  2
 ```
+
 填充缺失值
+
 1. 使用固定值填充
+
 通过fillna()方法，传入值或字典进行填充。
 df = pd.read_csv("data/weather_withna.csv")
 print(df.fillna(0).tail())  # 使用固定值填充
 #
 print(df.fillna({"temp_max": 60, "temp_min": -60}).tail())  # 使用字典来填充
-#             date  precipitation  temp_max  temp_min  wind weather
+
+#          date  precipitation  temp_max  temp_min  wind weather
+
 # 1456  2015-12-27            NaN      60.0     -60.0   NaN     NaN
+
 # 1457  2015-12-28            NaN      60.0     -60.0   NaN     NaN
+
 # 1458  2015-12-29            NaN      60.0     -60.0   NaN     NaN
+
 # 1459  2015-12-30            NaN      60.0     -60.0   NaN     NaN
+
 # 1460  2015-12-31           20.6      12.2       5.0   3.8    rain
+
 1. 使用统计值填充
+
 通过fillna()方法，传入统计后的值进行填充。
 print(df.fillna(df[["precipitation", "temp_max", "temp_min", "wind"]].mean()).tail())  # 使用平均值填充
-#             date  precipitation   temp_max  temp_min      wind weather
+
+#          date  precipitation   temp_max  temp_min      wind weather
+
 # 1456  2015-12-27       3.052332  15.851468  7.877202  3.242055     NaN
+
 # 1457  2015-12-28       3.052332  15.851468  7.877202  3.242055     NaN
+
 # 1458  2015-12-29       3.052332  15.851468  7.877202  3.242055     NaN
+
 # 1459  2015-12-30       3.052332  15.851468  7.877202  3.242055     NaN
+
 # 1460  2015-12-31      20.600000  12.200000  5.000000  3.800000    rain
+
 1. 使用前后的有效值填充
+
 通过ffill()或bfill()方法使用前面或后面的有效值填充。
 print(df.ffill().tail())  # 使用前面的有效值填充
-#             date  precipitation  temp_max  temp_min  wind weather
+
+#          date  precipitation  temp_max  temp_min  wind weather
+
 # 1456  2015-12-27            0.0      11.1       4.4   4.8     sun
+
 # 1457  2015-12-28            0.0      11.1       4.4   4.8     sun
+
 # 1458  2015-12-29            0.0      11.1       4.4   4.8     sun
+
 # 1459  2015-12-30            0.0      11.1       4.4   4.8     sun
+
 # 1460  2015-12-31           20.6      12.2       5.0   3.8    rain
+
 print(df.bfill().tail())  # 使用后面的有效值填充
-#             date  precipitation  temp_max  temp_min  wind weather
+
+#          date  precipitation  temp_max  temp_min  wind weather
+
 # 1456  2015-12-27           20.6      12.2       5.0   3.8    rain
+
 # 1457  2015-12-28           20.6      12.2       5.0   3.8    rain
+
 # 1458  2015-12-29           20.6      12.2       5.0   3.8    rain
+
 # 1459  2015-12-30           20.6      12.2       5.0   3.8    rain
+
 # 1460  2015-12-31           20.6      12.2       5.0   3.8    rain
+
 通过线性插值填充
 通过interpolate()方法进行线性插值填充。线性插值操作，就是用于在已知数据点之间估算未知数据点的值。interpolate 方法支持多种插值方法，可通过 method 参数指定，常见的方法有：
+
 - 'linear'：线性插值，基于两点之间的直线来估算缺失值，适用于数据呈线性变化的情况。
 - 'time'：适用于时间序列数据，会考虑时间间隔进行插值。
 - 'polynomial'：多项式插值，通过拟合多项式曲线来估算缺失值，可通过 order 参数指定多项式的阶数。
+
 import pandas as pd
 import numpy as np
 
 # 创建包含缺失值的 Series
+
 s = pd.Series([1, np.nan, 3, 4, np.nan, 6])
+
 # 使用默认的线性插值方法填充缺失值
+
 s_interpolated = s.interpolate()
 print(s_interpolated)
 
 # 0    1.0
-# 1    2.0
-# 2    3.0
-# 3    4.0
-# 4    5.0
-# 5    6.0
-# dtype: float64
 
+# 1    2.0
+
+# 2    3.0
+
+# 3    4.0
+
+# 4    5.0
+
+# 5    6.0
+
+# dtype: float64
 
 ```python
 Bash
@@ -1732,9 +1696,7 @@ df = pd.read_csv("data/weather_withna.csv", na_values=["2015-12-31"])
 print(df.isnull().sum())
 ```
 
-
 # 2. 重复数据处理
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
@@ -1743,9 +1705,7 @@ print(df.isnull().sum())
 |  | `df.drop_duplicates(subset=['col1'])` | 仅根据指定列去重 |
 |  | `df.drop_duplicates(keep='last')` | 保留最后一次出现的行 |
 
-
 # 1. 检测重复行
-
 
 ```python
 Python
@@ -1766,7 +1726,6 @@ print(df.duplicated())
 
 **输出**：
 
-
 `Plain Text
 0    False
 1    False
@@ -1775,9 +1734,7 @@ print(df.duplicated())
 4     True
 dtype: bool`
 
-
 # 2. 删除重复行
-
 
 ```python
 Python
@@ -1789,16 +1746,13 @@ print(df_unique)
 
 **输出**：
 
-
 `Plain Text
       Name  Age City
 0    Alice   25   NY
 1      Bob   30   LA
 3  Charlie   35   SF`
 
-
 # 3. 按指定列去重
-
 
 ```python
 Python
@@ -1810,16 +1764,13 @@ print(df_name_unique)
 
 **输出**：
 
-
 `Plain Text
       Name  Age City
 0    Alice   25   NY
 1      Bob   30   LA
 3  Charlie   35   SF`
 
-
 # 4. 保留最后一次出现的重复行
-
 
 ```python
 Python
@@ -1831,16 +1782,13 @@ print(df_last)
 
 **输出**：
 
-
 `Plain Text
       Name  Age City
 2    Alice   25   NY
 4      Bob   30   LA
 3  Charlie   35   SF`
 
-
 # 5. 综合案例：处理真实数据
-
 
 ```python
 Python
@@ -1857,8 +1805,8 @@ df_clean = df_sales.drop_duplicates(subset=['Order_ID'], keep='last')
 print("去重后数据行数：", len(df_clean))
 ```
 
-
 **注意事项**
+
 1. **性能优化**：对大数据集去重时，可通过 `subset` 指定关键列以减少计算量。
 1. **逻辑一致性**：确保 `keep='last'` 或 `keep=False`（删除所有重复）符合业务需求。
 1. **多列去重**：`subset=['col1', 'col2']` 可联合多列判断重复。
@@ -1866,7 +1814,6 @@ print("去重后数据行数：", len(df_clean))
 通过以上案例，可以灵活应对实际数据清洗中的重复值问题！
 
 # 3.  数据类型转换
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
@@ -1876,9 +1823,7 @@ print("去重后数据行数：", len(df_clean))
 | 转换为分类数据 | `df['col'].astype('category')` | 将列转为分类类型（节省内存，提高性能） |
 | 数值格式化 | `df['col'].round(2)` | 保留2位小数 |
 
-
 **核心方法**
-
 
 | **操作** | **方法/函数** | **描述** |
 | ---- | ---- | ---- |
@@ -1888,12 +1833,9 @@ print("去重后数据行数：", len(df_clean))
 | 转换为分类数据 | `df['col'].astype('category')` | 将列转为分类类型（节省内存，提高性能，适用于有限取值的列如性别、省份）。 |
 | 数值格式化 | `df['col'].round(2)` | 保留指定小数位数（如2位）。 |
 
-
 **代码案例讲解**
 
-
 # 1. 查看数据类型
-
 
 ```python
 Python
@@ -1906,7 +1848,6 @@ print(df.dtypes)
 
 **输出示例**：
 
-
 `Plain Text
 person_id                     int64
 gender                       object
@@ -1916,14 +1857,11 @@ sleep_duration              float64
 sleep_quality               float64
 ...                          ...`
 
-
 **说明**：`object`通常为字符串或混合类型，需检查是否需要转换。
-
 
 # 2. 强制类型转换
 
 将数值列转换为整数或字符串：
-
 
 ```python
 Python
@@ -1938,18 +1876,15 @@ print(df[['sleep_duration', 'sleep_duration_int', 'gender_str']].head())
 
 **输出**：
 
-
 `Plain Text
    sleep_duration  sleep_duration_int gender_str
 0             7.4                  7       Male
 1             4.2                  4     Female
 2             6.1                  6       Male`
 
-
 # 3. 转换为日期时间
 
 处理时间数据（假设`employees.csv`有日期列）：
-
 
 ```python
 Python
@@ -1964,24 +1899,20 @@ print(df_employees[['employee_id', 'fake_date']].head())
 
 **输出**：
 
-
 `Plain Text
    employee_id  fake_date
 0          100 2023-01-10
 1          101 2023-01-10
 2          102 2023-01-10`
 
-
 ```
 注意：若原始格式非标准，需指定格式参数，如：  
 pd.to_datetime(df['date'], format='%Y/%m/%d')
 ```
 
-
 # 4. 转换为分类数据
 
 优化内存和性能（适用于低基数列）：
-
 
 ```python
 Python
@@ -1992,20 +1923,17 @@ print(df['gender'].dtypes)
 
 **输出**：
 
-
 `Plain Text
 category`
 
-
 **优势**：
+
 - 减少内存占用（尤其对重复值多的列）。
 - 加速`groupby`、`sort`等操作。
-
 
 # 5. 数值格式化
 
 控制小数位数：
-
 
 ```python
 Python
@@ -2016,53 +1944,43 @@ print(df[['sleep_quality', 'sleep_quality_rounded']].head())
 
 **输出**：
 
-
 `Plain Text
    sleep_quality  sleep_quality_rounded
 0            7.0                   7.00
 1            4.9                   4.90
 2            6.0                   6.00`
 
-
 **常见问题与技巧**
-1. **处理转换错误**：使用`errors='coerce'`将无效值转为`NaN`，避免报错：
 
+1. **处理转换错误**：使用`errors='coerce'`将无效值转为`NaN`，避免报错：
 
 ```
 Python
 df['age'] = pd.to_numeric(df['age'], errors='coerce')
 ```
 
-
 1. **内存优化**：将数值列从`int64`转为`int32`或`float32`：
-
 
 ```
 Python
 df['age'] = df['age'].astype('int32')
 ```
 
-
 1. **布尔类型转换**：将字符串（如"Yes"/"No"）转为布尔值：
-
 
 ```
 Python
 df['is_active'] = df['active_flag'].map({'Yes': True, 'No': False})
 ```
 
-
 1. **自定义格式化**：使用`apply`实现复杂转换（如百分比）：
-
 
 ```
 Python
 df['score_percent'] = df['score'].apply(lambda x: f"{x*100:.1f}%")
 ```
 
-
 **实战案例：处理**`penguins.csv`
-
 
 ```python
 Python
@@ -2080,15 +1998,12 @@ print(df_penguins[['species', 'sex', 'bill_length_mm']].dtypes)
 
 **输出**：
 
-
 `Plain Text
 species           object
 sex             category
 bill_length_mm    float32`
 
-
 # 4.  数据重塑与变形
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
@@ -2097,11 +2012,9 @@ bill_length_mm    float32`
 | 长表转宽表 | `df.pivot(index='id', columns='var', values='val')` | 将长表转换为宽表（类似Excel数据透视） |
 | 分列操作 | `df['col'].str.split(',', expand=True)` | 按分隔符拆分字符串为多列 |
 
-
 # 1. 行列转置（df.T）
 
 将DataFrame的行列互换，适用于需要横向展示数据的场景。
-
 
 ```python
 Python
@@ -2121,9 +2034,7 @@ print("原始数据:\n", df)
 print("\n转置后数据:\n", df_transposed)
 ```
 
-
 **输出**：
-
 
 `Plain Text
 `原始数据`:
@@ -2138,18 +2049,14 @@ Name   Alice   Bob  Charlie
 Age       25    30       35
 City     NY    LA       SF`
 
-
 # 2. 宽表转长表（**pd.melt()**）
 
 将多列合并为键值对形式，适合分析多指标数据。
 
-
 `Python
 `
 
-
 **输出**：
-
 
 `Plain Text
 `原始数据`:
@@ -2166,11 +2073,9 @@ City     NY    LA       SF`
 4   1  Science     95
 5   2  Science     89`
 
-
 # 3. 长表转宽表（**df.pivot()**）
 
 将长表转换为宽表，类似Excel的数据透视表。
-
 
 ```python
 Python
@@ -2188,9 +2093,7 @@ print("原始数据:\n", df)
 print("\n转换后数据:\n", df_pivoted)
 ```
 
-
 **输出**：
-
 
 `Plain Text
 `原始数据`:
@@ -2204,15 +2107,13 @@ print("\n转换后数据:\n", df_pivoted)
 
 `转换后数据`:
 Subject  English  Math  Science
-ID                            
+ID
 1           88    90       95
 2           92    85       89`
-
 
 # 4. 分列操作（**str.split()**）
 
 按分隔符拆分字符串列，生成多列。
-
 
 ```python
 Python
@@ -2228,9 +2129,7 @@ print("原始数据:\n", df[['Full_Name']])
 print("\n拆分后数据:\n", df[['First_Name', 'Last_Name']])
 ```
 
-
 **输出**：
-
 
 `Plain Text
 `原始数据`:
@@ -2245,8 +2144,8 @@ print("\n拆分后数据:\n", df[['First_Name', 'Last_Name']])
 1        Bob   Johnson
 2    Charlie     Brown`
 
-
 **注意事项**
+
 1. `pivot`\*\*与\*\*`\*\*pivot_table\*\*`\*\*的区别\*\*：
 - `pivot`要求索引和列的组合唯一，否则报错。
 - `pivot_table`支持聚合（如均值、求和），适合非唯一组合。
@@ -2257,7 +2156,6 @@ print("\n拆分后数据:\n", df[['First_Name', 'Last_Name']])
 
 1. **内存管理**：
 - 宽表转长表可能增加行数，需注意内存占用。
-
 
 ```python
 Bash
@@ -2296,9 +2194,7 @@ df[['high','low']]=df['blood_pressure'].str.split('/',expand=True)
 df
 ```
 
-
 # 5.   文本数据处理
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
@@ -2308,11 +2204,9 @@ df
 | 正则表达式提取 | `df['col'].str.extract(r'(\d+)')` | 提取匹配正则的文本（如数字） |
 | 字符串包含检测 | `df['col'].str.contains('abc')` | 返回布尔序列，判断是否包含子串 |
 
-
 # 1. 字符串大小写转换
 
 统一文本格式，便于后续分析（如姓名、地址等）。
-
 
 ```python
 Python
@@ -2331,9 +2225,7 @@ df['Name_upper'] = df['Name'].str.upper()
 print(df)
 ```
 
-
 **输出**：
-
 
 `Plain Text
       Name Name_lower Name_upper
@@ -2341,11 +2233,9 @@ print(df)
 1      Bob        bob        BOB
 2  CHARLIE    charlie    CHARLIE`
 
-
 # 2. 去除空格
 
 处理用户输入或爬取数据中的多余空格。
-
 
 ```python
 Python
@@ -2361,18 +2251,15 @@ print(df)
 
 **输出**：
 
-
 `Plain Text
         Text Text_stripped
 0    Hello         Hello
 1   Pandas        Pandas
 2     Data          Data`
 
-
 # 3. 字符串替换
 
 替换文本中的特定字符或模式（如清理脏数据）。
-
 
 ```python
 Python
@@ -2386,9 +2273,7 @@ df['Comment_clean'] = df['Comment'].str.replace(r'[!?.]', '', regex=True)
 print(df)
 ```
 
-
 **输出**：
-
 
 `Plain Text
    Comment Comment_clean
@@ -2396,11 +2281,9 @@ print(df)
 1     Bad?           Bad
 2  Okay...          Okay`
 
-
 # 4. 正则表达式提取
 
 从文本中提取结构化信息（如电话号码、日期）。
-
 
 ```python
 Python
@@ -2414,9 +2297,7 @@ df['Value'] = df['Info'].str.extract(r'(\d+)')
 print(df)
 ```
 
-
 **输出**：
-
 
 `Plain Text
           Info Value
@@ -2424,11 +2305,9 @@ print(df)
 1  Height:170cm   170
 2   Weight:65kg    65`
 
-
 # 5. 字符串包含检测
 
 筛选包含特定关键词的记录。
-
 
 ```python
 Python
@@ -2442,9 +2321,7 @@ df['Is_Positive'] = df['Review'].str.contains('good', case=False)
 print(df)
 ```
 
-
 **输出**：
-
 
 `Plain Text
             Review  Is_Positive
@@ -2452,10 +2329,8 @@ print(df)
 1         Not good         True
 2  Excellent service        False`
 
-
 **实战案例：处理**`employees.csv`
 清理员工姓名和邮箱数据：
-
 
 ```python
 Python
@@ -2471,9 +2346,7 @@ df_employees['email_domain'] = df_employees['email'].str.extract(r'@(.+)')
 print(df_employees[['first_name', 'email', 'email_domain']].head())
 ```
 
-
 **输出**：
-
 
 `Plain Text
   first_name       email email_domain
@@ -2481,20 +2354,16 @@ print(df_employees[['first_name', 'email', 'email_domain']].head())
 1      N_ann  NKOCHHAR@abc.com    abc.com
 2        Lex  LDEHAAN@abc.com    abc.com`
 
-
 # 6.  数据分箱与离散化
-
 
 | **方法/操作** | **语法示例** | **描述** |
 | ---- | ---- | ---- |
 | 等宽分箱 | `pd.cut(df['col'], bins=3)` | 将数值列分为等宽区间（如分为低/中/高） |
 | 等频分箱 | `pd.qcut(df['col'], q=4)` | 将数值列分为等频区间（每箱数据量相同） |
 
-
 cut()
 pandas.cut()用于将连续数据（如数值型数据）分割成离散的区间。可以使用cut()来将数据划分为不同的类别或范围，通常用于数据的分箱处理。
 cut()部分参数说明：
-
 
 | **参数** | **说明** |
 | ---- | ---- |
@@ -2502,7 +2371,6 @@ cut()部分参数说明：
 | **bins** | 切分区间的数值列表或者整数。如果是整数，则表示将数据均匀地分成多少个区间。如果是列表，则需要指定每个区间的边界。 |
 | **right** | 默认True，表示每个区间的右端点是闭区间，即包含右端点。如果设置为False，则左端点为闭区间。 |
 | **labels** | 传入一个列表指定每个区间的标签。 |
-
 
 ```python
 Bash
@@ -2547,14 +2415,11 @@ print(df_sleep[ 'quality_level'])
 print(df_sleep[ 'quality_level'].value_counts())
 ```
 
-
 # 7.  其他常用转换
-
 
 - df.rename(columns={"score": "成绩"})
 - df.set_index("name")
 - df.reset_index()
-
 
 ```python
 Python
@@ -2594,11 +2459,9 @@ df.insert(loc=0, column="phone", value=df["age"] * df.index)
 print(df)
 ```
 
-
 ## 3.4 数据的导入与导出
 
 导出数据
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -2612,7 +2475,6 @@ print(df)
 | **to_json()** | 保存为JSON格式。 |
 | **to_feather()** | feather是一种文件格式，用于存储二进制对象。feather对象也可以加载到R语言中使用。feather格式的主要优点是在Python和R语言之间的读写速度要比csv文件快。feather数据格式通常只用中间数据格式，用于Python和R之间传递数据，一般不用做保存最终数据。需安装pyarrow包。 |
 | **to_sql()** | 保存到数据库。 |
-
 
 ```python
 Python
@@ -2636,9 +2498,7 @@ df.to_json("data/df.json")
 df.to_feather("data/df.feather")
 ```
 
-
 导入数据
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -2651,7 +2511,6 @@ df.to_feather("data/df.feather")
 | **read_json()** | 加载JSON格式的数据。 |
 | **read_feather()** | 加载feather格式的数据。 |
 | **read_sql()** | 加载数据库中的数据。 |
-
 
 ```python
 Python
@@ -2678,13 +2537,11 @@ print(df_json)
 print(df_feather)
 ```
 
-
 ## 3.6 时间数据的处理
 
 Timestamp 是 pandas 对 datetime64 数据类型的一个封装。datetime64 是 NumPy 中的一种数据类型，用于表示日期和时间，而 pandas 基于 datetime64 构建了 Timestamp 类，以便更方便地在 pandas 的数据结构（如 DataFrame 和 Series）中处理日期时间数据。当 pd.to_datetime 接收单个日期时间值时，会返回 Timestamp 对象
 
 # 1. 时间戳timestamp
-
 
 ```python
 Python
@@ -2714,15 +2571,14 @@ print('转换为周维度：',d.to_period("W"))
 to_period()获取统计周期
 freq：这是 to_period() 方法最重要的参数，用于指定要转换的时间周期频率
 常见的取值如下：
+
 - "D"：按天周期，例如 2024-01-01 会转换为 2024-01-01 这个天的周期。
 - "W"：按周周期，通常以周日作为一周的结束，比如日期落在某一周内，就会转换为该周的周期表示。
 - "M"：按月周期，像 2024-05-15 会转换为 2024-05。
 - "Q"：按季度周期，一年分为四个季度，日期会转换到对应的季度周期，例如 2024Q2 。
 - "A" 或 "Y"：按年周期，如 2024-07-20 会转换为 2024 。
 
-
 # 2.  日期数据转换
-
 
 ```python
 Bash
@@ -2743,7 +2599,6 @@ df['datetime'] = pd.to_datetime(df['date'])
 print(type(df['datetime'].dt))
 df['datetime'].dt.day_name()
 ```
-
 
 ```
 Bash
@@ -2768,11 +2623,9 @@ Bash
   print  (  df  [  "date"  ].  tail  ())
 ```
 
-
 # 3. 将日期数据作为索引
 
 将datetime64类型的数据设置为索引，得到的就是DatetimeIndex。
-
 
 ```
 Bash
@@ -2784,9 +2637,7 @@ df.info()
 # DatetimeIndex: 1461 entries, 2012-01-01 to 2015-12-31
 ```
 
-
 将时间作为索引后可以直接使用时间进行切片取值。
-
 
 ```python
 Plain Text
@@ -2808,19 +2659,15 @@ print  (  df  .  loc  [  "2015"  ])    # 获取2015年所有数据
 # 2015-12-31            0.0       5.6      -2.1   3.5     sun
 ```
 
-
 也可以通过between_time()和at_time()获取某些时刻的数据。
-
 
 `Plain Text
 df.between_time("9:00", "11:00")  # `获取`9:00`到`11:00`之间的数据`
 df.at_time("3:33")  # `获取`3:33`的数据
 
-
 # 4. 时间间隔timedelta
 
 当用一个日期减去另一个日期，返回的结果是timedelta64类型。
-
 
 ```python
 Plain Text
@@ -2834,7 +2681,6 @@ print(type(d2-d1))
 TimedeltaIndex
 将timedelta64类型的数据设置为索引，得到的就是TimedeltaIndex。
 
-
 ```
 Plain Text
 df = pd.read_csv("data/weather.csv", parse_dates=[0])
@@ -2846,9 +2692,7 @@ df  .  info  ()
 # TimedeltaIndex: 1461 entries, 0 days to 1460 days
 ```
 
-
 将时间作为索引后可以直接使用时间进行切片取值。
-
 
 ```python
 Plain Text
@@ -2863,13 +2707,11 @@ print(df.loc["0 days":"5 days"])
 # 5 days    2012-01-06            2.5       4.4       2.2   2.2     rain
 ```
 
-
 # 5. 时间序列
 
 生成时间序列
 为了能更简便地创建有规律的时间序列，pandas提供了date_range()方法。
 date_range()通过开始日期、结束日期和频率代码（可选）创建一个有规律的日期序列，默认的频率是天。
-
 
 ```python
 Python
@@ -2879,9 +2721,7 @@ print(pd.date_range("2015-07-03", "2015-07-10"))
 #               dtype='datetime64[ns]', freq='D')
 ```
 
-
 此外，日期范围不一定非是开始时间与结束时间，也可以是开始时间与周期数periods。
-
 
 ```python
 Plain Text
@@ -2891,9 +2731,7 @@ print(pd.date_range("2015-07-03", periods=5))
   #               dtype='datetime64[ns]', freq='D')
 ```
 
-
 可以通过freq参数设置时间频率，默认值是D。此处改为h，按小时变化的时间戳。
-
 
 ```python
 Plain Text
@@ -2905,7 +2743,6 @@ print(pd.date_range("2015-07-03", periods=5, freq="h"))
 ```
 
 下表为常见时间频率代码与说明：
-
 
 | **代码** | **说明** |
 | ---- | ---- |
@@ -2934,9 +2771,9 @@ print(pd.date_range("2015-07-03", periods=5, freq="h"))
 
 偏移量
 可以在频率代码后面加三位月份缩写字母来改变季、年频率的开始时间。
+
 - QE-JAN、BQE-FEB、QS-MAR、BQS-APR等
 - YE-JAN、BYE-FEB、YS-MAR、BYS-APR等
-
 
 ```
 Shell
@@ -2948,8 +2785,8 @@ Shell
 ```
 
 同理，也可以在后面加三位星期缩写字母来改变一周的开始时间。
-- W-SUN、W-MON、W-TUE、W-WED等
 
+- W-SUN、W-MON、W-TUE、W-WED等
 
 ```
 Shell
@@ -2962,7 +2799,6 @@ Shell
 
 在这些代码的基础上，还可以将频率组合起来创建的新的周期。例如，可以用小时（h）和分钟（min）的组合来实现2小时30分钟。
 
-
 ```
 Shell
   print  (  pd  .  date_range  (  "2015-07-03"  ,   periods  =  10  ,   freq  =  "2h30min"  ))
@@ -2974,11 +2810,9 @@ Shell
   #               dtype='datetime64[ns]', freq='150min')
 ```
 
-
 # 6. 重新采样
 
 处理时间序列数据时，经常需要按照新的频率（更高频率、更低频率）对数据进行重新采样。可以通过resample()方法解决这个问题。resample()方法以数据累计为基础，会将数据按指定的时间周期进行分组，之后可以对其使用聚合函数。
-
 
 ```
 Bash
@@ -2994,9 +2828,7 @@ Bash
   # 2015-12-31  17.427945  8.835616
 ```
 
-
 ## 3.7 数据分析与统计
-
 
 | **分类** | **依赖关系** | **协同应用场景** | **示例** |
 | ---- | ---- | ---- | ---- |
@@ -3007,11 +2839,11 @@ Bash
 | **相关性分析** | 可结合分组聚合结果 | 分析不同分组下变量的关联性（如各地区的价格-销量相关性） | `df.groupby('region')[['price','sales']].corr()` |
 
 **关键交互逻辑**
+
 1. **从宏观到微观**
 - **描述性统计**（宏观） → 分组聚合（细分维度） → 分组转换/过滤（微观调整）
 
 1. **数据流闭环**
-
 
 ```
 Python
@@ -3023,19 +2855,21 @@ result = (grouped.filter(lambda x: x['price'].std() > 2)
           .transform(lambda x: (x - x.mean())/x.std()))
 ```
 
-
 1. **功能互补性**
 - **聚合** vs 转换：聚合减少行数，转换保持行数。
 - **过滤** vs 转\*：过滤删除整组，转换修改组内值。
+
 **可视化应用场景**
+
 ![图片 32](./images/ch03-007.png)
+
 通过以上关系图和表格，可清晰理解如何组合这些方法解决实际问题，例如：
+
 1. **数据清洗**：描述统计 → 发现异常 → 分组过滤
 1. **特征工程**：分组聚合 → 分组转换（如生成占比特征）
 1. **业务分析**：分组聚合 → 相关性分析（如用户分群行为关联）
 
 # 1. 常用聚合函数
-
 
 | **方法** | **说明** |
 | ---- | ---- |
@@ -3054,7 +2888,6 @@ result = (grouped.filter(lambda x: x['price'].std() > 2)
 | **last** | 最后一行 |
 | **nth** | 第n行 |
 
-
 # 2. 分组聚合
 
 df.groupby("分组字段")["要聚合的字段"].聚合函数()
@@ -3062,7 +2895,6 @@ df.groupby(["分组字段", "分组字段2", ...])[["要聚合的字段", "要�
 
 **DataFrameGroupBy对象**
 对DataFrame对象调用groupby()方法后，会返回DataFrameGroupBy对象。
-
 
 ```python
 Python
@@ -3076,7 +2908,6 @@ print(df.groupby("department_id"))  # 按department_id分组，返回DataFrameG
 查看分组
 通过groups属性查看分组结果，返回一个字典，字典的键是分组的标签，值是属于该组的所有索引的列表。
 
-
 ```python
 Python
 print(df.groupby("department_id").groups)  # 查看分组结果
@@ -3084,7 +2915,6 @@ print(df.groupby("department_id").groups)  # 查看分组结果
 ```
 
 通过get_group()方法获取分组。
-
 
 ```python
 Python
@@ -3095,9 +2925,7 @@ print(df.groupby("department_id").get_group(50))  # 获取分组为50的数据
 # 22          122      Payam     Kaufling  PKAUFLIN...
 ```
 
-
 按列取值
-
 
 ```python
 Python
@@ -3105,9 +2933,7 @@ print(df.groupby("department_id")["salary"])  # 按department_id分组，取sal
 # <pandas.core.groupby.generic.SeriesGroupBy object at 0x0000022456D6F2F0>
 ```
 
-
 这里从原来的DataFrame中取某个列名作为一个Series组。与GroupBy对象一样，直到我们运行累计函数，才会开始计算。
-
 
 ```python
 Python
@@ -3118,10 +2944,8 @@ print(df.groupby("department_id")["salary"].mean())  # 计算每个部门平均
 # 30.0      4150.000000
 ```
 
-
 按组迭代
 GroupBy对象支持直接按组进行迭代，返回的每一组都是Series或DataFrame。
-
 
 ```python
 Python
@@ -3139,10 +2963,8 @@ for dept_id,group in df.groupby("department_id"):
 # 102          202        Pat        Fay
 ```
 
-
 ...
 按多字段分组
-
 
 ```python
 Python
@@ -3160,10 +2982,8 @@ print(salary_mean.columns)  # 查看分组后的列
 # Index(['salary', 'commission_pct'], dtype='object')
 ```
 
-
 按多个字段分组后得到的索引为复合索引。
 可通过reset_index()方法重置索引。
-
 
 ```python
 Python
@@ -3176,9 +2996,7 @@ print(salary_mean.reset_index())
 # 4            30.0      PU_MAN  11000.000000             NaN
 ```
 
-
 也可以在分组的时候通过as_index = False参数（默认是True）重置索引。
-
 
 ```python
 Python
@@ -3194,9 +3012,7 @@ print(salary_mean)
 # 4            30.0      PU_MAN  11000.000000             NaN
 ```
 
-
 将数据按月分组，并统计最大温度和最小温度的平均值
-
 
 ```
 Python
@@ -3217,28 +3033,30 @@ month_temp_mean = df.groupby("month")[["temp_max", "temp_min"]].mean()
 # 2012-05  17.661290   8.190323
 ```
 
-
 分组后默认会将分组字段作为行索引。如果分组字段有多个，得到的是复合索引。
 分组频数计算
 统计每个月不同天气状况的数量。
 
-
 `Python
 df.groupby("month")["weather"].nunique()
+
 # date
+
 # 2012-01    4
+
 # 2012-02    4
+
 # 2012-03    4
+
 # 2012-04    4
+
 # 2012-05    3
 
 `
 
-
 # 3. 一次计算多个统计值
 
 可以通过agg()或aggregate()进行更复杂的操作，如一次计算多个统计值。
-
 
 ```python
 Python
@@ -3254,10 +3072,8 @@ print(df.groupby("department_id")["salary"].agg(["min", "median", "max"]))
 # 50.0            2100.0   3100.0   8200.0
 ```
 
-
 多个列计算不同的统计值
 也可以在agg()中传入字典，对多个列计算不同的统计值。
-
 
 ```python
 Python
@@ -3275,7 +3091,6 @@ print(df.groupby("department_id").agg({"job_id": "nunique", "commission_pct": "m
 
 重命名统计值
 可以在agg()后通过rename()对统计后的列重命名。
-
 
 ```python
 Python
@@ -3299,10 +3114,8 @@ print(
 # 50.0             3      NaN
 ```
 
-
 自定义函数
 可以向agg()中传入自定义函数进行计算。
-
 
 ```python
 Python
@@ -3324,7 +3137,6 @@ print(df.groupby("department_id")["last_name"].agg(f))
 # 50.0     {O, E, K, S, W, L, P, D, C, V, B, T, M, J, F, ...
 ```
 
-
 # 4. 分组转换
 
 聚合操作返回的是对组内全量数据缩减过的结果，而转换操作会返回一个新的全量数据。数据经过转换之后，其形状与原来的输入数据是一样的。
@@ -3332,7 +3144,6 @@ print(df.groupby("department_id")["last_name"].agg(f))
 df = pd.read_csv("data/employees.csv")  # 读取员工数据
 print(df.groupby("department_id")["salary"].transform(lambda x: x - x.mean()))
 通过transform()按分组使用平均值填充缺失值
-
 
 ```python
 Python
@@ -3351,12 +3162,10 @@ df["salary"] = df.groupby("department_id")["salary"].transform(fill_missing)
 print(df.groupby("department_id")["salary"].agg(["size", "count"]))  # 查看每组数据总数与非空数据数
 ```
 
-
 # 5. 分组过滤
 
 过滤操作可以让我们按照分组的属性丢弃若干数据。
 例如，我们可能只需要保留commission_pct不包含空值的分组的数据。
-
 
 ```python
 Python
@@ -3366,9 +3175,7 @@ lambda x: x["commission_pct"].notnull().all()
 print(commission_pct_filter)
 ```
 
-
 ## 3.8 案例讲解
-
 
 ```python
 Python
@@ -3422,7 +3229,6 @@ island_sex_stats = penguins_clean.groupby(['sex']).agg({
 print("\n按性别分组的统计数据：")
 print(island_sex_stats)
 ```
-
 
 ```python
 Python

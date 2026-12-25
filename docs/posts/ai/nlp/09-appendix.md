@@ -16,11 +16,10 @@ tag:
 
 NLTK、TensorBoard 等附录资料。
 
+1）nltk：自然语言工具包，具体用法见官网
 
-**第 9 章 附录**  
-1）nltk：自然语言工具包，具体用法见官网  
-2）Tensorboard：深度学习可视化工具，具体用法见文档  
+2）Tensorboard：深度学习可视化工具，具体用法见文档
+
 ![第 223 页配图](./images/ch09-001.jpg)
 
-尚硅谷大模型技术  
-之Tensorboard.docx
+尚硅谷大模型技术之Tensorboard.docx

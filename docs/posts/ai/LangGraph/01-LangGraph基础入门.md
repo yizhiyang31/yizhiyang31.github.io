@@ -10,7 +10,7 @@ LangGraph 运行时底层基于自研的 Pregel 运行时，其核心思想借�
 
 **LangGraph** 是更底层的编排框架与 Agent Runtime，负责复杂工作流和有状态 Agent 的执行，提供持久化、流式输出、Durable Execution、Human-in-the-loop 等运行时能力。create_agent 底层基于 LangGraph` 实现。
 
-二者的定位对比如下： 
+二者的定位对比如下：
 
 | 对比维度 | LangChain      | LangGraph                    |
 | ---- | -------------- | ---------------------------- |
@@ -565,7 +565,7 @@ Pydantic对输入字段进行校验，不匹配时抛出`ValidationError`异常�
 
 #### 3.2.1. 什么是State Reducer
 
-State Reducer 是 LangGraph 中用于合并状态更新的核心机制。在 LangGraph 的 `StateGraph` 中，每个节点可以读取和写入共享状态，而 Reducer 定义了如何将多个节点对同一状态键的更新合并 
+State Reducer 是 LangGraph 中用于合并状态更新的核心机制。在 LangGraph 的 `StateGraph` 中，每个节点可以读取和写入共享状态，而 Reducer 定义了如何将多个节点对同一状态键的更新合并
 
 Reducer 的核心特征：
 
@@ -856,9 +856,9 @@ k: id, v: start
 - 对于节点没有返回的字段，LangGraph 会保留其原有状态值；
 
 - 对于节点返回的字段，LangGraph 会根据该字段是否配置了 `Reducer` 来决定如何合并更新值。
-  
-  - 如果字段配置了 `Reducer`，则使用对应的 `Reducer` 函数将旧值和新值合并；
-  - 如果字段没有配置 `Reducer`，则按照默认规则使用节点返回的新值覆盖原值。
+
+- 如果字段配置了 `Reducer`，则使用对应的 `Reducer` 函数将旧值和新值合并；
+- 如果字段没有配置 `Reducer`，则按照默认规则使用节点返回的新值覆盖原值。
 
 LangGraph运行时会按照状态字段的`Reducer`函数将其与当前的最新状态合并。
 
@@ -989,8 +989,8 @@ print(result)
 上述代码中：
 
 - `logs` 字段绑定了 `operator.add()` 函数
-  - 如果没有 `Overwrite`，则最终输出的 `logs` 的值应为 `['START', 'node_a', 'node_b', 'node_c']`
-  - `node_b` 返回更新时，用 `Overwrite` 包裹了 `logs` 字段的值，那么当前状态的 `logs` 会被 `["node_b"]` 覆盖，因此最终输出的 `logs` 字段值变成了 `['node_b', 'node_c']`
+- 如果没有 `Overwrite`，则最终输出的 `logs` 的值应为 `['START', 'node_a', 'node_b', 'node_c']`
+- `node_b` 返回更新时，用 `Overwrite` 包裹了 `logs` 字段的值，那么当前状态的 `logs` 会被 `["node_b"]` 覆盖，因此最终输出的 `logs` 字段值变成了 `['node_b', 'node_c']`
 - `id` 字段按照默认行为，保留最后一次更新的值。
 
 ## 3.4. Multi Schema用法
@@ -1017,20 +1017,20 @@ print(result)
 1. 输入状态和输出状态通常应是全局状态的子集
    输入状态描述图对外需要接收的数据，输出状态描述图最终需要返回的数据。通常情况下，它们都应该是全局状态的一部分。
    如：
-   
+
    ```python
    class InputState(TypedDict):
        username: str
-   
+
    class OutputState(TypedDict):
        graph_output: str
-   
+
    class OverAllState(TypedDict):
        username: str
        nickname: str
        graph_output: str
    ```
-   
+
    其中，`InputState` 和 `OutputState` 的所有字段均存在于 `OverAllState` 中。
 
 2. 私有状态和全局状态应尽量避免字段重名
@@ -1041,7 +1041,7 @@ print(result)
    节点函数的第一个参数通常是当前节点可读取的状态。通过类型注解声明该参数，可以明确表达该节点需要读取哪些字段。
    同时，给节点函数声明返回状态类型，也可以帮助阅读者理解该节点会更新哪些字段。
    例如：
-   
+
    ```python
    def node_1(state: InputState) -> OverAllState:
        return {
@@ -1052,20 +1052,20 @@ print(result)
 4. 节点函数中不应该访问入参状态类型中不存在的字段
    节点实际接收到的状态会按照其入参类型进行裁剪。因此，如果节点入参声明为 `InputState`，就不应该在节点内部访问 `InputState` 中不存在的字段。
    例如：
-   
+
    ```python
    def node_1(state: InputState) -> OverAllState:
        return {
            "nickname": state["username"]
        }
    ```
-   
+
    如果在该函数中访问：
-   
+
    ```
    state["nickname"]
    ```
-   
+
    而 `nickname` 不属于 `InputState`，运行时就可能抛出 `KeyError`。
 
 5. 节点函数返回的字典应尽量和返回类型注解保持一致
@@ -1088,7 +1088,7 @@ print(result)
 
 2. 创建 `StateGraph` 时，会记录 `state_schema`、`input_schema` 和 `output_schema` 中的字段
    当创建状态图时：
-   
+
    ```
    builder = StateGraph(
        OverAllState,
@@ -1096,7 +1096,7 @@ print(result)
        output_schema=OutputState
    )
    ```
-   
+
    LangGraph 会解析这些 Schema，并将其中涉及的字段加入图的状态管理体系。
 
 3. 调用 `add_node()` 添加节点时，也可能记录节点入参声明的状态 Schema
@@ -1104,34 +1104,34 @@ print(result)
    如果这个输入状态类型之前没有被图记录过，LangGraph 也会通过 `_add_schema()` 将其加入图中。
    这也是私有状态能够生效的原因。
    例如：
-   
+
    ```python
    class PrivateState(TypedDict):
        greeting: str
-   
+
    def node_3(state: PrivateState) -> OutputState:
        return {
            "graph_output": state["greeting"]
        }
    ```
-   
+
    当 `node_3` 被添加到图中时，`PrivateState` 中的 `greeting` 字段会被记录到图中，从而成为图内部可以传递的状态字段。
 
 4. 总结
-   
-   - 全局状态、输入状态、输出状态通常在创建 `StateGraph` 时被记录。
-   - 私有状态通常在调用 `add_node()` 添加节点时，根据节点入参类型注解被记录。
-   - 被记录后的状态字段，底层会成为图运行时可以读写的状态字段。
+
+- 全局状态、输入状态、输出状态通常在创建 `StateGraph` 时被记录。
+- 私有状态通常在调用 `add_node()` 添加节点时，根据节点入参类型注解被记录。
+- 被记录后的状态字段，底层会成为图运行时可以读写的状态字段。
 
 ##### 3.4.2.2.2. 状态的访问
 
 1. 调用图时，输入会按照 `input_schema` 进行约束
    当调用图时：
-   
+
    ```python
    graph.invoke({"username": "小黄"})
    ```
-   
+
    如果创建图时声明了 `input_schema`，那么外部输入会按照 `input_schema` 进行约束。
    如果没有声明 `input_schema`，则通常按照 `state_schema` 作为图的输入 Schema。
    因此，`input_schema` 的作用不是“只让第一个节点可见”，而是约束图的外部输入结构。
@@ -1140,21 +1140,21 @@ print(result)
 2. 节点接收到的状态会按照节点入参类型进行裁剪
    每个节点能读取哪些字段，主要取决于该节点第一个参数的类型注解。
    例如：
-   
+
    ```python
    def node_1(state: InputState) -> OverAllState:
        ...
    ```
-   
+
    此时，`node_1` 接收到的 `state` 会按照 `InputState` 进行裁剪。即使图的全局状态中还有其他字段，`node_1` 也不应该访问不属于 `InputState` 的字段。
    如果访问了入参状态中不存在的字段，例如：
-   
+
    ```python
    state["nickname"]
    ```
-   
+
    就可能抛出：
-   
+
    ```python
    KeyError
    ```
@@ -1162,14 +1162,14 @@ print(result)
 3. 节点返回的是状态更新，而不是完整状态
    节点函数不需要返回完整状态，只需要返回本节点想要更新的字段。
    例如：
-   
+
    ```python
    def node_1(state: InputState) -> OverAllState:
        return {
            "nickname": "Dear " + state["username"]
        }
    ```
-   
+
    这里虽然返回类型注解是 `OverAllState`，但函数实际只返回了 `nickname` 一个字段。这是允许的，因为 LangGraph 会把节点返回值视为对状态的部分更新。
 
 4. 节点返回值的应用主要由字段名称和图中已记录的状态字段决定
@@ -1182,20 +1182,20 @@ print(result)
    图运行完成后，最终返回给外部调用方的结果会按照 `output_schema` 进行裁剪。
    因此，`output_schema` 的作用不是“只让最后一个节点可见”，而是约束图最终对外暴露哪些字段。
    例如，图内部状态中可能同时存在：
-   
+
    ```
    username
    nickname
    greeting
    graph_output
    ```
-   
+
    但如果 `output_schema` 只包含：
-   
+
    ```
    graph_output
    ```
-   
+
    那么最终 `graph.invoke()` 的返回结果就只会包含 `graph_output`。
 
 ### 3.4.3. 案例

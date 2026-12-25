@@ -16,139 +16,135 @@ tag:
 
 PyTorch 环境、张量基础、自动求导与模型构建。
 
-
-**第 6 章 PyTorch 简介**  
-
 ## 6.1 什么是 PyTorch
 
-PyTorch 是一个开源的 Python 机器学习库，基于 Torch 库（一个有大量机器学习算法支  
-持的科学计算框架，有着与 Numpy 类似的张量（Tensor）操作，采用的编程语言是 Lua），  
-底层由 C++实现，应用于人工智能领域，如计算机视觉和自然语言处理。  
-PyTorch 主要有两大特征：  
-- 类似于 NumPy 的张量计算，能在 GPU 或 MPS 等硬件加速器上加速。  
-- 基于带自动微分系统的深度神经网络。  
-PyTorch 官网：https://pytorch.org/。  
+PyTorch 是一个开源的 Python 机器学习库，基于 Torch 库（一个有大量机器学习算法支持的科学计算框架，有着与 Numpy 类似的张量（Tensor）操作，采用的编程语言是 Lua），底层由 C++实现，应用于人工智能领域，如计算机视觉和自然语言处理。PyTorch 主要有两大特征：
+
+- 类似于 NumPy 的张量计算，能在 GPU 或 MPS 等硬件加速器上加速。
+- 基于带自动微分系统的深度神经网络。
+
+PyTorch 官网：https://pytorch.org/。
 
 ## 6.2 PyTorch 安装
 
-PyTorch 分为 CPU 和 GPU 版本。  
-PyTorch 选择安装版本页面：https://pytorch.org/get-started/locally/。  
+PyTorch 分为 CPU 和 GPU 版本。PyTorch 选择安装版本页面：https://pytorch.org/get-started/locally/。
 
 ![第 59 页配图](./images/ch06-001.jpg)
 
 ### 6.2.1 CPU 版本 PyTorch 安装
 
-若 需 要 离 线 安 装 ， 可 以 考 虑 下 载 whl 包 然 后 自 行 安 装 。 下 载 whl 的 链 接 ：  
-https://download.pytorch.org/whl/torch/。  
-手 动 下 载 whl 时 ， 需 要 注 意 PyTorch 与 torchvision 之 间 版 本 对 应 关 系 。 可 以 到  
-https://github.com/pytorch/vision 或 https://pytorch.org/get-started/previous-versions/查看。  
+若需要离线安装，可以考虑下载 whl 包然后自行安装。下载 whl 的链接：https://download.pytorch.org/whl/torch/。手动下载 whl 时，需要注意 PyTorch 与 torchvision 之间版本对应关系。可以到https://github.com/pytorch/vision 或 https://pytorch.org/get-started/previous-versions/查看。
 
 ![第 60 页配图](./images/ch06-002.jpg)
 
 ### 6.2.2 GPU 版本 PyTorch 安装
 
-绝大多数情况下我们会安装 GPU 版本的 PyTorch。目前 PyTorch 不仅支持 NVIDIA 的  
-GPU，还支持 AMD 的 ROCm 的 GPU。  
-安装 GPU 版本的 PyTorch 步骤：  
-- 根据 NVIDIA 驱动程序版本和要安装的 PyTorch 版本，确定安装哪个版本的 CUDA。  
-- 根据安装好的 CUDA 版本，安装对应版本的 PyTorch。  
-1）GPU 计算能力要求  
-对于 N 卡，需要计算能力（compute capability）≥3.0。  
+绝大多数情况下我们会安装 GPU 版本的 PyTorch。目前 PyTorch 不仅支持 NVIDIA 的GPU，还支持 AMD 的 ROCm 的 GPU。安装 GPU 版本的 PyTorch 步骤：
+
+- 根据 NVIDIA 驱动程序版本和要安装的 PyTorch 版本，确定安装哪个版本的 CUDA。
+- 根据安装好的 CUDA 版本，安装对应版本的 PyTorch。
+
+1）GPU 计算能力要求
+
+对于 N 卡，需要计算能力（compute capability）≥3.0。
+
 ![第 60 页配图](./images/ch06-003.jpg)
 
-可在 https://developer.nvidia.cn/cuda-gpus#compute 查看 GPU 计算能力。  
-2）CUDA 版本选择  
-CUDA（Compute Unified Device Architecture）是 NVIDIA 开发的并行计算平台和编程  
-平台，允许开发者利用 NVIDIA GPU 的强大计算能力进行通用计算。CUDA 不仅用于图形  
-渲染，还广泛应用于科学计算、深度学习、金融建模等领域。  
-（1）根据 NVIDIA 驱动程序版本确定支持的最高 CUDA 版本  
+可在 https://developer.nvidia.cn/cuda-gpus#compute 查看 GPU 计算能力。
 
-打开 NVIDIA 控制面板→系统信息→组件，查看 NVCUDA64.DLL 的产品名称栏，可查  
-看驱动程序支持的最高 CUDA 版本。  
+2）CUDA 版本选择
+
+CUDA（Compute Unified Device Architecture）是 NVIDIA 开发的并行计算平台和编程平台，允许开发者利用 NVIDIA GPU 的强大计算能力进行通用计算。CUDA 不仅用于图形渲染，还广泛应用于科学计算、深度学习、金融建模等领域。（1）根据 NVIDIA 驱动程序版本确定支持的最高 CUDA 版本
+
+打开 NVIDIA 控制面板→系统信息→组件，查看 NVCUDA64.DLL 的产品名称栏，可查看驱动程序支持的最高 CUDA 版本。
+
 ![第 61 页配图](./images/ch06-004.jpg)
 
-或在命令行中输入 nvidia-smi，在 CUDA Version 栏查看支持的最高 CUDA 版本。  
+或在命令行中输入 nvidia-smi，在 CUDA Version 栏查看支持的最高 CUDA 版本。
+
 ![第 61 页配图](./images/ch06-005.jpg)
 
-（2）根据 PyTorch 版本选择 CUDA 版本  
-需要安装特定版本的 CUDA 版本，才能使用特定版本的 PyTorch。在 PyTorch 下载页面  
-可查看该版本 PyTorch 支持的 CUDA 版本。  
+（2）根据 PyTorch 版本选择 CUDA 版本需要安装特定版本的 CUDA 版本，才能使用特定版本的 PyTorch。在 PyTorch 下载页面可查看该版本 PyTorch 支持的 CUDA 版本。
 
 ![第 62 页配图](./images/ch06-006.jpg)
 
-或在 https://download.pytorch.org/whl/torch/查看过往版本 PyTorch 支持的 CUDA 版本。  
-例如：  
+或在 https://download.pytorch.org/whl/torch/查看过往版本 PyTorch 支持的 CUDA 版本。例如：
+
 ![第 62 页配图](./images/ch06-007.jpg)
 
-此处的 cu126 表示支持 CUDA12.6 版本。  
-3）CUDA 安装（可选）  
-NVIDIA 官 网 通 常 只 展 示 最 新 的 CUDA 版 本 ， 过 往 CUDA 版 本 可 在  
-https://developer.nvidia.com/cuda-toolkit-archive 下载。  
-选择相应 CUDA 版本后，选择要安装的平台，Installer Type 安装方式选择 exe(local)本  
-地安装。  
+此处的 cu126 表示支持 CUDA12.6 版本。
+
+3）CUDA 安装（可选）
+
+NVIDIA 官网通常只展示最新的 CUDA 版本，过往 CUDA 版本可在https://developer.nvidia.com/cuda-toolkit-archive 下载。选择相应 CUDA 版本后，选择要安装的平台，Installer Type 安装方式选择 exe(local)本地安装。
+
 ![第 62 页配图](./images/ch06-008.jpg)
 
-双击.exe 文件进行安装，首先需要输入临时解压路径，临时解压路径在安装结束后会自  
-动被删除，保持默认即可。点击 OK。  
+双击.exe 文件进行安装，首先需要输入临时解压路径，临时解压路径在安装结束后会自动被删除，保持默认即可。点击 OK。
 
 ![第 63 页配图](./images/ch06-009.jpg)
 
-若在系统检查环节提示“您正在安装老版本的驱动程序…”，说明安装包中包含的驱动  
-程序版本比当前已安装的驱动程序的版本旧，可忽略。点击继续。  
+若在系统检查环节提示“您正在安装老版本的驱动程序…”，说明安装包中包含的驱动程序版本比当前已安装的驱动程序的版本旧，可忽略。点击继续。
+
 ![第 63 页配图](./images/ch06-010.jpg)
 
-同意安装协议并继续。  
+同意安装协议并继续。
 
 ![第 64 页配图](./images/ch06-011.jpg)
 
-选择精简，会安装所有组件并覆盖现有驱动程序。点击下一步。  
+选择精简，会安装所有组件并覆盖现有驱动程序。点击下一步。
+
 ![第 64 页配图](./images/ch06-012.jpg)
 
+如果出现以下提示，表明缺少 Visual Studio，部分组件不能正常工作。不用在意，选择I understand…。点击 Next。
 
-如果出现以下提示，表明缺少 Visual Studio，部分组件不能正常工作。不用在意，选择  
-I understand…。点击 Next。  
 ![第 65 页配图](./images/ch06-013.jpg)
 
-点击下一步。  
+点击下一步。
 
 ![第 66 页配图](./images/ch06-014.jpg)
 
-安装完成，点击关闭。  
+安装完成，点击关闭。
+
 ![第 66 页配图](./images/ch06-015.jpg)
 
 | pip3 |  | install |  | torch |  | torchvision |  | torchaudio |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| nvcc |  | -- | version |  |  |  |  |  |
 
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
+| nvcc |  | -- | version |  |  |  |  |  |
 
 ![第 67 页配图](./images/ch06-016.jpg)
 
-4）PyTorch 安装  
-新建一个虚拟环境来安装 PyTorch。  
+4）PyTorch 安装
+
+新建一个虚拟环境来安装 PyTorch。
+
 | conda |  | create |  | -n |  | pytorch-2.6.0-gpu | python=3.12 |
+
 | --- | --- | --- | --- | --- | --- | --- | --- |
 
-名为 pytorch-2.6.0-gpu，Python 版本为 3.12 的虚拟环境。  
+名为 pytorch-2.6.0-gpu，Python 版本为 3.12 的虚拟环境。
+
 | conda |  | activate |  | pytorch-2.6.0-gpu |
+
 | --- | --- | --- | --- | --- |
 
-在官网 https://pytorch.org/get-started 选择要安装的版本，复制命令，在命令行中执行以  
-安装 PyTorch。  
+在官网 https://pytorch.org/get-started 选择要安装的版本，复制命令，在命令行中执行以安装 PyTorch。
+
 ![第 67 页配图](./images/ch06-017.jpg)
 
 | pip |  | config |  | set |
+
 | --- | --- | --- | --- | --- |
+
 | global.index-url |  | https://pypi.tuna.tsinghua.edu.cn/simple |  |  |
 
-安装。  
-编写代码时需在 IDE 中选择新创建的虚拟环境作为 Python 解释器。  
+安装。编写代码时需在 IDE 中选择新创建的虚拟环境作为 Python 解释器。
 
 ## 6.3 张量创建
 
-
-Tensor（张量）是 PyTorch 的核心数据结构。张量在不同学科中有不同的意义，在深度  
-学习中张量表示一个多维数组，是标量、向量、矩阵的拓展。如一个 RGB 图像的数组就是  
-一个三维张量，第 1 维是图像的高，第 2 维是图像的宽，第 3 维是图像的颜色通道。  
+Tensor（张量）是 PyTorch 的核心数据结构。张量在不同学科中有不同的意义，在深度学习中张量表示一个多维数组，是标量、向量、矩阵的拓展。如一个 RGB 图像的数组就是一个三维张量，第 1 维是图像的高，第 2 维是图像的宽，第 3 维是图像的颜色通道。
 
 ### 6.3.1 基本张量创建
 
@@ -176,9 +172,10 @@ tensor2 = torch.Tensor([[1, 2, 3, 4], [5, 6, 7, 8]])
 print(tensor2)
 ```
 
-3）创建指定类型的张量  
-可通过 torch.IntTensor()、torch.FloatTensor()等创建。  
-或在 torch.tensor()中通过 dtype 参数指定类型。  
+3）创建指定类型的张量
+
+可通过 torch.IntTensor()、torch.FloatTensor()等创建。或在 torch.tensor()中通过 dtype 参数指定类型。
+
 ```python
 import torch
 # 创建 int32 类型的张量
@@ -186,7 +183,6 @@ tensor1 = torch.IntTensor(2, 3)
 tensor2 = torch.tensor([1, 2, 3], dtype=torch.int32)
 print(tensor1)
 ```
-
 
 ```python
 print(tensor2)
@@ -220,7 +216,9 @@ print(tensor2)
 ### 6.3.2 指定区间的张量创建
 
 | conda | install | jupyter | noteboo | k |  |  |
+
 | --- | --- | --- | --- | --- | --- | --- |
+
 | torch.arange( | start, |  | end, |  | step | ) |
 
 ```python
@@ -233,7 +231,6 @@ tensor2 = torch.arange(6)
 print(tensor2)
 ```
 
-
 ```python
 import torch
 # torch.linspace(start, end, steps) 在区间按元素数量创建张量
@@ -242,7 +239,9 @@ print(tensor1)
 ```
 
 | tor | ch.linspace( | start, |  | end, |  | steps | ) |  |  |
+
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 | torch | .logspace( | start, |  | end, |  | steps, |  | base | ) |
 
 ```python
@@ -255,23 +254,31 @@ print(tensor1)
 
 ### 6.3.3 按数值填充张量
 
-- torch.zeros(size)创建指定形状的全 0 张量  
-- torch.ones(size)创建指定形状的全 1 张量  
+- torch.zeros(size)创建指定形状的全 0 张量
+- torch.ones(size)创建指定形状的全 1 张量
+
 | torch.full(size, |  | value) |
+
 | --- | --- | --- |
 
-- torch.empty(size)创建指定形状的未初始化的张量  
+- torch.empty(size)创建指定形状的未初始化的张量
+
 | torch.zeros_like( | input | ) |
+
 | --- | --- | --- |
 
 | torch.ones_like( | input | ) |
+
 | --- | --- | --- |
 
 | torch.full_like( | input | , |  | value) |
+
 | --- | --- | --- | --- | --- |
 
-张量  
+张量
+
 | torch.empty_like( | input | ) |
+
 | --- | --- | --- |
 
 ```python
@@ -286,7 +293,6 @@ print(tensor2)
 tensor1 = torch.full((2, 3), 6)
 print(tensor1)
 ```
-
 
 ```python
 # torch.empty_like(input) 创建与给定张量形状相同的未初始化的张量
@@ -306,22 +312,32 @@ print(tensor2)
 
 ### 6.3.4 随机张量创建
 
-- torch.rand(size)创建在[0,1)上均匀分布的，指定形状的张量  
+- torch.rand(size)创建在[0,1)上均匀分布的，指定形状的张量
+
 | torch.eye(n, |  | [m]) |  |  |  |  |
+
 | --- | --- | --- | --- | --- | --- | --- |
+
 | torch.randint( | low, |  | high, |  | size | ) |
 
-张量  
-- torch.randn(size)创建标准正态分布的，指定形状的张量  
+张量
+
+- torch.randn(size)创建标准正态分布的，指定形状的张量
+
 | torch | .normal(mean,std,size) |
+
 | --- | --- |
 
-- torch.rand_like(input)创建在[0,1)上均匀分布的，与给定张量形状相同的张量  
+- torch.rand_like(input)创建在[0,1)上均匀分布的，与给定张量形状相同的张量
+
 | torch.randint_like(input, |  | low, | high) |
+
 | --- | --- | --- | --- |
 
-定张量形状相同的张量  
-- torch.randn_like(input)创建标准正态分布的，与给定张量形状相同的张量  
+定张量形状相同的张量
+
+- torch.randn_like(input)创建标准正态分布的，与给定张量形状相同的张量
+
 ```python
 import torch
 # torch.rand(size) 创建在[0,1)上均匀分布的，指定形状的张量
@@ -335,14 +351,14 @@ tensor1 = torch.randn(4, 2)
 print(tensor1)
 ```
 
-
 ```python
 # torch.normal(mean,std,size) 创建自定义正态分布的，指定形状的张量。mean 为均值，std 为标准差
 tensor2 = torch.normal(5, 1, tensor1.shape)
 print(tensor2)
 ```
 
-- torch.randperm(n)生成从 0 到 n-1 的随机排列，类似洗牌  
+- torch.randperm(n)生成从 0 到 n-1 的随机排列，类似洗牌
+
 ```python
 import torch
 # torch.randperm(n) 生成从 0 到 n-1 的随机排列
@@ -350,8 +366,10 @@ tensor1 = torch.randperm(10)
 print(tensor1)
 ```
 
-- torch.random.initial_seed()查看随机数种子  
+- torch.random.initial_seed()查看随机数种子
+
 | torch.manual_seed( | seed | ) |
+
 | --- | --- | --- |
 
 ```python
@@ -383,7 +401,6 @@ tensor1 = tensor1.double()
 print(tensor1)
 ```
 
-
 ```python
 # 使用 long 方法修改张量的类型
 tensor1 = tensor1.long()
@@ -413,10 +430,13 @@ print(numpy_array)
 ```
 
 | Tensor.type( | dtype | ) |
+
 | --- | --- | --- |
+
 | torch.from_numpy( | ndarray | ) |
 
-共享内存  
+共享内存
+
 ```python
 import torch
 import numpy as np
@@ -433,7 +453,6 @@ print()
 # 使用 copy()方法避免共享内存
 ```
 
-
 ```python
 tensor1 = torch.from_numpy(numpy_array.copy())
 numpy_array[0] = -1
@@ -441,7 +460,8 @@ print(numpy_array)
 print(tensor1)
 ```
 
-3）torch.tensor(ndarray)将 ndarray 转换为 Tensor，不共享内存  
+3）torch.tensor(ndarray)将 ndarray 转换为 Tensor，不共享内存
+
 ```python
 import torch
 import numpy as np
@@ -458,7 +478,8 @@ print(tensor1)
 
 ### 6.4.3 Tensor 与标量转换
 
-若张量中只有 1 个元素，Tensor.item()可提取张量中元素为标量。  
+若张量中只有 1 个元素，Tensor.item()可提取张量中元素为标量。
+
 ```python
 import torch
 tensor1 = torch.tensor(1)
@@ -470,9 +491,12 @@ print(tensor1.item())
 
 ### 6.5.1 基本运算
 
-1）四则运算  
+1）四则运算
+
 | + | 、 | - | 、 | * | 、 | / |
+
 | --- | --- | --- | --- | --- | --- | --- |
+
 | add() | 、 | sub() | 、 | mul() | 、 | div() |
 
 ```python
@@ -482,7 +506,6 @@ print(tensor1)
 print(tensor1 + 10)
 print()
 ```
-
 
 ```python
 # add()，不修改原数据
@@ -495,7 +518,9 @@ print(tensor1)
 ```
 
 | add_() | 、 | sub_() | 、 | mul_() | 、 | div_() |
+
 | --- | --- | --- | --- | --- | --- | --- |
+
 | - | 、 | neg | () | 、 | neg_() |  |
 
 ```python
@@ -523,7 +548,9 @@ print(tensor1)
 ```
 
 | ** | 、 | pow() | 、 | pow_() |
+
 | --- | --- | --- | --- | --- |
+
 | sqrt() | 、 | sqrt_() |  |  |
 
 ```python
@@ -533,7 +560,6 @@ print(tensor1.sqrt())
 print(tensor1)
 print()
 ```
-
 
 ```python
 print(tensor1.sqrt_())
@@ -553,7 +579,9 @@ print(tensor1)
 ```
 
 | exp() | 、 | exp_() |  |
+
 | --- | --- | --- | --- |
+
 | log | () | 、 | log_() |
 
 ```python
@@ -568,7 +596,8 @@ print(tensor1)
 
 ### 6.5.2 哈达玛积（元素级乘法）
 
-两个矩阵对应位置元素相乘称为哈达玛积（Hadamard product）。  
+两个矩阵对应位置元素相乘称为哈达玛积（Hadamard product）。
+
 ```python
 import torch
 tensor1 = torch.tensor([[1, 2], [3, 4]])
@@ -580,10 +609,12 @@ print(tensor1.mul(tensor2))
 ### 6.5.3 矩阵乘法运算
 
 | * | 、 | mul() |
+
 | --- | --- | --- |
+
 | mm | () |  |
 
-个张量对应维度为 1，广播后进行运算。  
+个张量对应维度为 1，广播后进行运算。
 
 ```python
 import torch
@@ -607,9 +638,8 @@ print(tensor1.matmul(tensor2))
 
 ### 6.5.4 节省内存
 
-运行一些操作时可能导致为新的结果分配内存，例如 X=X@Y，发现 id(X)会指向另一个  
-位置，这是因为 Python 首先计算 X@Y，为结果分配新的内存，再令 X 指向内存中的新位  
-置。  
+运行一些操作时可能导致为新的结果分配内存，例如 X=X@Y，发现 id(X)会指向另一个位置，这是因为 Python 首先计算 X@Y，为结果分配新的内存，再令 X 指向内存中的新位置。
+
 ```python
 import torch
 X = torch.randint(1, 9, (3, 2, 4))
@@ -620,7 +650,9 @@ print(id(X), end="\n\n")
 ```
 
 | @ | 、 | matmul() |  |  |  |  |  |  |
+
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+
 | X[:] |  | = |  | X |  | @ |  | Y |
 
 ```python
@@ -634,18 +666,20 @@ print(id(X))
 
 ## 6.6 张量运算函数
 
+常见运算函数：sum()求和
 
-常见运算函数：  
-sum()求和  
 | me | an() |
+
 | --- | --- |
+
 | ma | x()/min() |
 
 | arg | max()/argmin() |
+
 | --- | --- |
 
-unique()去重  
-sort()排序  
+unique()去重sort()排序
+
 ```python
 import torch
 tensor1 = torch.randint(1, 9, (3, 2, 4))
@@ -675,7 +709,6 @@ print("求最小值索引")
 print(tensor1.argmin())
 print()
 ```
-
 
 ```python
 # std() 求标准差
@@ -720,7 +753,6 @@ print()
 # 取 第 0 维第 1 到最后
 print(tensor1[1:])
 ```
-
 
 ```python
 print()
@@ -767,7 +799,6 @@ print(tensor1[:, 1, 2] > 5)
 print(tensor1[tensor1[:, 1, 2] > 5])
 ```
 
-
 ## 6.8 张量形状操作
 
 ### 6.8.1 交换维度
@@ -797,9 +828,12 @@ print(tensor1.reshape(3, -1))
 2）view()调整张量的形状，需要内存连续。共享内存
 ```
 
-is_contiguous()判断是否内存连续  
+is_contiguous()判断是否内存连续
+
 | std | () |
+
 | --- | --- |
+
 | contiguous | () |
 
 ```python
@@ -814,7 +848,6 @@ print(tensor1.contiguous().view(-1)) # contiguous()强制内存连续
 ```
 
 ### 6.8.3 增加或删除维度
-
 
 ```python
 1）unsqueeze()在指定维度上增加 1 个维度
@@ -857,12 +890,8 @@ print(tensor3.shape)
 
 ## 6.10 自动微分模块
 
+训练神经网络时，框架会根据设计好的模型构建一个计算图（computational graph），来跟踪计算是哪些数据通过哪些操作组合起来产生输出，并通过反向传播算法来根据给定参数的损失函数的梯度调整参数（模型权重）。PyTorch 具有一个内置的微分引擎 torch.autograd 以支持计算图的梯度自动计算。考虑最简单的单层神经网络，具有输入 x、参数 w、偏置 b 以及损失函数：
 
-训练神经网络时，框架会根据设计好的模型构建一个计算图（computational graph），  
-来跟踪计算是哪些数据通过哪些操作组合起来产生输出，并通过反向传播算法来根据给定参  
-数的损失函数的梯度调整参数（模型权重）。  
-PyTorch 具有一个内置的微分引擎 torch.autograd 以支持计算图的梯度自动计算。  
-考虑最简单的单层神经网络，具有输入 x、参数 w、偏置 b 以及损失函数：  
 ![第 83 页配图](./images/ch06-018.jpg)
 
 ```python
@@ -886,14 +915,12 @@ print("w 的梯度:\n", w.grad)
 print("b 的梯度:\n", b.grad)
 ```
 
-该计算图中 x、w、b 为叶子节点，即最基础的节点。叶子节点的数据并非由计算生成，  
-因此是整个计算图的基石，叶子节点张量不可以执行 in-place 操作。而最终的 loss 为根节点。  
-可通过 is_leaf 属性查看张量是否为叶子节点：  
+该计算图中 x、w、b 为叶子节点，即最基础的节点。叶子节点的数据并非由计算生成，因此是整个计算图的基石，叶子节点张量不可以执行 in-place 操作。而最终的 loss 为根节点。可通过 is_leaf 属性查看张量是否为叶子节点：
+
 ```python
 print(x.is_leaf) # True
 print(w.is_leaf) # True
 ```
-
 
 ```python
 print(b.is_leaf) # True
@@ -902,19 +929,8 @@ print(y.is_leaf) # True
 print(loss_value.is_leaf) # False
 ```
 
-自动微分的关键就是记录节点的数据与运算。数据记录在张量的 data 属性中，计算记  
-录在张量的 grad_fn 属性中。  
-计算图根据搭建方式可分为静态图和动态图，PyTorch 是动态图机制，在计算的过程中  
-逐步搭建计算图，同时对每个 Tensor 都存储 grad_fn 供自动微分使用。  
-若设置张量参数 requires_grad=True，则 PyTorch 会追踪所有基于该张量的操作，并在反  
-向传播时计算其梯度。依赖于叶子节点的节点，requires_grad 默认为 True。当计算到根节点  
-后，在根节点调用 backward()方法即可反向传播计算计算图中所有节点的梯度。  
-非叶子节点的梯度在反向传播之后会被释放掉（除非设置参数 retain_grad=True）。而  
-叶子节点的梯度在反向传播之后会保留（累积）。通常需要使用 optimizer.zero_grad()清零参  
-数的梯度。  
-有时我们希望将某些计算移动到计算图之外，可以使用 Tensor.detach()返回一个新的变  
-量，该变量与原变量具有相同的值，但丢失计算图中如何计算原变量的信息。换句话说，梯  
-度不会在该变量处继续向下传播。例如：  
+自动微分的关键就是记录节点的数据与运算。数据记录在张量的 data 属性中，计算记录在张量的 grad_fn 属性中。计算图根据搭建方式可分为静态图和动态图，PyTorch 是动态图机制，在计算的过程中逐步搭建计算图，同时对每个 Tensor 都存储 grad_fn 供自动微分使用。若设置张量参数 requires_grad=True，则 PyTorch 会追踪所有基于该张量的操作，并在反向传播时计算其梯度。依赖于叶子节点的节点，requires_grad 默认为 True。当计算到根节点后，在根节点调用 backward()方法即可反向传播计算计算图中所有节点的梯度。非叶子节点的梯度在反向传播之后会被释放掉（除非设置参数 retain_grad=True）。而叶子节点的梯度在反向传播之后会保留（累积）。通常需要使用 optimizer.zero_grad()清零参数的梯度。有时我们希望将某些计算移动到计算图之外，可以使用 Tensor.detach()返回一个新的变量，该变量与原变量具有相同的值，但丢失计算图中如何计算原变量的信息。换句话说，梯度不会在该变量处继续向下传播。例如：
+
 ```python
 import torch
 x = torch.ones(2, 2, requires_grad=True)
@@ -933,13 +949,15 @@ x.grad == u
 ## 6.11 机器学习案例：线性回归
 
 | torch. | cat | () |  |  |
+
 | --- | --- | --- | --- | --- |
+
 | pip |  | install |  | matplotlib==3.9 |
 
-通过 PyTorch 训练一个模型一般分为以下 4 个步骤：  
-准备数据 → 构建模型 → 定义损失函数与优化器 → 模型训练  
+通过 PyTorch 训练一个模型一般分为以下 4 个步骤：准备数据 → 构建模型 → 定义损失函数与优化器 → 模型训练
 
-接下来，构建数据集并使用 PyTorch 实现线性回归：  
+接下来，构建数据集并使用 PyTorch 实现线性回归：
+
 ```python
 import torch
 import matplotlib.pyplot as plt
@@ -976,7 +994,6 @@ for epoch in range(1000):
         optimizer.step() # 更新参数
     loss_list.append(total_loss / train_num)
 ```
-
 
 ```python
 print(model.weight, model.bias) # 打印权重和偏置

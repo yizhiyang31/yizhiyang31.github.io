@@ -16,22 +16,18 @@ tag:
 
 用 PyTorch 实现数据集、模型、训练与评估的完整流程。
 
-
-**第 7 章 用 PyTorch 进行深度学习**  
-
 ## 7.1 激活函数
 
-PyTorch 中已经实现了神经网络中可能用到的各种激活函数，我们在代码中只要直接调  
-用即可。  
+PyTorch 中已经实现了神经网络中可能用到的各种激活函数，我们在代码中只要直接调用即可。
 
 ### 7.1.1 Sigmoid 函数
 
 ![第 86 页公式](./images/ch07-001.png)
 
-
 ![第 87 页配图](./images/ch07-002.jpg)
 
-Sigmoid 函数与其导数图像绘制代码：  
+Sigmoid 函数与其导数图像绘制代码：
+
 ```python
 import torch
 import matplotlib.pyplot as plt
@@ -61,12 +57,12 @@ plt.show()
 
 ![第 87 页公式](./images/ch07-003.png)
 
-
 ![第 88 页公式](./images/ch07-004.png)
 
 ![第 88 页配图](./images/ch07-005.jpg)
 
-Tanh 函数与其导数图像绘制代码：  
+Tanh 函数与其导数图像绘制代码：
+
 ```python
 import torch
 import matplotlib.pyplot as plt
@@ -93,12 +89,12 @@ plt.show()
 
 ### 7.1.3 ReLU 函数
 
-
 ![第 89 页公式](./images/ch07-006.png)
 
 ![第 89 页配图](./images/ch07-007.jpg)
 
-ReLU 函数与其导数图像绘制代码：  
+ReLU 函数与其导数图像绘制代码：
+
 ```python
 import torch
 import matplotlib.pyplot as plt
@@ -123,26 +119,25 @@ plt.show()
 
 ### 7.1.4 Softmax 函数
 
-
 ![第 90 页公式](./images/ch07-008.png)
 
 ## 7.2 参数初始化和正则化
 
 ### 7.2.1 全连接层（nn.Linear）
 
-在神经网络中，参数主要位于全连接层（仿射层 Affine）中。  
-PyTorch 提供了 torch.nn 模块，专门用于神经网络的构建和训练。其中全连接层被实现  
-为 Linear 类，内部有两个属性：权重 weight 和偏置 bias；这就是神经网络的主要参数。  
+在神经网络中，参数主要位于全连接层（仿射层 Affine）中。PyTorch 提供了 torch.nn 模块，专门用于神经网络的构建和训练。其中全连接层被实现为 Linear 类，内部有两个属性：权重 weight 和偏置 bias；这就是神经网络的主要参数。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
 ```
 
-上面代码定义了一个有 5 个输入神经元、2 个输出神经元的全连接层。  
+上面代码定义了一个有 5 个输入神经元、2 个输出神经元的全连接层。
 
 ### 7.2.2 常数初始化
 
-所有权重参数初始化为一个常数。  
+所有权重参数初始化为一个常数。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
@@ -157,14 +152,12 @@ nn.init.constant_(linear.weight, 10)
 print(linear.weight)
 ```
 
-注意：将权重初始值设为 0 将无法正确进行学习。严格地说，不能将权重初始值设成一  
-样的值。因为这意味着反向传播时权重全部都会进行相同的更新，被更新为相同的值（对称  
-的值）。这使得神经网络拥有许多不同的权重的意义丧失了。为了防止“权重均一化”（瓦  
-解权重的对称结构），必须随机生成初始值。  
+注意：将权重初始值设为 0 将无法正确进行学习。严格地说，不能将权重初始值设成一样的值。因为这意味着反向传播时权重全部都会进行相同的更新，被更新为相同的值（对称的值）。这使得神经网络拥有许多不同的权重的意义丧失了。为了防止“权重均一化”（瓦解权重的对称结构），必须随机生成初始值。
 
 ### 7.2.3 秩初始化
 
-权重参数初始化为单位矩阵。  
+权重参数初始化为单位矩阵。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
@@ -175,7 +168,8 @@ print(linear.weight)
 
 ### 7.2.4 正态分布初始化
 
-权重参数按指定均值与标准差正态分布初始化。  
+权重参数按指定均值与标准差正态分布初始化。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
@@ -186,7 +180,8 @@ print(linear.weight)
 
 ### 7.2.5 均匀分布初始化
 
-权重参数在指定区间内均匀分布初始化。  
+权重参数在指定区间内均匀分布初始化。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
@@ -197,18 +192,19 @@ print(linear.weight)
 
 ### 7.2.6 Xavier 初始化（Glorot 初始化）
 
-Xavier 初始化根据输入和输出的神经元数量调整权重的初始范围，确保每一层的输出方  
-差与输入方差相近。适用于 Sigmoid 和 Tanh 等激活函数，能有效缓解梯度消失或爆炸问题。  
+Xavier 初始化根据输入和输出的神经元数量调整权重的初始范围，确保每一层的输出方差与输入方差相近。适用于 Sigmoid 和 Tanh 等激活函数，能有效缓解梯度消失或爆炸问题。
+
 ![第 91 页公式](./images/ch07-009.png)
 
-Xavier 正态分布初始化：均值为 0，标准差为 的正态分布。  
+Xavier 正态分布初始化：均值为 0，标准差为 的正态分布。
+
 ![第 91 页公式](./images/ch07-010.png)
 
-Xavier 均匀分布初始化：区间 内均匀分布。  
+Xavier 均匀分布初始化：区间 内均匀分布。
+
 ```python
 import torch.nn as nn
 ```
-
 
 ```python
 linear = nn.Linear(5, 2)
@@ -222,14 +218,16 @@ print(linear.weight)
 
 ### 7.2.7 He 初始化（Kaiming 初始化）
 
-He 初始化根据输入的神经元数量调整权重的初始范围。主要适用于 ReLU 及其变体（如  
-Leaky ReLU）激活函数。  
+He 初始化根据输入的神经元数量调整权重的初始范围。主要适用于 ReLU 及其变体（如Leaky ReLU）激活函数。
+
 ![第 92 页公式](./images/ch07-011.png)
 
-He 正态分布初始化：均值为 0，标准差为 的正态分布。  
+He 正态分布初始化：均值为 0，标准差为 的正态分布。
+
 ![第 92 页公式](./images/ch07-012.png)
 
-He 均匀分布初始化：区间 内均匀分布。  
+He 均匀分布初始化：区间 内均匀分布。
+
 ```python
 import torch.nn as nn
 linear = nn.Linear(5, 2)
@@ -243,8 +241,8 @@ print(linear.weight)
 
 ### 7.2.8 Dropout 随机失活
 
-Dropout（随机失活，暂退法）是一种在学习的过程中随机关闭神经元的方法。  
-可以通过 torch.nn.Dropout(p)来使用 Dropout，并通过参数 p 来设置失活概率。  
+Dropout（随机失活，暂退法）是一种在学习的过程中随机关闭神经元的方法。可以通过 torch.nn.Dropout(p)来使用 Dropout，并通过参数 p 来设置失活概率。
+
 ```python
 import torch
 dropout = torch.nn.Dropout(p=0.5)
@@ -255,22 +253,19 @@ print("Dropout 后：", dropout(x))
 
 ## 7.3 搭建神经网络
 
-
 ### 7.3.1 自定义模型
 
-在神经网络框架中，由多个层组成的组件称之为 模块（Module）。  
-在 PyTorch 中模型就是一个 Module，各网络层、模块也是 Module。Module 是所有神经  
-网络的基类。  
-在定义一个 Module 时，我们需要继承 torch.nn.Module 并主要实现两个方法：  
-- __init__：定义网络各层的结构，并初始化参数。  
-- forward：根据输入进行前向传播，并返回输出。计算其输出关于输入的梯度，可  
-通过其反向传播函数进行访问（通常自动发生）。forward 方法是每次调用的具体实现。  
-接下来使用 PyTorch 实现下图的神经网络：  
+在神经网络框架中，由多个层组成的组件称之为 模块（Module）。在 PyTorch 中模型就是一个 Module，各网络层、模块也是 Module。Module 是所有神经网络的基类。在定义一个 Module 时，我们需要继承 torch.nn.Module 并主要实现两个方法：
+
+- __init__：定义网络各层的结构，并初始化参数。
+- forward：根据输入进行前向传播，并返回输出。计算其输出关于输入的梯度，可通过其反向传播函数进行访问（通常自动发生）。forward 方法是每次调用的具体实现。
+
+接下来使用 PyTorch 实现下图的神经网络：
+
 ![第 93 页配图](./images/ch07-013.jpg)
 
-第 1 个隐藏层：使用 Xavier 正态分布初始化权重，激活函数使用 Tanh。  
-第 2 个隐藏层：使用 He 正态分布初始化权重，激活函数使用 ReLU。  
-输出层：按默认方式初始化，激活函数使用 Softmax。  
+第 1 个隐藏层：使用 Xavier 正态分布初始化权重，激活函数使用 Tanh。第 2 个隐藏层：使用 He 正态分布初始化权重，激活函数使用 ReLU。输出层：按默认方式初始化，激活函数使用 Softmax。
+
 ```python
 import torch
 import torch.nn as nn
@@ -281,7 +276,6 @@ class Model(nn.Module):
         self.linear1 = nn.Linear(3, 4) # 第 1 个隐藏层，3 个输入，4 个输出
         nn.init.xavier_normal_(self.linear1.weight) # 初始化权重参数
 ```
-
 
 ```python
         self.linear2 = nn.Linear(4, 4) # 第 2 个隐藏层，4 个输入，4 个输出
@@ -311,22 +305,22 @@ print("模型参数：\n", model.state_dict())
 
 ### 7.3.2 查看模型结构和参数数量
 
-可使用 torchsummary.summary 来查看模型结构与参数数量。需要先安装 torchsummary  
+可使用 torchsummary.summary 来查看模型结构与参数数量。需要先安装 torchsummary
+
 ```python
 from torchsummary import summary
 # input_size:特征数，batch_size:样本数
 summary(model, input_size=(3,), batch_size=10, device="cpu")
 ```
 
-
 ![第 95 页配图](./images/ch07-014.jpg)
 
-以第 1 个隐藏层为例：每个节点有 3 个权重与 1 个偏置，计 4 个参数，4 个节点共计 16  
-个参数。  
+以第 1 个隐藏层为例：每个节点有 3 个权重与 1 个偏置，计 4 个参数，4 个节点共计 16个参数。
 
 ### 7.3.3 使用 Sequential 构建模型
 
-可以通过 torch.nn.Sequential 来构建模型，将各层按顺序传入。  
+可以通过 torch.nn.Sequential 来构建模型，将各层按顺序传入。
+
 ```python
 # 构建模型
 model = nn.Sequential(
@@ -348,15 +342,16 @@ output = model(torch.randn(10, 3))
 print("输出：\n", output)
 ```
 
-Sequential 类使模型构造变得简单，不必自定义类就可以组合新的架构。然而并不是所  
-有的架构都是简单的顺序架构，当需要更强的灵活性时还是需要自定义模型。  
+Sequential 类使模型构造变得简单，不必自定义类就可以组合新的架构。然而并不是所有的架构都是简单的顺序架构，当需要更强的灵活性时还是需要自定义模型。
 
 ## 7.4 损失函数
 
 ### 7.4.1 分类任务损失函数
 
-1）二分类任务损失函数  
-二分类任务常用二元交叉熵损失函数（Binary Cross-Entropy Loss）。  
+1）二分类任务损失函数
+
+二分类任务常用二元交叉熵损失函数（Binary Cross-Entropy Loss）。
+
 ![第 96 页公式](./images/ch07-015.png)
 
 ```python
@@ -372,19 +367,19 @@ loss = nn.BCELoss()
 print(loss(prediction, target))
 ```
 
-2）多分类任务损失函数  
-多分类任务常用多类交叉熵损失函数（Categorical Cross-Entropy Loss）。它是对每个类  
-别的预测概率与真实标签之间差异的加权平均。  
+2）多分类任务损失函数
+
+多分类任务常用多类交叉熵损失函数（Categorical Cross-Entropy Loss）。它是对每个类别的预测概率与真实标签之间差异的加权平均。
+
 ![第 96 页公式](./images/ch07-016.png)
 
-- C 是类别数  
-- 为真实值（表示 是否为类别 c，通常为 0 或 1）  
+- C 是类别数
+- 为真实值（表示 是否为类别 c，通常为 0 或 1）
+
 ![第 96 页公式](./images/ch07-017.png)
 
+注意：调用 torch.nn.CrossEntropyLoss 相当于调用了 torch.nn.LogSoftmax 之后再调用torch.nn.NLLLoss。即使用 CrossEntropyLoss 时上一层的输出不需要 Softmax 激活函数，因为该损失函数内会自动处理。
 
-注意：调用 torch.nn.CrossEntropyLoss 相当于调用了 torch.nn.LogSoftmax 之后再调用  
-torch.nn.NLLLoss。即使用 CrossEntropyLoss 时上一层的输出不需要 Softmax 激活函数，因  
-为该损失函数内会自动处理。  
 ```python
 import torch
 import torch.nn as nn
@@ -402,35 +397,42 @@ print(loss(input, target))
 
 ### 7.4.2 回归任务损失函数
 
-1）MAE  
-平均绝对误差（Mean Absolute Error，MAE），也称 L1 Loss：  
+1）MAE
+
+平均绝对误差（Mean Absolute Error，MAE），也称 L1 Loss：
+
 ![第 97 页公式](./images/ch07-018.png)
 
 ![第 97 页配图](./images/ch07-019.jpg)
 
-L1 Loss 对异常值鲁棒，但在 0 点处不可导。  
-2）MSE  
-均方误差（Mean Squared Error ，MSE），也称 L2 Loss：  
+L1 Loss 对异常值鲁棒，但在 0 点处不可导。
+
+2）MSE
+
+均方误差（Mean Squared Error ，MSE），也称 L2 Loss：
 
 ![第 98 页公式](./images/ch07-020.png)
 
 ![第 98 页配图](./images/ch07-021.jpg)
 
-L2 Loss 对异常值敏感，遇到异常值时易发生梯度爆炸。  
-3）Smooth L1  
-平滑 L1：  
+L2 Loss 对异常值敏感，遇到异常值时易发生梯度爆炸。
+
+3）Smooth L1
+
+平滑 L1：
+
 ![第 98 页公式](./images/ch07-022.png)
 
 ![第 98 页配图](./images/ch07-023.jpg)
 
 ![第 98 页公式](./images/ch07-024.png)
 
-示例代码：  
+示例代码：
+
 ```python
 import torch
 from torch import nn, optim
 ```
-
 
 ```python
 class Model(nn.Module):
@@ -474,7 +476,6 @@ optimizer = optim.SGD(model.parameters(), lr=1)
 optimizer.step()
 ```
 
-
 ```python
 # 清空梯度
 optimizer.zero_grad()
@@ -489,14 +490,17 @@ print()
 
 ### 7.5.1 Momentum
 
-Momentum（动量法）会保存历史梯度并给予一定的权重，使其也参与到参数更新中：  
+Momentum（动量法）会保存历史梯度并给予一定的权重，使其也参与到参数更新中：
+
 ![第 100 页公式](./images/ch07-025.png)
 
-- ：历史梯度的权重  
-- ：当前梯度，即  
+- ：历史梯度的权重
+- ：当前梯度，即
+
 ![第 100 页公式](./images/ch07-026.png)
 
-可以通过 torch.optim.SGD() 并设置 momentum 历史梯度权重参数来使用动量法。  
+可以通过 torch.optim.SGD() 并设置 momentum 历史梯度权重参数来使用动量法。
+
 ![第 100 页公式](./images/ch07-027.png)
 
 ```python
@@ -515,7 +519,6 @@ def gradient_descent(X, optimizer, n_iters):
 X = torch.tensor([-7, 2], dtype=torch.float32, requires_grad=True)
 w = torch.tensor([[0.05], [1.0]], requires_grad=True)
 ```
-
 
 ```python
 lr = 1e-2 # 学习率
@@ -540,13 +543,15 @@ plt.show()
 
 ### 7.5.2 学习率衰减
 
-1）等间隔衰减  
-可以通过 torch.optim.lr_scheduler.StepLR(optimizer, step_size, gamma)来实现学习率的等  
-间隔衰减。  
-- optimizer：要实现学习率衰减的优化器  
-- step_size：间隔  
-- gamma：衰减的比例  
-例如，使学习率每隔 20 epoch 衰减为之前的 0.7：  
+1）等间隔衰减
+
+可以通过 torch.optim.lr_scheduler.StepLR(optimizer, step_size, gamma)来实现学习率的等间隔衰减。
+
+- optimizer：要实现学习率衰减的优化器
+- step_size：间隔
+- gamma：衰减的比例
+
+例如，使学习率每隔 20 epoch 衰减为之前的 0.7：
 
 ![第 102 页配图](./images/ch07-028.jpg)
 
@@ -581,7 +586,6 @@ ax[0].contour(x1_grid, x2_grid, y_grid, levels=30, colors="gray")
 ax[0].plot(X_arr[:, 0], X_arr[:, 1], "r")
 ```
 
-
 ```python
 ax[0].set_title("梯度下降过程")
 ax[1].plot(lr_list, "k")
@@ -589,13 +593,16 @@ ax[1].set_title("学习率衰减")
 plt.show()
 ```
 
-2）指定间隔衰减  
-可以通过 torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones, gamma)来实现学习  
-率的指定间隔衰减。  
-- optimizer：要实现学习率衰减的优化器  
-- milestones：指定衰减的间隔  
-- gamma：衰减的比例  
-例如，使学习率在 epoch 达到[10,50,200]时衰减为之前的 0.7：  
+2）指定间隔衰减
+
+可以通过 torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones, gamma)来实现学习率的指定间隔衰减。
+
+- optimizer：要实现学习率衰减的优化器
+- milestones：指定衰减的间隔
+- gamma：衰减的比例
+
+例如，使学习率在 epoch 达到[10,50,200]时衰减为之前的 0.7：
+
 ![第 103 页配图](./images/ch07-029.jpg)
 
 ```python
@@ -617,7 +624,6 @@ for epoch in range(n_iters):
     y.backward() # 反向传播
 ```
 
-
 ```python
     optimizer.step() # 更新参数
     optimizer.zero_grad() # 清空梯度
@@ -637,10 +643,12 @@ ax[1].set_title("学习率衰减")
 plt.show()
 ```
 
-3）指数衰减  
-可以通过 torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma)来实现学习率的指数  
-衰减。  
-- optimizer：要实现学习率衰减的优化器  
+3）指数衰减
+
+可以通过 torch.optim.lr_scheduler.ExponentialLR(optimizer, gamma)来实现学习率的指数衰减。
+
+- optimizer：要实现学习率衰减的优化器
+
 ![第 104 页公式](./images/ch07-030.png)
 
 ![第 104 页配图](./images/ch07-031.jpg)
@@ -650,7 +658,6 @@ import torch
 import numpy as np
 import matplotlib.pyplot as plt
 ```
-
 
 ```python
 # 从(-7, 2)出发
@@ -686,13 +693,14 @@ plt.show()
 
 ### 7.5.3 AdaGrad
 
-AdaGrad（Adaptive Gradient，自适应梯度）会为每个参数适当地调整学习率，并且随  
-着学习的进行，梯度会逐渐减小。  
+AdaGrad（Adaptive Gradient，自适应梯度）会为每个参数适当地调整学习率，并且随着学习的进行，梯度会逐渐减小。
+
 ![第 105 页公式](./images/ch07-032.png)
 
-- ：历史梯度的平方和  
+- ：历史梯度的平方和
 
-可以通过 torch.optim.Adagrad()来使用 AdaGrad。  
+可以通过 torch.optim.Adagrad()来使用 AdaGrad。
+
 ![第 106 页公式](./images/ch07-033.png)
 
 ```python
@@ -731,7 +739,6 @@ n_iters=n_iters)
 plt.plot(X_arr1[:, 0], X_arr1[:, 1], "r")
 ```
 
-
 ```python
 # AdaGrad
 X_clone = X.clone().detach().requires_grad_(True)
@@ -753,14 +760,15 @@ plt.show()
 
 ### 7.5.4 RMSProp
 
-RMSProp（Root Mean Square Propagation，均方根传播）是在 AdaGrad 基础上的改进，  
-它并非将过去所有梯度一视同仁的相加，而是逐渐遗忘过去的梯度，采用指数移动加权平均，  
-呈指数地减小过去梯度的尺度。  
+RMSProp（Root Mean Square Propagation，均方根传播）是在 AdaGrad 基础上的改进，它并非将过去所有梯度一视同仁的相加，而是逐渐遗忘过去的梯度，采用指数移动加权平均，呈指数地减小过去梯度的尺度。
+
 ![第 107 页公式](./images/ch07-034.png)
 
-- ：历史梯度平方和的指数移动加权平均  
-- ：权重  
-可以通过 torch.optim. RMSprop ()并设置 alpha 权重参数来使用 RMSprop。  
+- ：历史梯度平方和的指数移动加权平均
+- ：权重
+
+可以通过 torch.optim. RMSprop ()并设置 alpha 权重参数来使用 RMSprop。
+
 ![第 107 页公式](./images/ch07-035.png)
 
 ```python
@@ -769,7 +777,6 @@ import matplotlib.pyplot as plt
 def rmspropp(X, lr, alpha, n_iters):
     """rmspropp 手动实现"""
 ```
-
 
 ```python
     X_arr = X.detach().numpy().copy() # 拷贝，用于记录优化过程
@@ -810,7 +817,6 @@ plt.plot(X_arr2[:, 0], X_arr2[:, 1], "b")
 X_clone = X.clone().detach().requires_grad_(True)
 ```
 
-
 ```python
 X_arr1 = rmspropp(X_clone, lr=lr, alpha=0.99, n_iters=n_iters)
 plt.plot(X_arr1[:, 0], X_arr1[:, 1], c="orange", linestyle="--",
@@ -825,18 +831,18 @@ plt.show()
 
 ### 7.5.5 Adam
 
-Adam（Adaptive Moment Estimation，自适应矩估计）融合了 Momentum 和 AdaGrad 的  
-方法。  
+Adam（Adaptive Moment Estimation，自适应矩估计）融合了 Momentum 和 AdaGrad 的方法。
+
 ![第 109 页公式](./images/ch07-036.png)
 
 ![第 109 页公式](./images/ch07-037.png)
 
-- ：学习率  
+- ：学习率
 
 ![第 110 页配图](./images/ch07-038.jpg)
 
-可以通过 torch.optim. Adam ()并设置 betas 权重参数元组，其中包含两个权重参数，来  
-使用 Adam。  
+可以通过 torch.optim. Adam ()并设置 betas 权重参数元组，其中包含两个权重参数，来使用 Adam。
+
 ```python
 import torch
 import numpy as np
@@ -856,7 +862,6 @@ def adam(X, lr, betas, n_iters):
         X.data -= lr * V_hat / (torch.sqrt(H_hat) + 1e-8) # 更新参数，这
 里 H 后面加 1e-8 防止分母为 0
 ```
-
 
 ```python
         X_arr = np.vstack([X_arr, X.detach().numpy()]) # 记录优化过程
@@ -895,7 +900,6 @@ x1_grid, x2_grid = np.meshgrid(np.linspace(-7, 7, 100), np.linspace(-2, 2,100))
 y_grid = w.detach().numpy()[0, 0] * x1_grid**2 + w.detach().numpy()[1, 0]* x2_grid**2
 ```
 
-
 ```python
 plt.contour(x1_grid, x2_grid, y_grid, levels=30, colors="gray")
 plt.legend(["SGD", "Adam", "Manual Adam"])
@@ -905,11 +909,13 @@ plt.show()
 ## 7.6 应用案例：房价预测
 
 | pip |  | install |  | torchsummary |  |  |
+
 | --- | --- | --- | --- | --- | --- | --- |
+
 | pip |  | install |  | pandas |  | scikit-learn |
 
-使 用 House Prices 数 据 集 ：  
-https://www.kaggle.com/c/house-prices-advanced-regression-techniques。  
+使用House Prices 数据集：https://www.kaggle.com/c/house-prices-advanced-regression-techniques。
+
 ![第 112 页配图](./images/ch07-039.jpg)
 
 ![第 112 页配图](./images/ch07-040.jpg)
@@ -923,7 +929,6 @@ import torch.nn as nn
 import matplotlib.pyplot as plt
 ```
 
-
 ```python
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
@@ -935,8 +940,8 @@ from torch.utils.data import TensorDataset, DataLoader
 
 ### 7.6.2 特征工程
 
-对特征进行处理，数值型特征使用均值填充缺失值，再标准化；类别型特征使用字符串  
-“NaN”填充缺失值，再独特编码。之后构造数据集：  
+对特征进行处理，数值型特征使用均值填充缺失值，再标准化；类别型特征使用字符串“NaN”填充缺失值，再独特编码。之后构造数据集：
+
 ```python
 def create_dataset():
     """构造数据集"""
@@ -971,7 +976,6 @@ fill_value="NaN")),
         ]
     )
 ```
-
 
 ```python
     # 组合特征预处理器
@@ -1013,14 +1017,13 @@ model = nn.Sequential(
 
 ![第 114 页公式](./images/ch07-041.png)
 
-关于房价的预测我们更加关心相对误差 而非绝对误差 ，比如房价原本 20 万元  
-差可能并不算大。因此这里我们使用对数来衡量误差：  
+关于房价的预测我们更加关心相对误差 而非绝对误差 ，比如房价原本 20 万元差可能并不算大。因此这里我们使用对数来衡量误差：
+
 ![第 114 页公式](./images/ch07-042.png)
 
 ```python
 def log_rmse(pred, target):
 ```
-
 
 ```python
     mse = nn.MSELoss()
@@ -1065,7 +1068,6 @@ shuffle=True)
             print(f"\repoch:{epoch:0>3}[{'='*(int((batch_count+1) /
 len(train_loader)* 50 )):<50}]", end="")
 ```
-
 
 ```python
         this_train_loss = train_loss_accumulate / len(train_loader) # 计算平均损失

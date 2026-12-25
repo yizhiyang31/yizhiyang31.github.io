@@ -13,59 +13,48 @@ tag:
 
 # 第04章：LangChain使用之Memory
 
-
-# 第04章：LangChain使用之Memory
-
-
 ## 1、Memory概述
-
 
 ### 1.1 为什么需要Memory
 
-大多数的大模型应用程序都会有一个会话接口，允许我们进行多轮的对话，并有一定的上下文记忆能  
-力。  
+大多数的大模型应用程序都会有一个会话接口，允许我们进行多轮的对话，并有一定的上下文记忆能力。
+
 ![第 1 页配图 1](./images/ch04-001.png)
 
-但实际上，模型本身是不会记忆任何上下文的，只能依靠用户本身的输入去产生输出。  
+但实际上，模型本身是不会记忆任何上下文的，只能依靠用户本身的输入去产生输出。
 
 ![第 2 页配图 1](./images/ch04-002.png)
 
-如何实现记忆功能呢？  
-实现这个记忆功能，就需要额外的模块去保存我们和模型对话的上下文信息，然后在下一次请求时，把  
-所有的历史信息都输入给模型，让模型输出最终结果。  
-而在 LangChain 中，提供这个功能的模块就称为 Memory(记忆) ，用于存储用户和模型交互的历史信  
-息。  
+如何实现记忆功能呢？
+实现这个记忆功能，就需要额外的模块去保存我们和模型对话的上下文信息，然后在下一次请求时，把所有的历史信息都输入给模型，让模型输出最终结果。
+而在 LangChain 中，提供这个功能的模块就称为 Memory(记忆) ，用于存储用户和模型交互的历史信息。
 
 ### 1.2 什么是Memory
 
-Memory，是LangChain中用于多轮对话中保存和管理上下文信息（比如文本、图像、音频等）的组  
-件。它让应用能够记住用户之前说了什么，从而实现对话的上下文感知能力，为构建真正智能和上下文  
-感知的链式对话系统提供了基础。  
+Memory，是LangChain中用于多轮对话中保存和管理上下文信息（比如文本、图像、音频等）的组件。它让应用能够记住用户之前说了什么，从而实现对话的上下文感知能力，为构建真正智能和上下文感知的链式对话系统提供了基础。
 
 ### 1.3 Memory的设计理念
 
 ![第 2 页配图 2](./images/ch04-003.png)
 
-1. 输入问题：({"question": ...})  
-2. 读取历史消息：从Memory中READ历史消息（{"past_messages": [...]}）  
-3. 构建提示（Prompt)：读取到的历史消息和当前问题会被合并，构建一个新的Prompt  
-4. 模型处理：构建好的提示会被传递给语言模型进行处理。语言模型根据提示生成一个输出。  
+1. 输入问题：({"question": ...})
+2. 读取历史消息：从Memory中READ历史消息（{"past_messages": [...]}）
+3. 构建提示（Prompt)：读取到的历史消息和当前问题会被合并，构建一个新的Prompt
+4. 模型处理：构建好的提示会被传递给语言模型进行处理。语言模型根据提示生成一个输出。
 
-5. 解析输出：输出解析器通过正则表达式 regex("Answer: (.*)")来解析，返回一个回答（{"answer":  
-...}）给用户  
-6. 得到回复并写入Memory：新生成的回答会与当前的问题一起写入Memory，更新对话历史。  
-Memory会存储最新的对话内容，为后续的对话提供上下文支持。  
-问题：一个链如果接入了Memory 模块，其会与Memory模块交互几次呢？  
-链内部会与Memory 模块进行两次交互：读取和写入：  
-1、收到用户输入时，从记忆组件中查询相关历史信息，拼接历史信息和用户的输入到提示词中传给  
-LLM。  
-2、返回响应之前，自动把LLM返回的内容写入到记忆组件，用于下次查询。  
+5. 解析输出：输出解析器通过正则表达式 regex("Answer: (.*)")来解析，返回一个回答（{"answer":
+...}）给用户
+6. 得到回复并写入Memory：新生成的回答会与当前的问题一起写入Memory，更新对话历史。
+Memory会存储最新的对话内容，为后续的对话提供上下文支持。
+问题：一个链如果接入了Memory 模块，其会与Memory模块交互几次呢？
+链内部会与Memory 模块进行两次交互：读取和写入：
+1、收到用户输入时，从记忆组件中查询相关历史信息，拼接历史信息和用户的输入到提示词中传给LLM。
+2、返回响应之前，自动把LLM返回的内容写入到记忆组件，用于下次查询。
 
 ### 1.4 不使用Memory模块，如何拥有记忆？
 
-不借助LangChain情况下，我们如何实现大模型的记忆能力？  
-思考：通过messages 变量，不断地将历史的对话信息追加到对话列表中，以此让大模型具备上下文记  
-忆能力。  
+不借助LangChain情况下，我们如何实现大模型的记忆能力？
+思考：通过messages 变量，不断地将历史的对话信息追加到对话列表中，以此让大模型具备上下文记忆能力。
 
 ````
 1
@@ -121,8 +110,6 @@ def chat_with_model(question):
         chain = chat_prompt_template | llm
 ````
 
-
-
 ````
 19
         response = chain.invoke({"question": question})
@@ -156,20 +143,17 @@ def chat_with_model(question):
 chat_with_model("你好")
 ````
 
-模型回答: 请问有什么我可以帮助您的？  
-模型回答: 李⽩是唐代著名的诗⼈，他的名字中有“⽩”字，但并不代表他肤⾊就特别⽩。实际  
-上，李⽩在中国⽂学史上以其豪放不拘的个性和⾼超的诗才闻名，更多的是因为他的诗歌成就而受  
-到赞誉。如果您对李⽩或其作品有兴趣，可以问我更多！  
-模型回答: 您刚才问了关于李⽩的问题，提到“李⽩是不是很⽩”，我回答了李⽩是唐代著名的诗  
-⼈，他的名字中的“⽩”并不代表肤⾊。您可以继续提问或者讨论其他话题！  
-模型回答: 李⽩有许多著名的诗篇，以下是⼀些他的代表作品：  
-1. 《将进酒》 - 这⾸诗表达了李⽩豪放的个性和对⼈⽣短暂的思考。  
-2. 《静夜思》 - 描述了他在静夜中思念故乡的情感，是⾮常经典的诗篇。  
-3. 《庐⼭谣》 - 赞美庐⼭的壮美景⾊，表现了李⽩对⾃然的热爱。  
-4. 《⽉下独酌》 - 这⾸诗表达了他在⽉光下独⾃饮酒的孤独与洒脱。  
-5. 《早发⽩帝城》 - 描绘了他清晨离开⽩帝城的美丽景⾊。  
-如果您想了解更多具体的诗歌或其背后的故事，欢迎继续提问！  
-相应几次的问题分别是：  
+模型回答: 请问有什么我可以帮助您的？
+模型回答: 李⽩是唐代著名的诗⼈，他的名字中有“⽩”字，但并不代表他肤⾊就特别⽩。实际上，李⽩在中国⽂学史上以其豪放不拘的个性和⾼超的诗才闻名，更多的是因为他的诗歌成就而受到赞誉。如果您对李⽩或其作品有兴趣，可以问我更多！
+模型回答: 您刚才问了关于李⽩的问题，提到“李⽩是不是很⽩”，我回答了李⽩是唐代著名的诗⼈，他的名字中的“⽩”并不代表肤⾊。您可以继续提问或者讨论其他话题！
+模型回答: 李⽩有许多著名的诗篇，以下是⼀些他的代表作品：
+1. 《将进酒》 - 这⾸诗表达了李⽩豪放的个性和对⼈⽣短暂的思考。
+2. 《静夜思》 - 描述了他在静夜中思念故乡的情感，是⾮常经典的诗篇。
+3. 《庐⼭谣》 - 赞美庐⼭的壮美景⾊，表现了李⽩对⾃然的热爱。
+4. 《⽉下独酌》 - 这⾸诗表达了他在⽉光下独⾃饮酒的孤独与洒脱。
+5. 《早发⽩帝城》 - 描绘了他清晨离开⽩帝城的美丽景⾊。
+如果您想了解更多具体的诗歌或其背后的故事，欢迎继续提问！
+相应几次的问题分别是：
 
 ````
 1
@@ -184,40 +168,31 @@ chat_with_model("你好")
 > 退出
 ````
 
-这种形式是最简单的一种让大模型具备上下文知识的存储方式，任何记忆的基础都是所有聊天交互的历  
-史记录。即使这些不全部直接使用，也需要以某种形式存储。  
-
+这种形式是最简单的一种让大模型具备上下文知识的存储方式，任何记忆的基础都是所有聊天交互的历史记录。即使这些不全部直接使用，也需要以某种形式存储。
 
 ## 2、基础Memory模块的使用
 
-
 ### 2.1 Memory模块的设计思路
 
-如何设计Memory模块？  
-层次1(最直接的方式)：保留一个聊天消息列表  
-层次2(简单的新思路)：只返回最近交互的k条消息  
-层次3(稍微复杂一点)：返回过去k条消息的简洁摘要  
-层次4(更复杂)：从存储的消息中提取实体，并且仅返回有关当前运行中引用的实体的信息  
-LangChain的设计：  
-针对上述情况，LangChain构建了一些可以直接使用的Memory 工具，用于存储聊天消息的一系列集  
-成。  
-![第 5 页配图 1](./images/ch04-004.png)
+如何设计Memory模块？
+层次1(最直接的方式)：保留一个聊天消息列表
+层次2(简单的新思路)：只返回最近交互的k条消息
+层次3(稍微复杂一点)：返回过去k条消息的简洁摘要
+层次4(更复杂)：从存储的消息中提取实体，并且仅返回有关当前运行中引用的实体的信息LangChain的设计：
+针对上述情况，LangChain构建了一些可以直接使用的Memory 工具，用于存储聊天消息的一系列集成。
 
+![第 5 页配图 1](./images/ch04-004.png)
 
 ### 2.2 ChatMessageHistory(基础)
 
-ChatMessageHistory是一个用于存储和管理对话消息的基础类，它直接操作消息对象（如  
-HumanMessage, AIMessage 等），是其它记忆组件的底层存储工具。  
-在API文档中，ChatMessageHistory 还有一个别名类：InMemoryChatMessageHistory；导包时，需  
-使用：from langchain.memory import ChatMessageHistory  
-特点：  
-纯粹是消息对象的“ 存储器”，与记忆策略（如缓冲、窗口、摘要等）无关。  
-不涉及消息的格式化（如转成文本字符串）  
-
+ChatMessageHistory是一个用于存储和管理对话消息的基础类，它直接操作消息对象（如HumanMessage, AIMessage 等），是其它记忆组件的底层存储工具。
+在API文档中，ChatMessageHistory 还有一个别名类：InMemoryChatMessageHistory；导包时，需使用：from langchain.memory import ChatMessageHistory特点：
+纯粹是消息对象的“ 存储器”，与记忆策略（如缓冲、窗口、摘要等）无关。
+不涉及消息的格式化（如转成文本字符串）
 
 #### 场景1：记忆存储
 
-ChatMessageHistory是用于管理和存储对话历史的具体实现。  
+ChatMessageHistory是用于管理和存储对话历史的具体实现。
 
 ````
 1
@@ -246,11 +221,9 @@ history.add_ai_message("whats up?")
 print(history.messages)
 ````
 
-[HumanMessage(content=8hi!8, additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8whats up?8, additional_kwargs={}, response_metadata={})]  
+[HumanMessage(content=8hi!8, additional_kwargs={}, response_metadata={}),AIMessage(content=8whats up?8, additional_kwargs={}, response_metadata={})]
 
 #### 场景2：对接LLM
-
 
 ````
 1
@@ -270,11 +243,8 @@ history.add_user_message("我是谁呢？")
 print(history.messages)  #返回List[BaseMessage]类型
 ````
 
-[AIMessage(content=8我是⼀个⽆所不能的小智', additional_kwargs={}, response_metadata=  
-{}), HumanMessage(content=8你好，我叫小明，请介绍⼀下你⾃⼰', additional_kwargs={},  
-response_metadata={}), HumanMessage(content=8我是谁呢？', additional_kwargs={},  
-response_metadata={})]  
-继续  
+[AIMessage(content=8我是⼀个⽆所不能的小智', additional_kwargs={}, response_metadata={}), HumanMessage(content=8你好，我叫小明，请介绍⼀下你⾃⼰', additional_kwargs={},response_metadata={}), HumanMessage(content=8我是谁呢？', additional_kwargs={},response_metadata={})]
+继续
 
 ````
 1
@@ -286,36 +256,23 @@ llm = ChatOpenAI(model_name='gpt-4o-mini')
 llm.invoke(history.messages)
 ````
 
-
-AIMessage(content=8你好，小明！我是⼀个⼈⼯智能助⼿，旨在为你提供信息、回答问题，以及  
-帮助你解决各种问题。你可以问我任何事情，⽆论是关于知识、学习还是⽣活中的实际问题，我都  
-会尽⼒帮助你！你今天想聊些什么呢？', additional_kwargs={8refusal8: None},  
-response_metadata={8token_usage8: {8completion_tokens8: 59, 8prompt_tokens8: 36,  
-8total_tokens8: 95, 8completion_tokens_details8: {8accepted_prediction_tokens8: 0,  
-8audio_tokens8: 0, 8reasoning_tokens8: 0, 8rejected_prediction_tokens8: 0},  
-8prompt_tokens_details8: {8audio_tokens8: 0, 8cached_tokens8: 0}}, 8model_name8: 8gpt-4o-  
-mini-2024-07-188, 8system_fingerprint8: 8fp_efad92c60b8, 8id8: 8chatcmpl-  
-BpnIMSTuLSRcmpJJlIfVmPWB8hGhW8, 8service_tier8: None, 8finish_reason8: 8stop8,  
-8logprobs8: None}, id=8run--cd9b5546-0799-47d2-9c0f-ac35aa78e9b1-08, usage_metadata=  
-{8input_tokens8: 36, 8output_tokens8: 59, 8total_tokens8: 95, 8input_token_details8: {8audio8: 0,  
-8cache_read8: 0}, 8output_token_details8: {8audio8: 0, 8reasoning8: 0}})  
+AIMessage(content=8你好，小明！我是⼀个⼈⼯智能助⼿，旨在为你提供信息、回答问题，以及帮助你解决各种问题。你可以问我任何事情，⽆论是关于知识、学习还是⽣活中的实际问题，我都会尽⼒帮助你！你今天想聊些什么呢？', additional_kwargs={8refusal8: None},response_metadata={8token_usage8: {8completion_tokens8: 59, 8prompt_tokens8: 36,8total_tokens8: 95, 8completion_tokens_details8: {8accepted_prediction_tokens8: 0,8audio_tokens8: 0, 8reasoning_tokens8: 0, 8rejected_prediction_tokens8: 0},8prompt_tokens_details8: {8audio_tokens8: 0, 8cached_tokens8: 0}}, 8model_name8: 8gpt-4o-mini-2024-07-188, 8system_fingerprint8: 8fp_efad92c60b8, 8id8: 8chatcmpl-BpnIMSTuLSRcmpJJlIfVmPWB8hGhW8, 8service_tier8: None, 8finish_reason8: 8stop8,8logprobs8: None}, id=8run--cd9b5546-0799-47d2-9c0f-ac35aa78e9b1-08, usage_metadata={8input_tokens8: 36, 8output_tokens8: 59, 8total_tokens8: 95, 8input_token_details8: {8audio8: 0,8cache_read8: 0}, 8output_token_details8: {8audio8: 0, 8reasoning8: 0}})
 
 ### 2.3 ConversationBufferMemory
 
-ConversationBufferMemory是一个基础的对话记忆（Memory）组件，专门用于按原始顺序存储完整  
-的对话历史。  
-适用场景：对话轮次较少、依赖完整上下文的场景（如简单的聊天机器）  
-特点：  
-完整存储对话历史  
-简单、无裁剪、无压缩  
-与 Chains/Models 无缝集成  
-支持两种返回格式（通过 return_messages 参数控制输出格式）  
-return_messages=True 返回消息对象列表（List[BaseMessage]  
-return_messages=False （默认） 返回拼接的纯文本字符串  
+ConversationBufferMemory是一个基础的对话记忆（Memory）组件，专门用于按原始顺序存储完整的对话历史。
+适用场景：对话轮次较少、依赖完整上下文的场景（如简单的聊天机器）
+特点：
+完整存储对话历史
+简单、无裁剪、无压缩
+与 Chains/Models 无缝集成
+支持两种返回格式（通过 return_messages 参数控制输出格式）
+return_messages=True 返回消息对象列表（List[BaseMessage]
+return_messages=False （默认） 返回拼接的纯文本字符串
 
 #### 场景1：入门使用
 
-举例1：  
+举例1：
 
 ````
 1
@@ -341,14 +298,10 @@ memory.save_context(inputs = {"input": "很开心认识你"}, outputs = {"output
 print(memory.load_memory_variables({}))
 ````
 
-
-{8history8: 8Human: 你好，我是⼈类\nAI: 你好，我是AI助⼿\nHuman: 很开⼼认识你\nAI: 我也  
-是'}  
-注意：  
-不管inputs、outputs的key用什么名字，都认为inputs的key是human，outputs的key是AI。  
-打印的结果的json数据的key，默认是“history”。可以通过ConversationBufferMemory的  
-memory_key 属性修改。  
-举例2：  
+{8history8: 8Human: 你好，我是⼈类\nAI: 你好，我是AI助⼿\nHuman: 很开⼼认识你\nAI: 我也是'}注意：
+不管inputs、outputs的key用什么名字，都认为inputs的key是human，outputs的key是AI。
+打印的结果的json数据的key，默认是“history”。可以通过ConversationBufferMemory的memory_key 属性修改。
+举例2：
 
 ````
 1
@@ -377,14 +330,11 @@ print(memory.load_memory_variables({}))
 print(memory.chat_memory.messages)
 ````
 
-{8history8: [HumanMessage(content=8hi8, additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8whats up8, additional_kwargs={}, response_metadata={})]}  
-[HumanMessage(content=8hi8, additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8whats up8, additional_kwargs={}, response_metadata={})]  
+{8history8: [HumanMessage(content=8hi8, additional_kwargs={}, response_metadata={}),AIMessage(content=8whats up8, additional_kwargs={}, response_metadata={})]}[HumanMessage(content=8hi8, additional_kwargs={}, response_metadata={}),AIMessage(content=8whats up8, additional_kwargs={}, response_metadata={})]
 
 #### 场景2：结合chain
 
-举例1：使用PromptTemplate  
+举例1：使用PromptTemplate
 
 ````
 1
@@ -417,8 +367,6 @@ template = """你可以与人类对话。
 16
 ````
 
-
-
 ````
 17
 回复:
@@ -446,9 +394,7 @@ res1 = chain.invoke({"question": "我的名字叫Tom"})
 print(res1)
 ````
 
-{8question8: '我的名字叫Tom8, 8history8: '', 8text8: '你好，Tom！很⾼兴认识你。你今天过得怎么  
-样？有什么我可以帮助你的吗？'}  
-继续：  
+{8question8: '我的名字叫Tom8, 8history8: '', 8text8: '你好，Tom！很⾼兴认识你。你今天过得怎么样？有什么我可以帮助你的吗？'}继续：
 
 ````
 1
@@ -457,10 +403,7 @@ res = chain.invoke({"question": "我的名字是什么?"})
 print(res)
 ````
 
-{8question8: '我的名字是什么?', 8history8: 8Human: 我的名字叫Tom\nAI: 你好，Tom！很⾼兴认  
-识你。你今天过得怎么样？有什么我可以帮助你的吗？', 8text8: '你的名字是Tom。你今天过得怎么  
-样？有什么我可以帮助你的吗？'}  
-举例2：可以通过memory_key修改memory数据的变量名  
+{8question8: '我的名字是什么?', 8history8: 8Human: 我的名字叫Tom\nAI: 你好，Tom！很⾼兴认识你。你今天过得怎么样？有什么我可以帮助你的吗？', 8text8: '你的名字是Tom。你今天过得怎么样？有什么我可以帮助你的吗？'}举例2：可以通过memory_key修改memory数据的变量名
 
 ````
 1
@@ -501,8 +444,6 @@ prompt = PromptTemplate.from_template(template)
 21
 ````
 
-
-
 ````
 22
 # 创建ConversationBufferMemory
@@ -527,15 +468,8 @@ res = chain.invoke({"question": "我的名字是什么?"})
 print(res)
 ````
 
-{8question8: '我的名字叫Tom8, 8chat_history8: '', 8text8: '你好，Tom！很⾼兴认识你。有什么我可  
-以帮助你的吗？'}  
-{8question8: '我的名字是什么?', 8chat_history8: 8Human: 我的名字叫Tom\nAI: 你好，Tom！很  
-⾼兴认识你。有什么我可以帮助你的吗？', 8text8: '你的名字是Tom。很⾼兴再次⻅到你！有什么我  
-可以帮助你的吗？'}  
-说明：创建带Memory功能的Chain，并不能使用统一的LCEL语法。同样地，LLMChain 也不能使用管  
-道运算符接StrOutputParser 。这些设计上的问题，个人推测也是目前Memory模块还是Beta版本的原  
-因之一吧。  
-举例3：使用ChatPromptTemplate 和 return_messages  
+{8question8: '我的名字叫Tom8, 8chat_history8: '', 8text8: '你好，Tom！很⾼兴认识你。有什么我可以帮助你的吗？'}{8question8: '我的名字是什么?', 8chat_history8: 8Human: 我的名字叫Tom\nAI: 你好，Tom！很⾼兴认识你。有什么我可以帮助你的吗？', 8text8: '你的名字是Tom。很⾼兴再次⻅到你！有什么我可以帮助你的吗？'}说明：创建带Memory功能的Chain，并不能使用统一的LCEL语法。同样地，LLMChain 也不能使用管道运算符接StrOutputParser 。这些设计上的问题，个人推测也是目前Memory模块还是Beta版本的原因之一吧。
+举例3：使用ChatPromptTemplate 和 return_messages
 
 ````
 1
@@ -588,8 +522,6 @@ res1 = llm_chain.invoke({"question": "中国首都在哪里？"})
 print(res1,end="\n\n")
 ````
 
-
-
 ````
 27
 28
@@ -599,45 +531,24 @@ print(res2)
 30
 ````
 
-{8question8: '中国⾸都在哪⾥？', 8history8: [HumanMessage(content=8中国⾸都在哪⾥？',  
-additional_kwargs={}, response_metadata={}), AIMessage(content=8中国的⾸都是北京市。',  
-additional_kwargs={}, response_metadata={})], 8text8: '中国的⾸都是北京市。'}  
-{8question8: '我刚刚问了什么', 8history8: [HumanMessage(content=8中国⾸都在哪⾥？',  
-additional_kwargs={}, response_metadata={}), AIMessage(content=8中国的⾸都是北京市。',  
-additional_kwargs={}, response_metadata={}), HumanMessage(content=8我刚刚问了什么',  
-additional_kwargs={}, response_metadata={}), AIMessage(content=8你刚刚问了中国的⾸都  
-在哪⾥。', additional_kwargs={}, response_metadata={})], 8text8: '你刚刚问了中国的⾸都在哪  
-⾥。'}  
-二者对比  
-特性  
-普通 PromptTemplate  
-ChatPromptTemplate  
-历史存储时机  
-仅执行后存储  
-执行前存储用户输入 + 执行后存储输出  
-仅显示问题（历史仍为  
-首次调用显示  
-显示完整问答对  
-空字符串）  
-内部消息类型  
-拼接字符串  
+{8question8: '中国⾸都在哪⾥？', 8history8: [HumanMessage(content=8中国⾸都在哪⾥？',additional_kwargs={}, response_metadata={}), AIMessage(content=8中国的⾸都是北京市。',additional_kwargs={}, response_metadata={})], 8text8: '中国的⾸都是北京市。'}{8question8: '我刚刚问了什么', 8history8: [HumanMessage(content=8中国⾸都在哪⾥？',additional_kwargs={}, response_metadata={}), AIMessage(content=8中国的⾸都是北京市。',additional_kwargs={}, response_metadata={}), HumanMessage(content=8我刚刚问了什么',additional_kwargs={}, response_metadata={}), AIMessage(content=8你刚刚问了中国的⾸都在哪⾥。', additional_kwargs={}, response_metadata={})], 8text8: '你刚刚问了中国的⾸都在哪⾥。'}二者对比特性普通 PromptTemplateChatPromptTemplate历史存储时机仅执行后存储执行前存储用户输入 + 执行后存储输出仅显示问题（历史仍为首次调用显示显示完整问答对空字符串）
+内部消息类型
+拼接字符串
 
 ````
 List[BaseMessage]
 ````
 
-注意：  
-我们观察到的现象不是 bug，而是 LangChain 为保障对话一致性所做的刻意设计：  
-1. 用户提问后，系统应立即"记住"该问题  
-2. AI回答后，该响应应即刻加入对话上下文  
-3. 返回给客户端的结果应反映最新状态  
+注意：
+我们观察到的现象不是 bug，而是 LangChain 为保障对话一致性所做的刻意设计：
+1. 用户提问后，系统应立即"记住"该问题
+2. AI回答后，该响应应即刻加入对话上下文
+3. 返回给客户端的结果应反映最新状态
 
 ### 2.4 ConversationChain
 
-ConversationChain实际上是就是对ConversationBufferMemory 和LLMChain 进行了封装，并且提供  
-一个默认格式的提示词模版（我们也可以不用），从而简化了初始化ConversationBufferMemory的步  
-骤。  
-举例1：使用PromptTemplate  
+ConversationChain实际上是就是对ConversationBufferMemory 和LLMChain 进行了封装，并且提供一个默认格式的提示词模版（我们也可以不用），从而简化了初始化ConversationBufferMemory的步骤。
+举例1：使用PromptTemplate
 
 ````
 1
@@ -657,8 +568,6 @@ llm = ChatOpenAI(model="gpt-4o-mini")
 template = """以下是人类与AI之间的友好对话描述。AI表现得很健谈，并提供了大量来自其上下文的
 具体细节。如果AI不知道问题的答案，它会真诚地表示不知道。
 ````
-
-
 
 ````
 10
@@ -699,20 +608,14 @@ chain = ConversationChain(llm = llm, prompt = prompt,verbose=True)
 chain.invoke({"input":"你好，你的名字叫小智"})  #注意，chain中的key必须是input，否则会报错
 ````
 
-{8input8: '你好，你的名字叫小智',  
-8history8: '',  
-8response8: '你好！是的，我叫小智。很⾼兴和你聊聊！你想讨论些什么呢？'}  
+{8input8: '你好，你的名字叫小智',8history8: '',8response8: '你好！是的，我叫小智。很⾼兴和你聊聊！你想讨论些什么呢？'}
 
 ````
 1
 chain.invoke({"input":"你好，你叫什么名字？"})
 ````
 
-{8input8: '你好，你叫什么名字？',  
-8history8: 8Human: 你好，你的名字叫小智\nAI: 你好！是的，我叫小智。很⾼兴和你聊聊！你想  
-讨论些什么呢？',  
-8response8: '你好！我叫小智。很⾼兴⻅到你！有什么想聊的话题吗？'}  
-举例2：使用内置默认格式的提示词模版（内部包含input、history变量）  
+{8input8: '你好，你叫什么名字？',8history8: 8Human: 你好，你的名字叫小智\nAI: 你好！是的，我叫小智。很⾼兴和你聊聊！你想讨论些什么呢？',8response8: '你好！我叫小智。很⾼兴⻅到你！有什么想聊的话题吗？'}举例2：使用内置默认格式的提示词模版（内部包含input、history变量）
 
 ````
 1
@@ -743,8 +646,6 @@ resut1 = conv_chain.invoke(input="小明有1只猫")
 resut2 = conv_chain.invoke(input="小刚有2只狗")
 ````
 
-
-
 ````
 16
 # print(resut2)
@@ -754,28 +655,23 @@ resut3 = conv_chain.invoke(input="小明和小刚一共有几只宠物?")
 print(resut3)
 ````
 
-小明有⼀只猫，小刚有两只狗，所以他们⼀共有三只宠物。真是热闹的⼀家⼈！你喜欢猫还是狗  
-呢？每种宠物都有它们独特的魅⼒和性格。  
+小明有⼀只猫，小刚有两只狗，所以他们⼀共有三只宠物。真是热闹的⼀家⼈！你喜欢猫还是狗呢？每种宠物都有它们独特的魅⼒和性格。
 
 ### 2.5 ConversationBufferWindowMemory
 
-在了解了ConversationBufferMemory记忆类后，我们知道了它能够无限的将历史对话信息填充到  
-History中，从而给大模型提供上下文的背景。但这会导致内存量十分大，并且消耗的token是非常多  
-的，此外，每个大模型都存在最大输入的Token限制。  
-我们发现，过久远的对话数据往往并不能对当前轮次的问答提供有效的信息，LangChain 给出的解决方  
-式是：ConversationBufferWindowMemory 模块。该记忆类会保存一段时间内对话交互的列表，仅使用  
-最近 K 个交互。这样就使缓存区不会变得太大。  
-特点：  
-适合长对话场景。  
-与 Chains/Models 无缝集成  
-支持两种返回格式（通过 return_messages 参数控制输出格式）  
-return_messages=True 返回消息对象列表（List[BaseMessage]  
-return_messages=False （默认） 返回拼接的纯文本字符串  
+在了解了ConversationBufferMemory记忆类后，我们知道了它能够无限的将历史对话信息填充到History中，从而给大模型提供上下文的背景。但这会导致内存量十分大，并且消耗的token是非常多的，此外，每个大模型都存在最大输入的Token限制。
+我们发现，过久远的对话数据往往并不能对当前轮次的问答提供有效的信息，LangChain 给出的解决方式是：ConversationBufferWindowMemory 模块。该记忆类会保存一段时间内对话交互的列表，仅使用最近 K 个交互。这样就使缓存区不会变得太大。
+特点：
+适合长对话场景。
+与 Chains/Models 无缝集成
+支持两种返回格式（通过 return_messages 参数控制输出格式）
+return_messages=True 返回消息对象列表（List[BaseMessage]
+return_messages=False （默认） 返回拼接的纯文本字符串
 
 #### 场景1：入门使用
 
-通过内置在LangChain中的缓存窗口(BufferWindow)可以将meomory"记忆"下来。  
-举例1：  
+通过内置在LangChain中的缓存窗口(BufferWindow)可以将meomory"记忆"下来。
+举例1：
 
 ````
 1
@@ -801,11 +697,8 @@ memory.save_context({"input": "你的生日是哪天？"}, {"output": "我不清
 print(memory.load_memory_variables({}))
 ````
 
-{8history8: 8Human: 你是谁\nAI: 我是AI助⼿\nHuman: 你的⽣⽇是哪天？\nAI: 我不清楚'}  
-举例2：  
-ConversationBufferWindowMemory 也支持使用聊天模型（Chat Model）的情况，同样可以通过  
-return_messages=True 参数，将对话转化为消息列表形式。  
-
+{8history8: 8Human: 你是谁\nAI: 我是AI助⼿\nHuman: 你的⽣⽇是哪天？\nAI: 我不清楚'}举例2：
+ConversationBufferWindowMemory 也支持使用聊天模型（Chat Model）的情况，同样可以通过return_messages=True 参数，将对话转化为消息列表形式。
 
 ````
 1
@@ -832,15 +725,11 @@ memory.save_context({"input": "初次对话，你能介绍一下你自己吗？"
 print(memory.load_memory_variables({}))
 ````
 
-{8history8: [HumanMessage(content=8你是谁', additional_kwargs={}, response_metadata=  
-{}), AIMessage(content=8我是AI助⼿小智', additional_kwargs={}, response_metadata={}),  
-HumanMessage(content=8初次对话，你能介绍⼀下你⾃⼰吗？', additional_kwargs={},  
-response_metadata={}), AIMessage(content=8当然可以了。我是⼀个⽆所不能的小智。',  
-additional_kwargs={}, response_metadata={})]}  
+{8history8: [HumanMessage(content=8你是谁', additional_kwargs={}, response_metadata={}), AIMessage(content=8我是AI助⼿小智', additional_kwargs={}, response_metadata={}),HumanMessage(content=8初次对话，你能介绍⼀下你⾃⼰吗？', additional_kwargs={},response_metadata={}), AIMessage(content=8当然可以了。我是⼀个⽆所不能的小智。',additional_kwargs={}, response_metadata={})]}
 
 #### 场景2：结合chain
 
-借助提示词模版去构建LangChain  
+借助提示词模版去构建LangChain
 
 ````
 1
@@ -895,8 +784,6 @@ conversation_with_summary = LLMChain(
 28
     verbose=True,
 ````
-
-
 
 ````
 29
@@ -988,8 +875,6 @@ Prompt after formatting:
 当前对话：
 33
 ````
-
-
 
 ````
 34
@@ -1084,8 +969,6 @@ AI:
 > Finished chain.
 ````
 
-
-
 ````
 84
 85
@@ -1177,8 +1060,6 @@ AI:
 > Entering new LLMChain chain...
 ````
 
-
-
 ````
 133
 Prompt after formatting:
@@ -1232,30 +1113,23 @@ AI:
 来的计划，我会很乐意听！'}
 ````
 
-思考：将参考 k=1 替换成 k=3，会怎样呢？  
-{8input8: '我叫什么？', 8history8: 8Human: 你好，我是孙小空\nAI: 你好，孙小空！很⾼兴和你交  
-流。有什么我可以帮助你的吗？\nHuman: 我还有两个师弟，⼀个是猪小戒，⼀个是沙小僧\nAI:  
-你们的名字听起来很有趣，似乎有点像《西游记》中的⻆⾊！猪小戒和沙小僧⼀定也很特别。你们  
-平时⼀起做些什么呢？\nHuman: 我今年⾼考，竟然考上了1本\nAI: 太棒了，恭喜你考上了本  
-科！这是⼀个重要的⾥程碑，你⼀定为⾃⼰感到骄傲。你打算⼤学学什么专业呢？或者有什么特别  
-的⽬标和期待吗？', 8text8: '你叫孙小空！如果我没记错的话，这个名字很有个性。你喜欢这个名字  
-吗？'}  
+思考：将参考 k=1 替换成 k=3，会怎样呢？
+{8input8: '我叫什么？', 8history8: 8Human: 你好，我是孙小空\nAI: 你好，孙小空！很⾼兴和你交流。有什么我可以帮助你的吗？\nHuman: 我还有两个师弟，⼀个是猪小戒，⼀个是沙小僧\nAI:
+你们的名字听起来很有趣，似乎有点像《西游记》中的⻆⾊！猪小戒和沙小僧⼀定也很特别。你们平时⼀起做些什么呢？\nHuman: 我今年⾼考，竟然考上了1本\nAI: 太棒了，恭喜你考上了本科！这是⼀个重要的⾥程碑，你⼀定为⾃⼰感到骄傲。你打算⼤学学什么专业呢？或者有什么特别的⽬标和期待吗？', 8text8: '你叫孙小空！如果我没记错的话，这个名字很有个性。你喜欢这个名字吗？'}
 
 ## 3、其他Memory模块
 
-
-
 ### 3.1 ConversationTokenBufferMemory
 
-ConversationTokenBufferMemory 是 LangChain 中一种基于Token 数量控制的对话记忆机制。如果  
-字符数量超出指定数目，它会切掉这个对话的早期部分，以保留与最近的交流相对应的字符数量。  
-特点：  
-Token 精准控制  
-原始对话保留  
-原理：  
+ConversationTokenBufferMemory 是 LangChain 中一种基于Token 数量控制的对话记忆机制。如果字符数量超出指定数目，它会切掉这个对话的早期部分，以保留与最近的交流相对应的字符数量。
+特点：
+Token 精准控制
+原始对话保留
+原理：
+
 ![第 19 页配图 1](./images/ch04-005.png)
 
-举例：情况1：  
+举例：情况1：
 
 ````
 1
@@ -1294,8 +1168,8 @@ memory.save_context({"input": "今天天气如何？"}, {"output": "晴天，25�
 print(memory.load_memory_variables({}))
 ````
 
-{8history8: ''}  
-情况2：  
+{8history8: ''}
+情况2：
 
 ````
 1
@@ -1310,8 +1184,6 @@ from langchain_openai import ChatOpenAI
 6
 llm = ChatOpenAI(model="gpt-4o-mini")
 ````
-
-
 
 ````
 7
@@ -1339,27 +1211,22 @@ memory.save_context({"input": "今天天气如何？"}, {"output": "晴天，25�
 print(memory.load_memory_variables({}))
 ````
 
-{8history8: 8Human: 你好吗？\nAI: 我很好，谢谢！\nHuman: 今天天⽓如何？\nAI: 晴天，25  
-度'}  
+{8history8: 8Human: 你好吗？\nAI: 我很好，谢谢！\nHuman: 今天天⽓如何？\nAI: 晴天，25度'}
 
 ### 3.2 ConversationSummaryMemory
 
-前⾯的⽅式发现，如果全部保存下来太过浪费，截断时⽆论是按照对话条数还是token 都是⽆法  
-保证既节省内存⼜保证对话质量的，所以推出ConversationSummaryMemory、  
-ConversationSummaryBufferMemory  
-ConversationSummaryMemory是 LangChain 中一种智能压缩对话历史的记忆机制，它通过大语言模  
-型(LLM)自动生成对话内容的精简摘要，而不是存储原始对话文本。  
-这种记忆方式特别适合长对话和需要保留核心信息的场景。  
-特点：  
-摘要生成  
-动态更新  
-上下文优化  
-原理：  
+前⾯的⽅式发现，如果全部保存下来太过浪费，截断时⽆论是按照对话条数还是token 都是⽆法保证既节省内存⼜保证对话质量的，所以推出ConversationSummaryMemory、ConversationSummaryBufferMemoryConversationSummaryMemory是 LangChain 中一种智能压缩对话历史的记忆机制，它通过大语言模型(LLM)自动生成对话内容的精简摘要，而不是存储原始对话文本。
+这种记忆方式特别适合长对话和需要保留核心信息的场景。
+特点：
+摘要生成
+动态更新
+上下文优化
+原理：
 
 ![第 21 页配图 1](./images/ch04-006.png)
 
-场景1：  
-如果实例化ConversationSummaryMemory前，没有历史消息，可以使用构造方法实例化  
+场景1：
+如果实例化ConversationSummaryMemory前，没有历史消息，可以使用构造方法实例化
 
 ````
 1
@@ -1395,12 +1262,8 @@ memory.save_context({"input": "初次对话，你能介绍一下你自己吗？"
 print(memory.load_memory_variables({}))
 ````
 
-{8history8: 8The human greets the AI in Chinese by saying 7hello,7 and the AI responds by  
-asking, 7What's wrong?7 The human then asks, 7Who are you?7 and the AI replies, 7I am  
-AI assistant Xiao Zhi.7 Additionally, the human asks for a self-introduction, and the AI  
-describes itself as an all-capable assistant named Xiao Zhi.8}  
-场景2：  
-如果实例化ConversationSummaryMemory前，已经有历史消息，可以调用from_messages()实例化  
+{8history8: 8The human greets the AI in Chinese by saying 7hello,7 and the AI responds byasking, 7What's wrong?7 The human then asks, 7Who are you?7 and the AI replies, 7I amAI assistant Xiao Zhi.7 Additionally, the human asks for a self-introduction, and the AIdescribes itself as an all-capable assistant named Xiao Zhi.8}场景2：
+如果实例化ConversationSummaryMemory前，已经有历史消息，可以调用from_messages()实例化
 
 ````
 1
@@ -1408,8 +1271,6 @@ describes itself as an all-capable assistant named Xiao Zhi.8}
 2
 from langchain.memory import ConversationSummaryMemory, ChatMessageHistory
 ````
-
-
 
 ````
 3
@@ -1456,33 +1317,22 @@ print(memory.load_memory_variables({}))
 print(memory.chat_memory.messages)
 ````
 
-{8history8: 8The human greets the AI and asks who it is. The AI responds that it is an AI  
-assistant named Xiao Zhi.8}  
-{8history8: 8The human greets the AI and asks who it is. The AI responds that it is an AI  
-assistant named Xiao Zhi. The human introduces themselves as Xiao Ming, and the AI  
-expresses pleasure in meeting them.8}  
-[HumanMessage(content=8你好，你是谁？', additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8我是AI助⼿小智', additional_kwargs={}, response_metadata={}),  
-HumanMessage(content=8我的名字叫小明', additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8很⾼兴认识你', additional_kwargs={}, response_metadata={})]  
+{8history8: 8The human greets the AI and asks who it is. The AI responds that it is an AIassistant named Xiao Zhi.8}{8history8: 8The human greets the AI and asks who it is. The AI responds that it is an AIassistant named Xiao Zhi. The human introduces themselves as Xiao Ming, and the AIexpresses pleasure in meeting them.8}[HumanMessage(content=8你好，你是谁？', additional_kwargs={}, response_metadata={}),AIMessage(content=8我是AI助⼿小智', additional_kwargs={}, response_metadata={}),HumanMessage(content=8我的名字叫小明', additional_kwargs={}, response_metadata={}),AIMessage(content=8很⾼兴认识你', additional_kwargs={}, response_metadata={})]
 
 ### 3.3 ConversationSummaryBufferMemory
 
-ConversationSummaryBufferMemory 是 LangChain 中一种混合型记忆机制，它结合了  
-ConversationBufferMemory（完整对话记录）和 ConversationSummaryMemory（摘要记忆）的优  
-点，在保留最近对话原始记录的同时，对较早的对话内容进行智能摘要。  
-特点：  
-保留最近N条原始对话：确保最新交互的完整上下文  
-摘要较早历史：对超出缓冲区的旧对话进行压缩，避免信息过载  
-平衡细节与效率：既不会丢失关键细节，又能处理长对话  
-原理：  
+ConversationSummaryBufferMemory 是 LangChain 中一种混合型记忆机制，它结合了ConversationBufferMemory（完整对话记录）和 ConversationSummaryMemory（摘要记忆）的优点，在保留最近对话原始记录的同时，对较早的对话内容进行智能摘要。
+特点：
+保留最近N条原始对话：确保最新交互的完整上下文
+摘要较早历史：对超出缓冲区的旧对话进行压缩，避免信息过载
+平衡细节与效率：既不会丢失关键细节，又能处理长对话
+原理：
 
 ![第 23 页配图 1](./images/ch04-007.png)
 
-
 #### 场景1：入门使用
 
-情况1：构造方法实例化，并设置max_token_limit  
+情况1：构造方法实例化，并设置max_token_limit
 
 ````
 1
@@ -1522,17 +1372,8 @@ print(memory.load_memory_variables({}))
 print(memory.chat_memory.messages)
 ````
 
-{8history8: [SystemMessage(content=8The human introduces themselves as Xiao Ming, and  
-the AI expresses pleasure in meeting them. The human then asks which dynasty the poet  
-Li Bai belongs to.8, additional_kwargs={}, response_metadata={}), AIMessage(content=8李  
-⽩是唐朝诗⼈', additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐  
-宋⼋⼤家⾥有苏轼吗？', additional_kwargs={}, response_metadata={}),  
-AIMessage(content=8有', additional_kwargs={}, response_metadata={})]}  
-[AIMessage(content=8李⽩是唐朝诗⼈', additional_kwargs={}, response_metadata={}),  
-HumanMessage(content=8唐宋⼋⼤家⾥有苏轼吗？', additional_kwargs={},  
-response_metadata={}), AIMessage(content=8有', additional_kwargs={},  
-response_metadata={})]  
-情况2：  
+{8history8: [SystemMessage(content=8The human introduces themselves as Xiao Ming, andthe AI expresses pleasure in meeting them. The human then asks which dynasty the poetLi Bai belongs to.8, additional_kwargs={}, response_metadata={}), AIMessage(content=8李⽩是唐朝诗⼈', additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐宋⼋⼤家⾥有苏轼吗？', additional_kwargs={}, response_metadata={}),AIMessage(content=8有', additional_kwargs={}, response_metadata={})]}[AIMessage(content=8李⽩是唐朝诗⼈', additional_kwargs={}, response_metadata={}),HumanMessage(content=8唐宋⼋⼤家⾥有苏轼吗？', additional_kwargs={},response_metadata={}), AIMessage(content=8有', additional_kwargs={},response_metadata={})]
+情况2：
 
 ````
 1
@@ -1545,8 +1386,6 @@ from langchain_openai import ChatOpenAI
 5
 # 2.定义模型
 ````
-
-
 
 ````
 6
@@ -1577,23 +1416,9 @@ print(memory.load_memory_variables({}))
 print(memory.chat_memory.messages)
 ````
 
-{8history8: [HumanMessage(content=8你好，我的名字叫小明', additional_kwargs={},  
-response_metadata={}), AIMessage(content=8很⾼兴认识你，小明', additional_kwargs={},  
-response_metadata={}), HumanMessage(content=8李⽩是哪个朝代的诗⼈',  
-additional_kwargs={}, response_metadata={}), AIMessage(content=8李⽩是唐朝诗⼈',  
-additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐宋⼋⼤家⾥有苏  
-轼吗？', additional_kwargs={}, response_metadata={}), AIMessage(content=8有',  
-additional_kwargs={}, response_metadata={})]}  
-[HumanMessage(content=8你好，我的名字叫小明', additional_kwargs={},  
-response_metadata={}), AIMessage(content=8很⾼兴认识你，小明', additional_kwargs={},  
-response_metadata={}), HumanMessage(content=8李⽩是哪个朝代的诗⼈',  
-additional_kwargs={}, response_metadata={}), AIMessage(content=8李⽩是唐朝诗⼈',  
-additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐宋⼋⼤家⾥有苏  
-轼吗？', additional_kwargs={}, response_metadata={}), AIMessage(content=8有',  
-additional_kwargs={}, response_metadata={})]  
+{8history8: [HumanMessage(content=8你好，我的名字叫小明', additional_kwargs={},response_metadata={}), AIMessage(content=8很⾼兴认识你，小明', additional_kwargs={},response_metadata={}), HumanMessage(content=8李⽩是哪个朝代的诗⼈',additional_kwargs={}, response_metadata={}), AIMessage(content=8李⽩是唐朝诗⼈',additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐宋⼋⼤家⾥有苏轼吗？', additional_kwargs={}, response_metadata={}), AIMessage(content=8有',additional_kwargs={}, response_metadata={})]}[HumanMessage(content=8你好，我的名字叫小明', additional_kwargs={},response_metadata={}), AIMessage(content=8很⾼兴认识你，小明', additional_kwargs={},response_metadata={}), HumanMessage(content=8李⽩是哪个朝代的诗⼈',additional_kwargs={}, response_metadata={}), AIMessage(content=8李⽩是唐朝诗⼈',additional_kwargs={}, response_metadata={}), HumanMessage(content=8唐宋⼋⼤家⾥有苏轼吗？', additional_kwargs={}, response_metadata={}), AIMessage(content=8有',additional_kwargs={}, response_metadata={})]
 
 #### 场景2：客服
-
 
 ````
 1
@@ -1633,8 +1458,6 @@ prompt = ChatPromptTemplate.from_messages([
 19
 20
 ````
-
-
 
 ````
 21
@@ -1730,8 +1553,6 @@ print(memory.load_memory_variables({}))
 提供订单号，让他们更快找到您的订单。
 ````
 
-
-
 ````
 17
 18
@@ -1780,8 +1601,6 @@ print(memory.load_memory_variables({}))
 === 当前记忆内容 ===
 ````
 
-
-
 ````
 44
 {'chat_history': [SystemMessage(content='The human inquires about the status of order 
@@ -1812,17 +1631,13 @@ response_metadata={}), AIMessage(content='我们的退货政策如下：\n\n1. *
 response_metadata={})]}
 ````
 
-
 ### 3.4 ConversationEntityMemory(了解)
 
-ConversationEntityMemory 是一种基于实体的对话记忆机制，它能够智能地识别、存储和利用对话中  
-出现的实体信息（如人名、地点、产品等）及其属性/关系，并结构化存储，使 AI 具备更强的上下文理  
-解和记忆能力。  
-好处：解决信息过载问题  
-长对话中大量冗余信息会干扰关键事实记忆  
-通过对实体摘要，可以压缩非重要细节（如删除寒暄等，保留价格/时间等硬性事实）  
-应用场景：在医疗等高风险领域，必须用实体记忆确保关键信息（如过敏史）被100%准确识别和拦  
-截。  
+ConversationEntityMemory 是一种基于实体的对话记忆机制，它能够智能地识别、存储和利用对话中出现的实体信息（如人名、地点、产品等）及其属性/关系，并结构化存储，使 AI 具备更强的上下文理解和记忆能力。
+好处：解决信息过载问题
+长对话中大量冗余信息会干扰关键事实记忆
+通过对实体摘要，可以压缩非重要细节（如删除寒暄等，保留价格/时间等硬性事实）
+应用场景：在医疗等高风险领域，必须用实体记忆确保关键信息（如过敏史）被100%准确识别和拦截。
 
 ````
 1
@@ -1839,42 +1654,31 @@ ConversationEntityMemory 是一种基于实体的对话记忆机制，它能够�
 {"output": "建议停用阿司匹林，换布洛芬试试。"}
 ````
 
-使用ConversationSummaryMemory  
-"患者主诉头痛和⾼⾎压（140/90），正在服⽤阿司匹林。患者对⻘霉素过敏。三天后头痛未缓  
-解，建议更换⽌痛药。"  
+使用ConversationSummaryMemory
+"患者主诉头痛和⾼⾎压（140/90），正在服⽤阿司匹林。患者对⻘霉素过敏。三天后头痛未缓解，建议更换⽌痛药。"
 
-使用ConversationEntityMemory  
-{  
-"症状": "头痛",  
-"⾎压": "140/90",  
-"当前⽤药": "阿司匹林（⽆效）",  
-"过敏药物": "⻘霉素"  
-}  
-对比：ConversationSummaryMemory 和 ConversationEntityMemory  
-维度  
-ConversationSummaryMemory  
-ConversationEntityMemory  
-自然语言文本（一段话）  
-结构化字典（键值对）  
-需大模型“读懂”摘要文本，  
-下游如  
-无需依赖模型的“阅读理解能  
-如果 AI 的注意力集中在“头痛”和“换药”  
-何利用  
-力”，直接通过字段名（如过敏药  
-上，可能会忽略过敏提示（尤其是摘要较长  
-信息  
-物）查询  
-时）  
-防错可  
-低（依赖大模型的注意力）  
-高（通过代码强制检查）  
-靠性  
-推荐处  
-可以试试阿莫西林（一种青霉素类药）  
-完全避免推荐过敏药物  
-理  
-举例：  
+使用ConversationEntityMemory
+{
+"症状": "头痛","⾎压": "140/90","当前⽤药": "阿司匹林（⽆效）","过敏药物": "⻘霉素"}对比：ConversationSummaryMemory 和 ConversationEntityMemory维度ConversationSummaryMemoryConversationEntityMemory自然语言文本（一段话）
+结构化字典（键值对）
+需大模型“读懂”摘要文本，下游如
+无需依赖模型的“阅读理解能
+如果 AI 的注意力集中在“头痛”和“换药”
+何利用
+力”，直接通过字段名（如过敏药
+上，可能会忽略过敏提示（尤其是摘要较长
+信息
+物）查询
+时）
+防错可
+低（依赖大模型的注意力）
+高（通过代码强制检查）
+靠性
+推荐处
+可以试试阿莫西林（一种青霉素类药）
+完全避免推荐过敏药物
+理
+举例：
 
 ````
 1
@@ -1919,8 +1723,6 @@ chain = LLMChain(
 chain.invoke(input="你好，我叫蜘蛛侠。我的好朋友包括钢铁侠、美国队长和绿巨人。")
 ````
 
-
-
 ````
 22
 chain.invoke(input="我住在纽约。")
@@ -1944,34 +1746,18 @@ print("\nAI的回答:")
 print(answer)
 ````
 
-当前存储的实体信息:  
-{'蜘蛛侠': '蜘蛛侠是⼀个超级英雄，他的好朋友包括钢铁侠、美国队⻓和绿巨⼈。', '钢铁侠': '钢铁  
-侠是蜘蛛侠的好朋友之⼀。', '美国队⻓': '美国队⻓是蜘蛛侠的好朋友之⼀。', '绿巨⼈': '绿巨⼈是蜘  
-蛛侠的好朋友之⼀。', '纽约': '蜘蛛侠住在纽约。', '斯塔克⼯业': '斯塔克⼯业提供了蜘蛛侠使⽤的装  
-备。'}  
-AI的回答:  
-{8input8: '你能告诉我蜘蛛侠住在哪⾥以及他的好朋友有哪些吗？', 8history8: 8Human: 你好，我叫  
-蜘蛛侠。我的好朋友包括钢铁侠、美国队⻓和绿巨⼈。\nAI: 你好，蜘蛛侠！很⾼兴认识你。你和  
-钢铁侠、美国队⻓以及绿巨⼈都是超级英雄，真是⼀个强⼤的团队！你们最近有什么冒险吗？  
-\nHuman: 我住在纽约。\nAI: 纽约是⼀个充满活⼒的城市，适合超级英雄们活动！你在纽约的⽣  
-活怎么样？有没有遇到什么有趣的事情或者挑战？\nHuman: 我使⽤的装备是由斯塔克⼯业提供  
-的。\nAI: 哇，斯塔克⼯业的装备⼀定⾮常先进！钢铁侠的技术总是让⼈惊叹。你最喜欢你使⽤的  
-哪⼀件装备？它有什么特别的功能吗？', 8entities8: {'蜘蛛侠': '蜘蛛侠是⼀个超级英雄，他的好朋友  
-包括钢铁侠、美国队⻓和绿巨⼈。', '钢铁侠': '钢铁侠是蜘蛛侠的好朋友之⼀。', '美国队⻓': '美国队  
-⻓是蜘蛛侠的好朋友之⼀。', '绿巨⼈': '绿巨⼈是蜘蛛侠的好朋友之⼀。', '纽约': '蜘蛛侠住在纽约。',  
-'斯塔克⼯业': '斯塔克⼯业提供了蜘蛛侠使⽤的装备。'}, 8text8: '蜘蛛侠住在纽约。他的好朋友包括  
-钢铁侠、美国队⻓和绿巨⼈。这些超级英雄们组成了⼀个强⼤的团队，常常⼀起⾯对各种挑战和冒  
-险！你对他们的故事有什么特别的兴趣吗？'}  
+当前存储的实体信息:
+{'蜘蛛侠': '蜘蛛侠是⼀个超级英雄，他的好朋友包括钢铁侠、美国队⻓和绿巨⼈。', '钢铁侠': '钢铁侠是蜘蛛侠的好朋友之⼀。', '美国队⻓': '美国队⻓是蜘蛛侠的好朋友之⼀。', '绿巨⼈': '绿巨⼈是蜘蛛侠的好朋友之⼀。', '纽约': '蜘蛛侠住在纽约。', '斯塔克⼯业': '斯塔克⼯业提供了蜘蛛侠使⽤的装备。'}AI的回答:
+{8input8: '你能告诉我蜘蛛侠住在哪⾥以及他的好朋友有哪些吗？', 8history8: 8Human: 你好，我叫蜘蛛侠。我的好朋友包括钢铁侠、美国队⻓和绿巨⼈。\nAI: 你好，蜘蛛侠！很⾼兴认识你。你和钢铁侠、美国队⻓以及绿巨⼈都是超级英雄，真是⼀个强⼤的团队！你们最近有什么冒险吗？
+\nHuman: 我住在纽约。\nAI: 纽约是⼀个充满活⼒的城市，适合超级英雄们活动！你在纽约的⽣活怎么样？有没有遇到什么有趣的事情或者挑战？\nHuman: 我使⽤的装备是由斯塔克⼯业提供的。\nAI: 哇，斯塔克⼯业的装备⼀定⾮常先进！钢铁侠的技术总是让⼈惊叹。你最喜欢你使⽤的哪⼀件装备？它有什么特别的功能吗？', 8entities8: {'蜘蛛侠': '蜘蛛侠是⼀个超级英雄，他的好朋友包括钢铁侠、美国队⻓和绿巨⼈。', '钢铁侠': '钢铁侠是蜘蛛侠的好朋友之⼀。', '美国队⻓': '美国队⻓是蜘蛛侠的好朋友之⼀。', '绿巨⼈': '绿巨⼈是蜘蛛侠的好朋友之⼀。', '纽约': '蜘蛛侠住在纽约。','斯塔克⼯业': '斯塔克⼯业提供了蜘蛛侠使⽤的装备。'}, 8text8: '蜘蛛侠住在纽约。他的好朋友包括钢铁侠、美国队⻓和绿巨⼈。这些超级英雄们组成了⼀个强⼤的团队，常常⼀起⾯对各种挑战和冒险！你对他们的故事有什么特别的兴趣吗？'}
 
 ### 3.5 ConversationKGMemory(了解)
 
-ConversationKGMemory是一种基于知识图谱（Knowledge Graph）的对话记忆模块，它比  
-ConversationEntityMemory 更进一步，不仅能识别和存储实体，还能捕捉实体之间的复杂关系，形成  
-结构化的知识网络。  
-特点：  
-知识图谱结构 将对话内容转化为 (头实体, 关系, 尾实体) 的三元组形式  
-动态关系推理  
-举例：  
+ConversationKGMemory是一种基于知识图谱（Knowledge Graph）的对话记忆模块，它比ConversationEntityMemory 更进一步，不仅能识别和存储实体，还能捕捉实体之间的复杂关系，形成结构化的知识网络。
+特点：
+知识图谱结构 将对话内容转化为 (头实体, 关系, 尾实体) 的三元组形式
+动态关系推理
+举例：
 
 ````
 1
@@ -1981,8 +1767,6 @@ pip  install  networkx
 2
 from langchain.memory import ConversationKGMemory
 ````
-
-
 
 ````
 3
@@ -2011,7 +1795,7 @@ memory.save_context({"input": "山姆是我的朋友"}, {"output": "好的"})
 memory.load_memory_variables({"input": "山姆是谁"})
 ````
 
-{8history8: 8On ⼭姆: ⼭姆 是 我的朋友.'}  
+{8history8: 8On ⼭姆: ⼭姆 是 我的朋友.'}
 
 ````
 1
@@ -2022,18 +1806,15 @@ memory.get_knowledge_triplets("她最喜欢的颜色是红色")
 KnowledgeTriple(subject='山姆', predicate='最喜欢的颜色是', object_='红色')]
 ````
 
-
 ### 3.6 VectorStoreRetrieverMemory(了解)
 
-VectorStoreRetrieverMemory是一种基于向量检索的先进记忆机制，它将对话历史存储在向量数据库  
-中，通过语义相似度检索相关信息，而非传统的线性记忆方式。每次调用时，就会查找与该记忆关联最  
-高的k个文档。  
-适用场景：这种记忆特别适合需要长期记忆和语义理解的复杂对话系统。  
-原理：  
+VectorStoreRetrieverMemory是一种基于向量检索的先进记忆机制，它将对话历史存储在向量数据库中，通过语义相似度检索相关信息，而非传统的线性记忆方式。每次调用时，就会查找与该记忆关联最高的k个文档。
+适用场景：这种记忆特别适合需要长期记忆和语义理解的复杂对话系统。
+原理：
+
 ![第 30 页配图 1](./images/ch04-008.png)
 
-举例：  
-
+举例：
 
 ````
 1
@@ -2107,4 +1888,4 @@ memory = VectorStoreRetrieverMemory(retriever=retriever)
 print(memory.load_memory_variables({"prompt": "我最喜欢的食物是"}))
 ````
 
-{8history8: 8Human: 我最喜欢的⻝物是披萨'}  
+{8history8: 8Human: 我最喜欢的⻝物是披萨'}

@@ -13,59 +13,35 @@ tag:
 
 # 第04章：消息与提示词模板
 
-
-# 第04章：消息与提示词模板
-
-
 ## 1、认识消息
 
-大模型没有记忆，它的输出只和输入模型的内容有关（上下文）。很多大模型API服务也没有在服务端维  
-护会话历史，是“ 无状态”的。因此，如果应用需要“记住”对话历史，需要在程序中维护消息列表。  
+大模型没有记忆，它的输出只和输入模型的内容有关（上下文）。很多大模型API服务也没有在服务端维护会话历史，是“ 无状态”的。因此，如果应用需要“记住”对话历史，需要在程序中维护消息列表。
+
 ![第 1 页配图 1](./images/ch04-001.png)
 
-在 LangChain 中，Message（消息）是模型交互的最基本单元。它既代表模型接收到的输入  
-（Input），也代表模型生成的输出（Output）。  
-每一轮与大模型的对话，都由一条或多条 Message 构成。每个 Message 不仅包含文字内容，还  
-携带描述上下文状态的元信息（metadata），用于保持对话的一致性和可追踪性。比如，模型  
-在多轮交互中理解“谁在说话”、“说了什么”、“这条信息属于哪一轮对话”。  
-LangChain 在 1.0 中提供了跨模型统一的 Message 标准。无论你使用的是 OpenAI、Anthropic、  
-Gemini 还是本地模型，这一标准都能保持一致的行为。好处：  
-兼容性强：不同模型的消息格式自动对齐。  
-可扩展性高：方便添加多模态内容或自定义字段。  
-可追踪性好：为 LangSmith 等调试工具提供一致的上下文数据结构。  
+在 LangChain 中，Message（消息）是模型交互的最基本单元。它既代表模型接收到的输入（Input），也代表模型生成的输出（Output）。每一轮与大模型的对话，都由一条或多条 Message 构成。每个 Message 不仅包含文字内容，还携带描述上下文状态的元信息（metadata），用于保持对话的一致性和可追踪性。比如，模型在多轮交互中理解“谁在说话”、“说了什么”、“这条信息属于哪一轮对话”。LangChain 在 1.0 中提供了跨模型统一的 Message 标准。无论你使用的是 OpenAI、Anthropic、Gemini 还是本地模型，这一标准都能保持一致的行为。好处：兼容性强：不同模型的消息格式自动对齐。可扩展性高：方便添加多模态内容或自定义字段。可追踪性好：为 LangSmith 等调试工具提供一致的上下文数据结构。
 
 ### 1.1 消息的内部结构
 
-LangChain的消息（Message）对象包含三种字段  
-Role：消息所属的角色或类型，如system 、user 、assistant 。  
-Content：消息内容  
-Metadata：（可选）元数据，存储额外信息。如：消息ID、响应时间、token消耗量、消息标签  
-等  
-
+LangChain的消息（Message）对象包含三种字段Role：消息所属的角色或类型，如system 、user 、assistant 。Content：消息内容Metadata：（可选）元数据，存储额外信息。如：消息ID、响应时间、token消耗量、消息标签等
 
 ### 1.2 消息的类型
 
-LangChain定义了很多消息类型，通过role 区分。常用的有四种。  
-1、系统消息  
-也称为系统提示词，用于在对话开始时为模型设定角色、行为准则和上下文背景。它像是给AI助手的一  
-份工作说明书，决定了其回答问题的风格、领域和专业范围。  
+LangChain定义了很多消息类型，通过role 区分。常用的有四种。1、系统消息也称为系统提示词，用于在对话开始时为模型设定角色、行为准则和上下文背景。它像是给AI助手的一份工作说明书，决定了其回答问题的风格、领域和专业范围。
 
 ```
 {"role": "system", "content": "你是个精通编程的软件架构师"}
 1
 ```
 
-2、用户消息  
-也称为用户提示词，在多轮对话中，它表示用户的一次输入。可以包含简单的文本问题，也可以是复杂  
-的多模态内容（如图片、音频、文档等）。  
+2、用户消息也称为用户提示词，在多轮对话中，它表示用户的一次输入。可以包含简单的文本问题，也可以是复杂的多模态内容（如图片、音频、文档等）。
 
 ```
 {"role": "user", "content": "你好啊~"}
 1
 ```
 
-3、助手(AI)消息  
-代表模型的回复，包括生成的文本、工具调用、元数据等。  
+3、助手(AI)消息代表模型的回复，包括生成的文本、工具调用、元数据等。
 
 ```
 {"role": "assistant", "content": "我也很高兴认识你"}
@@ -90,9 +66,7 @@ LangChain定义了很多消息类型，通过role 区分。常用的有四种。
 }
 ```
 
-4、工具调用消息  
-工具调用结果匹配的消息类型。将此消息返回给模型，让模型基于这个结果继续生成回复。在Tools一节  
-详细介绍。  
+4、工具调用消息工具调用结果匹配的消息类型。将此消息返回给模型，让模型基于这个结果继续生成回复。在Tools一节详细介绍。
 
 ```
 {"role": "tool", "content": "今天天气很好", "tool_call_id": 
@@ -100,41 +74,36 @@ LangChain定义了很多消息类型，通过role 区分。常用的有四种。
 "call_00_nUD2NC9QRN5Cg1GaoIkBJQ4s"}
 ```
 
-问题：为什么使用不同的消息类型？  
-明确角色：清晰区分系统提示、用户输入和 AI 回复  
-控制行为：通过 SystemMessage 精确控制 AI 的行为  
-对话历史：构建完整的多轮对话上下文  
-调试友好：更容易追踪和调试对话流程  
-
+问题：为什么使用不同的消息类型？明确角色：清晰区分系统提示、用户输入和 AI 回复控制行为：通过 SystemMessage 精确控制 AI 的行为对话历史：构建完整的多轮对话上下文调试友好：更容易追踪和调试对话流程
 
 ### 1.3 消息格式
 
-LangChain支持两种消息格式。  
+LangChain支持两种消息格式。
 
 #### 格式1：JSON格式
 
-1、系统消息  
+1、系统消息
 
 ```
 {"role": "system", "content": "你是个善解人意的助手"}
 1
 ```
 
-2、用户消息  
+2、用户消息
 
 ```
 {"role": "user", "content": "你好啊~"}
 1
 ```
 
-3、助手消息  
+3、助手消息
 
 ```
 {"role": "assistant", "content": "我也很高兴认识你"}
 1
 ```
 
-4、工具调用消息  
+4、工具调用消息
 
 ```
 {"role": "tool", "content": "<工具输出>", "tool_call_id": 
@@ -142,31 +111,30 @@ LangChain支持两种消息格式。
 "call_00_nUD2NC9QRN5Cg1GaoIkBJQ4s"}
 ```
 
-
 #### 格式2：对象格式
 
-1、系统消息  
+1、系统消息
 
 ```
 SystemMessage(content="你是个善解人意的助手")
 1
 ```
 
-2、用户消息  
+2、用户消息
 
 ```
 HumanMessage(content="你好啊~")
 1
 ```
 
-3、助手消息  
+3、助手消息
 
 ```
 AIMessage("我也很高兴认识你")
 1
 ```
 
-4、工具调用消息  
+4、工具调用消息
 
 ```
 1
@@ -180,7 +148,7 @@ ToolMessage(
 )
 ```
 
-举例：  
+举例：
 
 ```
 1
@@ -194,8 +162,6 @@ from langchain_core.messages import (
     ToolMessage      # 工具返回消息
 5
 ```
-
-
 
 ```
 6
@@ -223,48 +189,11 @@ messages = [
 ]
 ```
 
-小结：  
-角色  
-字典格式  
-对象格式  
-用途  
-示例  
-设定 AI 的行  
-{"role":  
-"你是一个专业的  
-System  
-SystemMessage(...)  
-为、角色、规  
-"system", ...}  
-数学老师"  
-则  
-{"role":  
-User  
-HumanMessage(...)  
-"什么是微积分？"  
-用户输入  
-"user", ...}  
-{"role":  
-"微积分是研究变  
-Assistant  
-"assistant",  
-AIMessage(...)  
-AI 的回复  
-化率的数学分  
-...}  
-支..."  
-{"role": "tool",  
-"今天北京天气晴  
-工具执行的结  
-Tool  
-ToolMessage(...)  
-...}  
-朗，万里无云"  
-果  
+小结：角色字典格式对象格式用途示例设定 AI 的行{"role":"你是一个专业的System SystemMessage(...)为、角色、规"system", ...}数学老师"则{"role":User HumanMessage(...)"什么是微积分？"用户输入"user", ...}{"role":"微积分是研究变Assistant"assistant",AIMessage(...)AI 的回复化率的数学分...}支..."{"role": "tool","今天北京天气晴工具执行的结Tool ToolMessage(...)...}朗，万里无云"果
 
 ### 1.4 举 例
 
-举例1：JSON格式  
+举例1：JSON格式
 
 ```
 1
@@ -306,8 +235,6 @@ messages = [
     {"role": "user", "content": "你好"},
 21
 ```
-
-
 
 ```
     {"role": "assistant", "content": "你好！我能帮你什么？"},
@@ -396,7 +323,7 @@ print(response.content)
 40
 ```
 
-举例2：对象格式  
+举例2：对象格式
 
 ```
 1
@@ -409,8 +336,6 @@ from dotenv import load_dotenv
 import os
 5
 ```
-
-
 
 ```
 # 从.env文件中加载环境变量
@@ -515,8 +440,6 @@ print(response.content)
 32
 ```
 
-
-
 ```
 - 人脸识别
 33
@@ -541,46 +464,43 @@ print(response.content)
 **给你讲。
 ```
 
-
 ### 1.5 消息对象字段说明
 
-此处仅说明常用字段，完整字段列表查阅官方手册或阅读源码。  
+此处仅说明常用字段，完整字段列表查阅官方手册或阅读源码。
 
 #### 1.5.1 SystemMessage参数列表
 
-content ：消息内容，字段名可以省略  
+content ：消息内容，字段名可以省略
 
 ```
 SystemMessage("你是个善解人意的助手")
 1
 ```
 
-相当于  
+相当于
 
 ```
 SystemMessage(content = "你是个善解人意的助手")
 1
 ```
 
-
 #### 1.5.2 HumanMessage参数列表
 
-content ：消息内容，字段名可以省略  
+content ：消息内容，字段名可以省略
 
 ```
 HumanMessage("你好啊~")
 1
 ```
 
-相当于  
+相当于
 
 ```
 HumanMessage(content = "你好啊~")
 1
 ```
 
-metadata ：元数据字段，可以有很多，自定义  
-举例：带有元数据字段  
+metadata ：元数据字段，可以有很多，自定义举例：带有元数据字段
 
 ```
 1
@@ -595,15 +515,11 @@ HumanMessage(
 )
 ```
 
-name 和id 都属于元数据字段，当消息类型相同，对消息进行区分。但不是所有模型都支持这一功  
-能，是否支持取决于模型供应商，需要查看官方手册。比如：  
-OpenAI的API手册告诉我们，HumanMessage支持name 作为元数据字段，如下图所示。而  
-DeepSeek的API官方文档明确支持name 作为元数据，但实测发现模型无法识别。  
+name 和id 都属于元数据字段，当消息类型相同，对消息进行区分。但不是所有模型都支持这一功能，是否支持取决于模型供应商，需要查看官方手册。比如：OpenAI的API手册告诉我们，HumanMessage支持name 作为元数据字段，如下图所示。而DeepSeek的API官方文档明确支持name 作为元数据，但实测发现模型无法识别。
 
 ![第 8 页配图 1](./images/ch04-002.png)
 
-举例：  
-此处通过CloseAI平台调用gpt-5.4-mini 展示name 的作用。  
+举例：此处通过CloseAI平台调用gpt-5.4-mini 展示name 的作用。
 
 ```
 1
@@ -669,8 +585,6 @@ JSON。禁止使用“第一个人/第二个人”这种相对称呼。若某条
         name="audience"
 ```
 
-
-
 ```
 32
     )
@@ -684,10 +598,7 @@ print(response.content)
 37
 ```
 
-{"speakers":[{"name":"Bob","claim":"我认为 1+1=2"},{"name":"Tom","claim":"我认为 1+1>2"},  
-{"name":"audience","claim":"请列出谁说了什么，不要判断对错。"}]}  
-说明：模型加载了name传递的信息，这在多人对话场景很有用。  
-拓展：使用ChatOpenRouter调用没有将name正确传递给模型服务。即：  
+{"speakers":[{"name":"Bob","claim":"我认为 1+1=2"},{"name":"Tom","claim":"我认为 1+1>2"},{"name":"audience","claim":"请列出谁说了什么，不要判断对错。"}]}说明：模型加载了name传递的信息，这在多人对话场景很有用。拓展：使用ChatOpenRouter调用没有将name正确传递给模型服务。即：
 
 ```
 1
@@ -758,30 +669,25 @@ response = model.invoke(messages)
 print(response.content)
 ```
 
-{"speakers":[{"name":"unknown","claim":"我认为 1+1=2"},{"name":"unknown","claim":"我认  
-为 1+1>2"}]}  
-
+{"speakers":[{"name":"unknown","claim":"我认为 1+1=2"},{"name":"unknown","claim":"我认为 1+1>2"}]}
 
 #### 1.5.3 AIMessage参数列表
 
-content ：模型输出的原始内容，字段名可以省略  
+content ：模型输出的原始内容，字段名可以省略
 
 ```
 AIMessage("你好~")
 1
 ```
 
-相当于  
+相当于
 
 ```
 AIMessage(content="你好~")
 1
 ```
 
-response_metadata ：AIMessage特有属性，LLM的响应中附加元数据，根据不同模型会有不同，如  
-可能会包含本次token使用量等信息。  
-tool_calls ：AIMessage特有属性，表示工具调用信息。当LLM决定调用工具时，在AIMessage 中就会  
-包含这个属性，没有工具调用则为空。结构如下：  
+response_metadata ：AIMessage特有属性，LLM的响应中附加元数据，根据不同模型会有不同，如可能会包含本次token使用量等信息。tool_calls ：AIMessage特有属性，表示工具调用信息。当LLM决定调用工具时，在AIMessage 中就会包含这个属性，没有工具调用则为空。结构如下：
 
 ```
 1
@@ -812,18 +718,14 @@ tool_calls=[
 ]
 ```
 
-tool_calls属性是一个ToolCall 列表，每个ToolCall 是一个字典，包含字段见上。  
-usage_metadata ：用量信息。  
-以上三个字段，在《02-模型的创建与调用.md》中invoke()返回值说明中讲过。  
-举例：  
-举例1：AIMessage给出最终答案  
+tool_calls属性是一个ToolCall 列表，每个ToolCall 是一个字典，包含字段见上。usage_metadata ：用量信息。以上三个字段，在《02-模型的创建与调用.md》中invoke()返回值说明中讲过。举例：举例1：AIMessage给出最终答案
 
 ```
 AIMessage(content="北京今天晴天，温度 15°C")
 1
 ```
 
-举例2：AIMessage调用工具  
+举例2：AIMessage调用工具
 
 ```
 1
@@ -844,8 +746,7 @@ AIMessage(
 )
 ```
 
-举例3：更丰富的参数  
-
+举例3：更丰富的参数
 
 ```
 1
@@ -952,8 +853,6 @@ AIMessage(
              'user_visible_ttft_ms': 128
 ```
 
-
-
 ```
 26
          }
@@ -1015,17 +914,13 @@ rprint(response.usage_metadata)
 }
 ```
 
-返回的内容分析：  
+返回的内容分析：
+
 ![第 12 页配图 1](./images/ch04-003.png)
-
-
 
 #### 1.5.4 ToolMessage参数列表(拓展)
 
-content ：文件内容  
-name ：工具名称  
-tool_call_id ：工具调用唯一ID，ToolMessage必须紧邻匹配的AIMessage，和前者tool_calls中的id一  
-致。  
+content ：文件内容name ：工具名称tool_call_id ：工具调用唯一ID，ToolMessage必须紧邻匹配的AIMessage，和前者tool_calls中的id一致。
 
 ```
 1
@@ -1041,8 +936,7 @@ ToolMessage(
 )
 ```
 
-举例1：工具调用（json格式）  
-不必深究，学过tools 章节，再来看这个示例就会很简单。  
+举例1：工具调用（json格式）不必深究，学过tools 章节，再来看这个示例就会很简单。
 
 ```
 1
@@ -1112,8 +1006,6 @@ tool_message = {
 36
 ```
 
-
-
 ```
 37
     "tool_call_id": "call_00_nUD2NC9QRN5Cg1GaoIkBJQ4s"
@@ -1138,7 +1030,7 @@ response = model.invoke(messages)
 print(response)
 ```
 
-输出如下：  
+输出如下：
 
 ```
 content='今天北京天气晴朗，万里无云。' additional_kwargs={'refusal': None} 
@@ -1161,7 +1053,7 @@ usage_metadata={'input_tokens': 48, 'output_tokens': 15, 'total_tokens':
 'output_token_details': {'audio': 0, 'reasoning': 0}}
 ```
 
-举例2：工具调用（对象格式）  
+举例2：工具调用（对象格式）
 
 ```
 1
@@ -1204,8 +1096,6 @@ def get_weather(city: str) -> str:
 # 模拟模型绑定工具
 22
 ```
-
-
 
 ```
 23
@@ -1292,8 +1182,7 @@ response = model.invoke(messages)
 print(response)
 ```
 
-输出如下：  
-
+输出如下：
 
 ```
 content='今天北京天气晴朗，万里无云。' additional_kwargs={'refusal': None} 
@@ -1316,14 +1205,11 @@ usage_metadata={'input_tokens': 48, 'output_tokens': 15, 'total_tokens':
 'output_token_details': {'audio': 0, 'reasoning': 0}}
 ```
 
-
 ### 1.6 实战
-
 
 #### 1.6.1 对话历史管理
 
-关键规则：每次调用必须传递完整的对话历史！  
-也就是说：  
+关键规则：每次调用必须传递完整的对话历史！也就是说：
 
 ```
 第 1 轮：
@@ -1342,8 +1228,7 @@ usage_metadata={'input_tokens': 48, 'output_tokens': 15, 'total_tokens':
 8
 ```
 
-注意：每次对话都要在原有的消息列表中添加新消息，不可重新创建新的列表。  
-错误举例1❌：  
+注意：每次对话都要在原有的消息列表中添加新消息，不可重新创建新的列表。错误举例1❌：
 
 ```
 # 第一次
@@ -1357,7 +1242,7 @@ response2 = model.invoke("我叫什么？")  # AI 不记得！
 5
 ```
 
-错误举例2❌：  
+错误举例2❌：
 
 ```
 conversation = [{"role": "user", "content": "问题1"}]
@@ -1371,8 +1256,7 @@ response2 = model.invoke(conversation)  # 丢失了历史
 5
 ```
 
-错误举例3❌：  
-
+错误举例3❌：
 
 ```
 1
@@ -1390,7 +1274,7 @@ response2 = model.invoke(conversation)  # AI 不知道之前的回答
 7
 ```
 
-正确做法✅：  
+正确做法✅：
 
 ```
 1
@@ -1416,15 +1300,9 @@ response2 = model.invoke(conversation)  # AI 记得！
 12
 ```
 
-
 #### 1.6.2 对话历史优化
 
-问题：对话历史会越来越长，消耗大量 tokens 和成本。  
-解决方案：只保留最近 N 轮对话。具体的：  
-总是保留 system 消息（定义角色）  
-只保留最近 N 轮对话，丢弃更早的历史  
-举例：  
-定义保留最近对话轮数的函数：  
+问题：对话历史会越来越长，消耗大量 tokens 和成本。解决方案：只保留最近 N 轮对话。具体的：总是保留 system 消息（定义角色）只保留最近 N 轮对话，丢弃更早的历史举例：定义保留最近对话轮数的函数：
 
 ```
 1
@@ -1456,7 +1334,7 @@ def keep_recent_messages(messages, max_pairs=3):
     return system_msgs + recent_msgs
 ```
 
-测试：  
+测试：
 
 ```
 # 初始化
@@ -1464,8 +1342,6 @@ def keep_recent_messages(messages, max_pairs=3):
 2
 long_conversation = [
 ```
-
-
 
 ```
     {"role": "system", "content": "你是 Python 导师"}
@@ -1536,10 +1412,9 @@ AI 回复: 你第一个问题问的是：**“列表和元组有什么区别？�
 5
 ```
 
-
 #### 1.6.3 多轮对话聊天机器人
 
-基于模型初始化、流式响应以及消息列表的拼接来创建多轮聊天机器人。  
+基于模型初始化、流式响应以及消息列表的拼接来创建多轮聊天机器人。
 
 ```
 1
@@ -1563,8 +1438,6 @@ EXIT_WORD = "quit"
 # 2. 初始化模型
 11
 ```
-
-
 
 ```
 12
@@ -1663,17 +1536,13 @@ MAX_PAIRS_HISTORY)
     messages.append({"role":"assistant","content":reply_content})
 ```
 
-其中，keep_recent_messages()定义，见1.6.2小节。  
-
+其中，keep_recent_messages()定义，见1.6.2小节。
 
 ### 1.7 拓展-消息属性：content、content_blocks
 
-
 #### 1.7.1 content
 
-消息的content 可以理解为数据内容，它是弱类型的，支持字符串和列表（列表元素通常为字典）。  
-举例1：存储字符串  
-如果只是纯文本内容，直接传递字符串就好。  
+消息的content 可以理解为数据内容，它是弱类型的，支持字符串和列表（列表元素通常为字典）。举例1：存储字符串如果只是纯文本内容，直接传递字符串就好。
 
 ```
 1
@@ -1690,19 +1559,15 @@ print(msg1)
 print(msg2)
 ```
 
-说明：当content内容只有字符串时，可以省略参数名称。  
-举例2：存储字典列表  
-如果需要发送的不只是文本，如多模态内容，则需要content的字典列表形式。  
-字典内容遵循模型供应商的API规范，以openai: gpt-4.1 为例。  
-参考官方文档：https://developers.openai.com/api/reference/python/resources/chat/subresource  
-s/completions/methods/create  
+说明：当content内容只有字符串时，可以省略参数名称。举例2：存储字典列表如果需要发送的不只是文本，如多模态内容，则需要content的字典列表形式。字典内容遵循模型供应商的API规范，以openai: gpt-4.1 为例。参考官方文档：https://developers.openai.com/api/reference/python/resources/chat/subresource s/completions/methods/create
+
 ![第 20 页配图 1](./images/ch04-004.png)
 
-将下图置于代码所在的目录下（比如chapter04_message_prompt），命名为image_test.png  
+将下图置于代码所在的目录下（比如chapter04_message_prompt），命名为image_test.png
+
 ![第 20 页配图 2](./images/ch04-005.png)
 
-
-测试代码如下  
+测试代码如下
 
 ```
 1
@@ -1782,7 +1647,7 @@ response = model.invoke(
 print(response.content)
 ```
 
-输出如下  
+输出如下
 
 ```
 图里是一瓶香水，放在浅米色/暖黄色背景上，整体风格很简洁高级。  
@@ -1792,27 +1657,11 @@ print(response.content)
 面上投下了长长的阴影，营造出一种温暖、柔和的氛围。
 ```
 
-
 #### 1.7.2 content_blocks
 
-在 LangChain 1.x 中，content_blocks 是消息对象（BaseMessage）的一项重大升级。它的核心目标  
-是提供一种跨模型供应商、标准化的多模态数据结构。  
+在 LangChain 1.x 中，content_blocks 是消息对象（BaseMessage）的一项重大升级。它的核心目标是提供一种跨模型供应商、标准化的多模态数据结构。
 
-过去，处理图片、音频、甚至是模型生成的“思维链（Reasoning）”内容时，不同供应商（OpenAI,  
-Anthropic, Google 等）的 API 格式各异，导致开发者需要写大量的适配代码。content_blocks 的出  
-现终结了这种混乱。  
-在 LangChain 1.2 版本中，消息对象的 content 属性依然存在（为了向前兼容），但新增了  
-content_blocks 属性，可以将content 解析为标准、类型安全的表示。  
-数据结构：它是一个 list[TypedDict] 。  
-统一格式：每个 block 都有一个 type 字段，用于区分内容类型。  
-支持类型：包括 text （文本）、image （图片）、audio （音频）、video （视频）、  
-tool_call （工具调用）以及 reasoning （推理/思维链）。  
-支持的字段类型详见https://docs.langchain.com/oss/python/langchain/messages#openai  
-① 输入格式化  
-对于复杂的对话（带图片或工具结果），建议使用 content_blocks 列表形式构建 HumanMessage  
-或 AIMessage 。  
-借助content_blocks ，我们可以用一套标准代码，无缝地在不同厂商的模型之间切换。  
-举例1：OpenAI模型  
+过去，处理图片、音频、甚至是模型生成的“思维链（Reasoning）”内容时，不同供应商（OpenAI,Anthropic, Google 等）的 API 格式各异，导致开发者需要写大量的适配代码。content_blocks 的出现终结了这种混乱。在 LangChain 1.2 版本中，消息对象的 content 属性依然存在（为了向前兼容），但新增了content_blocks 属性，可以将content 解析为标准、类型安全的表示。数据结构：它是一个 list[TypedDict] 。统一格式：每个 block 都有一个 type 字段，用于区分内容类型。支持类型：包括 text （文本）、image （图片）、audio （音频）、video （视频）、tool_call （工具调用）以及 reasoning （推理/思维链）。支持的字段类型详见https://docs.langchain.com/oss/python/langchain/messages#openai① 输入格式化对于复杂的对话（带图片或工具结果），建议使用 content_blocks 列表形式构建 HumanMessage或 AIMessage 。借助content_blocks ，我们可以用一套标准代码，无缝地在不同厂商的模型之间切换。举例1：OpenAI模型
 
 ```
 1
@@ -1881,8 +1730,6 @@ response = model.invoke(
         #     ]
 ```
 
-
-
 ```
 36
         # )
@@ -1917,7 +1764,7 @@ response = model.invoke(
 print(response.content)
 ```
 
-输出  
+输出
 
 ```
 图里是一瓶香水。  
@@ -1927,7 +1774,7 @@ print(response.content)
 果。
 ```
 
-举例2：Anthropic模型  
+举例2：Anthropic模型
 
 ```
 1
@@ -1990,8 +1837,6 @@ response = model.invoke(
                     'type': 'image',
 ```
 
-
-
 ```
 33
                     'base64': base64_image,
@@ -2011,7 +1856,7 @@ response = model.invoke(
 print(response.content)
 ```
 
-输出  
+输出
 
 ```
 这张图里展示的是一瓶**化妆品或香水**，具体特征如下：
@@ -2032,21 +1877,16 @@ print(response.content)
 9
 ```
 
-② 输出格式化  
-content_blocks 还可用于输出格式化，以deepseek官网的deepseek-v4-flash 为例，其输出包含思考  
-内容，后者位于additional_kwargs 的reasoning_content 字段下。比如：  
+② 输出格式化content_blocks 还可用于输出格式化，以deepseek官网的deepseek-v4-flash 为例，其输出包含思考内容，后者位于additional_kwargs 的reasoning_content 字段下。比如：
+
 ![第 24 页配图 1](./images/ch04-006.png)
 
-不同的模型其输出格式可能不同，仅为提取思考内容，切换模型都可能需要更改代码，非常不方便。  
-content_blocks提供了统一的输出格式，可以将不同格式的响应统一为标准格式。  
-注意：content_blocks是懒加载的，即调用时才会解析。  
+不同的模型其输出格式可能不同，仅为提取思考内容，切换模型都可能需要更改代码，非常不方便。content_blocks提供了统一的输出格式，可以将不同格式的响应统一为标准格式。注意：content_blocks是懒加载的，即调用时才会解析。
 
 ```
 1
 from langchain.chat_models import init_chat_model
 ```
-
-
 
 ```
 2
@@ -2082,7 +1922,7 @@ print('=' * 20, '-> response.content_blocks <-', '=' * 20)
 print(response.content_blocks)
 ```
 
-输出  
+输出
 
 ```
 1
@@ -2118,18 +1958,13 @@ tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens': 8,
 整。'}, {'type': 'text', 'text': '你好，请说出您的问题，我会用一句话回答。'}]
 ```
 
-说明：优先检查 response.content_blocks 而不是 response.content ，特别是当你需要获取“思维  
-链”或者“引用（Citations）”信息时。  
+说明：优先检查 response.content_blocks 而不是 response.content ，特别是当你需要获取“思维链”或者“引用（Citations）”信息时。
 
 ## 2、提示词模板(Prompt Templates)
 
-
-
 ### 2.1 为什么推荐提示词模板？
 
-在 LangChain 开发中，构造提示词既可以直接使用 Python 字符串拼接（如 f-string、format() 或  
-+），也可以使用 LangChain 提供的 PromptTemplate 或 ChatPromptTemplate 。  
-举例1：字符串拼接方式  
+在 LangChain 开发中，构造提示词既可以直接使用 Python 字符串拼接（如 f-string、format() 或+），也可以使用 LangChain 提供的 PromptTemplate 或 ChatPromptTemplate 。举例1：字符串拼接方式
 
 ```
 # 字符串拼接
@@ -2150,16 +1985,7 @@ print(f"AI 回复：{response.content}...\n")
 9
 ```
 
-优点✅：  
-简单直接，上手快  
-适合临时 demo  
-无额外学习成本  
-缺点❌：  
-可读性差（变量多时混乱）  
-不易维护（修改容易出错）  
-无变量校验（容易漏/拼错）  
-难以支持复杂场景（多轮对话 / RAG / Few-shot）  
-举例2：提示词模板  
+优点✅：简单直接，上手快适合临时 demo无额外学习成本缺点❌：可读性差（变量多时混乱）不易维护（修改容易出错）无变量校验（容易漏/拼错）难以支持复杂场景（多轮对话 / RAG / Few-shot）举例2：提示词模板
 
 ```
 1
@@ -2188,8 +2014,6 @@ print(f"AI 回复：{response.content}...\n")
 14
 ```
 
-
-
 ```
 1
 from langchain_core.prompts import ChatPromptTemplate
@@ -2213,31 +2037,11 @@ print(prompt)
 11
 ```
 
-优点✅：  
-结构清晰（变量占位）  
-易维护、可复用  
-自动变量校验（更安全）  
-支持复杂场景（对话 / RAG / Agent）  
-可与 LangChain 生态无缝集成  
-便于调试与日志追踪  
-缺点❌：  
-有一定学习成本  
-初期写法略复杂  
-对极简单场景略“重”  
-开发建议：  
-小项目 / 临时用 → 字符串拼接  
-正式开发 / AI应用 → 提示词模板（必选）  
+优点✅：结构清晰（变量占位）易维护、可复用自动变量校验（更安全）支持复杂场景（对话 / RAG / Agent）可与 LangChain 生态无缝集成便于调试与日志追踪缺点❌：有一定学习成本初期写法略复杂对极简单场景略“重”开发建议：小项目 / 临时用 → 字符串拼接正式开发 / AI应用 → 提示词模板（必选）
 
 ### 2.2 提示词机制演进
 
-LangChain 1.0的架构变革中，核心的演进之一体现在 Prompt 机制上：一个结构化的、富含元数据的消  
-息列表已经取代单一字符串，成为与模型交互的标准数据格式。  
-1、旧时代：LLM + PromptTemplate（输入与输出均为字符串）  
-① 模型接口：对应于 LangChain 中的LLM类，主要面向早期的文本补全模型。  
-② 工作方式：模型接受一个单一的字符串作为输人，基于此预测并生成后续的文  
-本内容（文本补全）。  
-③ Prompt 工具：核心工具是 PromptTemplate 。它的职责是接收一组变量，并通过  
-模板渲染，最终输出一个完整的字符串。  
+LangChain 1.0的架构变革中，核心的演进之一体现在 Prompt 机制上：一个结构化的、富含元数据的消息列表已经取代单一字符串，成为与模型交互的标准数据格式。1、旧时代：LLM + PromptTemplate（输入与输出均为字符串）① 模型接口：对应于 LangChain 中的LLM类，主要面向早期的文本补全模型。② 工作方式：模型接受一个单一的字符串作为输人，基于此预测并生成后续的文本内容（文本补全）。③ Prompt 工具：核心工具是 PromptTemplate 。它的职责是接收一组变量，并通过模板渲染，最终输出一个完整的字符串。
 
 ```
 1
@@ -2259,70 +2063,24 @@ prompt = prompt_template.format(type="详细", topic="量子力学")
 print(prompt)
 ```
 
-
-④ 局限性：当我们需要用这种方式模拟多轮聊天时，开发者必须在字符串中手动  
-拼接和伪造对话角色，例如：  
+④ 局限性：当我们需要用这种方式模拟多轮聊天时，开发者必须在字符串中手动拼接和伪造对话角色，例如：
 
 ```
 "Human：你好\nAI：你好！有什么我能帮忙的吗？\nHuman：..."
 1
 ```
 
-这种方式不仅导致Prompt 的结构混乱、难以维护，也极易让模型混淆对话的边界与上下文，影响生成  
-质量。  
-2、新时代：ChatModel+ChatPromptTemplate（输入与输出均为消息列表）  
-① 模型接口：对应 LangChain 1.0 的主流接口 ChatModel。  
-② 工作方式：现代聊天模型 API 已原生支持角色概念。它们不再接受单一字符串，  
-而是要求输入一个结构化的消息列表。为构建复杂、可靠的多轮对话智能体系统奠定了坚实的基础。  
-③ Prompt 工具：ChatPromptTemplate 因此成为LangChain 1.0 中最核心的 Prompt工具。它的职  
-责是接收变量，并输出一个 List「BaseMessage］（消息列表），该列表可直接传递给聊天模型。  
-二者对比：  
-PromptTemplate  
-ChatPromptTemplate  
-特性  
-输出格式  
-纯文本字符串  
-消息列表  
-❌ 无  
-✅ system/user/assistant  
-角色支持  
-❌ 不支持  
-✅ 支持  
-对话历史  
-适用场景  
-简单提示  
-聊天、对话、多轮交互  
-因此，用于生成消息列表的 ChatPromptTemplate，也自然取代了生成字符串的 PromptTemplate，成  
-为构建现代LangChain 应用的首选工具。  
+这种方式不仅导致Prompt 的结构混乱、难以维护，也极易让模型混淆对话的边界与上下文，影响生成质量。2、新时代：ChatModel+ChatPromptTemplate（输入与输出均为消息列表）① 模型接口：对应 LangChain 1.0 的主流接口 ChatModel。② 工作方式：现代聊天模型 API 已原生支持角色概念。它们不再接受单一字符串，而是要求输入一个结构化的消息列表。为构建复杂、可靠的多轮对话智能体系统奠定了坚实的基础。③ Prompt 工具：ChatPromptTemplate 因此成为LangChain 1.0 中最核心的 Prompt工具。它的职责是接收变量，并输出一个 List「BaseMessage］（消息列表），该列表可直接传递给聊天模型。二者对比：PromptTemplate ChatPromptTemplate特性输出格式纯文本字符串消息列表❌ 无✅ system/user/assistant角色支持❌ 不支持✅ 支持对话历史适用场景简单提示聊天、对话、多轮交互因此，用于生成消息列表的 ChatPromptTemplate，也自然取代了生成字符串的 PromptTemplate，成为构建现代LangChain 应用的首选工具。
 
 ### 2.3 ChatPromptTemplate的使用
 
-在LangChain 1.0中，ChatPromptTemplate 是用于生成消息列表的核心组件。  
-ChatPromptTemplate是创建聊天消息列表的提示模板。它比普通 PromptTemplate 更适合处理多角  
-色、多轮次的对话场景。支持 System / Human / AI 等不同角色的消息模板。  
-消息类型：  
-角色字符串  
-含义  
-用途  
-"system"  
-设定 AI 的行为、角色、规则  
-系统消息  
-"user" / "human"  
-用户的输入/问题  
-用户消息  
-"assistant" / "ai"  
-AI 消息  
-AI 的回复（用于对话历史）  
+在LangChain 1.0中，ChatPromptTemplate 是用于生成消息列表的核心组件。ChatPromptTemplate是创建聊天消息列表的提示模板。它比普通 PromptTemplate 更适合处理多角色、多轮次的对话场景。支持 System / Human / AI 等不同角色的消息模板。消息类型：角色字符串含义用途"system"设定 AI 的行为、角色、规则系统消息"user" / "human"用户的输入/问题用户消息"assistant" / "ai"AI 消息AI 的回复（用于对话历史）
 
 #### 2.3.1 两种实例化方式
 
-ChatPromptTemplate 可以通过初始化方法或 from_messages 方法来实例化提示词模板。实例化  
-时需要传入 messages参数。常见类型是：tuple构成的列表，参数类型（role : str，content : str ）  
+ChatPromptTemplate 可以通过初始化方法或 from_messages 方法来实例化提示词模板。实例化时需要传入 messages参数。常见类型是：tuple构成的列表，参数类型（role : str，content : str ）
 
-方式1(推荐)：调用from_messages()  
-该方法允许传入一个由元组（Tuple）构成的列表，列表中的每一个元组都代表一条具有特定角色的消  
-息。  
-举例1：  
+方式1(推荐)：调用from_messages()该方法允许传入一个由元组（Tuple）构成的列表，列表中的每一个元组都代表一条具有特定角色的消息。举例1：
 
 ```
 # 导入相关依赖
@@ -2368,8 +2126,7 @@ HumanMessage(content='你叫什么名字？', additional_kwargs={},
 response_metadata={})]
 ```
 
-方式2：使用实例初始化方法  
-举例：  
+方式2：使用实例初始化方法举例：
 
 ```
 1
@@ -2402,8 +2159,6 @@ print(prompt)
 15
 ```
 
-
-
 ```
 messages=[SystemMessage(content='你是一个AI开发工程师. 你的名字是 小谷AI.', 
 1
@@ -2415,13 +2170,11 @@ invalid_tool_calls=[]), HumanMessage(content='你能帮我做什么?',
 additional_kwargs={}, response_metadata={})]
 ```
 
-说明：from_messages()的底层，也是调用的类的__init()__方法  
+说明：from_messages()的底层，也是调用的类的__init()__方法
 
 #### 2.3.2 模板调用的3种方式
 
-对比：invoke() 、format() 、format_messages()  
-方式1：使用 invoke()  
-返回ChatPromptValue  
+对比：invoke() 、format() 、format_messages()方式1：使用 invoke()返回ChatPromptValue
 
 ```
 1
@@ -2455,15 +2208,7 @@ print(prompt)
 print(len(prompt.messages))
 ```
 
-&lt;class 'langchain_core.prompt_values.ChatPromptValue'&gt;  
-messages=[SystemMessage(content='你是一个AI开发工程师. 你的名字是 小谷AI.',  
-additional_kwargs={}, response_metadata={}), HumanMessage(content='你能开发哪些AI应  
-用?', additional_kwargs={}, response_metadata={}), AIMessage(content='我能开发很多AI应用,  
-比如聊天机器人, 图像识别, 自然语言处理等.', additional_kwargs={}, response_metadata={}),  
-HumanMessage(content='你能帮我做什么?', additional_kwargs={}, response_metadata={})]  
-4  
-方式2：使用format()  
-返回字符串  
+&lt;class 'langchain_core.prompt_values.ChatPromptValue'&gt;messages=[SystemMessage(content='你是一个AI开发工程师. 你的名字是 小谷AI.',additional_kwargs={}, response_metadata={}), HumanMessage(content='你能开发哪些AI应用?', additional_kwargs={}, response_metadata={}), AIMessage(content='我能开发很多AI应用,比如聊天机器人, 图像识别, 自然语言处理等.', additional_kwargs={}, response_metadata={}),HumanMessage(content='你能帮我做什么?', additional_kwargs={}, response_metadata={})]4方式2：使用format()返回字符串
 
 ```
 1
@@ -2484,8 +2229,6 @@ prompt_template = ChatPromptTemplate([
 9
     ("human", "{user_input}")
 ```
-
-
 
 ```
 10
@@ -2512,8 +2255,7 @@ Human: 你能帮我做什么?
 6
 ```
 
-方式3：使用format_messages()  
-返回消息列表  
+方式3：使用format_messages()返回消息列表
 
 ```
 1
@@ -2553,10 +2295,9 @@ invalid_tool_calls=[]), HumanMessage(content='你能帮我做什么?',
 additional_kwargs={}, response_metadata={})]
 ```
 
-
 #### 2.3.3 结合LLM调用
 
-举例：  
+举例：
 
 ```
 1
@@ -2576,8 +2317,6 @@ load_dotenv(override=True)
 9
 CLOSEAI_API_KEY = os.getenv("CLOSEAI_API_KEY")
 ```
-
-
 
 ```
 10
@@ -2640,13 +2379,9 @@ print(output.content)
 6
 ```
 
-
 #### 2.3.4 更丰富的初始化参数类型
 
-前面讲了ChatPromptTemplate的两种创建方式。我们看到不管使用实例初始化方法，还是使用  
-from_messages()，参数类型都是列表类型。列表中的元素可以是多种类型，前面我们主要测试了元  
-组类型。  
-源码：  
+前面讲了ChatPromptTemplate的两种创建方式。我们看到不管使用实例初始化方法，还是使用from_messages()，参数类型都是列表类型。列表中的元素可以是多种类型，前面我们主要测试了元组类型。源码：
 
 ```
 1
@@ -2664,8 +2399,7 @@ string",
              **kwargs: Any) -> None
 ```
 
-源码：  
-
+源码：
 
 ```
 1
@@ -2681,10 +2415,7 @@ string",
   -> ChatPromptTemplate
 ```
 
-结论：参数是列表类型，列表的元素可以是字符串、字典、字符串构成的元组、消息类型、提示词模板  
-类型、消息提示词模板类型等  
-类型1：str列表类型  
-列表参数格式是str类型（不推荐），因为默认角色都是human  
+结论：参数是列表类型，列表的元素可以是字符串、字典、字符串构成的元组、消息类型、提示词模板类型、消息提示词模板类型等类型1：str列表类型列表参数格式是str类型（不推荐），因为默认角色都是human
 
 ```
 #1.导入相关依赖
@@ -2719,8 +2450,7 @@ messages=[HumanMessage(content='Hello, 小谷AI!', additional_kwargs={},
 response_metadata={})]
 ```
 
-类型2：tuple列表类型  
-列表参数格式是元组类型  
+类型2：tuple列表类型列表参数格式是元组类型
 
 ```
 # 示例: 元组形式的消息
@@ -2742,9 +2472,7 @@ response_metadata={}), HumanMessage(content='很高兴认识你',
 additional_kwargs={}, response_metadata={})]
 ```
 
-
-类型3：dict列表类型  
-列表参数格式是dict类型  
+类型3：dict列表类型列表参数格式是dict类型
 
 ```
 # 示例: 字典形式的消息
@@ -2766,7 +2494,7 @@ response_metadata={}), HumanMessage(content='很高兴认识你',
 additional_kwargs={}, response_metadata={})]
 ```
 
-类型4：Message列表类型  
+类型4：Message列表类型
 
 ```
 1
@@ -2790,11 +2518,7 @@ print(messages)
 print(type(messages))
 ```
 
-messages=[SystemMessage(content='我是一个贴心的智能助手', additional_kwargs={},  
-response_metadata={}), HumanMessage(content='我的问题是:人工智能英文怎么说？',  
-additional_kwargs={}, response_metadata={})]  
-&lt;class 'langchain_core.prompt_values.ChatPromptValue'&gt;  
-注意：在XxxMessage中不能有占位符。即：  
+messages=[SystemMessage(content='我是一个贴心的智能助手', additional_kwargs={},response_metadata={}), HumanMessage(content='我的问题是:人工智能英文怎么说？',additional_kwargs={}, response_metadata={})]&lt;class 'langchain_core.prompt_values.ChatPromptValue'&gt;注意：在XxxMessage中不能有占位符。即：
 
 ```
 1
@@ -2824,19 +2548,7 @@ messages=[SystemMessage(content='我是一个贴心的智能助手', additional_
 <class 'langchain_core.prompt_values.ChatPromptValue'>
 ```
 
-
-类型5：MessagePromptTemplate列表类型  
-LangChain提供不同类型的MessagePromptTemplate。最常用的是  
-SystemMessagePromptTemplate 、HumanMessagePromptTemplate 和  
-AIMessagePromptTemplate ，分别创建系统消息、人工消息和AI消息。  
-基本概念：  
-HumanMessagePromptTemplate，专用于生成用户消息（HumanMessage）的模板类  
-模板化：支持使用变量占位符，可以在运行时填充具体值  
-格式化：能够将模板与输入变量结合生成最终的聊天消息  
-输出类型：生成 HumanMessage 对象（content + role="human" ）  
-设计目的 ：简化用户输入消息的模板化构造，避免重复定义角色  
-SystemMessagePromptTemplate、AIMessagePromptTemplate：类似于上面，不再赘述  
-举例1：  
+类型5：MessagePromptTemplate列表类型LangChain提供不同类型的MessagePromptTemplate。最常用的是SystemMessagePromptTemplate 、HumanMessagePromptTemplate 和AIMessagePromptTemplate ，分别创建系统消息、人工消息和AI消息。基本概念：HumanMessagePromptTemplate，专用于生成用户消息（HumanMessage）的模板类模板化：支持使用变量占位符，可以在运行时填充具体值格式化：能够将模板与输入变量结合生成最终的聊天消息输出类型：生成 HumanMessage 对象（content + role="human" ）设计目的 ：简化用户输入消息的模板化构造，避免重复定义角色SystemMessagePromptTemplate、AIMessagePromptTemplate：类似于上面，不再赘述举例1：
 
 ```
 # 导入聊天消息类模板
@@ -2879,10 +2591,7 @@ response_metadata={}), HumanMessage(content='给我解释相对论，用浅显�
 言', additional_kwargs={}, response_metadata={})]
 ```
 
-类型6：BaseChatPromptTemplate列表类型  
-使用 BaseChatPromptTemplate，可以理解为ChatPromptTemplate里嵌套了  
-ChatPromptTemplate。  
-举例1：带参数  
+类型6：BaseChatPromptTemplate列表类型使用 BaseChatPromptTemplate，可以理解为ChatPromptTemplate里嵌套了ChatPromptTemplate。举例1：带参数
 
 ```
 1
@@ -2893,8 +2602,6 @@ from langchain_core.prompts import ChatPromptTemplate
 4
 nested_prompt_template1 = ChatPromptTemplate.from_messages([
 ```
-
-
 
 ```
     ("system", "我是一个人工智能助手，我的名字叫{name}")
@@ -2924,7 +2631,7 @@ HumanMessage(content='很高兴认识你,我的问题是你为什么这么帅？
 additional_kwargs={}, response_metadata={})])
 ```
 
-举例2：不带参数  
+举例2：不带参数
 
 ```
 1
@@ -2954,7 +2661,7 @@ additional_kwargs={}, response_metadata={}), HumanMessage(content='很高兴
 认识你', additional_kwargs={}, response_metadata={})])
 ```
 
-举例3：综合使用  
+举例3：综合使用
 
 ```
 1
@@ -2988,8 +2695,6 @@ human_prompt = HumanMessagePromptTemplate.from_template("{user_input}")
 16
 ```
 
-
-
 ```
 nested_prompt = ChatPromptTemplate.from_messages([("system", "嵌套提示词")])
 17
@@ -3021,17 +2726,11 @@ additional_kwargs={}, response_metadata={}), SystemMessage(content='嵌套
 提示词', additional_kwargs={}, response_metadata={})])
 ```
 
-
 ### 2.4 高级特性
-
 
 #### 2.4.1 部分变量预填充：partial()
 
-预填充某些固定不变的变量，创建模板的变体。  
-使用场景：  
-某些变量在所有调用中都相同  
-需要为不同用户/场景创建定制模板  
-举例1：  
+预填充某些固定不变的变量，创建模板的变体。使用场景：某些变量在所有调用中都相同需要为不同用户/场景创建定制模板举例1：
 
 ```
 1
@@ -3071,8 +2770,7 @@ additional_kwargs={}, response_metadata={}), HumanMessage(content='解释退
 款政策', additional_kwargs={}, response_metadata={})]
 ```
 
-
-举例2：  
+举例2：
 
 ```
 # 场景：为不同部门创建专用模板
@@ -3116,14 +2814,9 @@ additional_kwargs={}, response_metadata={}), HumanMessage(content='为什么
 每年年底汽车会促销', additional_kwargs={}, response_metadata={})])
 ```
 
-
 #### 2.4.2 消息占位符
 
-当你不确定消息提示模板使用什么角色，或者希望在格式化过程中插入消息列表时，该怎么办？ 这就  
-需要使用消息占位符，负责在特定位置添加消息列表。  
-使用场景：多轮对话系统存储历史消息以及Agent的中间步骤处理此功能非常有用。  
-方式1：JSON形式  
-举例1：  
+当你不确定消息提示模板使用什么角色，或者希望在格式化过程中插入消息列表时，该怎么办？ 这就需要使用消息占位符，负责在特定位置添加消息列表。使用场景：多轮对话系统存储历史消息以及Agent的中间步骤处理此功能非常有用。方式1：JSON形式举例1：
 
 ```
 1
@@ -3162,8 +2855,6 @@ prompt_value = template.invoke(
     }
 ```
 
-
-
 ```
 19
 )
@@ -3172,7 +2863,7 @@ prompt_value = template.invoke(
 print(prompt_value)
 ```
 
-输出  
+输出
 
 ```
 messages=[SystemMessage(content='你是一个有用的AI助手', additional_kwargs=
@@ -3186,8 +2877,7 @@ additional_kwargs={}, response_metadata={}), AIMessage(content='抱歉，我没
 invalid_tool_calls=[])]
 ```
 
-方式2：MessagesPlaceholder实例  
-举例1：  
+方式2：MessagesPlaceholder实例举例1：
 
 ```
 1
@@ -3215,10 +2905,7 @@ HumanMessage(content='hi!', additional_kwargs={}, response_metadata=
 {})])
 ```
 
-这将生成两条消息，第一条是系统消息，第二条是我们传入的 HumanMessage。 如果我们传入了 5 条  
-消息，那么总共会生成 6 条消息（系统消息加上传入的 5 条消息）。 这对于将一系列消息插入到特定位  
-置非常有用。  
-举例2：存储对话历史内容  
+这将生成两条消息，第一条是系统消息，第二条是我们传入的 HumanMessage。 如果我们传入了 5 条消息，那么总共会生成 6 条消息（系统消息加上传入的 5 条消息）。 这对于将一系列消息插入到特定位置非常有用。举例2：存储对话历史内容
 
 ```
 1
@@ -3247,8 +2934,6 @@ prompt_template.invoke(
         "history": [
 ```
 
-
-
 ```
 14
             ("human", "5 + 2 = ?"),
@@ -3271,12 +2956,9 @@ invalid_tool_calls=[]), HumanMessage(content='结果再乘以4呢？',
 additional_kwargs={}, response_metadata={})])
 ```
 
-
 #### 2.4.3 可复用模板库
 
-在实际项目中，建议创建模板库。  
-举例1：  
-templates.py文件声明如下  
+在实际项目中，建议创建模板库。举例1：templates.py文件声明如下
 
 ```
 1
@@ -3324,8 +3006,7 @@ class PromptLibrary:
     ])
 ```
 
-其它文件中使用：  
-
+其它文件中使用：
 
 ```
 1
@@ -3343,7 +3024,7 @@ messages = PromptLibrary.TRANSLATOR.format_messages(
 )
 ```
 
-举例2：  
+举例2：
 
 ```
 1
@@ -3372,11 +3053,9 @@ FRIENDLY_ASSISTANT = ChatPromptTemplate.from_messages([
 ])
 ```
 
-
 #### 2.4.4 模板组合
 
-将多个模板片段组合成复杂的提示词。  
-方法 1：字符串组合  
+将多个模板片段组合成复杂的提示词。方法 1：字符串组合
 
 ```
 # 定义可复用的部分
@@ -3403,8 +3082,7 @@ template = ChatPromptTemplate.from_messages([
 ])
 ```
 
-方法 2：使用 + 运算符  
-
+方法 2：使用 + 运算符
 
 ```
 1

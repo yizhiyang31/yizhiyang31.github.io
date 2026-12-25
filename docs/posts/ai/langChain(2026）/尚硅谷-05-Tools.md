@@ -13,34 +13,21 @@ tag:
 
 # 第05章：Tools
 
-
-# 第05章：Tools
-
-
 ## 1、Tools概述
-
 
 ### 1.1 工具的重要性
 
-要构建更强大的AI工程应用，只有生成文本这样的“ 纸上谈兵”能力自然是不够的。  
-工具是赋予大语言模型与外部世界交互能力的关键组件，从而能让智能体执行搜索、计算、数据库查  
-询、邮件发送或调用第三方API等，进而构建功能强大的AI应用。借助工具，大模型才能从“ 认识世界”  
-走向“ 改变世界”。  
-举例：  
+要构建更强大的AI工程应用，只有生成文本这样的“ 纸上谈兵”能力自然是不够的。工具是赋予大语言模型与外部世界交互能力的关键组件，从而能让智能体执行搜索、计算、数据库查询、邮件发送或调用第三方API等，进而构建功能强大的AI应用。借助工具，大模型才能从“ 认识世界”走向“ 改变世界”。举例：
+
 ![第 1 页配图 1](./images/ch05-001.png)
 
-工具是构建智能体的核心要素之一！  
+工具是构建智能体的核心要素之一！
+
 ![第 1 页配图 2](./images/ch05-002.png)
-
-
 
 ### 1.2 工具调用的方式
 
-在LangChain中，工具（Tools）实际上是指明确定义了输入和输出的可调用函数。因此，工具调用  
-(Tool Calling) 也被称为函数调用(Function Calling) 。  
-具体有两种调用方式：  
-方式1：直接调用  
-这种方式，适合测试时使用。  
+在LangChain中，工具（Tools）实际上是指明确定义了输入和输出的可调用函数。因此，工具调用(Tool Calling) 也被称为函数调用(Function Calling) 。具体有两种调用方式：方式1：直接调用这种方式，适合测试时使用。
 
 ```
 1
@@ -80,8 +67,7 @@ print(result)
 1
 ```
 
-方式2：绑定到模型（主流）  
-这种方式，让AI来调用，开发中使用。  
+方式2：绑定到模型（主流）这种方式，让AI来调用，开发中使用。
 
 ```
 1
@@ -116,8 +102,6 @@ model = init_chat_model(
 )
 18
 ```
-
-
 
 ```
 1
@@ -164,19 +148,17 @@ AI 想调用工具： [{'name': 'get_weather', 'args': {'city': '北京'}, 'id':
 'call_fR3LE8Wjqh9lnDosQ61Y892E', 'type': 'tool_call'}]
 ```
 
-
 ### 1.3 工具调用的整体流程
 
-大模型能根据对话上下文决定何时调用工具以及传递哪些参数。  
-经典流程如下：  
+大模型能根据对话上下文决定何时调用工具以及传递哪些参数。经典流程如下：
+
 ![第 3 页配图 1](./images/ch05-003.png)
 
-我们现在编写的LangChain应用对应上图中的AI助手或应用。  
-
+我们现在编写的LangChain应用对应上图中的AI助手或应用。
 
 ### 1.4 从Message流转看工具的调用
 
-前提：模型的初始化  
+前提：模型的初始化
 
 ```
 1
@@ -210,7 +192,7 @@ model = init_chat_model(
 )
 ```
 
-参考1：不使用@tool修饰  
+参考1：不使用@tool修饰
 
 ```
 1
@@ -271,8 +253,6 @@ for tool_call in tool_calls:
 33
 ```
 
-
-
 ```
 34
 print("=====================> messages <=====================")
@@ -288,7 +268,7 @@ final_response = model_with_tools.invoke(messages)
 print(f"final_response: \n{final_response}")
 ```
 
-参考2：使用@tool修饰  
+参考2：使用@tool修饰
 
 ```
 1
@@ -356,8 +336,7 @@ final_response = model_with_tools.invoke(messages)
 print(f"final_response: \n{final_response}")
 ```
 
-说明：被@tool 修饰的函数可以调用invoke 接收模型返回的入参信息执行函数，并返回  
-ToolMessage 实例，我们不再需要手动拼接ToolMessage 。  
+说明：被@tool 修饰的函数可以调用invoke 接收模型返回的入参信息执行函数，并返回ToolMessage 实例，我们不再需要手动拼接ToolMessage 。
 
 ```
 1
@@ -371,8 +350,6 @@ ToolMessage 实例，我们不再需要手动拼接ToolMessage 。
 今天北京天气如何
 5
 ```
-
-
 
 ```
 6
@@ -419,27 +396,17 @@ tool_calls=[] invalid_tool_calls=[] usage_metadata={'input_tokens':
 {'cache_read': 256}, 'output_token_details': {}}
 ```
 
-对应图示（以参考1为例）：  
+对应图示（以参考1为例）：
+
 ![第 6 页配图 1](./images/ch05-004.png)
 
-工具调用流程总结：  
-所以如果真正要大模型根据工具调用结果进行回复，完整的调用流程包括如下四个步骤：  
+工具调用流程总结：所以如果真正要大模型根据工具调用结果进行回复，完整的调用流程包括如下四个步骤：
 
-步骤1：模型绑定工具：通过model.bind_tools([...])绑定一个或者多个工具。  
-步骤2：模型生成工具调用请求：用户输入问题，调用模型（比如invoke()）。如果需要调用工具，模  
-型返回包含工具调用信息（如工具名称和参数）的AIMessage。  
-步骤3：开发者手动执行工具：用户从响应中提取工具调用信息并手动调用对应的工具（比如工  
-具.invoke()）。  
-步骤4：将工具执行结果ToolMessage传递给模型生成最终结果：将之前用户提问内容和手动执行工具  
-结果ToolMessage返回模型，模型最终生成回复。  
-特别注意：大模型调用工具是单次推理，直接响应，需要开发者手动执行工具并管理循环，适合简  
-单、确定的任务。  
+步骤1：模型绑定工具：通过model.bind_tools([...])绑定一个或者多个工具。步骤2：模型生成工具调用请求：用户输入问题，调用模型（比如invoke()）。如果需要调用工具，模型返回包含工具调用信息（如工具名称和参数）的AIMessage。步骤3：开发者手动执行工具：用户从响应中提取工具调用信息并手动调用对应的工具（比如工具.invoke()）。步骤4：将工具执行结果ToolMessage传递给模型生成最终结果：将之前用户提问内容和手动执行工具结果ToolMessage返回模型，模型最终生成回复。特别注意：大模型调用工具是单次推理，直接响应，需要开发者手动执行工具并管理循环，适合简单、确定的任务。
 
 ## 2、工具的定义方式1：不使用@tool
 
-
 ### 2.1 模型绑定工具并发送请求
-
 
 ```
 1
@@ -499,8 +466,7 @@ rprint(response)
 # print(response.tool_calls)
 ```
 
-输出如下  
-
+输出如下
 
 ```
 1
@@ -612,15 +578,11 @@ AIMessage(
 )
 ```
 
-
-
 ### 2.2 工具描述的各部分详解
-
 
 #### 2.2.1 了解：convert_to_openai_tool
 
-执行model.bind_tools([get_weather]) ，底层最终会调用convert_to_openai_tool 生成工具描述。所  
-以我们可以直接调用后者查看解析后的工具描述。  
+执行model.bind_tools([get_weather]) ，底层最终会调用convert_to_openai_tool 生成工具描述。所以我们可以直接调用后者查看解析后的工具描述。
 
 ```
 1
@@ -638,7 +600,7 @@ def get_weather(city: str):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -675,14 +637,7 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-结果字段说明：  
-(1) type：定义当前数据节点必须是什么数据类型。常见类型有 string, number, integer, boolean,  
-object, array, null。object即是json对象。  
-(2) properties：用于定义JSON 对象（Object）中可以包含哪些属性（键），以及每个属性对应的  
-值类型和说明。  
-(3) required：当 type为 "object"时使用，是一个数组，列出了对象中必须存在的属性名。  
-问题：为什么不使用@tool装饰器修饰的函数，也可以理解为工具呢？  
-查看convert_to_openai_tool 底层源码：  
+结果字段说明：(1) type：定义当前数据节点必须是什么数据类型。常见类型有 string, number, integer, boolean,object, array, null。object即是json对象。(2) properties：用于定义JSON 对象（Object）中可以包含哪些属性（键），以及每个属性对应的值类型和说明。(3) required：当 type为 "object"时使用，是一个数组，列出了对象中必须存在的属性名。问题：为什么不使用@tool装饰器修饰的函数，也可以理解为工具呢？查看convert_to_openai_tool 底层源码：
 
 ```
 1
@@ -699,15 +654,11 @@ elif callable(function):
     )
 ```
 
-
-相当于加了@tool修饰的函数走上面的分支，没有加@tool修饰的函数走下面的分支，后者会基于函数定  
-义和docstring生成pydantic模式的描述，然后转换为规范的tool_schema。  
+相当于加了@tool修饰的函数走上面的分支，没有加@tool修饰的函数走下面的分支，后者会基于函数定义和docstring生成pydantic模式的描述，然后转换为规范的tool_schema。
 
 #### 2.2.2 description说明
 
-convert_to_openai_tool 会从docstring(文档字符串) 加载工具的描述信息，上面的案例中，  
-docstring 为空，所以抽取的description 为空。  
-docstring，文档字符串，使用三个双引号表示开始和结束。  
+convert_to_openai_tool 会从docstring(文档字符串) 加载工具的描述信息，上面的案例中，docstring 为空，所以抽取的description 为空。docstring，文档字符串，使用三个双引号表示开始和结束。
 
 ```
 1
@@ -730,7 +681,7 @@ def get_weather(city: str):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出  
+输出
 
 ```
 1
@@ -767,16 +718,9 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-
 #### 2.2.3 参数说明
 
-convert_to_openai_tool 会从docstring 加载参数说明，这里的docstring 必须遵循Google 风格。  
-Google 风格docstring 说明：https://google.github.io/styleguide/pyguide.html  
-Google 风格docstring 示例：https://www.sphinx-doc.org/en/master/usage/extensions/exa  
-mple_google.html  
-Python docstring 通用约定：https://peps.python.org/pep-0257/  
-基础用法不必完整阅读规范，只需要按照下面的示例仿写即可。  
-
+convert_to_openai_tool 会从docstring 加载参数说明，这里的docstring 必须遵循Google 风格。Google 风格docstring 说明：https://google.github.io/styleguide/pyguide.html Google 风格docstring 示例：https://www.sphinx-doc.org/en/master/usage/extensions/exa mple_google.html Python docstring 通用约定：https://peps.python.org/pep-0257/基础用法不必完整阅读规范，只需要按照下面的示例仿写即可。
 
 ```
 1
@@ -804,9 +748,7 @@ def get_weather(city: str):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-使用 Args: 、Returns: 、Raises: 等关键字，这种方式可读性强。Agent通过工具的这些注释来理解  
-工具的用途和调用时机，因此清晰、准确的文档字符串是工具能被正确调用的前提。  
-输出如下：  
+使用 Args: 、Returns: 、Raises: 等关键字，这种方式可读性强。Agent通过工具的这些注释来理解工具的用途和调用时机，因此清晰、准确的文档字符串是工具能被正确调用的前提。输出如下：
 
 ```
 1
@@ -845,7 +787,7 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-AI 依赖 docstring 来理解工具。  
+AI 依赖 docstring 来理解工具。
 
 ```
 # ❌ 不好：太模糊
@@ -859,8 +801,6 @@ def tool1(x: str) -> str:
 5
     ...
 ```
-
-
 
 ```
 # ✅ 好：清晰明确
@@ -889,10 +829,9 @@ def search_products(query: str) -> str:
     ...
 ```
 
-
 #### 2.2.4 参数类型说明
 
-参数类型来源于函数的类型注解。  
+参数类型来源于函数的类型注解。
 
 ```
 1
@@ -915,7 +854,7 @@ def get_weather(city):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -948,9 +887,7 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-删除了参数类型注解，则工具描述中不包含参数类型说明  
-注意：如果docstring中包含参数说明，则对应的参数必须有类型注解，否则报错  
-
+删除了参数类型注解，则工具描述中不包含参数类型说明注意：如果docstring中包含参数说明，则对应的参数必须有类型注解，否则报错
 
 ```
 1
@@ -978,7 +915,7 @@ def get_weather(city):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-报错如下：  
+报错如下：
 
 ```
 1
@@ -987,11 +924,9 @@ Traceback...
 ValueError: Arg city in docstring not found in function signature.
 ```
 
-
 #### 2.2.5 参数默认值说明
 
-如果参数没有默认值，则会包含在required对应的列表中。  
-反之，则参数的描述信息会包含default 字段，并且不会出现在required列表中。  
+如果参数没有默认值，则会包含在required对应的列表中。反之，则参数的描述信息会包含default 字段，并且不会出现在required列表中。
 
 ```
 1
@@ -1019,7 +954,7 @@ def get_weather(city: str="北京"):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -1054,8 +989,6 @@ rprint(convert_to_openai_tool(get_weather))
      }
 ```
 
-
-
 ```
 16
  }
@@ -1063,8 +996,7 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-目前只有一个参数，并且有默认值，所以required字段被移除了。  
-举例2：  
+目前只有一个参数，并且有默认值，所以required字段被移除了。举例2：
 
 ```
 1
@@ -1094,7 +1026,7 @@ def get_weather(dt: str, city: str="北京"):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出  
+输出
 
 ```
 1
@@ -1147,20 +1079,15 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-
 ## 3、工具的定义方式2：使用@tool装饰器(推荐)
 
-使用@tool 装饰器修饰，可以自动将普通 Python 函数转化为智能体可调用的工具。  
-此方式最直接，代码量极少，非常适合快速验证想法或创建参数简单的工具。  
-
+使用@tool 装饰器修饰，可以自动将普通 Python 函数转化为智能体可调用的工具。此方式最直接，代码量极少，非常适合快速验证想法或创建参数简单的工具。
 
 ### 3.1 自定义工具描述：description
 
-
 #### 情况1：仅提供docstring信息
 
-在bind_tools()调用时，先将函数封装为BaseTool 类型的对象，再传递给convert_to_openai_tool 函  
-数，生成工具的描述。  
+在bind_tools()调用时，先将函数封装为BaseTool 类型的对象，再传递给convert_to_openai_tool 函数，生成工具的描述。
 
 ```
 1
@@ -1179,8 +1106,7 @@ def get_weather(city: str):
 print(convert_to_openai_tool(get_weather))
 ```
 
-@tool 会从docstring 生成描述信息，同样要求遵循Google docstring 规范。如果没有docstring  
-则报错，如下。  
+@tool 会从docstring 生成描述信息，同样要求遵循Google docstring 规范。如果没有docstring则报错，如下。
 
 ```
 1
@@ -1189,7 +1115,7 @@ Traceback...
 ValueError: Function must have a docstring if description not provided.
 ```
 
-补充docstring  
+补充docstring
 
 ```
 1
@@ -1214,7 +1140,7 @@ def get_weather(city: str):
 print(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -1255,11 +1181,9 @@ print(convert_to_openai_tool(get_weather))
 }
 ```
 
-
-
 #### 情况2：添加工具描述：description
 
-@tool 的参数description 可以更改工具描述，优先级高于docstring 的函数说明  
+@tool 的参数description 可以更改工具描述，优先级高于docstring 的函数说明
 
 ```
 1
@@ -1286,7 +1210,7 @@ def get_weather(city: str):
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出  
+输出
 
 ```
 1
@@ -1327,11 +1251,9 @@ rprint(convert_to_openai_tool(get_weather))
 }
 ```
 
-
 #### 情况3：解析docstring：parse_docstring
 
-当我们没有向@tool 传递description 参数时，默认情况下，tool 会将docstring 整体视为  
-description ，如下  
+当我们没有向@tool 传递description 参数时，默认情况下，tool 会将docstring 整体视为description ，如下
 
 ```
 1
@@ -1357,8 +1279,6 @@ False) -> str:
 11
 ```
 
-
-
 ```
         include_forecast: 是否包含未来五日的天气预报
 12
@@ -1380,7 +1300,7 @@ False) -> str:
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -1439,7 +1359,7 @@ fahrenheit-华氏度\n    include_forecast: 是否包含未来五日的天气�
 }
 ```
 
-通过将parse_docstring 设置为True，docstring会被解析，填充到相应的字段描述中。  
+通过将parse_docstring 设置为True，docstring会被解析，填充到相应的字段描述中。
 
 ```
 1
@@ -1467,8 +1387,6 @@ False) -> str:
 12
 ```
 
-
-
 ```
 13
     """
@@ -1488,7 +1406,7 @@ False) -> str:
 rprint(convert_to_openai_tool(get_weather))
 ```
 
-输出  
+输出
 
 ```
 1
@@ -1552,8 +1470,7 @@ fahrenheit-华氏度',
 }
 ```
 
-要注意：不使用@tool 装饰器时，docstring不合法会被视为普通文本，作为description ，但如果使  
-用了@tool 时docstring 不合法，将会抛出异常  
+要注意：不使用@tool 装饰器时，docstring不合法会被视为普通文本，作为description ，但如果使用了@tool 时docstring 不合法，将会抛出异常
 
 ```
 1
@@ -1578,8 +1495,6 @@ False) -> str:
 10
 ```
 
-
-
 ```
 11
     """
@@ -1599,7 +1514,7 @@ False) -> str:
 convert_to_openai_tool(get_weather)
 ```
 
-报错如下  
+报错如下
 
 ```
 1
@@ -1608,10 +1523,9 @@ Traceback...
 ValueError: Found invalid Google-Style docstring.
 ```
 
-
 ### 3.2 更改工具名称：name_or_callable
 
-默认情况，使用函数名作为工具名称，但可以向@tool 传参name_or_callable ，以更改工具名称。  
+默认情况，使用函数名作为工具名称，但可以向@tool 传参name_or_callable ，以更改工具名称。
 
 ```
 1
@@ -1636,7 +1550,7 @@ def get_weather(city: str):
 print(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -1677,8 +1591,7 @@ print(convert_to_openai_tool(get_weather))
 }
 ```
 
-说明：@tool中参数name_or_callable名称可以省略  
-
+说明：@tool中参数name_or_callable名称可以省略
 
 ```
 1
@@ -1703,7 +1616,7 @@ def get_weather(city: str):
 print(convert_to_openai_tool(get_weather))
 ```
 
-输出如下  
+输出如下
 
 ```
 1
@@ -1744,22 +1657,13 @@ print(convert_to_openai_tool(get_weather))
 }
 ```
 
-说明：不要使用config或runtime作为参数名，这些是LangChain内部保留的。  
-开发中，习惯使用函数名作为工具名称，不推荐自定义工具名称。  
+说明：不要使用config或runtime作为参数名，这些是LangChain内部保留的。开发中，习惯使用函数名作为工具名称，不推荐自定义工具名称。
 
 ### 3.3 自定义args_schema
 
-
 #### 3.3.1 方式1：使用Pydantic模型定义
 
-当工具的参数变得复杂，需要枚举值、范围限制或更复杂的业务逻辑验证时，Pydantic 模型是理想  
-的选择，提供强大的类型检查和数据验证。  
-使用Pydantic 的主要优势在于能够精确控制工具参数的格式和验证规则，让大模型更准确地理解如何调  
-用工具。  
-3.3.1.1 pydantic类型的定义  
-① BaseModel基类  
-通过继承核心基类BaseModel 定义数据模型，从而声明字段结构、类型约束、默认值以0及校验规则。  
-
+当工具的参数变得复杂，需要枚举值、范围限制或更复杂的业务逻辑验证时，Pydantic 模型是理想的选择，提供强大的类型检查和数据验证。使用Pydantic 的主要优势在于能够精确控制工具参数的格式和验证规则，让大模型更准确地理解如何调用工具。3.3.1.1 pydantic类型的定义① BaseModel基类通过继承核心基类BaseModel 定义数据模型，从而声明字段结构、类型约束、默认值以0及校验规则。
 
 ```
 1
@@ -1774,15 +1678,14 @@ print(WeatherInput(city="北京"))
 6
 ```
 
-输出如下  
+输出如下
 
 ```
 city='北京'
 1
 ```
 
-注意：BaseModel子类初始化时，不接收位置参数，字段值必须以关键字参数的形式传入，否则  
-报错。  
+注意：BaseModel子类初始化时，不接收位置参数，字段值必须以关键字参数的形式传入，否则报错。
 
 ```
 1
@@ -1797,7 +1700,7 @@ print(WeatherInput("北京"))
 6
 ```
 
-报错如下  
+报错如下
 
 ```
 1
@@ -1809,18 +1712,14 @@ TypeError: BaseModel.__init__() takes 1 positional argument but 2 were
 given
 ```
 
-这是因为BaseModel的初始化函数签名如下  
+这是因为BaseModel的初始化函数签名如下
 
 ```
 1
 def __init__(self, /, **data: Any) -> None:
 ```
 
-由此可知，所有关键字参数都会被收集到字典data 中，然后data 会按照参数类型注解进行校验，失  
-败时抛出异常。  
-② Field  
-Field() ：用来“ 定制字段”的函数，可用于设置默认值、描述等。  
-举例1：设置默认值  
+由此可知，所有关键字参数都会被收集到字典data 中，然后data 会按照参数类型注解进行校验，失败时抛出异常。② Field Field() ：用来“ 定制字段”的函数，可用于设置默认值、描述等。举例1：设置默认值
 
 ```
 1
@@ -1839,16 +1738,16 @@ class WeatherInput(BaseModel):
 print(WeatherInput())
 ```
 
-输出  
+输出
 
 ```
 city='北京'
 1
 ```
 
-举例2：设置参数的描述信息  
+举例2：设置参数的描述信息
 
-每个字段的 description 参数至关重要，它直接影响大模型理解参数含义的能力。  
+每个字段的 description 参数至关重要，它直接影响大模型理解参数含义的能力。
 
 ```
 1
@@ -1877,17 +1776,14 @@ class WeatherInput(BaseModel):
 print(WeatherInput())
 ```
 
-输出  
+输出
 
 ```
 city='北京' include_forecast=False
 1
 ```
 
-③ Literal  
-可以使用 Literal类型限定参数为固定选项。  
-Literal ：表示字段不能是任意某种类型的值，而只能是几个固定字面量之一。  
-举例1：  
+③ Literal可以使用 Literal类型限定参数为固定选项。Literal ：表示字段不能是任意某种类型的值，而只能是几个固定字面量之一。举例1：
 
 ```
 1
@@ -1921,8 +1817,7 @@ except Exception as e:
     print(e)
 ```
 
-输出  
-
+输出
 
 ```
 ===============> 合法 <===============
@@ -1945,7 +1840,7 @@ input_value='kelvin', input_type=str]
 https://errors.pydantic.dev/2.12/v/literal_error
 ```
 
-举例2：  
+举例2：
 
 ```
 1
@@ -1982,18 +1877,14 @@ class WeatherInput(BaseModel):
 print(WeatherInput())
 ```
 
-输出  
+输出
 
 ```
 city='北京' unit='celsius' include_forecast=False
 1
 ```
 
-3.3.1.2 使用Pydantic定义args_schema  
-通过 @tool(args_schema=PydanticModelCls) 将这个 Pydantic 模型与工具函数关联。  
-利用 Pydantic 的类型系统进行参数验证，当大模型需要调用工具前，Pydantic 会自动验证参数的类型  
-和有效性。  
-举例：  
+3.3.1.2 使用Pydantic定义args_schema通过 @tool(args_schema=PydanticModelCls) 将这个 Pydantic 模型与工具函数关联。利用 Pydantic 的类型系统进行参数验证，当大模型需要调用工具前，Pydantic 会自动验证参数的类型和有效性。举例：
 
 ```
 1
@@ -2022,8 +1913,6 @@ class WeatherInput(BaseModel):
 13
     )
 ```
-
-
 
 ```
 14
@@ -2058,7 +1947,7 @@ False) -> str:
 convert_to_openai_tool(get_weather)
 ```
 
-输出  
+输出
 
 ```
 1
@@ -2125,15 +2014,9 @@ convert_to_openai_tool(get_weather)
 }
 ```
 
-
-
 #### 3.3.2 方式2：使用Json Schema定义
 
-在 LangChain 中，还可以直接使用 JSON Schema 字典来定义工具的参数模式。这种方式提供了极大  
-的灵活性。  
-因为工具参数模式可以基于数据库配置或用户输入在运行时动态生成，所以这种方式特别适合参数结  
-构需要动态生成的场景。  
-举例：  
+在 LangChain 中，还可以直接使用 JSON Schema 字典来定义工具的参数模式。这种方式提供了极大的灵活性。因为工具参数模式可以基于数据库配置或用户输入在运行时动态生成，所以这种方式特别适合参数结构需要动态生成的场景。举例：
 
 ```
 1
@@ -2170,7 +2053,7 @@ convert_to_openai_tool(get_weather)
 }
 ```
 
-应该传递给args_schema的只有parameters 对应的JSON字符串，即  
+应该传递给args_schema的只有parameters 对应的JSON字符串，即
 
 ```
 1
@@ -2193,9 +2076,7 @@ convert_to_openai_tool(get_weather)
 }
 ```
 
-举例：  
-通过 @tool(args_schema=json_schema_dict) 将一个符合 JSON Schema 标准的字典与工具函数关  
-联。  
+举例：通过 @tool(args_schema=json_schema_dict) 将一个符合 JSON Schema 标准的字典与工具函数关联。
 
 ```
 1
@@ -2220,8 +2101,6 @@ weather_schema = {
 11
     "required": ["location", "units", "include_forecast"]
 ```
-
-
 
 ```
 12
@@ -2250,7 +2129,7 @@ False) -> str:
 print(convert_to_openai_tool(get_weather))
 ```
 
-输出  
+输出
 
 ```
 1
@@ -2307,14 +2186,11 @@ print(convert_to_openai_tool(get_weather))
 }
 ```
 
-
 ## 4、工具的应用案例
-
 
 ### 4.1 案例1：使用args_schema
 
-arg_schema给出明确的参数信息  
-模型初始化：  
+arg_schema给出明确的参数信息模型初始化：
 
 ```
 1
@@ -2324,8 +2200,6 @@ from dotenv import load_dotenv
 3
 import os
 ```
-
-
 
 ```
 4
@@ -2354,7 +2228,7 @@ model = init_chat_model(
 )
 ```
 
-工具的定义与模拟调用：  
+工具的定义与模拟调用：
 
 ```
 1
@@ -2424,8 +2298,7 @@ for msg in messages:
     msg.pretty_print()
 ```
 
-输出  
-
+输出
 
 ```
 1
@@ -2475,11 +2348,9 @@ Name: get_weather_and_forecast
 20
 ```
 
-
 ### 4.2 案例2：撰写docstring
 
-可以在docstring中撰写参数的描述信息，此时参数默认值和类型都要通过函数签名传递。  
-模型初始化：  
+可以在docstring中撰写参数的描述信息，此时参数默认值和类型都要通过函数签名传递。模型初始化：
 
 ```
 1
@@ -2514,14 +2385,12 @@ model = init_chat_model(
 )
 ```
 
-工具的定义与模拟调用：  
+工具的定义与模拟调用：
 
 ```
 1
 from langchain.tools import tool
 ```
-
-
 
 ```
 2
@@ -2596,8 +2465,7 @@ for msg in messages:
     msg.pretty_print()
 ```
 
-注意：要正确解析docstring，必须在@tool中将parse_docstring 设置为True 。  
-输出  
+注意：要正确解析docstring，必须在@tool中将parse_docstring 设置为True 。输出
 
 ```
 1
@@ -2620,8 +2488,6 @@ Tool Calls:
 7
 get_weather_and_forecast (call_y5vpFccj2DfWSAF6ng5dZOYH)
 ```
-
-
 
 ```
 8
@@ -2652,11 +2518,9 @@ Name: get_weather_and_forecast
 20
 ```
 
-
 ### 4.3 案例3：多工具调用
 
-大模型调用工具是单次推理，即每次运行调用一个工具，当调用多个工具时，需要用户自己管理多次调  
-用循环。  
+大模型调用工具是单次推理，即每次运行调用一个工具，当调用多个工具时，需要用户自己管理多次调用循环。
 
 ```
 1
@@ -2724,8 +2588,6 @@ def search_news(company: str) -> str:
 35
 36
 ```
-
-
 
 ```
 37
@@ -2837,8 +2699,6 @@ while True:
         if tool_call["name"] == "search_news":
 ```
 
-
-
 ```
 95
             news_result = search_news.invoke(tool_call)
@@ -2859,7 +2719,7 @@ for msg in message_list:
     msg.pretty_print()
 ```
 
-输出：  
+输出：
 
 ```
 stock_result content='苹果公司 today价格: 185.2美元' 
@@ -2938,16 +2798,12 @@ Name: search_news
 36
 ```
 
-
-
 ```
 如果你愿意，我也可以帮你继续整理这些新闻对苹果股价的可能影响。
 37
 ```
 
-
 ### 4.4 案例4：多工具调用
-
 
 ```
 1
@@ -3004,7 +2860,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 1
@@ -3031,15 +2887,13 @@ Call ID: call_01_ksyZoO2kXFBXXp1dH4dnxZAN
 Args:
 ```
 
-此时可以遍历tool_calls列表，挨个调用工具。  
+此时可以遍历tool_calls列表，挨个调用工具。
 
 ```
 1
 2
 messages.append(response)
 ```
-
-
 
 ```
 3
@@ -3077,7 +2931,7 @@ for msg in messages:
     msg.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 content='杭州当天晴朗' name='get_weather' 
@@ -3140,8 +2994,6 @@ Name: get_news
 27
 ```
 
-
-
 ```
 28
 **杭州天气**：今天杭州天气晴朗。
@@ -3155,30 +3007,25 @@ Name: get_news
 33
 ```
 
-
 ## 5、拓展：强制使用工具
-
 
 ### 5.1 tool_choice参数说明
 
-bind_tools 可以传递参数tool_choice ，用于控制是否强制使用工具。  
-该字段最终会作为payload 的tool_choice 字段传递给模型，OpenAI和Deepseek的官方API服务对于  
-tool_choice 的取值做了相同的规定。  
-OpenAI官方文档  
+bind_tools 可以传递参数tool_choice ，用于控制是否强制使用工具。该字段最终会作为payload 的tool_choice 字段传递给模型，OpenAI和Deepseek的官方API服务对于tool_choice 的取值做了相同的规定。OpenAI官方文档
+
 ![第 35 页配图 1](./images/ch05-005.png)
 
-Deepseek官方文档  
+Deepseek官方文档
+
 ![第 35 页配图 2](./images/ch05-006.png)
 
-none ：模型不会调用任何工具。  
-auto ：默认值，模型可以自主决定不调用或调用任意数量的工具。  
-required ：模型必须调用工具，数量不限。  
+none ：模型不会调用任何工具。auto ：默认值，模型可以自主决定不调用或调用任意数量的工具。required ：模型必须调用工具，数量不限。
 
-此外，tool_choice 还支持传递any ，等价于required 。  
+此外，tool_choice 还支持传递any ，等价于required 。
 
 ### 5.2 none值举例
 
-模型初始化：  
+模型初始化：
 
 ```
 1
@@ -3212,7 +3059,7 @@ model = init_chat_model(
 )
 ```
 
-举例：  
+举例：
 
 ```
 1
@@ -3255,9 +3102,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-用户要求查询天气，并提供了天气查询工具，但模型不会调用。  
-输出  
-
+用户要求查询天气，并提供了天气查询工具，但模型不会调用。输出
 
 ```
 1
@@ -3279,11 +3124,9 @@ response.pretty_print()
 9
 ```
 
-
 ### 5.3 auto值举例
 
-tool_choice 的默认值就是auto 。  
-举例1：需要调用工具的场景  
+tool_choice 的默认值就是auto 。举例1：需要调用工具的场景
 
 ```
 1
@@ -3326,7 +3169,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 1
@@ -3347,7 +3190,7 @@ Args:
 8
 ```
 
-举例2：不需要调用工具的场景  
+举例2：不需要调用工具的场景
 
 ```
 1
@@ -3355,8 +3198,6 @@ from langchain.tools import tool
 2
 from langchain.messages import HumanMessage
 ```
-
-
 
 ```
 3
@@ -3395,7 +3236,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 1
@@ -3406,10 +3247,9 @@ response.pretty_print()
 3
 ```
 
-
 ### 5.4 required值举例
 
-举例1：需要调用工具的场景  
+举例1：需要调用工具的场景
 
 ```
 1
@@ -3451,8 +3291,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
-
+输出
 
 ```
 1
@@ -3470,7 +3309,7 @@ Args:
 6
 ```
 
-举例2：不需要调用工具的场景  
+举例2：不需要调用工具的场景
 
 ```
 1
@@ -3513,8 +3352,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-即便此时不需要，模型依然会调用工具  
-输出  
+即便此时不需要，模型依然会调用工具输出
 
 ```
 1
@@ -3532,11 +3370,11 @@ Args:
 6
 ```
 
-此外，any 行为和required 一致。举例：略  
+此外，any 行为和required 一致。举例：略
 
 ### 5.5 强制调用特定的工具
 
-某些场景下我们希望调用特定的工具，仍然可以用tool_choice 解决。  
+某些场景下我们希望调用特定的工具，仍然可以用tool_choice 解决。
 
 ```
 1
@@ -3545,8 +3383,6 @@ from langchain.tools import tool
 from langchain.messages import HumanMessage
 3
 ```
-
-
 
 ```
 4
@@ -3603,7 +3439,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 1
@@ -3621,7 +3457,7 @@ Args:
 6
 ```
 
-反过来指定get_weather1  
+反过来指定get_weather1
 
 ```
 1
@@ -3649,8 +3485,6 @@ def get_weather1(city: str) -> str:
 13
 14
 ```
-
-
 
 ```
 15
@@ -3688,7 +3522,7 @@ response = model_with_tools.invoke(messages)
 response.pretty_print()
 ```
 
-输出  
+输出
 
 ```
 1
@@ -3706,10 +3540,9 @@ Args:
 6
 ```
 
-
 ## 6、实践经验总结
 
-1. 清晰的描述  
+1. 清晰的描述
 
 ```
 # ✅ 好
@@ -3740,7 +3573,7 @@ def search_flights(origin: str, destination: str, date: str) -> str:
     """
 ```
 
-2. 功能单一  
+2. 功能单一
 
 ```
 # ❌ 不好：一个工具做太多事
@@ -3750,8 +3583,6 @@ def search_flights(origin: str, destination: str, date: str) -> str:
 3
 def do_everything(action: str, data: str) -> str:
 ```
-
-
 
 ```
     """做各种事情"""
@@ -3784,9 +3615,7 @@ def calculator(operation: str, a: float, b: float) -> str:
     ...
 ```
 
-3. 如何处理工具失败？  
-三层防护：  
-第1层：工具内部处理  
+3. 如何处理工具失败？三层防护：第1层：工具内部处理
 
 ```
 1
@@ -3822,7 +3651,7 @@ def divide(a: float, b: float) -> str:
 16
 ```
 
-第2层：Agent 级重试（使用 prompt）  
+第2层：Agent 级重试（使用 prompt）
 
 ```
 1
@@ -3837,10 +3666,7 @@ agent = create_agent(
 )
 ```
 
-第3层：调用级重试  
-在大模型应用（如 LangChain）中，网络请求和外部工具调用是最容易掉链子的地方。@retry 就像是  
-一个容错保险。  
-
+第3层：调用级重试在大模型应用（如 LangChain）中，网络请求和外部工具调用是最容易掉链子的地方。@retry 就像是一个容错保险。
 
 ```
 1
@@ -3859,14 +3685,7 @@ def call_agent(question):
 question}]})
 ```
 
-它的工作流程：  
-① 你调用 call_agent("你好") 。  
-② 程序进入函数，执行 agent.invoke(...) 。  
-③ 如果执行成功：正常返回结果，@retry 什么都不做。  
-④ 如果执行失败（报错）：@retry 会拦截这个错误，不让程序直接崩溃。它会默默地帮你再次触发  
-agent.invoke(...) 。  
-⑤ 如果连续 3 次都报错：它终于放弃了，把第 3 次的报错真正抛出来，程序此时才会报错中止。  
-4. 返回字符串  
+它的工作流程：① 你调用 call_agent("你好") 。② 程序进入函数，执行 agent.invoke(...) 。③ 如果执行成功：正常返回结果，@retry 什么都不做。④ 如果执行失败（报错）：@retry 会拦截这个错误，不让程序直接崩溃。它会默默地帮你再次触发agent.invoke(...) 。⑤ 如果连续 3 次都报错：它终于放弃了，把第 3 次的报错真正抛出来，程序此时才会报错中止。4. 返回字符串
 
 ```
 # ✅ 好：返回字符串
@@ -3895,24 +3714,15 @@ def get_user_info(user_id: str) -> dict:
 13
 ```
 
-在编写传统的 Python 代码时，返回字典（dict ）显然更方便后续代码处理。但在 LangChain 的工具  
-（Tools）生态中，强烈建议工具返回字符串（str）。因为：  
-1）大模型（LLM）的本质只吃“文本”  
-2）避免大模型“胡思乱想”（乱码与格式问题）  
-如果你返回一个包含中文的字典 {"name": "张三"} ，LangChain 在强制将其转换为字符串时，默认可  
-能会采用 Unicode 编码，变成 {"name": "\u5f20\u4e09"} 。  
-大模型虽然能理解 Unicode，但极易受到干扰。直接看到中文 张三 的大模型，和看到  
-\u5f20\u4e09 的大模型，其输出的稳定性和准确率是有差距的。通过手动 json.dumps(...,  
-ensure_ascii=False) ，你确保了喂给大模型的是最干净、最直观的纯文本。  
-json.dumps()是 Python 标准库 json模块中的函数，用于将 Python 对象（如字典、列表）序列化  
-成一个 JSON 格式的字符串。  
-ensure_ascii=False : 这个参数默认值为 True，表示所有非 ASCII 字符（如中文）会被转换成  
-\uXXXX形式的转义序列。设置为 False后，中文、表情符号等字符就能在 JSON 字符串中正常显  
-示，而不是一堆乱码。  
+在编写传统的 Python 代码时，返回字典（dict ）显然更方便后续代码处理。但在 LangChain 的工具（Tools）生态中，强烈建议工具返回字符串（str）。因为：
 
-5. 选择同步 vs 异步  
-同步工具：简单场景，CPU 密集型任务  
-异步工具：IO 密集型（API 调用、数据库、文件操作）  
+1）大模型（LLM）的本质只吃“文本”
+
+2）避免大模型“胡思乱想”（乱码与格式问题）
+
+如果你返回一个包含中文的字典 {"name": "张三"} ，LangChain 在强制将其转换为字符串时，默认可能会采用 Unicode 编码，变成 {"name": "\u5f20\u4e09"} 。大模型虽然能理解 Unicode，但极易受到干扰。直接看到中文 张三 的大模型，和看到\u5f20\u4e09 的大模型，其输出的稳定性和准确率是有差距的。通过手动 json.dumps(...,ensure_ascii=False) ，你确保了喂给大模型的是最干净、最直观的纯文本。json.dumps()是 Python 标准库 json模块中的函数，用于将 Python 对象（如字典、列表）序列化成一个 JSON 格式的字符串。ensure_ascii=False : 这个参数默认值为 True，表示所有非 ASCII 字符（如中文）会被转换成\uXXXX形式的转义序列。设置为 False后，中文、表情符号等字符就能在 JSON 字符串中正常显示，而不是一堆乱码。
+
+5. 选择同步 vs 异步同步工具：简单场景，CPU 密集型任务异步工具：IO 密集型（API 调用、数据库、文件操作）
 
 ```
 # 同步

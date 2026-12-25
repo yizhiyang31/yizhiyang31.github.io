@@ -13,32 +13,24 @@ tag:
 
 # 第03章：LangChain使用之Chains
 
-
-# 第03章：LangChain使用之Chains
-
-
 ## 1、Chains的基本使用
-
 
 ### 1.1 Chain的基本概念
 
-Chain：链，用于将多个组件（提示模板、LLM模型、记忆、工具等）连接起来，形成可复用的工作  
-流，完成复杂的任务。  
-Chain 的核心思想是通过组合不同的模块化单元，实现比单一组件更强大的功能。比如：  
-将LLM 与Prompt Template （提示模板）结合  
-将LLM 与输出解析器结合  
-将LLM 与外部数据结合，例如用于问答  
-将LLM 与长期记忆结合，例如用于聊天历史记录  
-通过将第一个LLM 的输出作为第二个LLM 的输入，...，将多个LLM按顺序结合在一起  
+Chain：链，用于将多个组件（提示模板、LLM模型、记忆、工具等）连接起来，形成可复用的工作流，完成复杂的任务。
+Chain 的核心思想是通过组合不同的模块化单元，实现比单一组件更强大的功能。比如：
+将LLM 与Prompt Template （提示模板）结合
+将LLM 与输出解析器结合
+将LLM 与外部数据结合，例如用于问答
+将LLM 与长期记忆结合，例如用于聊天历史记录
+通过将第一个LLM 的输出作为第二个LLM 的输入，...，将多个LLM按顺序结合在一起
 
 ### 1.2 LCEL 及其基本构成
 
-使用LCEL，可以构造出结构最简单的Chain。  
-LangChain表达式语言（LCEL，LangChain Expression Language）是一种声明式方法，可以轻松地  
-将多个组件链接成 AI 工作流。它通过Python原生操作符（如管道符| ）将组件连接成可执行流程，显  
-著简化了AI应用的开发。  
-LCEL的基本构成：提示（Prompt）+ 模型（Model）+ 输出解析器（OutputParser）  
-即：  
+使用LCEL，可以构造出结构最简单的Chain。
+LangChain表达式语言（LCEL，LangChain Expression Language）是一种声明式方法，可以轻松地将多个组件链接成 AI 工作流。它通过Python原生操作符（如管道符| ）将组件连接成可执行流程，显著简化了AI应用的开发。
+LCEL的基本构成：提示（Prompt）+ 模型（Model）+ 输出解析器（OutputParser）
+即：
 
 ````
 1
@@ -51,25 +43,21 @@ chain = prompt | model | output_parser
 chain.invoke({"input":"What's your name?"})
 ````
 
-Prompt：Prompt 是一个 BasePromptTemplate，这意味着它接受一个模板变量的字典并生成一  
-个PromptValue 。PromptValue 可以传递给 LLM（它以字符串作为输入）或 ChatModel（它以  
-消息序列作为输入）。  
-Model：将 PromptValue 传递给 model。如果我们的 model 是一个 ChatModel，这意味着它  
-将输出一个 BaseMessage 。  
-OutputParser：将 model 的输出传递给 output_parser，它是一个 BaseOutputParser，意味着  
-它可以接受字符串或 BaseMessage 作为输入。  
-chain：我们可以使用   |  运算符轻松创建这个Chain。  |  运算符在 LangChain 中用于将两个  
-元素组合在一起。  
+Prompt：Prompt 是一个 BasePromptTemplate，这意味着它接受一个模板变量的字典并生成一个PromptValue 。PromptValue 可以传递给 LLM（它以字符串作为输入）或 ChatModel（它以消息序列作为输入）。
+Model：将 PromptValue 传递给 model。如果我们的 model 是一个 ChatModel，这意味着它将输出一个 BaseMessage 。
+OutputParser：将 model 的输出传递给 output_parser，它是一个 BaseOutputParser，意味着它可以接受字符串或 BaseMessage 作为输入。
+chain：我们可以使用   |  运算符轻松创建这个Chain。  |  运算符在 LangChain 中用于将两个元素组合在一起。
 
-invoke：所有LCEL对象都实现了 Runnable 协议，保证一致的调用方式  
-（invoke / batch / stream ）  
-| 符号类似于 shell ⾥⾯管道操作符，它将不同的组件链接在⼀起，将前⼀个组件的输出作为下⼀  
-个组件的输⼊，这就形成了⼀个 AI ⼯作流。  
+invoke：所有LCEL对象都实现了 Runnable 协议，保证一致的调用方式
+（invoke / batch / stream ）
+
+| 符号类似于 shell ⾥⾯管道操作符，它将不同的组件链接在⼀起，将前⼀个组件的输出作为下⼀
+
+个组件的输⼊，这就形成了⼀个 AI ⼯作流。
 
 ### 1.3 Runnable
 
-Runnable是LangChain定义的一个抽象接口（Protocol），它强制要求所有LCEL组件实现一组标准方  
-法：  
+Runnable是LangChain定义的一个抽象接口（Protocol），它强制要求所有LCEL组件实现一组标准方法：
 
 ````
 1
@@ -84,18 +72,16 @@ class Runnable(Protocol):
     # 还有其他方法如 ainvoke（异步）等...
 ````
 
-任何实现了这些方法的对象都被视为LCEL兼容组件。比如：聊天模型、提示词模板、输出解析器、检索  
-器、代理(智能体)等。  
-每个 LCEL 对象都实现了 Runnable 接口，该接口定义了一组公共的调用方法。这使得 LCEL 对象链也  
-自动支持这些调用成为可能。  
-2、为什么需要统一调用方式？  
-传统问题  
-假设没有统一协议：  
-提示词渲染用 .format()  
-模型调用用 .generate()  
-解析器解析用 .parse()  
-工具调用用 .run()  
-代码会变成：  
+任何实现了这些方法的对象都被视为LCEL兼容组件。比如：聊天模型、提示词模板、输出解析器、检索器、代理(智能体)等。
+每个 LCEL 对象都实现了 Runnable 接口，该接口定义了一组公共的调用方法。这使得 LCEL 对象链也自动支持这些调用成为可能。
+2、为什么需要统一调用方式？
+传统问题
+假设没有统一协议：
+提示词渲染用 .format()
+模型调用用 .generate()
+解析器解析用 .parse()
+工具调用用 .run()
+代码会变成：
 
 ````
 1
@@ -106,9 +92,9 @@ model_out = model.generate(prompt_text)  # 方法2
 result = parser.parse(model_out)         # 方法3
 ````
 
-痛点：每个组件调用方式不同，组合时需要手动适配。  
-3、LCEL解决方案  
-通过 Runnable 协议统一：  
+痛点：每个组件调用方式不同，组合时需要手动适配。
+3、LCEL解决方案
+通过 Runnable 协议统一：
 
 ````
 1
@@ -128,14 +114,13 @@ chain = prompt | model | parser  # 用管道符组合
 result = chain.invoke({"topic": "猫"})  # 所有组件统一用invoke
 ````
 
-
-一致性：无论组件的功能多复杂（模型/提示词/工具），调用方式完全相同  
-组合性：管道操作符 | 背后自动处理类型匹配和中间结果传递  
+一致性：无论组件的功能多复杂（模型/提示词/工具），调用方式完全相同
+组合性：管道操作符 | 背后自动处理类型匹配和中间结果传递
 
 ### 1.4 使用举例
 
-举例1：  
-情况1：没有使用chain  
+举例1：
+情况1：没有使用chain
 
 ````
 1
@@ -189,12 +174,11 @@ print(out_put)
 print(type(out_put))
 ````
 
-当然可以！这是⼀个关于冰淇淋的小笑话：  
-为什么冰淇淋总是很开⼼？  
-因为它总是能被“吃”到快乐的地⽅！🍦😄  
-&lt;class 8str8&gt;  
-情况2：使用chain：将提示模板、模型、解析器链接在一起。使用LCEL将不同的组件组合成一个单一的  
-链条  
+当然可以！这是⼀个关于冰淇淋的小笑话：
+为什么冰淇淋总是很开⼼？
+因为它总是能被“吃”到快乐的地⽅！🍦😄
+&lt;class 8str8&gt;
+情况2：使用chain：将提示模板、模型、解析器链接在一起。使用LCEL将不同的组件组合成一个单一的链条
 
 ````
 1
@@ -207,8 +191,6 @@ load_dotenv()
 5
 chat_model = ChatOpenAI(model="gpt-4o-mini")
 ````
-
-
 
 ````
 6
@@ -236,38 +218,34 @@ print(type(out_put))
 
 ![第 4 页配图 1](./images/ch03-001.png)
 
-为什么冰淇淋总是很快乐？  
-因为它知道⾃⼰是个“甜”⻆⾊！🍦😄  
-&lt;class 8str8&gt;  
+为什么冰淇淋总是很快乐？
+因为它知道⾃⼰是个“甜”⻆⾊！🍦😄
+&lt;class 8str8&gt;
 
 ## 2、传统Chain的使用
 
-
 ### 2.1 基础链：LLMChain
-
 
 #### 2.1.1 使用说明
 
-LCEL之前，最基础也最常见的链类型是LLMChain。  
-这个链至少包括一个提示词模板（PromptTemplate），一个语言模型（LLM 或聊天模型）。  
-注意：LLMChain was deprecated in LangChain 0.1.17 and will be removed in 1.0. Use  
-prompt | llm instead。  
-特点：  
-用于 单次问答，输入一个 Prompt，输出 LLM 的响应。  
-适合 无上下文 的简单任务（如翻译、摘要、分类等）。  
-无记忆：无法自动维护聊天历史  
+LCEL之前，最基础也最常见的链类型是LLMChain。
+这个链至少包括一个提示词模板（PromptTemplate），一个语言模型（LLM 或聊天模型）。
+注意：LLMChain was deprecated in LangChain 0.1.17 and will be removed in 1.0. Useprompt | llm instead。
+特点：
+用于 单次问答，输入一个 Prompt，输出 LLM 的响应。
+适合 无上下文 的简单任务（如翻译、摘要、分类等）。
+无记忆：无法自动维护聊天历史
 
 #### 2.1.2 主要步骤
 
-1、配置任务链：使用LLMChain类将任务与提示词结合，形成完整的任务链。  
+1、配置任务链：使用LLMChain类将任务与提示词结合，形成完整的任务链。
 
 ````
 1
 chain = LLMChain(llm = llm, prompt = prompt_template)
 ````
 
-2、执行任务链：使用invoke()等方法执行任务链，并获取生成结果。可以根据需要对输出进行处理和展  
-示。  
+2、执行任务链：使用invoke()等方法执行任务链，并获取生成结果。可以根据需要对输出进行处理和展示。
 
 ````
 1
@@ -277,11 +255,9 @@ result = chain.invoke(...)
 print(result)
 ````
 
-
-
 #### 2.1.3 参数说明
 
-这里我们可以整理如下：  
+这里我们可以整理如下：
 
 ````
 默认
@@ -380,8 +356,7 @@ None
 定实例及其用例
 ````
 
-举例1：  
-
+举例1：
 
 ````
 1
@@ -435,9 +410,7 @@ result = llm_chain.invoke({"number": 2})
 print(result)
 ````
 
-{8number8: 2, 8text8: '桌上有2个苹果和4个桃⼦，总共有⽔果的数量是：\n\n2（苹果） + 4（桃  
-⼦） = 6（⽔果）\n\n所以⼀共有6个⽔果。'}  
-举例2：verbose参数，使用使用ChatPromptTemplate。  
+{8number8: 2, 8text8: '桌上有2个苹果和4个桃⼦，总共有⽔果的数量是：\n\n2（苹果） + 4（桃⼦） = 6（⽔果）\n\n所以⼀共有6个⽔果。'}举例2：verbose参数，使用使用ChatPromptTemplate。
 
 ````
 1
@@ -475,8 +448,6 @@ llm = ChatOpenAI(model="gpt-4o-mini")
 llm_chain = LLMChain(llm=llm, prompt=chat_template, verbose=True)
 ````
 
-
-
 ````
 19
 20
@@ -504,28 +475,24 @@ Human: 给我讲一个 上班的 笑话
 这个笑话能让你笑一笑！'}
 ````
 
-补充说明：调用方法除了invoke()外，还有run()、predict()、实例方法等，效果与invoke()相同，这里  
-不再介绍。  
+补充说明：调用方法除了invoke()外，还有run()、predict()、实例方法等，效果与invoke()相同，这里不再介绍。
 
 ### 2.2 顺序链之 SimpleSequentialChain
 
-顺序链（SequentialChain）允许将多个链顺序连接起来，每个Chain的输出作为下一个Chain的输入，  
-形成特定场景的流水线（Pipeline）。  
-顺序链有两种类型：  
-单个输入/输出：对应着 SimpleSequentialChain  
-多个输入/输出：对应着：SequentialChain  
+顺序链（SequentialChain）允许将多个链顺序连接起来，每个Chain的输出作为下一个Chain的输入，形成特定场景的流水线（Pipeline）。
+顺序链有两种类型：
+单个输入/输出：对应着 SimpleSequentialChain
+多个输入/输出：对应着：SequentialChain
 
 #### 2.2.1 说明
 
-SimpleSequentialChain：最简单的顺序链，多个链串联执行 ，每个步骤都有单一的输入和输出，一  
-个步骤的输出就是下一个步骤的输入，无需手动映射。  
+SimpleSequentialChain：最简单的顺序链，多个链串联执行 ，每个步骤都有单一的输入和输出，一个步骤的输出就是下一个步骤的输入，无需手动映射。
+
 ![第 7 页配图 1](./images/ch03-002.png)
-
-
 
 #### 2.2.2 使用举例
 
-举例1：  
+举例1：
 
 ````
 1
@@ -561,8 +528,6 @@ chainA_chains = LLMChain(llm=llm,
 19
 chainA_chains.invoke({"knowledge":"什么是LangChain？"})
 ````
-
-
 
 ````
 1
@@ -614,7 +579,7 @@ Hugging Face 的 Transformers 等。这使得开发者可以根据需求选择�
 应用场景的扩展中，发挥了重要作用。'}
 ````
 
-继续：  
+继续：
 
 ````
 1
@@ -640,8 +605,6 @@ chainB_template = ChatPromptTemplate.from_messages(
 chainB_chains = LLMChain(llm=llm,
 ````
 
-
-
 ````
 13
                          prompt=chainB_template,
@@ -664,14 +627,9 @@ full_chain = SimpleSequentialChain(chains=[chainA_chains, chainB_chains], verbos
 full_chain.invoke({"input":"什么是langChain？"})
 ````
 
-...  
-{8input8: '什么是langChain？', 8output8: 8LangChain是构建NLP应⽤的灵活框架，简化与语⾔模  
-型的互动。'}  
-在这个过程中，因为SimpleSequentialChain 定义的是顺序链，所以在chains 参数中传递的列表要按照  
-顺序来进行传入，即LLMChain A 要在LLMChain B之前。同时，在调用时，不再使用LLMChain A中定  
-义的{knowledge} 参数，也不是LLMChainB中定义的{description} 参数，而是要使用 input 进行变  
-量的传递。  
-源码：  
+...
+{8input8: '什么是langChain？', 8output8: 8LangChain是构建NLP应⽤的灵活框架，简化与语⾔模型的互动。'}在这个过程中，因为SimpleSequentialChain 定义的是顺序链，所以在chains 参数中传递的列表要按照顺序来进行传入，即LLMChain A 要在LLMChain B之前。同时，在调用时，不再使用LLMChain A中定义的{knowledge} 参数，也不是LLMChainB中定义的{description} 参数，而是要使用 input 进行变量的传递。
+源码：
 
 ````
 1
@@ -689,9 +647,8 @@ class SimpleSequentialChain(Chain):
     output_key: str = "output"  #: :meta private:
 ````
 
-举例2：  
-创建了两条chain，并且让第一条chain给剧名写大纲，输出该剧名大纲，作为第二条chain的输入，然  
-后生成一个剧本的大纲评论。最后利用SimpleSequentialChain即可将两个chain直接串联起来。  
+举例2：
+创建了两条chain，并且让第一条chain给剧名写大纲，输出该剧名大纲，作为第二条chain的输入，然后生成一个剧本的大纲评论。最后利用SimpleSequentialChain即可将两个chain直接串联起来。
 
 ````
 1
@@ -717,8 +674,6 @@ Title: {title}
 12
 """
 ````
-
-
 
 ````
 13
@@ -808,8 +763,6 @@ print(review)
 **第三幕：悲剧的降临**
 ````
 
-
-
 ````
 24
 25
@@ -895,8 +848,6 @@ print(review)
 66
 ````
 
-
-
 ````
 67
 - **场景七：悲剧的发生**  
@@ -971,8 +922,6 @@ print(review)
 > Finished chain.
 ````
 
-
-
 ````
 97
 {'input': '日落海滩上的悲剧', 'output': '**剧评：日落海滩上的悲剧**\n\n在一片宁静的海滩上，
@@ -1000,25 +949,20 @@ print(review)
 众对人性的关注与思考，成为了一部值得反复咀嚼的佳作。'}
 ````
 
-
 ### 2.3 顺序链之 SequentialChain
-
 
 #### 2.3.1 说明
 
-SequentialChain：更通用的顺序链，具体来说：  
-多变量支持：允许不同子链有独立的输入/输出变量。  
-灵活映射：需显式定义变量如何从一个链传递到下一个链。即精准地命名输入关键字和输出关键  
-字，来明确链之间的关系。  
-复杂流程控制：支持分支、条件逻辑（分别通过 input_variables 和 output_variables 配置输入  
-和输出）。  
+SequentialChain：更通用的顺序链，具体来说：
+多变量支持：允许不同子链有独立的输入/输出变量。
+灵活映射：需显式定义变量如何从一个链传递到下一个链。即精准地命名输入关键字和输出关键字，来明确链之间的关系。
+复杂流程控制：支持分支、条件逻辑（分别通过 input_variables 和 output_variables 配置输入和输出）。
+
 ![第 14 页配图 1](./images/ch03-003.png)
-
-
 
 #### 2.3.2 使用举例
 
-举例1：  
+举例1：
 
 ````
 1
@@ -1114,8 +1058,6 @@ Seq_chain = SequentialChain(
 50
 ````
 
-
-
 ````
 51
 response = Seq_chain.invoke({
@@ -1165,7 +1107,7 @@ print(response)
 步加剧了这一局面。解决这些问题需长时间的努力与综合治理。'}
 ````
 
-还可以单独输出：  
+还可以单独输出：
 
 ````
 1
@@ -1175,7 +1117,7 @@ print(response["schainA_chains_key"])
 print(response["schainB_chains_key"])
 ````
 
-举例2：  
+举例2：
 
 ````
 1
@@ -1189,8 +1131,6 @@ from langchain_core.prompts import PromptTemplate
 5
 from langchain.chains import SequentialChain
 ````
-
-
 
 ````
 6
@@ -1295,8 +1235,6 @@ overall_chain = SequentialChain(
     output_variables=["Chinese_Review", "Chinese_Summary", "Language", "Comment"],
 ````
 
-
-
 ````
 58
 )
@@ -1372,8 +1310,6 @@ Prompt after formatting:
 30
 ````
 
-
-
 ````
 31
 Recently, we welcomed several new team members who have made significant 
@@ -1447,8 +1383,6 @@ Prompt after formatting:
 用一句话总结下面内容:
 64
 ````
-
-
 
 ````
 65
@@ -1529,8 +1463,6 @@ michael.johnson@example.com）。
 102
 ````
 
-
-
 ````
 103
 > Finished chain.
@@ -1597,15 +1529,13 @@ michael.johnson@example.com）。',
 满正能量和关怀的通知，能够增强团队的凝聚力和向心力。'}
 ````
 
-
-
 #### 3.3.3 顺序链使用场景
 
-场景：多数据源处理  
-举例：根据产品名  
-1. 查询数据库获取价格  
-2. 生成促销文案  
-使用 SimpleSequentialChain（会失败）  
+场景：多数据源处理
+举例：根据产品名
+1. 查询数据库获取价格
+2. 生成促销文案
+使用 SimpleSequentialChain（会失败）
 
 ````
 1
@@ -1614,7 +1544,7 @@ michael.johnson@example.com）。',
 # 结构不匹配，无法自动传递！
 ````
 
-使用 SequentialChain（正确方式）  
+使用 SequentialChain（正确方式）
 
 ````
 1
@@ -1680,20 +1610,12 @@ print(result)
 # print(result["promo_text"])
 ````
 
-
-{8product8: 8iPhone168,  
-8price8: '6999',  
-8promo_text8: '全新iPhone 16，6999元，体验超⾼清影像与强劲性能，A17芯⽚助你畅享流畅操  
-作。⽆与伦⽐的续航与创新设计，期待你的每⼀次发现，开启未来智能⽣活！尽快抢购，名额有  
-限！'}  
-通过这两个例子可以看出：当需要处理多变量或异构数据时，SequentialChain 的灵活性是必不可少  
-的。  
+{8product8: 8iPhone168,8price8: '6999',8promo_text8: '全新iPhone 16，6999元，体验超⾼清影像与强劲性能，A17芯⽚助你畅享流畅操作。⽆与伦⽐的续航与创新设计，期待你的每⼀次发现，开启未来智能⽣活！尽快抢购，名额有限！'}通过这两个例子可以看出：当需要处理多变量或异构数据时，SequentialChain 的灵活性是必不可少的。
 
 ### 2.4 数学链 LLMMathChain (了解)
 
-LLMMathChain将用户问题转换为数学问题，然后将数学问题转换为可以使用 Python 的 numexpr 库  
-执行的表达式。使用运行此代码的输出来回答问题。  
-使用LLMMathChain，需要安装numexpr库  
+LLMMathChain将用户问题转换为数学问题，然后将数学问题转换为可以使用 Python 的 numexpr 库执行的表达式。使用运行此代码的输出来回答问题。
+使用LLMMathChain，需要安装numexpr库
 
 ````
 1
@@ -1735,31 +1657,25 @@ res = llm_math.invoke("10 ** 3 + 100的结果是多少？")
 print(res)
 ````
 
-{8question8: '10 ** 3 + 100的结果是多少？', 8answer8: 8Answer: 1100'}  
+{8question8: '10 ** 3 + 100的结果是多少？', 8answer8: 8Answer: 1100'}
 
 ### 2.5 路由链 RouterChain (了解)
 
-路由链（RouterChain）用于创建可以动态选择下一条链的链。可以自动分析用户的需求，然后引导到  
-最适合的链中执行，获取响应并返回最终结果。  
-比如，我们目前有三类chain，分别对应三种学科的问题解答。我们的输入内容也是与这三种学科对应，  
-但是随机的，比如第一次输入数学问题、第二次有可能是历史问题... 这时候期待的效果是：可以根据输  
-入的内容是什么，自动将其应用到对应的子链中。RouterChain就为我们提供了这样一种能力。  
+路由链（RouterChain）用于创建可以动态选择下一条链的链。可以自动分析用户的需求，然后引导到最适合的链中执行，获取响应并返回最终结果。
+比如，我们目前有三类chain，分别对应三种学科的问题解答。我们的输入内容也是与这三种学科对应，但是随机的，比如第一次输入数学问题、第二次有可能是历史问题... 这时候期待的效果是：可以根据输入的内容是什么，自动将其应用到对应的子链中。RouterChain就为我们提供了这样一种能力。
 
 ![第 24 页配图 1](./images/ch03-004.png)
 
-它会⾸先决定将要传递下去的⼦链，然后把输⼊传递给那个链。并且在设置的时候需要注意为其  
-设置默认chain ，以兼容输⼊内容不满⾜任意⼀项时的情况。  
-RouterChain图示：  
-![第 24 页配图 2](./images/ch03-005.png)
+它会⾸先决定将要传递下去的⼦链，然后把输⼊传递给那个链。并且在设置的时候需要注意为其设置默认chain ，以兼容输⼊内容不满⾜任意⼀项时的情况。
+RouterChain图示：
 
+![第 24 页配图 2](./images/ch03-005.png)
 
 ### 2.6 文档链 StuffDocumentsChain(了解)
 
-StuffDocumentsChain 是一种文档处理链，它的核心作用是将多个文档内容合并（“填充”或“塞  
-入”）到单个提示（prompt）中，然后传递给语言模型（LLM）进行处理。  
-使用场景：由于所有文档被完整拼接，LLM 能同时看到全部内容，所以适合需要全局理解的任务，如总  
-结、问答、对比分析等。但注意，仅适合处理 少量/中等长度文档 的场景。  
-举例：  
+StuffDocumentsChain 是一种文档处理链，它的核心作用是将多个文档内容合并（“填充”或“塞入”）到单个提示（prompt）中，然后传递给语言模型（LLM）进行处理。
+使用场景：由于所有文档被完整拼接，LLM 能同时看到全部内容，所以适合需要全局理解的任务，如总结、问答、对比分析等。但注意，仅适合处理 少量/中等长度文档 的场景。
+举例：
 
 ````
 1
@@ -1787,8 +1703,6 @@ prompt_template = """对以下文字做简洁的总结:
 13
 {text}
 ````
-
-
 
 ````
 14
@@ -1841,10 +1755,9 @@ print(res["output_text"])
 志性人物之一。
 ````
 
-
 ## 3、基于LCEL构建的Chains的类型
 
-前面讲解的都是Legacy Chains，下面看最新的基于LCEL构建的Chains。  
+前面讲解的都是Legacy Chains，下面看最新的基于LCEL构建的Chains。
 
 ````
 1
@@ -1863,18 +1776,16 @@ create_history_aware_retriever
 create_retrieval_chain
 ````
 
-
 ### 3.1 create_sql_query_chain
 
-create_sql_query_chain，SQL查询链，是创建生成SQL查询的链，用于将自然语言转换成数据库的  
+create_sql_query_chain，SQL查询链，是创建生成SQL查询的链，用于将自然语言转换成数据库的
 
 ````
 SQL查询
 ````
 
-举例1：  
-这里使用MySQL数据库，需要安装pymysql  
-
+举例1：
+这里使用MySQL数据库，需要安装pymysql
 
 ````
 1
@@ -1914,11 +1825,10 @@ res = db.run("SELECT count(*) FROM employees;")
 print("查询结果：", res)
 ````
 
-哪种数据库： mysql  
-获取数据表： [8countries8, 8departments8, 8employees8, 8job_grades8, 8job_history8, 8jobs8,  
-8locations8, 8order8, 8regions8]  
-查询结果： [(107,)]  
-进而：  
+哪种数据库： mysql
+获取数据表： [8countries8, 8departments8, 8employees8, 8job_grades8, 8job_history8, 8jobs8,8locations8, 8order8, 8regions8]
+查询结果： [(107,)]
+进而：
 
 ````
 1
@@ -1956,8 +1866,6 @@ response = chain.invoke({"question": "一共有多少个员工？", "table_names
 print(response)
 ````
 
-
-
 ````
 1
 SQLQuery: SELECT `first_name`, `last_name`, `salary` FROM `employees` ORDER BY `salary` 
@@ -1983,15 +1891,13 @@ LIMIT 5;
 SQLQuery: SELECT COUNT(`employee_id`) AS `total_employees` FROM `employees`;
 ````
 
-
 ### 3.2 create_stuff_documents_chain(了解)
 
-create_stuff_documents_chain用于将多个文档内容合并成单个长文本的链式工具，并一次性传递给  
-LLM处理（而不是分多次处理）。  
-适合场景：  
-保持上下文完整，适合需要全局理解所有文档内容的任务（如总结、问答）  
-适合处理 少量/中等长度文档 的场景。  
-举例1：多文档摘要  
+create_stuff_documents_chain用于将多个文档内容合并成单个长文本的链式工具，并一次性传递给LLM处理（而不是分多次处理）。
+适合场景：
+保持上下文完整，适合需要全局理解所有文档内容的任务（如总结、问答）
+适合处理 少量/中等长度文档 的场景。
+举例1：多文档摘要
 
 ````
 1
@@ -2027,8 +1933,6 @@ docs = [
     Document(
 ````
 
-
-
 ````
 18
         page_content="苹果，学名Malus pumila Mill.，别称西洋苹果、柰，属于蔷薇科苹果属的植
@@ -2059,5 +1963,4 @@ docs = [
 chain.invoke({"docs": docs})
 ````
 
-'⾹蕉是⻩⾊的⽔果，通常在成熟时呈现明亮的⻩⾊。你提到的描述“⽩⾊的⽔果”可能是对⾹蕉  
-未成熟状态的误解。在成熟阶段，它们⼤多数情况下是⻩⾊的。'
+'⾹蕉是⻩⾊的⽔果，通常在成熟时呈现明亮的⻩⾊。你提到的描述“⽩⾊的⽔果”可能是对⾹蕉未成熟状态的误解。在成熟阶段，它们⼤多数情况下是⻩⾊的。'
