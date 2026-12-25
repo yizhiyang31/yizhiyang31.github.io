@@ -1596,6 +1596,8 @@ html {
 [vp-content] table th {
   background: var(--vp-c-brand-1);
   color: #fff;
+  padding-block: 0.35rem;
+  line-height: var(--lh-snug);
   font-family: var(--font-heading);
   font-weight: var(--fw-semibold);
   letter-spacing: var(--ls-wide);
