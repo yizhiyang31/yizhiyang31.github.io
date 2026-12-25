@@ -18,6 +18,14 @@ import DefaultBlogLayout from "@theme-hope/layouts/blog/Blog.js";
 import BookShelf from "./components/BookShelf.vue";
 import ToolShelf from "./components/ToolShelf.vue";
 
+type BlogFrontmatter = {
+  blog?: {
+    type?: string;
+    key?: string;
+    name?: string;
+  };
+};
+
 const sidebarDefaultArticles: Record<string, string> = {
   "/category/backend/": "/posts/backend/golang/01-go-intro-and-setup.html",
   "/category/engineering/": "/posts/engineering/git/01-git-operations.html",
@@ -27,7 +35,6 @@ const sidebarDefaultArticles: Record<string, string> = {
 
 const TagRootPage = defineComponent({
   name: "TagRootPage",
-  slots: Object,
   setup(_props, { slots }) {
     const tagMap = useTagMap();
 
@@ -52,9 +59,8 @@ const TagRootPage = defineComponent({
 
 const CategoryBlogLayout = defineComponent({
   name: "CategoryBlogLayout",
-  slots: Object,
   setup(_props, { slots }) {
-    const frontmatter = useFrontmatter();
+    const frontmatter = useFrontmatter<BlogFrontmatter>();
     const route = useRoute();
     const router = useRouter();
 
