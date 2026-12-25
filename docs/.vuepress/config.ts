@@ -30,6 +30,7 @@ const catalogTitles: Record<string, string> = {
   "/posts/ai/LangGraph/": "LangGraph",
   "/posts/ai/data-analysis/": "数据分析大模型笔记",
   "/posts/frontend/": "前端",
+  "/posts/frontend/html-css-ppt/": "HTML + CSS 课件",
   "/posts/frontend/vue3/": "Vue3 学习笔记",
   "/posts/frontend/node/": "Node.js",
   "/posts/frontend/javascript-modularization/": "JavaScript 模块化规范",
@@ -772,7 +773,37 @@ const miniprogramSidebar = [
   },
 ];
 
+const htmlCssPptArticles = [
+  { text: "课件总览", link: "/posts/frontend/html-css-ppt/" },
+  { text: "01 HTML 基础", link: "/posts/frontend/html-css-ppt/01HTML基础.html" },
+  { text: "02 表单和 CSS 基础", link: "/posts/frontend/html-css-ppt/02表单和CSS基础.html" },
+  { text: "03 盒子模型和浮动", link: "/posts/frontend/html-css-ppt/03盒子模型和浮动.html" },
+  { text: "04 核心属性", link: "/posts/frontend/html-css-ppt/04核心属性.html" },
+  { text: "05 元素类型和文本溢出", link: "/posts/frontend/html-css-ppt/05元素类型和文本溢出.html" },
+  { text: "06 定位、锚点和透明", link: "/posts/frontend/html-css-ppt/06定位锚点透明.html" },
+  { text: "07 宽高自适应", link: "/posts/frontend/html-css-ppt/07宽高自适应.html" },
+  { text: "08 表格、表单与 BFC", link: "/posts/frontend/html-css-ppt/08表格表单BFC.html" },
+  { text: "09 图片整合和浏览器兼容", link: "/posts/frontend/html-css-ppt/09图片整合和浏览器兼容.html" },
+  { text: "10 H5 标签和表单", link: "/posts/frontend/html-css-ppt/10H5标签和表单.html" },
+  { text: "11 CSS3 的其他属性和选择器", link: "/posts/frontend/html-css-ppt/11CSS3的其他属性和选择器.html" },
+  { text: "12 弹性盒子和响应式", link: "/posts/frontend/html-css-ppt/12弹性盒子和响应式.html" },
+  { text: "13 移动端书写的准备工作", link: "/posts/frontend/html-css-ppt/13移动端书写的准备工作.html" },
+  { text: "14 过渡、动画和转换", link: "/posts/frontend/html-css-ppt/14过渡和动画和转换.html" },
+  { text: "15 CSS3 的 3D 设置和动画", link: "/posts/frontend/html-css-ppt/15CSS3的3D设置和动画.html" },
+  { text: "16 Grid 布局", link: "/posts/frontend/html-css-ppt/16grid布局.html" },
+];
+
+const htmlCssPptSidebar = [
+  {
+    text: "HTML + CSS 课件",
+    prefix: "/posts/frontend/html-css-ppt/",
+    collapsible: true,
+    children: htmlCssPptArticles,
+  },
+];
+
 const frontendSidebar = [
+  ...htmlCssPptSidebar,
   { text: "Vue3 学习笔记", prefix: "/posts/frontend/vue3/", collapsible: true, children: vue3Articles },
   { text: "Node.js", prefix: "/posts/frontend/node/", collapsible: true, children: nodeArticles },
   ...jsModuleSidebar,
@@ -952,6 +983,7 @@ export default defineUserConfig({
       "/posts/ai/": aiSidebar,
       "/posts/ai/nlp/": aiSidebar,
       "/posts/frontend/": frontendSidebar,
+      "/posts/frontend/html-css-ppt/": htmlCssPptSidebar,
       "/posts/frontend/javascript-modularization/": jsModuleSidebar,
       "/posts/frontend/promise/": promiseSidebar,
       "/posts/frontend/react/": reactSidebar,
