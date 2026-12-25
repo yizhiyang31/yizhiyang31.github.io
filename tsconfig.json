@@ -9,10 +9,9 @@
     "noEmit": true,
     "resolveJsonModule": true,
     "isolatedModules": true,
-    "baseUrl": ".",
     "paths": {
-      "@theme-hope": ["node_modules/vuepress-theme-hope/dist/client/index.d.ts"],
-      "@theme-hope/*": ["node_modules/vuepress-theme-hope/dist/client/*"]
+      "@theme-hope": ["./node_modules/vuepress-theme-hope/dist/client/index.d.ts"],
+      "@theme-hope/*": ["./node_modules/vuepress-theme-hope/dist/client/*"]
     }
   },
   "include": ["docs/.vuepress/**/*.ts", "docs/.vuepress/**/*.vue"]
