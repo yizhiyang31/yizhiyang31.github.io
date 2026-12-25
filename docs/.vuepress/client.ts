@@ -1,11 +1,13 @@
 import { Fragment, computed, defineComponent, h, onMounted, watch } from "vue";
 import {
+  Content,
   defineClientConfig,
   useFrontmatter,
   useRoute,
   useRouter,
 } from "vuepress/client";
 import MainLayout from "@theme-hope/components/base/MainLayout.js";
+import DefaultNotFound from "@theme-hope/layouts/base/NotFound.js";
 import SkipLink from "@theme-hope/components/base/SkipLink.js";
 import ArticleList from "@theme-hope/components/blog/ArticleList.js";
 import BloggerInfo from "@theme-hope/components/blog/BloggerInfo.js";
@@ -102,6 +104,14 @@ const CategoryBlogLayout = defineComponent({
   },
 });
 
+// VuePress 2 的 NotFound 布局不会自动渲染 404.md 正文，这里显式注入 Content
+const CustomNotFound = defineComponent({
+  name: "CustomNotFound",
+  setup() {
+    return () => h(DefaultNotFound, null, { default: () => h(Content) });
+  },
+});
+
 export default defineClientConfig({
   enhance: ({ app }) => {
     app.component("BookShelf", BookShelf);
@@ -109,5 +119,6 @@ export default defineClientConfig({
   },
   layouts: {
     Blog: CategoryBlogLayout,
+    NotFound: CustomNotFound,
   },
 });
